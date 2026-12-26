@@ -1,0 +1,84 @@
+name: jellystat
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: a8d025d81342befeccef8f9d
+      POSTGRES_DB: jfstat
+    volumes:
+    - type: bind
+      source: /DATA/AppData/jellystat/db
+      target: /var/lib/postgresql
+    restart: unless-stopped
+    x-casaos:
+      volumes:
+      - container: /var/lib/postgresql
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+  jellystat:
+    image: docker.io/cyfershepard/jellystat:latest
+    ports:
+    - target: 3000
+      published: '27211'
+      protocol: tcp
+    depends_on:
+    - postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: a8d025d81342befeccef8f9d
+      POSTGRES_IP: postgres
+      POSTGRES_PORT: '5432'
+      JWT_SECRET: a6b1d1c6ade6f8d89ce05ff8808c51fae7e480073c294380c8964003a2866234
+      TZ: Europe/Madrid
+      POSTGRES_DB: jfstat
+    volumes:
+    - type: bind
+      source: /DATA/AppData/jellystat/backup-data
+      target: /app/backend/backup-data
+    command:
+    - /bin/sh
+    - -ec
+    - node server.js & app=$!; stop() { kill -TERM $app 2>/dev/null || :; wait $app || :; exit 0; }; trap stop TERM INT; wait $app
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '3000'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /app/backend/backup-data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.jellystat
+  main: jellystat
+  scheme: http
+  index: /
+  port_map: '27211'
+  version: 2026.12.26
+  author: Alvin
+  developer: Jellystat
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.png
+  title:
+    en_US: Jellystat
+    es_ES: Jellystat
+  tagline:
+    en_US: Analytics and watch statistics for your Jellyfin server
+    es_ES: Analíticas y estadísticas de visualización para tu servidor Jellyfin
+  description:
+    en_US: Jellystat reads your Jellyfin library and watch history to show dashboards of what users watch, most played movies and series, playback methods, activity by day and general server statistics.
+    es_ES: Jellystat lee tu biblioteca e historial de Jellyfin para mostrar paneles de lo que ven los usuarios, películas y series más reproducidas, métodos de reproducción, actividad por días y estadísticas del servidor.
+  website: https://github.com/CyferShepard/Jellystat
+  repo: https://github.com/CyferShepard/Jellystat
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27211; the first-run wizard asks for your Jellyfin URL (http://192.168.1.4:8096) and API key. PostgreSQL data is in /DATA/AppData/jellystat/db.
+      es_ES: Abre http://192.168.1.4:27211; el asistente inicial pide la URL de Jellyfin (http://192.168.1.4:8096) y su clave API. Los datos de PostgreSQL están en /DATA/AppData/jellystat/db.

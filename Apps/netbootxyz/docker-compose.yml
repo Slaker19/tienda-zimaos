@@ -1,0 +1,78 @@
+name: netbootxyz
+services:
+  netbootxyz:
+    image: ghcr.io/netbootxyz/netbootxyz:latest
+    ports:
+    - target: 3000
+      published: '27223'
+      protocol: tcp
+    - target: 80
+      published: '27224'
+      protocol: tcp
+    - target: 69
+      published: '69'
+      protocol: udp
+    environment:
+      NGINX_PORT: '80'
+      WEB_APP_PORT: '3000'
+      TZ: Europe/Madrid
+    volumes:
+    - type: bind
+      source: /DATA/AppData/netbootxyz/config
+      target: /config
+    - type: bind
+      source: /DATA/AppData/netbootxyz/assets
+      target: /assets
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '3000'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      - container: '80'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      - container: 69/udp
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /config
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /assets
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.netbootxyz
+  main: netbootxyz
+  scheme: http
+  index: /
+  port_map: '27223'
+  version: 2026.12.26
+  author: Alvin
+  developer: netboot.xyz
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: netboot.xyz
+    es_ES: netboot.xyz
+  tagline:
+    en_US: Network boot server to install operating systems and rescue tools over PXE
+    es_ES: Servidor de arranque en red para instalar sistemas y herramientas de rescate por PXE
+  description:
+    en_US: netboot.xyz lets you boot computers over the network and choose from a menu of Linux distributions, installers, rescue and diagnostic tools, served by TFTP, HTTP and a web interface, without burning USB drives.
+    es_ES: netboot.xyz permite arrancar equipos por red y elegir en un menú distribuciones Linux, instaladores y herramientas de rescate y diagnóstico, servidas por TFTP, HTTP y una interfaz web, sin grabar USBs.
+  website: https://netboot.xyz
+  repo: https://github.com/netbootxyz/docker-netbootxyz
+  tips:
+    before_install:
+      en_US: 'Web UI: http://192.168.1.4:27223, HTTP assets on 27224 and TFTP on UDP 69. Boot a client with the netboot.xyz PXE/iPXE image and use http://192.168.1.4:27224 as asset URL.'
+      es_ES: 'Interfaz web: http://192.168.1.4:27223, recursos HTTP en 27224 y TFTP en UDP 69. Arranca un equipo con la imagen PXE/iPXE de netboot.xyz y usa http://192.168.1.4:27224 como URL de recursos.'

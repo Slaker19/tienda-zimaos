@@ -1,0 +1,76 @@
+name: lemonade
+services:
+  lemonade:
+    image: ghcr.io/lemonade-sdk/lemonade-server:latest
+    ports:
+    - target: 13305
+      published: '27217'
+      protocol: tcp
+    environment:
+      LEMONADE_API_KEY: nsOrbfuLQrWeubxUAPngmQ_6zqQvN7pk
+      TZ: Europe/Madrid
+    volumes:
+    - type: bind
+      source: /DATA/AppData/lemonade/huggingface
+      target: /opt/lemonade/.cache/huggingface
+    - type: bind
+      source: /DATA/AppData/lemonade/llama
+      target: /opt/lemonade/llama
+    - type: bind
+      source: /DATA/AppData/lemonade/runtime-cache
+      target: /opt/lemonade/.cache/lemonade
+    - type: bind
+      source: /DATA/AppData/lemonade/config
+      target: /opt/lemonade/.config/lemonade
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '13305'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /opt/lemonade/.cache/huggingface
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /opt/lemonade/llama
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /opt/lemonade/.cache/lemonade
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /opt/lemonade/.config/lemonade
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.lemonade
+  main: lemonade
+  scheme: http
+  index: /
+  port_map: '27217'
+  version: 2026.12.26
+  author: Alvin
+  developer: Lemonade Server
+  category: AI
+  architectures:
+  - amd64
+  icon: icon.png
+  title:
+    en_US: Lemonade Server
+    es_ES: Lemonade Server
+  tagline:
+    en_US: Local AI server with chat, coding, speech and vision models
+    es_ES: Servidor de IA local con modelos de chat, código, voz y visión
+  description:
+    en_US: Lemonade is a local AI server that runs LLMs, coding assistants, speech-to-text, text-to-speech and image models on your own hardware and exposes OpenAI, Anthropic and Ollama compatible APIs for apps such as Open WebUI, n8n or coding assistants. Includes a chat web app.
+    es_ES: Lemonade es un servidor de IA local que ejecuta LLMs, asistentes de código, voz a texto, texto a voz y modelos de imagen en tu hardware y expone APIs compatibles con OpenAI, Anthropic y Ollama para apps como Open WebUI, n8n o asistentes de código. Incluye una interfaz de chat.
+  website: https://lemonade-server.ai
+  repo: https://github.com/lemonade-sdk/lemonade
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27217 and use the LEMONADE_API_KEY from the environment if prompted. Models are downloaded on demand; a GPU is recommended but CPU works.
+      es_ES: Abre http://192.168.1.4:27217 y usa LEMONADE_API_KEY del entorno si te la pide. Los modelos se descargan bajo demanda; se recomienda GPU, aunque funciona en CPU.

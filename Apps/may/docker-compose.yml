@@ -1,0 +1,61 @@
+name: may
+services:
+  may:
+    image: ghcr.io/dannymcc/may:latest
+    ports:
+    - target: 5050
+      published: '27219'
+      protocol: tcp
+    environment:
+      SECRET_KEY: e9cf94cb20008ffa56ac6c8f951cedecd5c55270fd485600e09bcde9174637fb
+      ADMIN_PASSWORD: cambia-esta-clave
+      DATABASE_URL: sqlite:////app/data/may.db
+      UPLOAD_FOLDER: /app/data/uploads
+      PUID: '1000'
+      PGID: '1000'
+      TZ: Europe/Madrid
+    volumes:
+    - type: bind
+      source: /DATA/AppData/may/data
+      target: /app/data
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '5050'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /app/data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.may
+  main: may
+  scheme: http
+  index: /
+  port_map: '27219'
+  version: 2026.12.26
+  author: Alvin
+  developer: May
+  category: Finance
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.png
+  title:
+    en_US: May
+    es_ES: May
+  tagline:
+    en_US: Vehicle costs, fuel, charging, trips and maintenance tracker
+    es_ES: Control de costes, combustible, carga, viajes y mantenimiento de vehículos
+  description:
+    en_US: 'May keeps the running costs and service history of your cars and motorcycles: fuel fill-ups and EV charging, expenses with receipts, trips, recurring payments and maintenance schedules by date, mileage or engine hours, with reminders for insurance and road tax.'
+    es_ES: 'May guarda los costes e historial de mantenimiento de tus coches y motos: repostajes y cargas eléctricas, gastos con justificantes, viajes, pagos recurrentes y mantenimiento por fecha, kilometraje u horas de motor, con recordatorios de seguro e impuesto.'
+  website: https://github.com/dannymcc/may
+  repo: https://github.com/dannymcc/may
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27219 and sign in with the ADMIN_PASSWORD from the environment; change it. Data is stored in /DATA/AppData/may/data.
+      es_ES: Abre http://192.168.1.4:27219 e inicia sesión con ADMIN_PASSWORD del entorno; cámbiala. Los datos están en /DATA/AppData/may/data.

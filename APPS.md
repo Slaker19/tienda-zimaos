@@ -1,8 +1,8 @@
 # Catálogo completo de Alvin Store
 
-Total: **226 apps**. La columna «Puertos» muestra el puerto principal (el que abre el mosaico de ZimaOS) y los demás puertos publicados; los puertos `26xxx` y `27xxx` son asignaciones para evitar choques entre apps.
+Total: **246 apps**. La columna «Puertos» muestra el puerto principal (el que abre el mosaico de ZimaOS) y los demás puertos publicados; los puertos `26xxx`, `27xxx` son asignaciones para evitar choques entre apps.
 
-## 🎬 Media (64)
+## 🎬 Media (71)
 
 | App | Puerto(s) host | Cont. | Qué hace |
 | --- | --- | ---: | --- |
@@ -10,6 +10,7 @@ Total: **226 apps**. La columna «Puertos» muestra el puerto principal (el que 
 | **Autobrr** | 7474 | 1 | Modern, easy to use download automation for torrents and usenet. |
 | **Bazarr** | 6767 | 1 | Subtítulos automáticos para tus películas y series |
 | **Calibre-web** | 26111 | 1 | Aplicación web para navegar, leer y descargar libros electrónicos almacenados en una base de datos Calibre |
+| **Calibre-Web NextGen** | 27218 | 1 | Biblioteca Calibre moderna en el navegador con ingesta automática |
 | **Crafty** | 8111, 8112, 19132, 26006-26106 | 1 | Toma el control de tus servidores de Minecraft. |
 | **Deluge** | 26116, 26115 | 1 | Un cliente ligero y gratuito de BitTorrent. |
 | **Dispatcharr** | 9191 | 1 | IPTV Stream Management and DVR |
@@ -27,6 +28,7 @@ Total: **226 apps**. La columna «Puertos» muestra el puerto principal (el que 
 | **JDownloader2** | 26123, 5900, 3129 | 1 | Free & open-source download management tool |
 | **Jellyfin** | 8096 | 1 | Servidor multimedia libre para películas, series, música y fotos |
 | **Jellyseerr** | 26124 | 1 | Jellyseerr is a free and open source software application for managing requests for your media library. |
+| **Jellystat** | 27211 | 2 | Analíticas y estadísticas de visualización para tu servidor Jellyfin |
 | **Kavita** | 5150 | 1 | Kavita is a free and open source web based Comic and Book Server. |
 | **Komga** | 26126 | 1 | Komga is a media server for your comics, mangas, BDs, magazines and eBooks. |
 | **Lazylibrarian** | 5299 | 1 | Descargador automático de libros electrónicos |
@@ -35,6 +37,7 @@ Total: **226 apps**. La columna «Puertos» muestra el puerto principal (el que 
 | **Medusa** | 26130 | 1 | Medusa |
 | **MeTube** | 27101 | 1 | Interfaz web para yt-dlp: descarga vídeo y audio de YouTube y +1000 sitios |
 | **MineOS** | 8444, 26000-26005 | 1 | Herramienta de administración de servidores de Minecraft gratuita y fácil de usar. |
+| **MusicGrabber** | 27221 | 1 | Busca una vez y descarga canciones sueltas con etiquetas y portadas |
 | **Mylar3** | 8090 | 1 | Descargador automático de cómics (cbr/cbz) |
 | **Navidrome** | 4533 | 1 | Tu servidor personal de música en streaming |
 | **nzbfast** | 6790 | 1 | Fast Usenet downloader with a SABnzbd-compatible API |
@@ -56,6 +59,7 @@ Total: **226 apps**. La columna «Puertos» muestra el puerto principal (el que 
 | **Radarr** | 7878 | 1 | Gestor automático de tu colección de películas |
 | **Readarr** | 8787 | 1 | Administrador de colecciones de libros electrónicos y audiolibros para usuarios de Usenet y BitTorrent. |
 | **Real-Debrid Torrent Client** | 6500 | 1 | Real-Debrid Torrent Client |
+| **Restreamer** | 27205, 27206, 27207, 27208, 27209 | 1 | Emite y reemite vídeo a varias plataformas desde tu servidor |
 | **RetroArch** | 8183 | 1 | Online retro games emulator |
 | **RomM** | 8285 | 2 | RomM is a self-hosted ROM manager for managing and playing game collections. |
 | **Roon Server** | — | 1 | Software musical que transforma tu experiencia auditiva |
@@ -65,13 +69,16 @@ Total: **226 apps**. La columna «Puertos» muestra el puerto principal (el que 
 | **slskd** | 5030, 5031, 50300 | 1 | Cliente y servidor Soulseek con interfaz web moderna y API |
 | **Sonarr** | 8989 | 1 | Gestión y descarga automática de series |
 | **Stremio** | 8100, 11470 | 1 | Stremio is a modern media center that gives you the freedom to watch everything you want. |
+| **Subsyncarr** | 27220 | 1 | Resincroniza automáticamente los subtítulos para que encajen con tus vídeos |
 | **Swing Music** | 1970 | 1 | Swing Music is a beautifully designed, self-hosted music streaming server. Like a cooler Spotify ... but bring your own music. |
 | **Tautulli** | 26152 | 1 | Monitoree su servidor de medios Plex y mucho más. |
 | **Threadfin** | 34400 | 1 | M3U proxy server |
 | **Transmission** | 9091, 51413 | 1 | Transmission is a cross-platform BitTorrent client |
+| **Tunarr** | 27210 | 1 | Crea tus propios canales de TV en directo con tu biblioteca multimedia |
 | **Upload Assistant** | 5000 | 1 | Prepare and upload releases to private trackers |
+| **Yamtrack** | 27212 | 2 | Registra películas, series, anime, juegos, libros y manga que consumes |
 
-## 🗂️ Productivity (56)
+## 🗂️ Productivity (63)
 
 | App | Puerto(s) host | Cont. | Qué hace |
 | --- | --- | ---: | --- |
@@ -84,6 +91,7 @@ Total: **226 apps**. La columna «Puertos» muestra el puerto principal (el que 
 | **BentoPDF** | 26110 | 1 | Privacy-first, self-hosted PDF toolkit |
 | **Blinko** | 1111 | 2 | Blinko is an AI-powered card note-taking project. Designed for individuals who want to quickly capture and organize their fleeting thoughts. Blinko allows us… |
 | **ChangeDetection.io** | 27117 | 1 | Vigila páginas web en busca de cambios y recibe avisos |
+| **Cloudreve** | 27213, 27214 | 1 | Alojamiento y compartición de archivos con WebDAV y almacenamiento en la nube |
 | **Clumoove** | 8380 | 5 | Self-hosted cloud data migration & sync manager |
 | **ConvertX** | 3333 | 1 | A versatile file conversion tool that supports multiple formats. |
 | **CopyParty** | 29708 | 1 | A simple, private file server. |
@@ -96,6 +104,7 @@ Total: **226 apps**. La columna «Puertos» muestra el puerto principal (el que 
 | **FileDrop** | 26121 | 1 | FileDrop es un servicio gratuito de código abierto para compartir archivos. |
 | **FreshRSS** | 8749 | 1 | Un agregador de noticias gratuito y autoalojable... |
 | **Glances** | 61208, 61209 | 1 | Cross-platform monitoring tool. |
+| **HedgeDoc** | 27203 | 2 | Notas Markdown y diagramas colaborativos en tiempo real |
 | **HFS** | 8082 | 1 | Share files through your browser |
 | **HomeBox** | 27109 | 1 | Inventario del hogar: ubicaciones, etiquetas, garantías y bienes |
 | **Homepage** | 3002 | 1 | Un panel moderno y rápido para todos tus servicios |
@@ -108,18 +117,23 @@ Total: **226 apps**. La columna «Puertos» muestra el puerto principal (el que 
 | **Nametag** | 10300 | 4 | Un CRM personal para las personas de tu vida |
 | **Netdata** | 19999 | 1 | Real-time Performance Monitoring |
 | **Nextcloud** | 10081, 10443 | 1 | La plataforma de productividad que te mantiene en control |
+| **nextDash** | 27226 | 1 | Página de inicio para marcadores manejada con teclado, con widgets y comprobación de enlaces |
 | **Obsidian** | 15324, 15323 | 1 | Obsidian is a knowledge management app for creating, linking, and visually organizing Markdown notes. |
 | **ONLYOFFICE Docs** | 27114 | 1 | Editores online colaborativos para documentos, hojas y presentaciones |
 | **OpenList** | 26132 | 1 | Mount your cloud drive on your home NAS |
+| **OpenProject** | 27215 | 1 | Gestión de proyectos con Gantt, tableros, wiki, tiempos y costes |
+| **OpenTodo** | 27225 | 1 | Gestor de tareas de código abierto con proyectos, tableros y apps sin conexión |
 | **Paperless-ngx** | 8000 | 3 | Escanea, aplica OCR y encuentra todos tus documentos |
 | **PdfDing** | 26134 | 1 | Selfhosted PDF manager, viewer and editor |
 | **Pingvin-Share** | 3410 | 1 | Self-hosted file sharing with a modern web interface |
+| **Planka** | 27202 | 2 | Tableros kanban y colaboración de proyectos, código abierto y autoalojado |
 | **PrivateBin** | 27110 | 1 | Pastebin minimalista donde el servidor nunca ve tus datos |
 | **Project NOMAD** | 26141, 26142 | 5 | Conocimiento disponible incluso sin conexión |
 | **PsiTransfer** | 13001 | 1 | A simple, open-source file sharing host. |
 | **resilio-sync** | 26148, 55555 | 1 | Libera el poder de la sincronización de archivos sin problemas. |
 | **RSSHub** | 27112 | 1 | Convierte casi cualquier web en un feed RSS |
 | **SFTPGo** | 27103, 27104 | 1 | Servidor SFTP, FTP y WebDAV completo con panel de administración web |
+| **Shlink** | 27204 | 2 | Acortador de URLs autoalojado con seguimiento, etiquetas y API REST |
 | **SiYuan Note** | 6806 | 1 | Private personal knowledge management |
 | **snapdrop** | 89, 443 | 1 | Compartir archivos entre plataformas nunca fue tan fácil. |
 | **SnapOtter** | 1349 | 1 | Self-hosted file toolkit for images, video, audio, PDFs, and files |
@@ -151,7 +165,7 @@ Total: **226 apps**. La columna «Puertos» muestra el puerto principal (el que 
 | **Scrypted** | 27135, 27136 | 1 | Central de cámaras de alto rendimiento con HomeKit, Google y Alexa |
 | **Zigbee2MQTT** | 9442 | 1 | Controla dispositivos Zigbee con cualquier coordinador, sin hubs de marca |
 
-## 🌐 Networking (30)
+## 🌐 Networking (31)
 
 | App | Puerto(s) host | Cont. | Qué hace |
 | --- | --- | ---: | --- |
@@ -168,6 +182,7 @@ Total: **226 apps**. La columna «Puertos» muestra el puerto principal (el que 
 | **Lucky** | 16601 | 1 | Powerful networking tool |
 | **MySpeed** | 5216 | 1 | Analysis software that shows your internet speed for up to 30 days. |
 | **NetBird** | — | 1 | Connect your devices into a secure WireGuard®-based overlay network with SSO, MFA and granular access controls. |
+| **netboot.xyz** | 27223, 27224, 69 | 1 | Servidor de arranque en red para instalar sistemas y herramientas de rescate por PXE |
 | **Netronome** | 7575 | 1 | Monitor, analyze, and alert on network performance. |
 | **Nginx Proxy Manager** | 8181, 8088, 8443 | 1 | Proxy inverso sencillo con certificados SSL gratuitos |
 | **ntfy** | 27119 | 1 | Envía notificaciones push a tu móvil o escritorio con HTTP sencillo |
@@ -186,7 +201,7 @@ Total: **226 apps**. La columna «Puertos» muestra el puerto principal (el que 
 | **WireGuard Easy** | 51821, 51820 | 1 | WEB UI para gestionar WireGuard VPN. |
 | **ZTnet** | 3050 | 2 | Self-hosted ZeroTier network controller with web UI for centralized management. |
 
-## 🤖 AI (26)
+## 🤖 AI (28)
 
 | App | Puerto(s) host | Cont. | Qué hace |
 | --- | --- | ---: | --- |
@@ -203,6 +218,7 @@ Total: **226 apps**. La columna «Puertos» muestra el puerto principal (el que 
 | **Index-TTS(Nvidia GPU)** | 7867 | 1 | An Industrial-Level Controllable and Efficient Zero-Shot Text-To-Speech System |
 | **Label Studio** | 26127 | 1 | Label Studio is an open source data labeling tool. It lets you label data types like audio, text, images, videos, and time series with a simple and straightf… |
 | **Langflow** | 17860 | 2 | Open-source UI for building and debugging multi-agent and RAG applications |
+| **Lemonade Server** | 27217 | 1 | Servidor de IA local con modelos de chat, código, voz y visión |
 | **LibreChat** | 26128 | 5 | A full-featured, open-source AI chat interface |
 | **LLaMA Factory(Nvidia GPU)** | 18877 | 1 | Unified LLM Fine-Tuning with 100+ Models |
 | **llama.cpp** | 18080 | 1 | Ejecuta LLMs GGUF localmente con aceleración de GPU |
@@ -210,6 +226,7 @@ Total: **226 apps**. La columna «Puertos» muestra el puerto principal (el que 
 | **Open WebUI + Ollama** | 3008 | 2 | Chat de IA privado estilo ChatGPT con modelos locales |
 | **OpenClaw** | 24190, 18790 | 2 | OpenClaw is a personal AI assistant you run on your own devices |
 | **OpenHands** | 13333 | 1 | Open-source AI-powered coding assistant |
+| **Paperclip** | 27216 | 1 | Espacio de trabajo de agentes de IA con proyectos persistentes e interfaz autenticada |
 | **Qdrant** | 27129, 27130 | 1 | Base de datos vectorial de alto rendimiento para búsqueda semántica y RAG |
 | **RagFlow** | 30080, 9380, 26147, 26144, 5679, 9382… | 8 | RagFlow is an open-source RAG engine based on deep document understanding. |
 | **Stable Diffusion** | 7860 | 1 | An AI model used to generate images conditioned on text descriptions. |
@@ -217,12 +234,14 @@ Total: **226 apps**. La columna «Puertos» muestra el puerto principal (el que 
 | **TurboDiffusion(Nvidia GPU)** | 27860 | 1 | An accelerated video generation framework that speeds up end-to-end diffusion while preserving video quality |
 | **WeKnora** | 1080, 19000, 19001, 46831, 46832, 45778… | 9 | WeKnora is an LLM-powered framework designed for deep document understanding and semantic retrieval, especially for handling complex, heterogeneous documents. |
 
-## 💰 Finance (5)
+## 💰 Finance (7)
 
 | App | Puerto(s) host | Cont. | Qué hace |
 | --- | --- | ---: | --- |
 | **Actual Budget** | 5006 | 1 | Presupuesto rápido, privado y local, con sincronización bancaria opcional |
 | **Alby Hub ✨** | 58000 | 1 | Un nodo de Lightning de Bitcoin simple con una cartera, subcuentas y conexiones NWC. |
+| **Firefly III** | 27201 | 3 | Gestor de finanzas personales autoalojado con contabilidad por partida doble |
+| **May** | 27219 | 1 | Control de costes, combustible, carga, viajes y mantenimiento de vehículos |
 | **Maybe** | 26129 | 4 | Personal finance management application |
 | **Sure** | 26150 | 4 | Personal finance management application |
 | **Wallos** | 27133 | 1 | Controla suscripciones y gastos recurrentes y descubre a dónde va tu dinero |
@@ -235,7 +254,7 @@ Total: **226 apps**. La columna «Puertos» muestra el puerto principal (el que 
 | **Monica** | 18930 | 2 | A Personal Relationship Management tool to help you document your social life. |
 | **VoceChat** | 3009 | 1 | Have a Private Social Space Hosted on Your Site |
 
-## 🛠️ Developer (25)
+## 🛠️ Developer (26)
 
 | App | Puerto(s) host | Cont. | Qué hace |
 | --- | --- | ---: | --- |
@@ -258,6 +277,7 @@ Total: **226 apps**. La columna «Puertos» muestra el puerto principal (el que 
 | **MongoDB 4** | 26131 | 1 | Un programa de base de datos orientado a documentos, gratuito y de código abierto, que es multiplataforma. MongoDB se clasifica como un programa de base de d… |
 | **NocoDB** | 27126 | 1 | Alternativa a Airtable: convierte cualquier base de datos en una hoja inteligente |
 | **Node-RED** | 1880 | 1 | Low-code programming for event-driven applications |
+| **OmniTools** | 27222 | 1 | Colección autoalojada de herramientas de uso diario para desarrollo, texto y medios |
 | **pgAdmin 4** | 27123 | 1 | Completa herramienta web de administración para PostgreSQL |
 | **phpMyAdmin** | 27124 | 1 | Interfaz web para administrar bases de datos MySQL y MariaDB |
 | **PocketBase** | 26137 | 1 | Open Source realtime backend in 1 file |

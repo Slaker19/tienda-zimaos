@@ -1,0 +1,63 @@
+name: paperclip
+services:
+  paperclip:
+    image: ghcr.io/paperclipai/paperclip:latest
+    ports:
+    - target: 3100
+      published: '27216'
+      protocol: tcp
+    environment:
+      HOST: 0.0.0.0
+      PAPERCLIP_HOME: /paperclip
+      PAPERCLIP_DEPLOYMENT_MODE: authenticated
+      PAPERCLIP_DEPLOYMENT_EXPOSURE: private
+      PAPERCLIP_PUBLIC_URL: http://192.168.1.4:27216
+      BETTER_AUTH_SECRET: 1dac770a8701a0811f9ef420a785fbc4ac2c747240e2be9c3c03dd5a6263f1ca
+      PAPERCLIP_TOOL_ACTION_SIGNING_SECRET: 203a7c87b8e9cf01812d669eca6d036c6c3c50a7912514af5277576a77f8323b
+      PAPERCLIP_MIGRATION_AUTO_APPLY: 'true'
+      TZ: Europe/Madrid
+    volumes:
+    - type: bind
+      source: /DATA/AppData/paperclip
+      target: /paperclip
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '3100'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /paperclip
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.paperclip
+  main: paperclip
+  scheme: http
+  index: /
+  port_map: '27216'
+  version: 2026.12.26
+  author: Alvin
+  developer: Paperclip
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Paperclip
+    es_ES: Paperclip
+  tagline:
+    en_US: AI agent workspace with persistent projects and authenticated web UI
+    es_ES: Espacio de trabajo de agentes de IA con proyectos persistentes e interfaz autenticada
+  description:
+    en_US: 'Paperclip is a self-hosted workspace for AI agents: persistent projects and agent workspaces, authenticated web interface, automatic migrations and an embedded PostgreSQL database, ready to configure your model providers.'
+    es_ES: 'Paperclip es un espacio de trabajo autoalojado para agentes de IA: proyectos y espacios persistentes, interfaz web autenticada, migraciones automáticas y base PostgreSQL integrada, listo para configurar tus proveedores de modelos.'
+  website: https://paperclip.ing
+  repo: https://github.com/paperclipai/paperclip
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27216 and complete the first-run setup; data is in /DATA/AppData/paperclip. Configure an AI provider/API key in the app.
+      es_ES: Abre http://192.168.1.4:27216 y completa la configuración inicial; los datos están en /DATA/AppData/paperclip. Configura un proveedor de IA y su clave API en la app.

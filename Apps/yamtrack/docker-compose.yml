@@ -1,0 +1,73 @@
+name: yamtrack
+services:
+  redis:
+    image: redis:alpine
+    volumes:
+    - type: bind
+      source: /DATA/AppData/yamtrack/redis
+      target: /data
+    restart: unless-stopped
+    x-casaos:
+      volumes:
+      - container: /data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+  yamtrack:
+    image: ghcr.io/fuzzygrim/yamtrack:latest
+    ports:
+    - target: 8000
+      published: '27212'
+      protocol: tcp
+    depends_on:
+    - redis
+    environment:
+      TZ: Europe/Madrid
+      SECRET: a2cda9d9efd0bb1f23633c66f8c21850f7badb3e812bcaf729e665d4a07a89f2
+      REDIS_URL: redis://redis:6379
+      URLS: ''
+    volumes:
+    - type: bind
+      source: /DATA/AppData/yamtrack/db
+      target: /yamtrack/db
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8000'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /yamtrack/db
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.yamtrack
+  main: yamtrack
+  scheme: http
+  index: /
+  port_map: '27212'
+  version: 2026.12.26
+  author: Alvin
+  developer: Yamtrack
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: Yamtrack
+    es_ES: Yamtrack
+  tagline:
+    en_US: Track movies, series, anime, games, books and manga you consume
+    es_ES: Registra películas, series, anime, juegos, libros y manga que consumes
+  description:
+    en_US: 'Yamtrack is a self-hosted media tracker: rate and track films, TV, anime, manga, games, books and comics with progress, status, notes, start and end dates, history, statistics and import from Trakt, MyAnimeList, IMDb and more.'
+    es_ES: 'Yamtrack es un tracker de medios autoalojado: puntúa y registra películas, series, anime, manga, juegos, libros y cómics con progreso, estado, notas, fechas de inicio y fin, historial, estadísticas e importación desde Trakt, MyAnimeList, IMDb y más.'
+  website: https://fuzzygrim.github.io/Yamtrack/
+  repo: https://github.com/FuzzyGrim/Yamtrack
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27212 and create the administrator account. Data is in /DATA/AppData/yamtrack; no external API keys are required to start.
+      es_ES: Abre http://192.168.1.4:27212 y crea la cuenta de administrador. Los datos están en /DATA/AppData/yamtrack; no necesitas claves de API externas para empezar.

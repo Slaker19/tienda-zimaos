@@ -1,0 +1,90 @@
+name: restreamer
+services:
+  restreamer:
+    image: datarhei/restreamer:latest
+    ports:
+    - target: 8080
+      published: '27205'
+      protocol: tcp
+    - target: 8181
+      published: '27206'
+      protocol: tcp
+    - target: 1935
+      published: '27207'
+      protocol: tcp
+    - target: 1936
+      published: '27208'
+      protocol: tcp
+    - target: 6000
+      published: '27209'
+      protocol: udp
+    environment:
+      TZ: Europe/Madrid
+    volumes:
+    - type: bind
+      source: /DATA/AppData/restreamer/config
+      target: /core/config
+    - type: bind
+      source: /DATA/AppData/restreamer/data
+      target: /core/data
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      - container: '8181'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      - container: '1935'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      - container: '1936'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      - container: 6000/udp
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /core/config
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /core/data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.restreamer
+  main: restreamer
+  scheme: http
+  index: /
+  port_map: '27205'
+  version: 2026.12.26
+  author: Alvin
+  developer: Restreamer
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.png
+  title:
+    en_US: Restreamer
+    es_ES: Restreamer
+  tagline:
+    en_US: Stream and restream video to multiple platforms from your server
+    es_ES: Emite y reemite vídeo a varias plataformas desde tu servidor
+  description:
+    en_US: 'Restreamer is a complete streaming server with a web UI: ingest RTMP/SRT, transcode with FFmpeg, restream to YouTube, Twitch and other platforms, record, and play HLS streams in the browser.'
+    es_ES: 'Restreamer es un servidor de streaming completo con interfaz web: recibe RTMP/SRT, transcodifica con FFmpeg, reemite a YouTube, Twitch y otras plataformas, graba y reproduce streams HLS en el navegador.'
+  website: https://datarhei.com
+  repo: https://github.com/datarhei/restreamer
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27205; RTMP ingest is on host port 27207 (container 1935), SRT on 27209/UDP. Configure your source and destination in the web UI.
+      es_ES: Abre http://192.168.1.4:27205; la entrada RTMP está en el puerto host 27207 (contenedor 1935) y SRT en 27209/UDP. Configura la fuente y el destino en la interfaz web.

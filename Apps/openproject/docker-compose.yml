@@ -1,0 +1,67 @@
+name: openproject
+services:
+  openproject:
+    image: openproject/openproject:17
+    ports:
+    - target: 80
+      published: '27215'
+      protocol: tcp
+    environment:
+      OPENPROJECT_HOST__NAME: 192.168.1.4:27215
+      OPENPROJECT_HTTPS: 'false'
+      OPENPROJECT_DEFAULT__LANGUAGE: es
+      SECRET_KEY_BASE: 9300cf62f3de591dbffaf9781f61e5be4887d92ef08d84fc350bc4470a69069f96e8b07cb3808a655ba7a56616f00d849b08a33562901d6b17b6f88da6d51edf
+      OPENPROJECT_SEED__ADMIN__USER__PASSWORD: cambia-esta-clave
+      TZ: Europe/Madrid
+    volumes:
+    - type: bind
+      source: /DATA/AppData/openproject/pgdata
+      target: /var/openproject/pgdata
+    - type: bind
+      source: /DATA/AppData/openproject/assets
+      target: /var/openproject/assets
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '80'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /var/openproject/pgdata
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /var/openproject/assets
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.openproject
+  main: openproject
+  scheme: http
+  index: /
+  port_map: '27215'
+  version: 2026.12.26
+  author: Alvin
+  developer: OpenProject
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: OpenProject
+    es_ES: OpenProject
+  tagline:
+    en_US: Project management with Gantt, boards, wiki, time and costs
+    es_ES: Gestión de proyectos con Gantt, tableros, wiki, tiempos y costes
+  description:
+    en_US: 'OpenProject is a full project management suite: projects, tasks, Gantt charts, kanban and basic boards, calendars, meetings, wiki, time and cost tracking, budgeting, repositories and issue tracking.'
+    es_ES: 'OpenProject es una suite completa de gestión de proyectos: proyectos, tareas, diagramas de Gantt, tableros kanban y básicos, calendarios, reuniones, wiki, control de tiempos y costes, presupuestos, repositorios y seguimiento de incidencias.'
+  website: https://www.openproject.org
+  repo: https://github.com/opf/openproject
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27215/login and sign in as admin / cambia-esta-clave; change it immediately. This is the official all-in-one image with embedded PostgreSQL (~2 GB RAM recommended).
+      es_ES: Abre http://192.168.1.4:27215/login e inicia sesión como admin / cambia-esta-clave; cámbiala de inmediato. Es la imagen oficial todo-en-uno con PostgreSQL integrado (se recomiendan ~2 GB de RAM).

@@ -1,0 +1,101 @@
+name: firefly-iii
+services:
+  db:
+    image: mariadb:lts
+    environment:
+      MARIADB_RANDOM_ROOT_PASSWORD: 'yes'
+      MARIADB_DATABASE: firefly
+      MARIADB_USER: firefly
+      MARIADB_PASSWORD: 1f1c95c26ab96a4b30aa14fb
+      MARIADB_AUTO_UPGRADE: '1'
+    volumes:
+    - type: bind
+      source: /DATA/AppData/firefly-iii/db
+      target: /var/lib/mysql
+    restart: unless-stopped
+    x-casaos:
+      volumes:
+      - container: /var/lib/mysql
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+  cron:
+    image: alpine:latest
+    environment:
+      STATIC_CRON_TOKEN: AFQmT2xnF45mbFVYvYRz7WN6NzrIIYzz
+      TZ: Europe/Madrid
+    command:
+    - sh
+    - -c
+    - T=$$(printf %.32s "$$STATIC_CRON_TOKEN"); echo "0 3 * * * wget -qO- http://app:8080/api/v1/cron/$$T; echo" | crontab - || exit 1; crond -f -L /dev/stdout & c=$$!; trap "kill $$c; exit 0" TERM INT; wait $$c
+    depends_on:
+    - app
+    restart: unless-stopped
+  app:
+    image: fireflyiii/core:latest
+    ports:
+    - target: 8080
+      published: '27201'
+      protocol: tcp
+    environment:
+      APP_ENV: production
+      APP_DEBUG: 'false'
+      APP_KEY: base64:oJI+tmYSq48f+bO+GJyPqEB4TycVvru3g3fJ3Xf7EYM=
+      APP_URL: http://192.168.1.4:27201
+      TZ: Europe/Madrid
+      DEFAULT_LANGUAGE: es_ES
+      DEFAULT_LOCALE: equal
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: '3306'
+      DB_DATABASE: firefly
+      DB_USERNAME: firefly
+      DB_PASSWORD: 1f1c95c26ab96a4b30aa14fb
+      STATIC_CRON_TOKEN: AFQmT2xnF45mbFVYvYRz7WN6NzrIIYzz
+    volumes:
+    - type: bind
+      source: /DATA/AppData/firefly-iii/upload
+      target: /var/www/html/storage/upload
+    depends_on:
+    - db
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /var/www/html/storage/upload
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.firefly-iii
+  main: app
+  scheme: http
+  index: /
+  port_map: '27201'
+  version: 2026.12.26
+  author: Alvin
+  developer: Firefly III
+  category: Finance
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: Firefly III
+    es_ES: Firefly III
+  tagline:
+    en_US: Self-hosted personal finance manager with double-entry bookkeeping
+    es_ES: Gestor de finanzas personales autoalojado con contabilidad por partida doble
+  description:
+    en_US: Firefly III records income, expenses, transfers, budgets, categories, tags, bills, piggy banks and recurring transactions with double-entry accounting in multiple currencies, and shows reports and charts of where your money goes.
+    es_ES: Firefly III registra ingresos, gastos, transferencias, presupuestos, categorías, etiquetas, facturas, huchas y transacciones recurrentes con contabilidad por partida doble en varias monedas, y muestra informes y gráficas de a dónde va tu dinero.
+  website: https://www.firefly-iii.org
+  repo: https://github.com/firefly-iii/firefly-iii
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27201 and register the first user, then change the generated passwords in the environment if you expose it. MariaDB stores data in /DATA/AppData/firefly-iii/db.
+      es_ES: Abre http://192.168.1.4:27201 y registra el primer usuario; después cambia las contraseñas generadas en el entorno si lo expones. MariaDB guarda los datos en /DATA/AppData/firefly-iii/db.

@@ -1,0 +1,56 @@
+name: nextdash
+services:
+  nextdash:
+    image: ghcr.io/jordibrouwer/nextdash:latest
+    ports:
+    - target: 8080
+      published: '27226'
+      protocol: tcp
+    environment:
+      PORT: '8080'
+      TZ: Europe/Madrid
+    volumes:
+    - type: bind
+      source: /DATA/AppData/nextdash/data
+      target: /app/data
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /app/data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.nextdash
+  main: nextdash
+  scheme: http
+  index: /
+  port_map: '27226'
+  version: 2026.12.26
+  author: Alvin
+  developer: nextDash
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.png
+  title:
+    en_US: nextDash
+    es_ES: nextDash
+  tagline:
+    en_US: Keyboard-driven start page for bookmarks with widgets and link checks
+    es_ES: Página de inicio para marcadores manejada con teclado, con widgets y comprobación de enlaces
+  description:
+    en_US: 'nextDash is a self-hosted start page: group bookmarks into categories and pages, search with a command palette and tags, triage new links from an inbox, add clock, weather and notes widgets, and automatically flag broken links.'
+    es_ES: 'nextDash es una página de inicio autoalojada: agrupa marcadores en categorías y páginas, busca con paleta de comandos y etiquetas, clasifica enlaces nuevos desde una bandeja, añade widgets de reloj, clima y notas y marca enlaces roto automáticamente.'
+  website: https://www.nextdash.cc
+  repo: https://github.com/jordibrouwer/nextdash
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27226. Data is stored in /DATA/AppData/nextdash/data.
+      es_ES: Abre http://192.168.1.4:27226. Los datos se guardan en /DATA/AppData/nextdash/data.

@@ -1,0 +1,64 @@
+name: tunarr
+services:
+  tunarr:
+    image: ghcr.io/chrisbenincasa/tunarr:latest
+    ports:
+    - target: 8000
+      published: '27210'
+      protocol: tcp
+    environment:
+      TZ: Europe/Madrid
+    volumes:
+    - type: bind
+      source: /DATA/AppData/tunarr
+      target: /config/tunarr
+    entrypoint:
+    - /usr/local/bin/dotenvx
+    - run
+    - --quiet
+    - --
+    - /tunarr/tunarr
+    command:
+    - server
+    - --database
+    - /config/tunarr
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8000'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /config/tunarr
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.tunarr
+  main: tunarr
+  scheme: http
+  index: /
+  port_map: '27210'
+  version: 2026.12.26
+  author: Alvin
+  developer: Tunarr
+  category: Media
+  architectures:
+  - amd64
+  icon: icon.png
+  title:
+    en_US: Tunarr
+    es_ES: Tunarr
+  tagline:
+    en_US: Create your own live TV channels from your media library
+    es_ES: Crea tus propios canales de TV en directo con tu biblioteca multimedia
+  description:
+    en_US: Tunarr builds live TV channels from your movies, shows and music videos and serves them as an IPTV/HLS stream, with schedules, slots, random/sequential playlists and integration with Jellyfin, Emby or Plex as the guide.
+    es_ES: Tunarr crea canales de TV en directo con tus películas, series y vídeos musicales y los sirve como stream IPTV/HLS, con programación, franjas, listas aleatorias o secuenciales e integración con Jellyfin, Emby o Plex.
+  website: https://tunarr.com
+  repo: https://github.com/chrisbenincasa/tunarr
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27210, connect Jellyfin at http://host.docker.internal:8096 (or your server) and create channels. Data is stored in /DATA/AppData/tunarr.
+      es_ES: Abre http://192.168.1.4:27210, conecta Jellyfin en http://host.docker.internal:8096 (o tu servidor) y crea canales. Los datos están en /DATA/AppData/tunarr.

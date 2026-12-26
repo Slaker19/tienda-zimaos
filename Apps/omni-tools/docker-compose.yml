@@ -1,0 +1,44 @@
+name: omni-tools
+services:
+  omni-tools:
+    image: iib0011/omni-tools:latest
+    ports:
+    - target: 80
+      published: '27222'
+      protocol: tcp
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '80'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+x-casaos:
+  id: es.alvin.zima.omni-tools
+  main: omni-tools
+  scheme: http
+  index: /
+  port_map: '27222'
+  version: 2026.12.26
+  author: Alvin
+  developer: OmniTools
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.png
+  title:
+    en_US: OmniTools
+    es_ES: OmniTools
+  tagline:
+    en_US: Self-hosted collection of everyday developer, text and media tools
+    es_ES: Colección autoalojada de herramientas de uso diario para desarrollo, texto y medios
+  description:
+    en_US: 'OmniTools puts dozens of everyday utilities in one web page: encode/decode, hashes, JWT, cron, converters, text formatting, image and PDF tools, network calculators and more, all processed locally in your browser.'
+    es_ES: 'OmniTools reúne decenas de utilidades diarias en una página web: codificar/decodificar, hashes, JWT, cron, conversores, formato de texto, herramientas de imagen y PDF, calculadoras de red y más, todo procesado localmente en tu navegador.'
+  website: https://omnitools.app
+  repo: https://github.com/iib0011/omni-tools
+  tips:
+    before_install:
+      en_US: 'Open http://192.168.1.4:27222. Stateless page: no database or configuration needed.'
+      es_ES: 'Abre http://192.168.1.4:27222. Página sin estado: no necesita base de datos ni configuración.'

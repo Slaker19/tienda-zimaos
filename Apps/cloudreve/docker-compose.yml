@@ -1,0 +1,69 @@
+name: cloudreve
+services:
+  cloudreve:
+    image: cloudreve/cloudreve:latest
+    ports:
+    - target: 5212
+      published: '27213'
+      protocol: tcp
+    - target: 6888
+      published: '27214'
+      protocol: tcp
+    - target: 6888
+      published: '27214'
+      protocol: udp
+    environment:
+      TZ: Europe/Madrid
+    volumes:
+    - type: bind
+      source: /DATA/AppData/cloudreve/data
+      target: /cloudreve/data
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '5212'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      - container: '6888'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      - container: 6888/udp
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /cloudreve/data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.cloudreve
+  main: cloudreve
+  scheme: http
+  index: /
+  port_map: '27213'
+  version: 2026.12.26
+  author: Alvin
+  developer: Cloudreve
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: Cloudreve
+    es_ES: Cloudreve
+  tagline:
+    en_US: File hosting and sharing with WebDAV and cloud storage backends
+    es_ES: Alojamiento y compartición de archivos con WebDAV y almacenamiento en la nube
+  description:
+    en_US: 'Cloudreve is a file hosting and sharing platform: upload files, create share links with permissions and expiry, manage users and groups, and connect local disks, S3, OneDrive, Google Drive and other storage policies.'
+    es_ES: 'Cloudreve es una plataforma de alojamiento y compartición de archivos: sube archivos, crea enlaces compartidos con permisos y caducidad, gestiona usuarios y grupos y conecta discos locales, S3, OneDrive, Google Drive y otras políticas de almacenamiento.'
+  website: https://cloudreve.org
+  repo: https://github.com/cloudreve/Cloudreve
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27213 and create the administrator account. Data is in /DATA/AppData/cloudreve/data; port 27214 is the optional file-sharing service.
+      es_ES: Abre http://192.168.1.4:27213 y crea la cuenta de administrador. Los datos están en /DATA/AppData/cloudreve/data; el puerto 27214 es el servicio opcional de compartición.
