@@ -1,0 +1,76 @@
+name: sftpgo
+services:
+  sftpgo:
+    image: drakkan/sftpgo:latest
+    ports:
+    - target: 8080
+      published: '27103'
+      protocol: tcp
+    - target: 2022
+      published: '27104'
+      protocol: tcp
+    environment:
+      TZ: Europe/Madrid
+      SFTPGO_DEFAULT_ADMIN_USERNAME: admin
+      SFTPGO_DEFAULT_ADMIN_PASSWORD: cambia-esta-clave
+    volumes:
+    - type: bind
+      source: /DATA/AppData/sftpgo/config
+      target: /var/lib/sftpgo
+    - type: bind
+      source: /DATA/AppData/sftpgo/data
+      target: /srv/sftpgo
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      - container: '2022'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      volumes:
+      - container: /var/lib/sftpgo
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /srv/sftpgo
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      envs:
+      - container: SFTPGO_DEFAULT_ADMIN_PASSWORD
+        description:
+          en_US: Contraseña inicial del administrador
+          es_ES: Initial administrator password
+x-casaos:
+  id: es.alvin.zima.sftpgo
+  main: sftpgo
+  scheme: http
+  index: /
+  port_map: '27103'
+  version: 2026.12.26
+  author: Alvin
+  developer: SFTPGo
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: SFTPGo
+    es_ES: SFTPGo
+  tagline:
+    en_US: Full-featured SFTP, FTP and WebDAV server with a web admin panel
+    es_ES: Servidor SFTP, FTP y WebDAV completo con panel de administración web
+  description:
+    en_US: 'SFTPGo is a full-featured file transfer server: SFTP, SCP, FTP/S, WebDAV, local and cloud storage backends, virtual folders, quotas, per-user permissions and a modern web admin UI and web client.'
+    es_ES: 'SFTPGo es un servidor completo de transferencia de archivos: SFTP, SCP, FTP/S, WebDAV, almacenamiento local y en la nube, carpetas virtuales, cuotas, permisos por usuario y una interfaz web de administración y cliente.'
+  website: https://sftpgo.com
+  repo: https://github.com/drakkan/sftpgo
+  tips:
+    before_install:
+      en_US: 'Admin UI: http://192.168.1.4:27103. Set SFTPGO_DEFAULT_ADMIN_PASSWORD before first start; SFTP is published on port 27104. Data folders are created automatically.'
+      es_ES: 'Panel: http://192.168.1.4:27103. Cambia SFTPGO_DEFAULT_ADMIN_PASSWORD antes del primer arranque; SFTP se publica en el puerto 27104. Las carpetas de datos se crean solas.'

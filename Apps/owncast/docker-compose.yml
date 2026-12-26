@@ -1,0 +1,62 @@
+name: owncast
+services:
+  owncast:
+    image: owncast/owncast:latest
+    ports:
+    - target: 8080
+      published: '27102'
+      protocol: tcp
+    - target: 1935
+      published: '1935'
+      protocol: tcp
+    environment:
+      TZ: Europe/Madrid
+    volumes:
+    - type: bind
+      source: /DATA/AppData/owncast/data
+      target: /app/data
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      - container: '1935'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      volumes:
+      - container: /app/data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.owncast
+  main: owncast
+  scheme: http
+  index: /
+  port_map: '27102'
+  version: 2026.12.26
+  author: Alvin
+  developer: Owncast
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Owncast
+    es_ES: Owncast
+  tagline:
+    en_US: Self-hosted live video streaming server with chat
+    es_ES: Servidor de streaming de vídeo en directo autoalojado con chat
+  description:
+    en_US: 'Owncast is a self-hosted live streaming server and chat: broadcast with OBS or any RTMP client, viewers watch from a web page or apps, with HLS playback, embedded chat and directory listing.'
+    es_ES: 'Owncast es un servidor de streaming en directo y chat autoalojado: emite con OBS o cualquier cliente RTMP, los espectadores ven la emisión desde una página web o apps, con HLS, chat integrado y listado en directorios.'
+  website: https://owncast.online
+  repo: https://github.com/owncast/owncast
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27102/admin to configure the server and the stream key for OBS; publish to rtmp://192.168.1.4:1935/live with that key.
+      es_ES: Abre http://192.168.1.4:27102/admin para configurar el servidor y la clave de emisión para OBS; emite a rtmp://192.168.1.4:1935/live con esa clave.

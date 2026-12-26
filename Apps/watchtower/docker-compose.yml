@@ -1,0 +1,50 @@
+name: watchtower
+services:
+  watchtower:
+    image: containrrr/watchtower:latest
+    command:
+    - --interval
+    - '86400'
+    - --cleanup
+    environment:
+      TZ: Europe/Madrid
+    volumes:
+    - type: bind
+      source: /var/run/docker.sock
+      target: /var/run/docker.sock
+      read_only: true
+    restart: unless-stopped
+    x-casaos:
+      volumes:
+      - container: /var/run/docker.sock
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.watchtower
+  main: watchtower
+  scheme: http
+  index: /
+  version: 2026.12.26
+  author: Alvin
+  developer: Watchtower
+  category: Others
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Watchtower
+    es_ES: Watchtower
+  tagline:
+    en_US: Automatic container updates when new images are published
+    es_ES: Actualización automática de contenedores cuando salen imágenes nuevas
+  description:
+    en_US: Watchtower watches running Docker containers and, when a new image is available, stops the container, pulls the new image and restarts it with the same options. Runs daily here, removes old images and has no web UI.
+    es_ES: Watchtower vigila los contenedores Docker en marcha y, cuando hay una imagen nueva, detiene el contenedor, descarga la imagen y lo reinicia con las mismas opciones. Aquí se ejecuta a diario, borra imágenes viejas y no tiene interfaz web.
+  website: https://containrrr.dev/watchtower
+  repo: https://github.com/containrrr/watchtower
+  tips:
+    before_install:
+      en_US: No web UI. Checks for updates every 24 hours and removes the old image after updating. It updates containers whose image tag is latest/stable; the store itself is not modified.
+      es_ES: Sin interfaz web. Busca actualizaciones cada 24 horas y borra la imagen vieja tras actualizar. Actualiza contenedores cuya etiqueta sea latest/stable; no modifica la tienda.

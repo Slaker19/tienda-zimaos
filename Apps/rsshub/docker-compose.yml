@@ -1,0 +1,48 @@
+name: rsshub
+services:
+  rsshub:
+    image: diygod/rsshub:latest
+    ports:
+    - target: 1200
+      published: '27112'
+      protocol: tcp
+    environment:
+      NODE_ENV: production
+      CACHE_TYPE: memory
+      TZ: Europe/Madrid
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '1200'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+x-casaos:
+  id: es.alvin.zima.rsshub
+  main: rsshub
+  scheme: http
+  index: /
+  port_map: '27112'
+  version: 2026.12.26
+  author: Alvin
+  developer: RSSHub
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: RSSHub
+    es_ES: RSSHub
+  tagline:
+    en_US: Turn almost any website into an RSS feed
+    es_ES: Convierte casi cualquier web en un feed RSS
+  description:
+    en_US: 'RSSHub generates RSS feeds for websites and services that do not offer one: YouTube, Telegram, Twitter/X, Reddit, GitHub, Bilibili, news sites and thousands of routes, with a simple /route/parameter API.'
+    es_ES: 'RSSHub genera feeds RSS para webs y servicios que no los ofrecen: YouTube, Telegram, Twitter/X, Reddit, GitHub, Bilibili, medios y miles de rutas, con una API sencilla /ruta/parámetro.'
+  website: https://docs.rsshub.app
+  repo: https://github.com/DIYgod/RSSHub
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27112 for the route docs. Some routes need cookies or keys via environment; this setup uses in-memory cache and no headless browser.
+      es_ES: Abre http://192.168.1.4:27112 para ver las rutas. Algunas necesitan cookies o claves por entorno; esta configuración usa caché en memoria y sin navegador headless.

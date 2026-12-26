@@ -1,0 +1,58 @@
+name: privatebin
+services:
+  privatebin:
+    image: privatebin/nginx-fpm-alpine:latest
+    ports:
+    - target: 8080
+      published: '27110'
+      protocol: tcp
+    environment:
+      TZ: Europe/Madrid
+    volumes:
+    - type: bind
+      source: /DATA/AppData/privatebin/data
+      target: /srv/data
+    tmpfs:
+    - /tmp
+    - /run
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      volumes:
+      - container: /srv/data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.privatebin
+  main: privatebin
+  scheme: http
+  index: /
+  port_map: '27110'
+  version: 2026.12.26
+  author: Alvin
+  developer: PrivateBin
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: PrivateBin
+    es_ES: PrivateBin
+  tagline:
+    en_US: Minimalist pastebin where the server never sees your data
+    es_ES: Pastebin minimalista donde el servidor nunca ve tus datos
+  description:
+    en_US: 'PrivateBin is a pastebin that encrypts and decrypts text and files in the browser with AES-256: the server only stores ciphertext, supports password protection, burn after reading, expiry times and file uploads.'
+    es_ES: 'PrivateBin es un pastebin que cifra y descifra texto y archivos en el navegador con AES-256: el servidor solo guarda texto cifrado, admite contraseña, autodestrucción tras lectura, caducidad y subida de archivos.'
+  website: https://privatebin.info
+  repo: https://github.com/PrivateBin/docker-nginx-fpm-alpine
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27110. Notes are encrypted in your browser; the decryption key never reaches the server.
+      es_ES: Abre http://192.168.1.4:27110. Las notas se cifran en tu navegador; la clave de descifrado nunca llega al servidor.

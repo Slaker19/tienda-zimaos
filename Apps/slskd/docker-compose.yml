@@ -1,0 +1,71 @@
+name: slskd
+services:
+  slskd:
+    image: slskd/slskd:latest
+    user: 1000:1000
+    ports:
+    - target: 5030
+      published: '5030'
+      protocol: tcp
+    - target: 5031
+      published: '5031'
+      protocol: tcp
+    - target: 50300
+      published: '50300'
+      protocol: tcp
+    environment:
+      SLSKD_REMOTE_CONFIGURATION: 'true'
+      TZ: Europe/Madrid
+    volumes:
+    - type: bind
+      source: /DATA/AppData/slskd/app
+      target: /app
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '5030'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      - container: '5031'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      - container: '50300'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      volumes:
+      - container: /app
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.slskd
+  main: slskd
+  scheme: http
+  index: /
+  port_map: '5030'
+  version: 2026.12.26
+  author: Alvin
+  developer: slskd
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: slskd
+    es_ES: slskd
+  tagline:
+    en_US: Soulseek client and server with a modern web UI and API
+    es_ES: Cliente y servidor Soulseek con interfaz web moderna y API
+  description:
+    en_US: 'slskd is a modern client-server for the Soulseek peer-to-peer network: search and download music and files, share folders, manage transfers from a web UI or API, and run headless on your ZimaOS box.'
+    es_ES: 'slskd es un cliente-servidor moderno para la red P2P Soulseek: busca y descarga música y archivos, comparte carpetas, gestiona transferencias desde una interfaz web o API y funciona sin escritorio en tu ZimaOS.'
+  website: https://github.com/slskd/slskd
+  repo: https://github.com/slskd/slskd
+  tips:
+    before_install:
+      en_US: Sign in to http://192.168.1.4:5030 (see the initial credentials in the slskd docs/logs), change them and add your own Soulseek account under System → Options. Port 50300 is the incoming peer port.
+      es_ES: Entra en http://192.168.1.4:5030 (las credenciales iniciales están en la documentación/logs de slskd), cámbialas y añade tu cuenta Soulseek en Sistema → Opciones. El puerto 50300 es el de pares entrantes.

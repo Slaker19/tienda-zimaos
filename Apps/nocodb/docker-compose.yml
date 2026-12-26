@@ -1,0 +1,56 @@
+name: nocodb
+services:
+  nocodb:
+    image: nocodb/nocodb:latest
+    ports:
+    - target: 8080
+      published: '27126'
+      protocol: tcp
+    environment:
+      NC_AUTH_JWT_SECRET: 3eVubJu_T4iyz0buNTVbGx2qL2t5RDHuGavY4lQPjUErWvE3qrKowQ
+      TZ: Europe/Madrid
+    volumes:
+    - type: bind
+      source: /DATA/AppData/nocodb/data
+      target: /usr/app/data
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      volumes:
+      - container: /usr/app/data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.nocodb
+  main: nocodb
+  scheme: http
+  index: /
+  port_map: '27126'
+  version: 2026.12.26
+  author: Alvin
+  developer: NocoDB
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: NocoDB
+    es_ES: NocoDB
+  tagline:
+    en_US: 'Airtable alternative: turn any database into a smart spreadsheet'
+    es_ES: 'Alternativa a Airtable: convierte cualquier base de datos en una hoja inteligente'
+  description:
+    en_US: 'NocoDB is an open-source Airtable alternative: connect SQL databases or use its built-in database, then create grids, galleries, kanban and form views, collaboration, webhooks, APIs and automations without code.'
+    es_ES: 'NocoDB es una alternativa de código abierto a Airtable: conecta bases SQL o usa su base integrada y crea vistas de tabla, galería, kanban y formularios, colaboración, webhooks, APIs y automatizaciones sin código.'
+  website: https://nocodb.com
+  repo: https://github.com/nocodb/nocodb
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27126 and create the first admin account. Embedded SQLite data lives in /DATA/AppData/nocodb/data.
+      es_ES: Abre http://192.168.1.4:27126 y crea la primera cuenta de administrador. Los datos SQLite están en /DATA/AppData/nocodb/data.

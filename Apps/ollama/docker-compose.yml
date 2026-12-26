@@ -1,0 +1,55 @@
+name: ollama
+services:
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+    - target: 11434
+      published: '27131'
+      protocol: tcp
+    environment:
+      TZ: Europe/Madrid
+    volumes:
+    - type: bind
+      source: /DATA/AppData/ollama/models
+      target: /root/.ollama
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '11434'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      volumes:
+      - container: /root/.ollama
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.ollama
+  main: ollama
+  scheme: http
+  index: /
+  port_map: '27131'
+  version: 2026.12.26
+  author: Alvin
+  developer: Ollama
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Ollama
+    es_ES: Ollama
+  tagline:
+    en_US: Run open LLMs locally with a simple CLI and REST API
+    es_ES: Ejecuta LLM abiertos en local con una CLI y API REST sencillas
+  description:
+    en_US: Ollama lets you download and run open large language models (Llama, Qwen, Mistral, Gemma, DeepSeek and more) on your own hardware, with a REST API on port 11434 and a CLI inside the container. CPU works; a GPU makes it much faster.
+    es_ES: Ollama permite descargar y ejecutar modelos de lenguaje abiertos (Llama, Qwen, Mistral, Gemma, DeepSeek y más) en tu propio hardware, con API REST en el puerto 11434 y CLI dentro del contenedor. Funciona en CPU; con GPU va mucho más rápido.
+  website: https://ollama.com
+  repo: https://github.com/ollama/ollama
+  tips:
+    before_install:
+      en_US: 'API: http://192.168.1.4:27131. To download a model run: docker exec -it ollama ollama pull llama3.2 (or point Open WebUI to this API). Models are stored in /DATA/AppData/ollama/models.'
+      es_ES: 'API: http://192.168.1.4:27131. Para descargar un modelo ejecuta: docker exec -it ollama ollama pull llama3.2 (o conecta Open WebUI a esta API). Los modelos se guardan en /DATA/AppData/ollama/models.'

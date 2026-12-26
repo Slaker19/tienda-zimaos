@@ -1,0 +1,56 @@
+name: homebox
+services:
+  homebox:
+    image: ghcr.io/sysadminsmedia/homebox:latest
+    ports:
+    - target: 7745
+      published: '27109'
+      protocol: tcp
+    environment:
+      TZ: Europe/Madrid
+      HBOX_AUTH_API_KEY_PEPPER: J_eLDokIBLRzRhTCYyV8W_IOilahvz-q13PBYMvil1F5RDVzCn3XV5ooRJ8SIEXz
+    volumes:
+    - type: bind
+      source: /DATA/AppData/homebox/data
+      target: /data
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '7745'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      volumes:
+      - container: /data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.homebox
+  main: homebox
+  scheme: http
+  index: /
+  port_map: '27109'
+  version: 2026.12.26
+  author: Alvin
+  developer: HomeBox
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: HomeBox
+    es_ES: HomeBox
+  tagline:
+    en_US: 'Home inventory: locations, labels, warranties and assets'
+    es_ES: 'Inventario del hogar: ubicaciones, etiquetas, garantías y bienes'
+  description:
+    en_US: 'HomeBox is an inventory system for your home: organise items by location, add photos, purchase and warranty details, custom fields, labels with QR codes and search everything.'
+    es_ES: 'HomeBox es un sistema de inventario para tu hogar: organiza objetos por ubicación, añade fotos, datos de compra y garantía, campos personalizados, etiquetas con códigos QR y busca en todo.'
+  website: https://homebox.software
+  repo: https://github.com/sysadminsmedia/homebox
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27109 and register the first account. The API key pepper is generated; keep /DATA/AppData/homebox/data to preserve sessions and items.
+      es_ES: Abre http://192.168.1.4:27109 y registra la primera cuenta. El pepper de claves API se genera al vuelo; conserva /DATA/AppData/homebox/data para no perder sesiones e ítems.

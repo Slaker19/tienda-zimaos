@@ -1,0 +1,71 @@
+name: vikunja
+services:
+  vikunja:
+    image: vikunja/vikunja:latest
+    ports:
+    - target: 3456
+      published: '27106'
+      protocol: tcp
+    environment:
+      TZ: Europe/Madrid
+      VIKUNJA_SERVICE_PUBLICURL: http://192.168.1.4:27106
+      VIKUNJA_SERVICE_JWTSECRET: TcVy0ntnNhpSLjk4MMlrUZk5i-qxwimE35RO3J9jL80tcmIMSQciwA
+      VIKUNJA_DATABASE_TYPE: sqlite
+      VIKUNJA_DATABASE_PATH: /db/vikunja.db
+    volumes:
+    - type: bind
+      source: /DATA/AppData/vikunja/files
+      target: /app/vikunja/files
+    - type: bind
+      source: /DATA/AppData/vikunja/db
+      target: /db
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '3456'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      volumes:
+      - container: /app/vikunja/files
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /db
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      envs:
+      - container: VIKUNJA_SERVICE_JWTSECRET
+        description:
+          en_US: Secreto para firmar sesiones (cámbialo)
+          es_ES: Session signing secret (change it)
+x-casaos:
+  id: es.alvin.zima.vikunja
+  main: vikunja
+  scheme: http
+  index: /
+  port_map: '27106'
+  version: 2026.12.26
+  author: Alvin
+  developer: Vikunja
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Vikunja
+    es_ES: Vikunja
+  tagline:
+    en_US: Open-source to-do and project management app, self-hosted
+    es_ES: Gestor de tareas y proyectos de código abierto, autoalojado
+  description:
+    en_US: 'Vikunja is a flexible to-do and project management app: lists, kanban boards, Gantt charts, table view, labels, reminders, teams, sharing and CalDAV, with web, desktop and mobile clients.'
+    es_ES: 'Vikunja es una aplicación flexible de tareas y proyectos: listas, tableros kanban, diagramas de Gantt, tablas, etiquetas, recordatorios, equipos, uso compartido y CalDAV, con clientes web, escritorio y móvil.'
+  website: https://vikunja.io
+  repo: https://github.com/go-vikunja/vikunja
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27106 and create the first account. Uses SQLite in /DATA/AppData/vikunja/db; change VIKUNJA_SERVICE_JWTSECRET before exposing it.
+      es_ES: Abre http://192.168.1.4:27106 y crea la primera cuenta. Usa SQLite en /DATA/AppData/vikunja/db; cambia VIKUNJA_SERVICE_JWTSECRET antes de exponerlo.

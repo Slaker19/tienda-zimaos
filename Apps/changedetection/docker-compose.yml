@@ -1,0 +1,55 @@
+name: changedetection
+services:
+  changedetection:
+    image: ghcr.io/dgtlmoon/changedetection.io:latest
+    ports:
+    - target: 5000
+      published: '27117'
+      protocol: tcp
+    environment:
+      TZ: Europe/Madrid
+    volumes:
+    - type: bind
+      source: /DATA/AppData/changedetection/datastore
+      target: /datastore
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '5000'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      volumes:
+      - container: /datastore
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.changedetection
+  main: changedetection
+  scheme: http
+  index: /
+  port_map: '27117'
+  version: 2026.12.26
+  author: Alvin
+  developer: dgtlmoon
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: ChangeDetection.io
+    es_ES: ChangeDetection.io
+  tagline:
+    en_US: Monitor web pages for changes and get alerts
+    es_ES: Vigila páginas web en busca de cambios y recibe avisos
+  description:
+    en_US: ChangeDetection.io watches web pages, price drops, restocks, RSS and JSON APIs, and notifies you by email, Apprise, ntfy, Gotify or webhook when something changes. It supports visual selectors, conditions and browser steps.
+    es_ES: ChangeDetection.io vigila páginas web, bajadas de precio, reposiciones, RSS y APIs JSON, y te avisa por correo, Apprise, ntfy, Gotify o webhook cuando algo cambia. Admite selectores visuales, condiciones y pasos de navegador.
+  website: https://changedetection.io
+  repo: https://github.com/dgtlmoon/changedetection.io
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27117. Basic page/JSON/CSS watching works out of the box; for JavaScript-heavy pages add a browserless/playwright service in Advanced.
+      es_ES: Abre http://192.168.1.4:27117. La vigilancia básica de páginas/JSON/CSS funciona directamente; para páginas con mucho JavaScript añade un servicio browserless/playwright en Avanzado.

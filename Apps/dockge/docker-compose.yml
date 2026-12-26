@@ -1,0 +1,70 @@
+name: dockge
+services:
+  dockge:
+    image: louislam/dockge:latest
+    ports:
+    - target: 5001
+      published: '27122'
+      protocol: tcp
+    environment:
+      DOCKGE_STACKS_DIR: /opt/stacks
+      TZ: Europe/Madrid
+    volumes:
+    - type: bind
+      source: /var/run/docker.sock
+      target: /var/run/docker.sock
+    - type: bind
+      source: /DATA/AppData/dockge/data
+      target: /app/data
+    - type: bind
+      source: /DATA/AppData/dockge/stacks
+      target: /opt/stacks
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '5001'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      volumes:
+      - container: /var/run/docker.sock
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /app/data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /opt/stacks
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.dockge
+  main: dockge
+  scheme: http
+  index: /
+  port_map: '27122'
+  version: 2026.12.26
+  author: Alvin
+  developer: Louis Lam
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Dockge
+    es_ES: Dockge
+  tagline:
+    en_US: A fancy, easy-to-use self-hosted Docker Compose stack manager
+    es_ES: Gestor de stacks Docker Compose autoalojado, bonito y sencillo
+  description:
+    en_US: 'Dockge is a web UI for managing Docker Compose stacks: create, edit, start, stop and delete stacks with a live YAML editor, view logs and container status, and keep compose files as plain files in your stacks folder.'
+    es_ES: 'Dockge es una interfaz web para gestionar stacks de Docker Compose: crea, edita, arranca, para y borra stacks con un editor YAML en vivo, mira logs y estado de contenedores y guarda los compose como archivos normales en tu carpeta de stacks.'
+  website: https://github.com/louislam/dockge
+  repo: https://github.com/louislam/dockge
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27122 and create the admin account. Stacks live in /DATA/AppData/dockge/stacks; Docker socket access gives full control of containers on this host.
+      es_ES: Abre http://192.168.1.4:27122 y crea la cuenta de administrador. Los stacks están en /DATA/AppData/dockge/stacks; el acceso al socket de Docker da control total de los contenedores del host.

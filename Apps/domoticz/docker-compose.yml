@@ -1,0 +1,72 @@
+name: domoticz
+services:
+  domoticz:
+    image: lscr.io/linuxserver/domoticz:latest
+    ports:
+    - target: 8080
+      published: '27137'
+      protocol: tcp
+    - target: 1443
+      published: '27138'
+      protocol: tcp
+    - target: 6144
+      published: '27139'
+      protocol: tcp
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      TZ: Europe/Madrid
+      WEBROOT: domoticz
+    volumes:
+    - type: bind
+      source: /DATA/AppData/domoticz/config
+      target: /config
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      - container: '1443'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      - container: '6144'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      volumes:
+      - container: /config
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.domoticz
+  main: domoticz
+  scheme: http
+  index: /
+  port_map: '27137'
+  version: 2026.12.26
+  author: Alvin
+  developer: Domoticz
+  category: Home
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.png
+  title:
+    en_US: Domoticz
+    es_ES: Domoticz
+  tagline:
+    en_US: Lightweight home automation system with a simple web UI
+    es_ES: Sistema ligero de domótica con una interfaz web sencilla
+  description:
+    en_US: 'Domoticz is a lightweight home automation system: control lights, switches, sensors, thermostats, cameras and scenes, with support for Z-Wave, Zigbee, RFXtrx, MQTT, P1 smart meters and hundreds of device integrations.'
+    es_ES: 'Domoticz es un sistema ligero de domótica: controla luces, interruptores, sensores, termostatos, cámaras y escenas, con soporte para Z-Wave, Zigbee, RFXtrx, MQTT, contadores P1 y cientos de dispositivos.'
+  website: https://www.domoticz.com
+  repo: https://github.com/linuxserver/docker-domoticz
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27137/domoticz. Before using USB radios add the device under Advanced (for example /dev/ttyACM0). No hardware is mounted by default.
+      es_ES: Abre http://192.168.1.4:27137/domoticz. Antes de usar radios USB añade el dispositivo en Avanzado (por ejemplo /dev/ttyACM0). No se monta hardware por defecto.

@@ -1,0 +1,62 @@
+name: qdrant
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+    - target: 6333
+      published: '27129'
+      protocol: tcp
+    - target: 6334
+      published: '27130'
+      protocol: tcp
+    environment:
+      TZ: Europe/Madrid
+    volumes:
+    - type: bind
+      source: /DATA/AppData/qdrant/storage
+      target: /qdrant/storage
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '6333'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      - container: '6334'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      volumes:
+      - container: /qdrant/storage
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.qdrant
+  main: qdrant
+  scheme: http
+  index: /
+  port_map: '27129'
+  version: 2026.12.26
+  author: Alvin
+  developer: Qdrant
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Qdrant
+    es_ES: Qdrant
+  tagline:
+    en_US: High-performance vector database for semantic search and RAG
+    es_ES: Base de datos vectorial de alto rendimiento para búsqueda semántica y RAG
+  description:
+    en_US: 'Qdrant is a vector similarity search engine and database: store embeddings with metadata, filter and search by similarity, use REST/gRPC APIs, and plug it into LangChain, LlamaIndex, n8n or any RAG pipeline. Includes a built-in web dashboard.'
+    es_ES: 'Qdrant es un motor y base de datos de búsqueda por similitud vectorial: guarda embeddings con metadatos, filtra y busca por similitud, usa APIs REST/gRPC y conéctalo a LangChain, LlamaIndex, n8n o cualquier pipeline RAG. Incluye panel web.'
+  website: https://qdrant.tech
+  repo: https://github.com/qdrant/qdrant
+  tips:
+    before_install:
+      en_US: 'Dashboard: http://192.168.1.4:27129/dashboard, API on ports 27129 (HTTP) and 27130 (gRPC). No API key by default; keep it on the LAN or configure QDRANT__SERVICE__API_KEY.'
+      es_ES: 'Panel: http://192.168.1.4:27129/dashboard, API en los puertos 27129 (HTTP) y 27130 (gRPC). Sin clave API por defecto; mantenlo en la LAN o configura QDRANT__SERVICE__API_KEY.'

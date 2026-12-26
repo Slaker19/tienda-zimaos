@@ -1,0 +1,55 @@
+name: docuseal
+services:
+  docuseal:
+    image: docuseal/docuseal:latest
+    ports:
+    - target: 3000
+      published: '27105'
+      protocol: tcp
+    environment:
+      TZ: Europe/Madrid
+    volumes:
+    - type: bind
+      source: /DATA/AppData/docuseal/data
+      target: /data
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '3000'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      volumes:
+      - container: /data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.docuseal
+  main: docuseal
+  scheme: http
+  index: /
+  port_map: '27105'
+  version: 2026.12.26
+  author: Alvin
+  developer: DocuSeal
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: DocuSeal
+    es_ES: DocuSeal
+  tagline:
+    en_US: Open-source document signing and form filling with audit trail
+    es_ES: Firma de documentos y formularios de código abierto con auditoría
+  description:
+    en_US: 'DocuSeal lets you create fillable PDF forms and send documents for e-signature: drag-and-drop builder, field validation, multiple signers, templates, email notifications and a complete audit log, self-hosted on your ZimaOS.'
+    es_ES: 'DocuSeal permite crear formularios PDF rellenables y enviar documentos para firma electrónica: editor visual, validación de campos, varios firmantes, plantillas, avisos por correo y registro de auditoría completo, autoalojado en tu ZimaOS.'
+  website: https://www.docuseal.com
+  repo: https://github.com/docusealco/docuseal
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27105 and complete the first-run setup. Data (SQLite) lives in /DATA/AppData/docuseal/data.
+      es_ES: Abre http://192.168.1.4:27105 y completa la configuración inicial. Los datos (SQLite) están en /DATA/AppData/docuseal/data.

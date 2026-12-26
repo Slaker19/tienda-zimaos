@@ -1,0 +1,62 @@
+name: wallos
+services:
+  wallos:
+    image: bellamy/wallos:latest
+    ports:
+    - target: 80
+      published: '27133'
+      protocol: tcp
+    environment:
+      TZ: Europe/Madrid
+    volumes:
+    - type: bind
+      source: /DATA/AppData/wallos/db
+      target: /var/www/html/db
+    - type: bind
+      source: /DATA/AppData/wallos/logos
+      target: /var/www/html/images/uploads/logos
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '80'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      volumes:
+      - container: /var/www/html/db
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /var/www/html/images/uploads/logos
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.wallos
+  main: wallos
+  scheme: http
+  index: /
+  port_map: '27133'
+  version: 2026.12.26
+  author: Alvin
+  developer: Wallos
+  category: Finance
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Wallos
+    es_ES: Wallos
+  tagline:
+    en_US: Track subscriptions and recurring expenses, see where your money goes
+    es_ES: Controla suscripciones y gastos recurrentes y descubre a dónde va tu dinero
+  description:
+    en_US: 'Wallos is a subscription tracker: add recurring payments with logos, categories, cycles and currencies, get renewal reminders and notifications, and see monthly and yearly totals and spending statistics.'
+    es_ES: 'Wallos es un gestor de suscripciones: añade pagos recurrentes con logos, categorías, ciclos y monedas, recibe recordatorios y avisos de renovación y consulta totales mensuales, anuales y estadísticas de gasto.'
+  website: https://wallosapp.com
+  repo: https://github.com/ellite/Wallos
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27133 and create the admin account. Data and logos are stored in /DATA/AppData/wallos.
+      es_ES: Abre http://192.168.1.4:27133 y crea la cuenta de administrador. Los datos y logos se guardan en /DATA/AppData/wallos.

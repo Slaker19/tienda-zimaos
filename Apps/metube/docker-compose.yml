@@ -1,0 +1,57 @@
+name: metube
+services:
+  metube:
+    image: ghcr.io/alexta69/metube:latest
+    ports:
+    - target: 8081
+      published: '27101'
+      protocol: tcp
+    environment:
+      TZ: Europe/Madrid
+      PUID: '1000'
+      PGID: '1000'
+    volumes:
+    - type: bind
+      source: /DATA/AppData/metube/downloads
+      target: /downloads
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8081'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      volumes:
+      - container: /downloads
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.metube
+  main: metube
+  scheme: http
+  index: /
+  port_map: '27101'
+  version: 2026.12.26
+  author: Alvin
+  developer: MeTube
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: MeTube
+    es_ES: MeTube
+  tagline:
+    en_US: 'Web UI for yt-dlp: download video and audio from YouTube and 1000+ sites'
+    es_ES: 'Interfaz web para yt-dlp: descarga vídeo y audio de YouTube y +1000 sitios'
+  description:
+    en_US: MeTube is a self-hosted web frontend for yt-dlp. Paste a video or playlist URL, pick format, quality and subtitles, and download it to your ZimaOS disk; it supports queues, concurrent downloads and browser cookies for private content.
+    es_ES: MeTube es una interfaz web autoalojada para yt-dlp. Pega la URL de un vídeo o lista, elige formato, calidad y subtítulos, y descárgalo en tu ZimaOS; admite colas, descargas simultáneas y cookies del navegador para contenido privado.
+  website: https://github.com/alexta69/metube
+  repo: https://github.com/alexta69/metube
+  tips:
+    before_install:
+      en_US: Files are saved to /DATA/AppData/metube/downloads. Open http://192.168.1.4:27101. Use only for content you are allowed to download.
+      es_ES: Los archivos se guardan en /DATA/AppData/metube/downloads. Abre http://192.168.1.4:27101. Úsalo solo con contenido que puedas descargar legalmente.

@@ -1,0 +1,55 @@
+name: apprise
+services:
+  apprise:
+    image: caronc/apprise:latest
+    ports:
+    - target: 8000
+      published: '27120'
+      protocol: tcp
+    environment:
+      TZ: Europe/Madrid
+    volumes:
+    - type: bind
+      source: /DATA/AppData/apprise/config
+      target: /config
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8000'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      volumes:
+      - container: /config
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.apprise
+  main: apprise
+  scheme: http
+  index: /
+  port_map: '27120'
+  version: 2026.12.26
+  author: Alvin
+  developer: Apprise
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Apprise API
+    es_ES: Apprise API
+  tagline:
+    en_US: Send notifications to 100+ services with one simple API
+    es_ES: Envía notificaciones a más de 100 servicios con una sola API
+  description:
+    en_US: 'Apprise API is a small web server around the Apprise library: send a notification to Telegram, Discord, Slack, email, Gotify, ntfy, webhooks and 100+ other services with one HTTP request, and manage reusable configuration keys from a web UI.'
+    es_ES: 'Apprise API es un pequeño servidor web sobre la librería Apprise: envía una notificación a Telegram, Discord, Slack, correo, Gotify, ntfy, webhooks y más de 100 servicios con una petición HTTP y gestiona configuraciones reutilizables desde su interfaz web.'
+  website: https://github.com/caronc/apprise-api
+  repo: https://github.com/caronc/apprise
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27120 and use /notify/<key> or add URLs in the web UI. Configurations are saved in /DATA/AppData/apprise/config.
+      es_ES: Abre http://192.168.1.4:27120 y usa /notify/<clave> o añade URLs en la interfaz web. Las configuraciones se guardan en /DATA/AppData/apprise/config.

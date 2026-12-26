@@ -1,0 +1,64 @@
+name: code-server
+services:
+  code-server:
+    image: lscr.io/linuxserver/code-server:latest
+    ports:
+    - target: 8443
+      published: '27121'
+      protocol: tcp
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      TZ: Europe/Madrid
+      PASSWORD: cambia-esta-clave
+      DEFAULT_WORKSPACE: /config/workspace
+    volumes:
+    - type: bind
+      source: /DATA/AppData/code-server/config
+      target: /config
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8443'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      volumes:
+      - container: /config
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      envs:
+      - container: PASSWORD
+        description:
+          en_US: Contraseña de acceso a la interfaz
+          es_ES: Web interface password
+x-casaos:
+  id: es.alvin.zima.code-server
+  main: code-server
+  scheme: https
+  index: /
+  port_map: '27121'
+  version: 2026.12.26
+  author: Alvin
+  developer: Coder
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Code Server
+    es_ES: Code Server
+  tagline:
+    en_US: VS Code in the browser, running on your ZimaOS server
+    es_ES: VS Code en el navegador, ejecutándose en tu ZimaOS
+  description:
+    en_US: 'Code Server runs VS Code on your server so you can code from any browser: extensions, integrated terminal, Git, debugging, ports and your workspace persisted in /DATA/AppData/code-server/config/workspace.'
+    es_ES: 'Code Server ejecuta VS Code en tu servidor para programar desde cualquier navegador: extensiones, terminal integrado, Git, depuración, puertos y tu espacio de trabajo guardado en /DATA/AppData/code-server/config/workspace.'
+  website: https://coder.com
+  repo: https://github.com/linuxserver/docker-code-server
+  tips:
+    before_install:
+      en_US: Open https://192.168.1.4:27121 (self-signed certificate) and enter the PASSWORD from the environment; change it before exposing. Files are under /config/workspace.
+      es_ES: Abre https://192.168.1.4:27121 (certificado autofirmado) e introduce la PASSWORD del entorno; cámbiala antes de exponerlo. Los archivos están en /config/workspace.

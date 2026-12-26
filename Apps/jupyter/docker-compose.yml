@@ -1,0 +1,61 @@
+name: jupyter
+services:
+  jupyter:
+    image: quay.io/jupyter/scipy-notebook:latest
+    ports:
+    - target: 8888
+      published: '27132'
+      protocol: tcp
+    environment:
+      JUPYTER_TOKEN: cambia-este-token
+      TZ: Europe/Madrid
+    volumes:
+    - type: bind
+      source: /DATA/AppData/jupyter/work
+      target: /home/jovyan/work
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8888'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      volumes:
+      - container: /home/jovyan/work
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      envs:
+      - container: JUPYTER_TOKEN
+        description:
+          en_US: Token de acceso al servidor
+          es_ES: Server access token
+x-casaos:
+  id: es.alvin.zima.jupyter
+  main: jupyter
+  scheme: http
+  index: /
+  port_map: '27132'
+  version: 2026.12.26
+  author: Alvin
+  developer: Project Jupyter
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: JupyterLab
+    es_ES: JupyterLab
+  tagline:
+    en_US: Interactive notebooks and Python data science in your browser
+    es_ES: Cuadernos interactivos y ciencia de datos en Python desde el navegador
+  description:
+    en_US: 'JupyterLab is the standard interactive computing environment: notebooks, kernels, terminal, editors and file browser, bundled with Python, NumPy, pandas, SciPy, Matplotlib and scikit-learn in the official scipy-notebook image.'
+    es_ES: 'JupyterLab es el entorno de computación interactiva estándar: cuadernos, kernels, terminal, editores y explorador de archivos, con Python, NumPy, pandas, SciPy, Matplotlib y scikit-learn en la imagen oficial scipy-notebook.'
+  website: https://jupyter.org
+  repo: https://github.com/jupyter/docker-stacks
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27132 and log in with the JUPYTER_TOKEN from the environment; change it. Notebooks live in /DATA/AppData/jupyter/work.
+      es_ES: Abre http://192.168.1.4:27132 e inicia sesión con el JUPYTER_TOKEN del entorno; cámbialo. Los cuadernos están en /DATA/AppData/jupyter/work.

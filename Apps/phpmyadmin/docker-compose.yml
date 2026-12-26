@@ -1,0 +1,58 @@
+name: phpmyadmin
+services:
+  phpmyadmin:
+    image: lscr.io/linuxserver/phpmyadmin:latest
+    ports:
+    - target: 80
+      published: '27124'
+      protocol: tcp
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      TZ: Europe/Madrid
+      PMA_ARBITRARY: '1'
+    volumes:
+    - type: bind
+      source: /DATA/AppData/phpmyadmin/config
+      target: /config
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '80'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      volumes:
+      - container: /config
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.phpmyadmin
+  main: phpmyadmin
+  scheme: http
+  index: /
+  port_map: '27124'
+  version: 2026.12.26
+  author: Alvin
+  developer: phpMyAdmin
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: phpMyAdmin
+    es_ES: phpMyAdmin
+  tagline:
+    en_US: Web interface for managing MySQL and MariaDB databases
+    es_ES: Interfaz web para administrar bases de datos MySQL y MariaDB
+  description:
+    en_US: 'phpMyAdmin is the classic web administration tool for MySQL and MariaDB: browse and edit tables, run SQL, import and export dumps, manage users and privileges, and design databases with Designer.'
+    es_ES: 'phpMyAdmin es la clásica herramienta web de administración para MySQL y MariaDB: explora y edita tablas, ejecuta SQL, importa y exporta volcados, gestiona usuarios y permisos y diseña bases con Designer.'
+  website: https://www.phpmyadmin.net
+  repo: https://github.com/linuxserver/docker-phpmyadmin
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27124; PMA_ARBITRARY lets you type any database host. Use host.docker.internal to reach MySQL/MariaDB apps from this store.
+      es_ES: Abre http://192.168.1.4:27124; PMA_ARBITRARY permite escribir cualquier host de base de datos. Usa host.docker.internal para llegar a las apps MySQL/MariaDB de esta tienda.

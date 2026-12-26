@@ -1,0 +1,82 @@
+name: onlyoffice
+services:
+  onlyoffice:
+    image: onlyoffice/documentserver:latest
+    ports:
+    - target: 80
+      published: '27114'
+      protocol: tcp
+    environment:
+      TZ: Europe/Madrid
+      JWT_ENABLED: 'false'
+    volumes:
+    - type: bind
+      source: /DATA/AppData/onlyoffice/data
+      target: /var/www/onlyoffice/Data
+    - type: bind
+      source: /DATA/AppData/onlyoffice/logs
+      target: /var/log/onlyoffice
+    - type: bind
+      source: /DATA/AppData/onlyoffice/lib
+      target: /var/lib/onlyoffice
+    - type: bind
+      source: /DATA/AppData/onlyoffice/db
+      target: /var/lib/postgresql
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '80'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      volumes:
+      - container: /var/www/onlyoffice/Data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /var/log/onlyoffice
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /var/lib/onlyoffice
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /var/lib/postgresql
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      envs:
+      - container: JWT_ENABLED
+        description:
+          en_US: Pon true y define JWT_SECRET antes de exponerlo
+          es_ES: Set true and define JWT_SECRET before exposing
+x-casaos:
+  id: es.alvin.zima.onlyoffice
+  main: onlyoffice
+  scheme: http
+  index: /
+  port_map: '27114'
+  version: 2026.12.26
+  author: Alvin
+  developer: ONLYOFFICE
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: ONLYOFFICE Docs
+    es_ES: ONLYOFFICE Docs
+  tagline:
+    en_US: Collaborative online editors for documents, spreadsheets and presentations
+    es_ES: Editores online colaborativos para documentos, hojas y presentaciones
+  description:
+    en_US: 'ONLYOFFICE Document Server is a self-hosted collaborative office suite: edit DOCX, XLSX and PPTX files in the browser with real-time co-editing, comments, review, PDF viewer and conversion, and connect it to Nextcloud or other storage.'
+    es_ES: 'ONLYOFFICE Document Server es una suite ofimática colaborativa autoalojada: edita DOCX, XLSX y PPTX en el navegador con coedición en tiempo real, comentarios, revisión, visor y conversión de PDF, y conéctala a Nextcloud u otros almacenes.'
+  website: https://www.onlyoffice.com
+  repo: https://github.com/ONLYOFFICE/Docker-DocumentServer
+  tips:
+    before_install:
+      en_US: 'Runs without JWT for easy LAN integration; enable JWT with a secret before exposing it. Needs ~2 GB RAM and several GB of disk. Not a standalone file manager: pair it with Nextcloud or another storage app.'
+      es_ES: 'Funciona sin JWT para facilitar la integración en LAN; activa JWT con un secreto antes de exponerlo. Necesita ~2 GB de RAM y varios GB de disco. No es un gestor de archivos: úsalo con Nextcloud u otra app de almacenamiento.'

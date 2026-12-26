@@ -1,0 +1,56 @@
+name: mealie
+services:
+  mealie:
+    image: ghcr.io/mealie-recipes/mealie:latest
+    ports:
+    - target: 9000
+      published: '27108'
+      protocol: tcp
+    environment:
+      ALLOW_SIGNUP: 'true'
+      TZ: Europe/Madrid
+    volumes:
+    - type: bind
+      source: /DATA/AppData/mealie/data
+      target: /app/data
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '9000'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      volumes:
+      - container: /app/data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.mealie
+  main: mealie
+  scheme: http
+  index: /
+  port_map: '27108'
+  version: 2026.12.26
+  author: Alvin
+  developer: Mealie
+  category: Home
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Mealie
+    es_ES: Mealie
+  tagline:
+    en_US: Recipe manager and meal planner with automatic web import
+    es_ES: Gestor de recetas y planificador de menús con importación web automática
+  description:
+    en_US: 'Mealie is a recipe manager and meal planner: import recipes from a URL, organise them in categories and tags, scale ingredients, plan weekly meals and generate a shopping list.'
+    es_ES: 'Mealie es un gestor de recetas y planificador de menús: importa recetas desde una URL, organízalas en categorías y etiquetas, escala ingredientes, planifica menús semanales y genera la lista de la compra.'
+  website: https://mealie.io
+  repo: https://github.com/mealie-recipes/mealie
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27108 and sign up with the administrator account; after that set ALLOW_SIGNUP=false in the environment.
+      es_ES: Abre http://192.168.1.4:27108 y regístrate con la cuenta de administrador; después pon ALLOW_SIGNUP=false en el entorno.

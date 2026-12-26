@@ -1,0 +1,61 @@
+name: metabase
+services:
+  metabase:
+    image: metabase/metabase:latest
+    ports:
+    - target: 3000
+      published: '27125'
+      protocol: tcp
+    environment:
+      MB_DB_TYPE: h2
+      MB_DB_FILE: /metabase-data/metabase.db
+      TZ: Europe/Madrid
+    volumes:
+    - type: bind
+      source: /DATA/AppData/metabase/data
+      target: /metabase-data
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '3000'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      volumes:
+      - container: /metabase-data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.metabase
+  main: metabase
+  scheme: http
+  index: /
+  port_map: '27125'
+  version: 2026.12.26
+  author: Alvin
+  developer: Metabase
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Metabase
+    es_ES: Metabase
+  tagline:
+    en_US: 'Open-source BI: ask questions and build dashboards without SQL'
+    es_ES: 'BI de código abierto: haz preguntas y crea paneles sin SQL'
+  description:
+    en_US: 'Metabase is an easy-to-use open-source business intelligence tool: connect databases, let anyone explore data with visual queries, build charts and dashboards, pin questions, set alerts and embed analytics.'
+    es_ES: 'Metabase es una herramienta de business intelligence de código abierto fácil de usar: conecta bases de datos, permite explorar datos con consultas visuales, crea gráficos y paneles, fija preguntas, programa alertas e integra analítica.'
+  website: https://www.metabase.com
+  repo: https://github.com/metabase/metabase
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27125 and complete the setup wizard. Embedded H2 database is saved in /DATA/AppData/metabase/data; needs around 2 GB RAM.
+      es_ES: Abre http://192.168.1.4:27125 y completa el asistente. La base H2 integrada se guarda en /DATA/AppData/metabase/data; necesita unos 2 GB de RAM.

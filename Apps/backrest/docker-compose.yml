@@ -1,0 +1,95 @@
+name: backrest
+services:
+  backrest:
+    image: ghcr.io/garethgeorge/backrest:latest
+    hostname: backrest
+    ports:
+    - target: 9898
+      published: '27113'
+      protocol: tcp
+    environment:
+      BACKREST_DATA: /data
+      BACKREST_CONFIG: /config/config.json
+      XDG_CACHE_HOME: /cache
+      TMPDIR: /tmp
+      TZ: Europe/Madrid
+    volumes:
+    - type: bind
+      source: /DATA/AppData/backrest/data
+      target: /data
+    - type: bind
+      source: /DATA/AppData/backrest/config
+      target: /config
+    - type: bind
+      source: /DATA/AppData/backrest/cache
+      target: /cache
+    - type: bind
+      source: /DATA/AppData/backrest/tmp
+      target: /tmp
+    - type: bind
+      source: /DATA/AppData/backrest/rclone
+      target: /root/.config/rclone
+    - type: bind
+      source: /DATA
+      target: /userdata
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '9898'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      volumes:
+      - container: /data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /config
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /cache
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /tmp
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /root/.config/rclone
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /userdata
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.backrest
+  main: backrest
+  scheme: http
+  index: /
+  port_map: '27113'
+  version: 2026.12.26
+  author: Alvin
+  developer: Backrest
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Backrest
+    es_ES: Backrest
+  tagline:
+    en_US: Modern web UI and scheduler for restic backups
+    es_ES: Interfaz web y planificador moderno para copias con restic
+  description:
+    en_US: 'Backrest wraps restic in a clean web UI: create backup plans for your folders, snapshots with retention policies, restore files, hooks, notifications and multiple repositories, with a built-in scheduler.'
+    es_ES: 'Backrest envuelve restic en una interfaz web clara: crea planes de copia para tus carpetas, instantáneas con políticas de retención, restaura archivos, usa hooks, avisos y varios repositorios con planificador integrado.'
+  website: https://backrest.dev
+  repo: https://github.com/garethgeorge/backrest
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27113 and add a repository (for example a restic repo under /userdata/AppData/backrest-repo, which maps to /DATA). /userdata exposes your /DATA folder read-write.
+      es_ES: Abre http://192.168.1.4:27113 y añade un repositorio (por ejemplo /userdata/AppData/backrest-repo, que corresponde a /DATA). /userdata monta tu carpeta /DATA con lectura y escritura.

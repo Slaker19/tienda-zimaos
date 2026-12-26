@@ -1,0 +1,61 @@
+name: speedtest-tracker
+services:
+  speedtest-tracker:
+    image: lscr.io/linuxserver/speedtest-tracker:latest
+    ports:
+    - target: 80
+      published: '27140'
+      protocol: tcp
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      TZ: Europe/Madrid
+      APP_KEY: base64:pX/zpAfBh2JSIbolmPwJVF9tOn3R+oPlKQyrkRM3dyg=
+      APP_URL: http://192.168.1.4:27140
+      DB_CONNECTION: sqlite
+      DISPLAY_TIMEZONE: Europe/Madrid
+    volumes:
+    - type: bind
+      source: /DATA/AppData/speedtest-tracker/config
+      target: /config
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '80'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      volumes:
+      - container: /config
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.speedtest-tracker
+  main: speedtest-tracker
+  scheme: http
+  index: /
+  port_map: '27140'
+  version: 2026.12.26
+  author: Alvin
+  developer: LinuxServer.io
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Speedtest Tracker
+    es_ES: Speedtest Tracker
+  tagline:
+    en_US: Scheduled internet speed tests with history and charts
+    es_ES: Pruebas periódicas de velocidad de Internet con historial y gráficas
+  description:
+    en_US: 'Speedtest Tracker runs Ookla Speedtest on a schedule and keeps a history of ping, download and upload results: charts, averages, thresholds, failure notifications and a clean dashboard to prove your ISP speed.'
+    es_ES: 'Speedtest Tracker ejecuta Ookla Speedtest de forma programada y guarda el historial de ping, bajada y subida: gráficas, medias, umbrales, avisos de fallo y un panel claro para comprobar la velocidad de tu operador.'
+  website: https://docs.speedtest-tracker.dev
+  repo: https://github.com/linuxserver/docker-speedtest-tracker
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27140 and log in with admin@example.com / password; change the password and email. Schedule and servers can be changed in the UI; APP_URL is preset to http://192.168.1.4:27140.
+      es_ES: Abre http://192.168.1.4:27140 e inicia sesión con admin@example.com / password; cambia la contraseña y el correo. La programación y servidores se ajustan en la interfaz; APP_URL está fijada a http://192.168.1.4:27140.

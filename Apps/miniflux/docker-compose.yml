@@ -1,0 +1,83 @@
+name: miniflux
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: miniflux
+      POSTGRES_PASSWORD: Miniflux14e8c32db54f
+      POSTGRES_DB: miniflux
+    volumes:
+    - type: bind
+      source: /DATA/AppData/miniflux/db
+      target: /var/lib/postgresql
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U miniflux -d miniflux
+      interval: 10s
+      timeout: 5s
+      retries: '10'
+    restart: unless-stopped
+    x-casaos:
+      volumes:
+      - container: /var/lib/postgresql
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+  miniflux:
+    image: miniflux/miniflux:latest
+    ports:
+    - target: 8080
+      published: '27111'
+      protocol: tcp
+    environment:
+      DATABASE_URL: postgres://miniflux:Miniflux14e8c32db54f@db/miniflux?sslmode=disable
+      RUN_MIGRATIONS: '1'
+      CREATE_ADMIN: '1'
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: cambia-esta-clave-miniflux
+      TZ: Europe/Madrid
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      envs:
+      - container: ADMIN_PASSWORD
+        description:
+          en_US: Contraseña inicial del administrador
+          es_ES: Initial administrator password
+x-casaos:
+  id: es.alvin.zima.miniflux
+  main: miniflux
+  scheme: http
+  index: /
+  port_map: '27111'
+  version: 2026.12.26
+  author: Alvin
+  developer: Miniflux
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Miniflux
+    es_ES: Miniflux
+  tagline:
+    en_US: Minimalist and fast RSS/Atom feed reader with PostgreSQL
+    es_ES: Lector de fuentes RSS/Atom minimalista y rápido con PostgreSQL
+  description:
+    en_US: 'Miniflux is a minimalist, opinionated RSS and Atom reader: fast keyboard-driven interface, Fever and Google Reader APIs, integrations with many services, full-text search and multiple users.'
+    es_ES: 'Miniflux es un lector RSS y Atom minimalista y rápido: interfaz con atajos de teclado, APIs Fever y Google Reader, integraciones con muchos servicios, búsqueda de texto completo y varios usuarios.'
+  website: https://miniflux.app
+  repo: https://github.com/miniflux/v2
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27111 and log in as admin with the password ADMIN_PASSWORD from this file; change it in Settings. PostgreSQL data lives in /DATA/AppData/miniflux/db.
+      es_ES: Abre http://192.168.1.4:27111 e inicia sesión como admin con la contraseña ADMIN_PASSWORD de este archivo; cámbiala en Ajustes. Los datos de PostgreSQL están en /DATA/AppData/miniflux/db.

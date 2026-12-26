@@ -1,0 +1,62 @@
+name: scrypted
+services:
+  scrypted:
+    image: koush/scrypted:latest
+    ports:
+    - target: 10443
+      published: '27135'
+      protocol: tcp
+    - target: 11080
+      published: '27136'
+      protocol: tcp
+    environment:
+      TZ: Europe/Madrid
+    volumes:
+    - type: bind
+      source: /DATA/AppData/scrypted/volume
+      target: /server/volume
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '10443'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      - container: '11080'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      volumes:
+      - container: /server/volume
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.scrypted
+  main: scrypted
+  scheme: https
+  index: /
+  port_map: '27135'
+  version: 2026.12.26
+  author: Alvin
+  developer: Scrypted
+  category: Home
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Scrypted
+    es_ES: Scrypted
+  tagline:
+    en_US: High-performance home camera hub with HomeKit, Google and Alexa
+    es_ES: Central de cámaras de alto rendimiento con HomeKit, Google y Alexa
+  description:
+    en_US: 'Scrypted is a high-performance smart home camera platform: bring RTSP/ONVIF, Ring, Nest, Reolink, Amcrest and other cameras into HomeKit Secure Video, Google Home and Alexa, with motion detection, recording, talkback and plugins.'
+    es_ES: 'Scrypted es una plataforma de cámaras para el hogar de alto rendimiento: integra cámaras RTSP/ONVIF, Ring, Nest, Reolink, Amcrest y otras en HomeKit Secure Video, Google Home y Alexa, con detección de movimiento, grabación, audio bidireccional y plugins.'
+  website: https://scrypted.app
+  repo: https://github.com/koush/scrypted
+  tips:
+    before_install:
+      en_US: Open https://192.168.1.4:27135 (self-signed certificate) and create the admin account. Clients and cameras are added as plugins. Data lives in /DATA/AppData/scrypted/volume.
+      es_ES: Abre https://192.168.1.4:27135 (certificado autofirmado) y crea la cuenta de administrador. Los clientes y cámaras se añaden como plugins. Los datos están en /DATA/AppData/scrypted/volume.

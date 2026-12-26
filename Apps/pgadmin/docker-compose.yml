@@ -1,0 +1,62 @@
+name: pgadmin
+services:
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    ports:
+    - target: 80
+      published: '27123'
+      protocol: tcp
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: cambia-esta-clave
+      TZ: Europe/Madrid
+    volumes:
+    - type: bind
+      source: /DATA/AppData/pgadmin/data
+      target: /var/lib/pgadmin
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '80'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      volumes:
+      - container: /var/lib/pgadmin
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      envs:
+      - container: PGADMIN_DEFAULT_PASSWORD
+        description:
+          en_US: Contraseña del administrador
+          es_ES: Administrator password
+x-casaos:
+  id: es.alvin.zima.pgadmin
+  main: pgadmin
+  scheme: http
+  index: /
+  port_map: '27123'
+  version: 2026.12.26
+  author: Alvin
+  developer: pgAdmin
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: pgAdmin 4
+    es_ES: pgAdmin 4
+  tagline:
+    en_US: Feature-rich web administration tool for PostgreSQL
+    es_ES: Completa herramienta web de administración para PostgreSQL
+  description:
+    en_US: 'pgAdmin 4 is the official PostgreSQL administration platform: browse databases and schemas, run SQL with a query tool, inspect execution plans, manage users, backups, restores and servers from the browser.'
+    es_ES: 'pgAdmin 4 es la plataforma oficial de administración de PostgreSQL: explora bases de datos y esquemas, ejecuta SQL con su herramienta de consultas, analiza planes de ejecución, gestiona usuarios, copias, restauraciones y servidores desde el navegador.'
+  website: https://www.pgadmin.org
+  repo: https://github.com/pgadmin-org/pgadmin4
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27123 and log in with PGADMIN_DEFAULT_EMAIL / PGADMIN_DEFAULT_PASSWORD; change them. To connect to a database app in this store use host.docker.internal as host.
+      es_ES: Abre http://192.168.1.4:27123 e inicia sesión con PGADMIN_DEFAULT_EMAIL / PGADMIN_DEFAULT_PASSWORD; cámbialos. Para conectar con una base de esta tienda usa host.docker.internal como host.

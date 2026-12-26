@@ -1,0 +1,57 @@
+name: grocy
+services:
+  grocy:
+    image: lscr.io/linuxserver/grocy:latest
+    ports:
+    - target: 80
+      published: '27107'
+      protocol: tcp
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      TZ: Europe/Madrid
+    volumes:
+    - type: bind
+      source: /DATA/AppData/grocy/config
+      target: /config
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '80'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      volumes:
+      - container: /config
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.grocy
+  main: grocy
+  scheme: http
+  index: /
+  port_map: '27107'
+  version: 2026.12.26
+  author: Alvin
+  developer: Grocy
+  category: Home
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Grocy
+    es_ES: Grocy
+  tagline:
+    en_US: 'ERP for your household: stock, shopping, chores, recipes and more'
+    es_ES: 'ERP para tu hogar: inventario, compras, tareas, recetas y más'
+  description:
+    en_US: 'Grocy is a self-hosted household ERP: track pantry stock and expiry dates, shopping lists, recipes and meal plans, chores, batteries, equipment and price history from desktop or mobile.'
+    es_ES: 'Grocy es un ERP autoalojado para el hogar: controla la despensa y caducidades, listas de la compra, recetas y menús, tareas, pilas, equipos e historial de precios desde escritorio o móvil.'
+  website: https://grocy.info
+  repo: https://github.com/grocy/grocy
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27107 and log in with admin / admin; change the password immediately.
+      es_ES: Abre http://192.168.1.4:27107 e inicia sesión con admin / admin; cambia la contraseña de inmediato.

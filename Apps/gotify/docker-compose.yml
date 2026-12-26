@@ -1,0 +1,62 @@
+name: gotify
+services:
+  gotify:
+    image: gotify/server:latest
+    ports:
+    - target: 80
+      published: '27118'
+      protocol: tcp
+    environment:
+      TZ: Europe/Madrid
+      GOTIFY_DEFAULTUSER_NAME: admin
+      GOTIFY_DEFAULTUSER_PASS: cambia-esta-clave
+    volumes:
+    - type: bind
+      source: /DATA/AppData/gotify/data
+      target: /app/data
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '80'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      volumes:
+      - container: /app/data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      envs:
+      - container: GOTIFY_DEFAULTUSER_PASS
+        description:
+          en_US: Contraseña inicial del administrador
+          es_ES: Initial admin password
+x-casaos:
+  id: es.alvin.zima.gotify
+  main: gotify
+  scheme: http
+  index: /
+  port_map: '27118'
+  version: 2026.12.26
+  author: Alvin
+  developer: Gotify
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Gotify
+    es_ES: Gotify
+  tagline:
+    en_US: Simple self-hosted server for sending and receiving push messages
+    es_ES: Servidor autoalojado sencillo para enviar y recibir notificaciones push
+  description:
+    en_US: 'Gotify is a simple server for sending and receiving real-time push messages: create applications with tokens, send via REST API or curl, and receive instant notifications on Android, desktop and web clients.'
+    es_ES: 'Gotify es un servidor sencillo para enviar y recibir mensajes push en tiempo real: crea aplicaciones con tokens, envía por API REST o curl y recibe notificaciones al instante en Android, escritorio y web.'
+  website: https://gotify.net
+  repo: https://github.com/gotify/server
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27118 and log in as admin with the password from GOTIFY_DEFAULTUSER_PASS; change it in Settings. Create apps/tokens for each service.
+      es_ES: Abre http://192.168.1.4:27118 e inicia sesión como admin con la contraseña de GOTIFY_DEFAULTUSER_PASS; cámbiala en Ajustes. Crea apps/tokens para cada servicio.

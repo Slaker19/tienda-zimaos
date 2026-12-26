@@ -1,0 +1,64 @@
+name: ntfy
+services:
+  ntfy:
+    image: binwiederhier/ntfy:latest
+    command:
+    - serve
+    ports:
+    - target: 80
+      published: '27119'
+      protocol: tcp
+    environment:
+      TZ: Europe/Madrid
+    volumes:
+    - type: bind
+      source: /DATA/AppData/ntfy/cache
+      target: /var/cache/ntfy
+    - type: bind
+      source: /DATA/AppData/ntfy/etc
+      target: /etc/ntfy
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '80'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      volumes:
+      - container: /var/cache/ntfy
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /etc/ntfy
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.ntfy
+  main: ntfy
+  scheme: http
+  index: /
+  port_map: '27119'
+  version: 2026.12.26
+  author: Alvin
+  developer: ntfy
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: ntfy
+    es_ES: ntfy
+  tagline:
+    en_US: Send push notifications to your phone or desktop via simple HTTP
+    es_ES: Envía notificaciones push a tu móvil o escritorio con HTTP sencillo
+  description:
+    en_US: 'ntfy is a simple HTTP-based pub-sub notification service: publish a message with curl or any script to a topic and subscribers receive it instantly on Android, iOS or web, with priority, tags, attachments, actions and scheduled delivery.'
+    es_ES: 'ntfy es un servicio de notificaciones pub-sub basado en HTTP: publica un mensaje con curl o cualquier script en un tema y los suscriptores lo reciben al instante en Android, iOS o web, con prioridad, etiquetas, adjuntos, acciones y envío programado.'
+  website: https://ntfy.sh
+  repo: https://github.com/binwiederhier/ntfy
+  tips:
+    before_install:
+      en_US: 'Open http://192.168.1.4:27119 for the docs, or publish directly: curl -d "Hello" http://192.168.1.4:27119/mytopic. There is no login by default on the LAN; add users/config before exposing it.'
+      es_ES: 'Abre http://192.168.1.4:27119 para ver la documentación o publica directamente: curl -d "Hola" http://192.168.1.4:27119/mytema. Sin acceso por defecto en la LAN; añade usuarios/configuración antes de exponerlo.'

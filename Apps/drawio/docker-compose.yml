@@ -1,0 +1,54 @@
+name: drawio
+services:
+  drawio:
+    image: jgraph/drawio:latest
+    ports:
+    - target: 8080
+      published: '27115'
+      protocol: tcp
+    - target: 8443
+      published: '27116'
+      protocol: tcp
+    environment:
+      TZ: Europe/Madrid
+      DRAWIO_SERVER_URL: http://192.168.1.4:27115
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+      - container: '8443'
+        description:
+          en_US: Web/API port
+          es_ES: Puerto web/API
+x-casaos:
+  id: es.alvin.zima.drawio
+  main: drawio
+  scheme: http
+  index: /
+  port_map: '27115'
+  version: 2026.12.26
+  author: Alvin
+  developer: jgraph
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: draw.io
+    es_ES: draw.io
+  tagline:
+    en_US: Professional diagramming and whiteboard editor, self-hosted
+    es_ES: Editor profesional de diagramas y pizarras, autoalojado
+  description:
+    en_US: 'draw.io (diagrams.net) is a full diagramming editor: flowcharts, UML, network and cloud architecture diagrams, org charts, whiteboards and hundreds of shape libraries, with automatic save, export to PDF/SVG/PNG and optional cloud storage.'
+    es_ES: 'draw.io (diagrams.net) es un editor completo de diagramas: flujogramas, UML, redes y arquitecturas cloud, organigramas, pizarras y cientos de librerías de formas, con guardado automático, exportación a PDF/SVG/PNG y almacenamiento opcional en la nube.'
+  website: https://www.drawio.com
+  repo: https://github.com/jgraph/docker-drawio
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27115. Diagrams are stored in your browser unless you configure GitLab/GitHub/Nextcloud/OneDrive integration.
+      es_ES: Abre http://192.168.1.4:27115. Los diagramas se guardan en tu navegador salvo que configures integración con GitLab/GitHub/Nextcloud/OneDrive.
