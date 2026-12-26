@@ -1,0 +1,113 @@
+name: pingvin-share
+services:
+  pingvin-share:
+    image: stonith404/pingvin-share:latest
+    restart: unless-stopped
+    ports:
+    - target: 3000
+      published: '3410'
+      protocol: tcp
+    environment:
+      TRUST_PROXY: false
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    volumes:
+    - type: bind
+      source: /DATA/AppData/pingvin-share/data
+      target: /opt/app/backend/data
+    - type: bind
+      source: /DATA/AppData/pingvin-share/images
+      target: /opt/app/frontend/public/img
+    x-casaos:
+      envs:
+      - container: TRUST_PROXY
+        description:
+          en_US: Proxy trust setting for reverse proxy configurations
+          es_ES: Proxy trust setting for reverse proxy configurations
+      ports:
+      - container: '3000'
+        description:
+          en_US: Pingvin-Share web interface port
+          es_ES: Pingvin-Share web interface port
+      volumes:
+      - container: /opt/app/backend/data
+        description:
+          en_US: Backend data directory for user data and configurations
+          es_ES: Backend data directory for user data and configurations
+      - container: /opt/app/frontend/public/img
+        description:
+          en_US: Frontend image directory for custom logos and icons
+          es_ES: Frontend image directory for custom logos and icons
+x-casaos:
+  id: es.alvin.zima.pingvin-share
+  main: pingvin-share
+  scheme: http
+  index: /
+  port_map: '3410'
+  version: 1.13.0
+  author: stonith404
+  developer: stonith404
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Pingvin-Share
+    es_ES: Pingvin-Share
+  tagline:
+    en_US: Self-hosted file sharing with a modern web interface
+    es_ES: Self-hosted file sharing with a modern web interface
+  description:
+    en_US: 'Pingvin-Share is a self-hosted file sharing application compatible with Nextcloud apps, offering a modern and intuitive web interface. It enables users to securely store, organize, and share files without relying on external cloud services. The application supports multiple authentication methods and provides features such as share links, user accounts, and a responsive interface.
+
+
+      **Key features:**
+
+      - Modern, responsive web interface
+
+      - User accounts with a permission system
+
+      - Secure share links for files
+
+      - Drag-and-drop file upload
+
+      - Password-protected shares
+
+      - Multiple authentication methods
+
+      - Docker-based deployment for easy installation
+
+
+      **Learn more:**
+
+      - [Pingvin-Share GitHub](https://github.com/stonith404/pingvin-share)'
+    es_ES: 'Pingvin-Share is a self-hosted file sharing application compatible with Nextcloud apps, offering a modern and intuitive web interface. It enables users to securely store, organize, and share files without relying on external cloud services. The application supports multiple authentication methods and provides features such as share links, user accounts, and a responsive interface.
+
+
+      **Key features:**
+
+      - Modern, responsive web interface
+
+      - User accounts with a permission system
+
+      - Secure share links for files
+
+      - Drag-and-drop file upload
+
+      - Password-protected shares
+
+      - Multiple authentication methods
+
+      - Docker-based deployment for easy installation
+
+
+      **Learn more:**
+
+      - [Pingvin-Share GitHub](https://github.com/stonith404/pingvin-share)'
+  website: https://stonith404.github.io/pingvin-share/
+  repo: https://github.com/stonith404/pingvin-share
+  support: https://github.com/stonith404/pingvin-share/issues
+  docs: https://stonith404.github.io/pingvin-share/

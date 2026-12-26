@@ -1,0 +1,91 @@
+name: qbittorrent
+services:
+  qbittorrent:
+    image: lscr.io/linuxserver/qbittorrent:latest
+    restart: unless-stopped
+    ports:
+      - target: 8085
+        published: "8085"
+        protocol: tcp
+      - target: 6881
+        published: "6881"
+        protocol: tcp
+      - target: 6881
+        published: "6881"
+        protocol: udp
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Madrid
+      - WEBUI_PORT=8085
+    volumes:
+      - type: bind
+        source: /DATA/AppData/qbittorrent/config
+        target: /config
+      - type: bind
+        source: /DATA/Media
+        target: /DATA/Media
+    x-casaos:
+      ports:
+        - container: "8085"
+          description:
+            en_US: qBittorrent web interface
+            es_ES: Interfaz web de qBittorrent
+        - container: "6881"
+          description:
+            en_US: BitTorrent traffic (TCP and UDP)
+            es_ES: Tráfico BitTorrent (TCP y UDP)
+      volumes:
+        - container: /config
+          description:
+            en_US: Configuration and session state
+            es_ES: Configuración y estado de la sesión
+        - container: /DATA/Media
+          description:
+            en_US: Shared media folder (downloads and library)
+            es_ES: Carpeta multimedia compartida (descargas y biblioteca)
+x-casaos:
+  id: es.alvin.zima.qbittorrent
+  architectures:
+    - amd64
+    - arm64
+  main: qbittorrent
+  scheme: http
+  index: /
+  port_map: "8085"
+  version: "2026.12.26"
+  author: Alvin
+  developer: LinuxServer.io / qBittorrent
+  category: Media
+  icon: icon.svg
+  title:
+    en_US: qBittorrent
+    es_ES: qBittorrent
+  tagline:
+    en_US: Friendly BitTorrent client with a modern web UI
+    es_ES: Cliente BitTorrent sencillo con interfaz web moderna
+  description:
+    en_US: |
+      qBittorrent is a lightweight BitTorrent client with a clean web interface,
+      search plugins, RSS automation, bandwidth scheduling and sequential
+      downloading. Official LinuxServer.io image, pinned to UID/GID 1000.
+
+      The first time you open http://<your-ZimaOS-IP>:8085, log in with
+      admin / admin and change the password. WEBUI_PORT must match the published
+      port (8085). Downloads are visible to Sonarr, Radarr and Jellyfin under
+      /DATA/Media.
+    es_ES: |
+      qBittorrent es un cliente BitTorrent ligero con una interfaz web limpia,
+      búsqueda de plugins, RSS, límites de velocidad y descarga secuencial. Imagen
+      oficial de LinuxServer.io, fijada a UID/GID 1000.
+
+      La primera vez que abras http://<IP-de-tu-ZimaOS>:8085 entra con
+      admin / admin y cambia la contraseña. WEBUI_PORT debe coincidir con el puerto
+      publicado (8085). Las descargas son visibles para Sonarr, Radarr y Jellyfin
+      bajo /DATA/Media.
+  website: https://www.qbittorrent.org
+  repo: https://github.com/linuxserver/docker-qbittorrent
+  tips:
+    before_install:
+      en_US: Default login admin / admin (change it). Keep WEBUI_PORT equal to the published port or the login page will fail.
+      es_ES: Acceso inicial admin / admin (cámbialo). Mantén WEBUI_PORT igual al puerto publicado o la página de acceso fallará.

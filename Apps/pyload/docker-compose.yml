@@ -1,0 +1,128 @@
+name: pyload
+services:
+  pyload:
+    image: linuxserver/pyload-ng:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: Europe/Madrid
+    restart: unless-stopped
+    network_mode: bridge
+    privileged: false
+    volumes:
+    - type: bind
+      source: /DATA/AppData/pyload/config
+      target: /config
+    - type: bind
+      source: /DATA/Downloads
+      target: /downloads
+    ports:
+    - target: 8000
+      published: '26143'
+      protocol: tcp
+    - target: 9666
+      published: '9666'
+      protocol: tcp
+    x-casaos:
+      envs:
+      - container: TZ
+        description:
+          en_US: TimeZone
+          es_ES: TimeZone
+      - container: PUID
+        description:
+          en_US: Run PyLoad as specified uid.
+          es_ES: Run PyLoad as specified uid.
+      - container: PGID
+        description:
+          en_US: Run PyLoad as specified gid.
+          es_ES: Run PyLoad as specified gid.
+      ports:
+      - container: '8000'
+        description:
+          en_US: WebUI HTTP Port
+          es_ES: WebUI HTTP Port
+        protocol: tcp
+      - container: '9666'
+        description:
+          en_US: PyLoad listening Port (TCP)
+          es_ES: PyLoad listening Port (TCP)
+        protocol: tcp
+      volumes:
+      - container: /config
+        description:
+          en_US: PyLoad config directory.
+          es_ES: PyLoad config directory.
+      - container: /downloads
+        description:
+          en_US: PyLoad Download Directory.
+          es_ES: PyLoad Download Directory.
+x-casaos:
+  id: es.alvin.zima.pyload
+  main: pyload
+  scheme: http
+  index: /
+  port_map: '26143'
+  version: 0.5.0
+  author: joaobosconff
+  developer: linuxserver
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: PyLoad
+    es_ES: PyLoad
+  tagline:
+    en_US: Free Downloader Manager.
+    es_ES: Free Downloader Manager.
+  description:
+    en_US: pyLoad is a Free and Open Source download manager written in Python and designed to be extremely lightweight, easily extensible and fully manageable via web.
+    es_ES: pyLoad is a Free and Open Source download manager written in Python and designed to be extremely lightweight, easily extensible and fully manageable via web.
+  website: https://pyload.net
+  repo: https://github.com/pyload/pyload
+  support: https://github.com/pyload/pyload/issues
+  docs: https://github.com/pyload/pyload/wiki
+  tips:
+    before_install:
+      en_US: 'Default Account
+
+
+        | Username | Password |
+
+        |----------|----------|
+
+        | `pyload`    | `pyload` |
+
+
+        Default Accessible Path in Pyload
+
+
+        | Name | Value |
+
+        | ---- | ----- |
+
+        | Downloads Path | `/DATA/Downloads` |'
+      es_ES: 'Default Account
+
+
+        | Username | Password |
+
+        |----------|----------|
+
+        | `pyload`    | `pyload` |
+
+
+        Default Accessible Path in Pyload
+
+
+        | Name | Value |
+
+        | ---- | ----- |
+
+        | Downloads Path | `/DATA/Downloads` |'

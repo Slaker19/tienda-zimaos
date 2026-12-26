@@ -1,0 +1,72 @@
+name: alist
+services:
+  alist:
+    image: xhofe/alist:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    network_mode: bridge
+    ports:
+    - target: 5244
+      published: '5244'
+      protocol: tcp
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/alist/data
+      target: /opt/alist/data
+    x-casaos:
+      ports:
+      - container: '5244'
+        description:
+          en_US: WebUI HTTP Port
+          es_ES: WebUI HTTP Port
+      volumes:
+      - container: /opt/alist/data
+        description:
+          en_US: alist config directory.
+          es_ES: alist config directory.
+x-casaos:
+  id: es.alvin.zima.alist
+  main: alist
+  scheme: http
+  index: /
+  port_map: '5244'
+  version: 3.70.0
+  author: Xhofe
+  developer: Xhofe
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Alist
+    es_ES: Alist
+  tagline:
+    en_US: Mount your cloud drive on your home NAS
+    es_ES: Mount your cloud drive on your home NAS
+  description:
+    en_US: 'Alist transforms how you manage and access your files at home, whether on your TV, phone, or any other device. Unlike traditional cloud storage, Alist offers a unified experience across multiple platforms, making it a breeze to keep your media and documents at your fingertips.
+
+
+      With features like easy installation, support for multiple storage providers (local, Aliyundrive, Onedrive, Google Drive), WebDAV support, dark mode, protected routes with password authentication, file previews for videos, audio, office files, PDFs, code, images, package and batch downloads, single sign-on, offline torrent downloads, file encryption, and additional tools like a text editor and Cloudflare workers proxy, Alist ensures a seamless and secure file management experience.
+
+
+      Deploying Alist on private cloud devices like Zima brings unmatched convenience with multi-device access, ensuring your files are always within reach and secure, no matter where you are.'
+    es_ES: 'Alist transforms how you manage and access your files at home, whether on your TV, phone, or any other device. Unlike traditional cloud storage, Alist offers a unified experience across multiple platforms, making it a breeze to keep your media and documents at your fingertips.
+
+
+      With features like easy installation, support for multiple storage providers (local, Aliyundrive, Onedrive, Google Drive), WebDAV support, dark mode, protected routes with password authentication, file previews for videos, audio, office files, PDFs, code, images, package and batch downloads, single sign-on, offline torrent downloads, file encryption, and additional tools like a text editor and Cloudflare workers proxy, Alist ensures a seamless and secure file management experience.
+
+
+      Deploying Alist on private cloud devices like Zima brings unmatched convenience with multi-device access, ensuring your files are always within reach and secure, no matter where you are.'
+  website: https://alistgo.com/
+  repo: https://github.com/AlistGo/alist
+  support: https://github.com/AlistGo/alist/issues
+  docs: https://alistgo.com/guide/
+  tips:
+    before_install:
+      en_US: After installation, please check the initial password in the container log (Settings - TopRight - Terminal and Logs - Logs).
+      es_ES: After installation, please check the initial password in the container log (Settings - TopRight - Terminal and Logs - Logs).

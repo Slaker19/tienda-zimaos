@@ -1,0 +1,69 @@
+name: esphome
+services:
+  esphome:
+    image: ghcr.io/esphome/esphome:latest
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - TZ=Europe/Madrid
+      - ESPHOME_DASHBOARD_USE_PING=true
+    volumes:
+      - type: bind
+        source: /DATA/AppData/esphome/config
+        target: /config
+      - type: bind
+        source: /etc/localtime
+        target: /etc/localtime
+        read_only: true
+    x-casaos:
+      volumes:
+        - container: /config
+          description:
+            en_US: YAML device configs, compiled firmware and secrets.yaml
+            es_ES: Configuraciones YAML de dispositivos, firmware compilado y secrets.yaml
+x-casaos:
+  id: es.alvin.zima.esphome
+  architectures:
+    - amd64
+    - arm64
+  main: esphome
+  scheme: http
+  index: /
+  port_map: "6052"
+  version: "2026.12.26"
+  author: Alvin
+  developer: ESPHome
+  category: Home
+  icon: icon.svg
+  title:
+    en_US: ESPHome
+    es_ES: ESPHome
+  tagline:
+    en_US: Build and update ESP32/ESP8266 firmware from YAML
+    es_ES: Crea y actualiza firmware ESP32/ESP8266 desde YAML
+  description:
+    en_US: |
+      ESPHome turns ESP32, ESP8266, RP2040 and BK72xx boards into fully local
+      smart-home devices with simple YAML: sensors, lights, displays, Bluetooth
+      proxies and more. The dashboard compiles the firmware and flashes devices
+      over USB or the network (OTA).
+
+      Open http://<your-ZimaOS-IP>:6052 and create the dashboard account on
+      first run. Runs on host networking so mDNS discovery and OTA updates work
+      on your LAN. Device configs live in /DATA/AppData/esphome/config.
+    es_ES: |
+      ESPHome convierte placas ESP32, ESP8266, RP2040 y BK72xx en dispositivos
+      para el hogar totalmente locales con YAML sencillo: sensores, luces,
+      pantallas, proxies Bluetooth y más. El panel compila el firmware y lo
+      flashea por USB o por red (OTA).
+
+      Abre http://<IP-de-tu-ZimaOS>:6052 y crea la cuenta del panel en el primer
+      arranque. Usa la red del host para que funcionen el descubrimiento mDNS y
+      las actualizaciones OTA en tu LAN. Las configuraciones están en
+      /DATA/AppData/esphome/config.
+  website: https://esphome.io
+  repo: https://github.com/esphome/esphome
+  tips:
+    before_install:
+      en_US: Uses host networking (dashboard on 6052). Create the dashboard account on first open.
+      es_ES: Usa la red del host (panel en 6052). Crea la cuenta del panel en el primer acceso.

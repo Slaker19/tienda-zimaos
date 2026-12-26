@@ -1,0 +1,108 @@
+name: nzbget
+services:
+  nzbget:
+    environment:
+      NZBGET_PASS: tegbzn6789
+      NZBGET_USER: nzbget
+      PGID: '1000'
+      PUID: '1000'
+      TZ: Europe/London
+    image: linuxserver/nzbget:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    network_mode: bridge
+    ports:
+    - target: 6789
+      published: '6789'
+      protocol: tcp
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/nzbget/config
+      target: /config
+    - type: bind
+      source: /DATA/Downloads
+      target: /downloads
+    x-casaos:
+      envs:
+      - container: PUID
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: PGID
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: TZ
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: NZBGET_USER
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: NZBGET_PASS
+        description:
+          en_US: ''
+          es_ES: ''
+      ports:
+      - container: '6789'
+        description:
+          en_US: ''
+          es_ES: ''
+      volumes:
+      - container: /config
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: /downloads
+        description:
+          en_US: ''
+          es_ES: ''
+x-casaos:
+  id: es.alvin.zima.nzbget
+  main: nzbget
+  scheme: http
+  index: /
+  port_map: '6789'
+  version: '26.3'
+  author: ZimaOS Team
+  developer: Nzbget Team
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Nzbget
+    es_ES: Nzbget
+  tagline:
+    en_US: Efficient Usenet downloader
+    es_ES: Descargador de Usenet eficiente
+  description:
+    en_US: NZBGet can run on almost any device - classic PC, NAS, media player, SAT-receiver, WLAN-router, etc. The download area provides precompiled binaries for Windows, macOS, Linux (compatible with many CPUs and platform variants), FreeBSD and Android. For other platforms the program can be compiled from sources.
+    es_ES: NZBGet puede ejecutarse en casi cualquier dispositivo PC clásico, NAS, reproductor multimedia, receptor SAT, router WLAN, etc. La zona de descarga proporciona binarios precompilados para Windows, macOS, Linux (compatible con muchas CPUs y variantes de plataforma), FreeBSD y Android. Para otras plataformas, el programa se puede compilar a partir de fuentes.
+  website: https://nzbget.com
+  repo: https://github.com/nzbgetcom/nzbget
+  support: https://github.com/nzbgetcom/nzbget/discussions
+  docs: https://nzbget.com/documentation
+  tips:
+    before_install:
+      en_US: 'Default Account
+
+
+        | Username | Password |
+
+        | -------- | -------- |
+
+        | nzbget   | tegbzn6789 |'
+      es_ES: 'Default Account
+
+
+        | Username | Password |
+
+        | -------- | -------- |
+
+        | nzbget   | tegbzn6789 |'

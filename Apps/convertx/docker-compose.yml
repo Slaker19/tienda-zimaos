@@ -1,0 +1,117 @@
+name: convertx
+services:
+  convertx:
+    image: c4illin/convertx:latest
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          memory: 500M
+    ports:
+    - 3333:3000
+    environment:
+    - JWT_SECRET=aLongAndSecretStringUsedToSignTheJSONWebToken1234
+    - HTTP_ALLOWED=true
+    volumes:
+    - type: bind
+      source: /DATA/AppData/convertx/data
+      target: /app/data
+    network_mode: bridge
+    x-casaos:
+      ports:
+      - container: '3000'
+        description:
+          en_US: WebUI HTTP Port
+          es_ES: WebUI HTTP Port
+      volumes:
+      - container: /app/data
+        description:
+          en_US: ConvertX Application Data Directory
+          es_ES: ConvertX Application Data Directory
+      envs:
+      - container: JWT_SECRET
+        description:
+          en_US: JWT Secret Key
+          es_ES: JWT Secret Key
+      - container: HTTP_ALLOWED
+        description:
+          en_US: Allow HTTP Connections
+          es_ES: Allow HTTP Connections
+x-casaos:
+  id: es.alvin.zima.convertx
+  main: convertx
+  scheme: http
+  index: /
+  port_map: '3333'
+  version: 0.20.0
+  author: c4illin
+  developer: c4illin
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: ConvertX
+    es_ES: ConvertX
+  tagline:
+    en_US: A versatile file conversion tool that supports multiple formats.
+    es_ES: A versatile file conversion tool that supports multiple formats.
+  description:
+    en_US: 'ConvertX is a self-hosted file conversion service that allows users to convert files between different formats through an intuitive web interface. It supports a wide range of file types including documents, images, videos, and audio files, making it a comprehensive solution for all your file conversion needs.
+
+
+      The service is designed with simplicity and ease of use in mind. Users can simply upload their files, select the desired output format, and let ConvertX handle the conversion process. The web interface provides a clean and user-friendly experience, with drag-and-drop support and batch conversion capabilities.
+
+
+      ConvertX runs entirely on your own infrastructure, ensuring that your files remain private and secure. There''s no need to upload sensitive documents to third-party services, giving you full control over your data. The service is containerized for easy deployment and can be integrated into existing home server setups.
+
+
+      **Key Features:**
+
+      - Support for multiple file formats (documents, images, videos, audio)
+
+      - Intuitive web interface with drag-and-drop support
+
+      - Batch conversion capabilities
+
+      - Self-hosted for privacy and security
+
+      - Containerized for easy deployment
+
+      - No file size limitations
+
+
+      **Learn More:**
+
+      - [ConvertX GitHub Repository](https://github.com/c4illin/convertx)'
+    es_ES: 'ConvertX is a self-hosted file conversion service that allows users to convert files between different formats through an intuitive web interface. It supports a wide range of file types including documents, images, videos, and audio files, making it a comprehensive solution for all your file conversion needs.
+
+
+      The service is designed with simplicity and ease of use in mind. Users can simply upload their files, select the desired output format, and let ConvertX handle the conversion process. The web interface provides a clean and user-friendly experience, with drag-and-drop support and batch conversion capabilities.
+
+
+      ConvertX runs entirely on your own infrastructure, ensuring that your files remain private and secure. There''s no need to upload sensitive documents to third-party services, giving you full control over your data. The service is containerized for easy deployment and can be integrated into existing home server setups.
+
+
+      **Key Features:**
+
+      - Support for multiple file formats (documents, images, videos, audio)
+
+      - Intuitive web interface with drag-and-drop support
+
+      - Batch conversion capabilities
+
+      - Self-hosted for privacy and security
+
+      - Containerized for easy deployment
+
+      - No file size limitations
+
+
+      **Learn More:**
+
+      - [ConvertX GitHub Repository](https://github.com/c4illin/convertx)'
+  repo: https://github.com/c4illin/convertx
+  support: https://github.com/c4illin/convertx/issues
+  docs: https://github.com/c4illin/convertx#readme

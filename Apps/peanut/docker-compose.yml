@@ -1,0 +1,125 @@
+name: peanut
+services:
+  peanut:
+    image: brandawg93/peanut:latest
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/peanut/config
+      target: /config
+    ports:
+    - target: 8080
+      published: '26135'
+      protocol: tcp
+    environment:
+      WEB_PORT: 8080
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    x-casaos:
+      envs:
+      - container: WEB_PORT
+        description:
+          en_US: Internal web server port
+          es_ES: Internal web server port
+      ports:
+      - container: '8080'
+        description:
+          en_US: PeaNUT web interface port
+          es_ES: PeaNUT web interface port
+      volumes:
+      - container: /config
+        description:
+          en_US: PeaNUT configuration directory
+          es_ES: PeaNUT configuration directory
+x-casaos:
+  id: es.alvin.zima.peanut
+  main: peanut
+  scheme: http
+  index: /
+  port_map: '26135'
+  version: 6.3.0
+  author: brandawg93
+  developer: brandawg93
+  category: Home
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: PeaNUT
+    es_ES: PeaNUT
+  tagline:
+    en_US: UPS monitoring and power outage notification system
+    es_ES: UPS monitoring and power outage notification system
+  description:
+    en_US: 'PeaNUT is a web-based UPS monitoring system specifically designed for monitoring Uninterruptible Power Supplies (UPS). It provides a user-friendly interface for monitoring UPS status, battery life, and power outage notifications to ensure your systems are always protected.
+
+
+      **Key Features:**
+
+      - Real-time UPS status monitoring and control
+
+      - Battery life and charge level monitoring
+
+      - Automatic power outage notifications via email/webhook
+
+      - Historical data logging and reporting
+
+      - Support for various UPS manufacturers and models
+
+      - Mobile-friendly responsive web interface for remote access
+
+      - Configurable warning thresholds and alerts
+
+      - Docker-based deployment for easy installation
+
+
+      **Learn More:**
+
+      - [PeaNUT GitHub Repository](https://github.com/brandawg93/peanut)'
+    es_ES: 'PeaNUT is a web-based UPS monitoring system specifically designed for monitoring Uninterruptible Power Supplies (UPS). It provides a user-friendly interface for monitoring UPS status, battery life, and power outage notifications to ensure your systems are always protected.
+
+
+      **Key Features:**
+
+      - Real-time UPS status monitoring and control
+
+      - Battery life and charge level monitoring
+
+      - Automatic power outage notifications via email/webhook
+
+      - Historical data logging and reporting
+
+      - Support for various UPS manufacturers and models
+
+      - Mobile-friendly responsive web interface for remote access
+
+      - Configurable warning thresholds and alerts
+
+      - Docker-based deployment for easy installation
+
+
+      **Learn More:**
+
+      - [PeaNUT GitHub Repository](https://github.com/brandawg93/peanut)'
+  repo: https://github.com/brandawg93/peanut
+  support: https://github.com/brandawg93/PeaNUT/issues
+  docs: https://github.com/Brandawg93/PeaNUT#readme
+  tips:
+    before_install:
+      en_US: 'The UPS service parameters for ZimaOS are as follows:
+
+        | Server Address | Port | Username | Password |
+
+        |----------------|------|----------|----------|
+
+        | ZimaOS IP      | `3493` | `monuser` | `secret` |'
+      es_ES: 'The UPS service parameters for ZimaOS are as follows:
+
+        | Server Address | Port | Username | Password |
+
+        |----------------|------|----------|----------|
+
+        | ZimaOS IP      | `3493` | `monuser` | `secret` |'

@@ -1,0 +1,71 @@
+name: chatgpt-next-web
+services:
+  chatgpt-next-web:
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: Europe/Madrid
+      CODE: ''
+      PROXY_URL: ''
+      BASE_URL: https://api.openai.com
+    image: yidadaa/chatgpt-next-web:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    network_mode: bridge
+    ports:
+    - target: 3000
+      published: '26112'
+      protocol: tcp
+    restart: unless-stopped
+    x-casaos:
+      envs:
+      - container: TZ
+        description:
+          en_US: timezone
+          es_ES: timezone
+      - container: CODE
+        description:
+          en_US: Access password, separated by comma.
+          es_ES: Access password, separated by comma.
+      - container: PROXY_URL
+        description:
+          en_US: http proxy
+          es_ES: http proxy
+      - container: BASE_URL
+        description:
+          en_US: Override OpenAI API request base URL.
+          es_ES: Override OpenAI API request base URL.
+      ports:
+      - container: '3000'
+        description:
+          en_US: WebUI HTTP Port
+          es_ES: WebUI HTTP Port
+x-casaos:
+  id: es.alvin.zima.chatgpt-next-web
+  main: chatgpt-next-web
+  scheme: http
+  index: /
+  port_map: '26112'
+  version: 2.16.1
+  author: CorrectRoadH,Cp0204
+  developer: Yidadaa
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: ChatGPT Next Web
+    es_ES: ChatGPT Next Web
+  tagline:
+    en_US: A well-designed cross-platform ChatGPT UI.
+    es_ES: A well-designed cross-platform ChatGPT UI.
+  description:
+    en_US: An intelligent chat application based on ChatGPT, supports fast deployment, Markdown, beautiful UI, fluid response, privacy and security, and allows customization of preset roles for quick creation, sharing, and debugging of personalized conversations.
+    es_ES: An intelligent chat application based on ChatGPT, supports fast deployment, Markdown, beautiful UI, fluid response, privacy and security, and allows customization of preset roles for quick creation, sharing, and debugging of personalized conversations.
+  website: https://nextchat.club
+  repo: https://github.com/ChatGPTNextWeb/NextChat
+  support: https://github.com/ChatGPTNextWeb/NextChat/issues
+  docs: https://docs.nextchat.dev/introduction

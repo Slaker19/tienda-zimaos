@@ -1,0 +1,119 @@
+name: retroarch
+services:
+  retroarch:
+    image: inglebard/retroarch-web:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    restart: unless-stopped
+    environment:
+    - ROOT_WWW_PATH="/var/www/html"
+    ports:
+    - 8183:80
+    x-casaos:
+      envs:
+      - container: ROOT_WWW_PATH
+        description:
+          en_US: ROOT_WWW_PATH
+          es_ES: ROOT_WWW_PATH
+      ports:
+      - container: '80'
+        description:
+          en_US: WebUI HTTP Port
+          es_ES: WebUI HTTP Port
+x-casaos:
+  id: es.alvin.zima.retroarch
+  main: retroarch
+  scheme: http
+  index: /
+  port_map: '8183'
+  version: 0.0.1
+  author: inglebard
+  developer: inglebard
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: RetroArch
+    es_ES: RetroArch
+  tagline:
+    en_US: Online retro games emulator
+    es_ES: Online retro games emulator
+  description:
+    en_US: 'RetroArch-web is a web-based classic game emulator that enables users to enjoy a wide range of retro games directly in modern browsers. Supporting platforms like GBA, N64, DOS games, and NES (FC), it brings nostalgic gaming to life. Built on the open-source RetroArch project, RetroArch-web delivers robust features, including high-quality graphics rendering, audio processing, input controls, and save/load game progress, ensuring a precise and smooth emulation experience.
+
+
+      Designed for ease of use, RetroArch-web requires no complex software installation, running seamlessly in browsers. Its flexible configuration options let users customize controller setups, visual filters, and audio settings to suit individual preferences. With broad cross-platform compatibility, it ensures stable performance across devices, offering retro gaming enthusiasts a consistent experience on the go.
+
+
+      Backed by an active open-source community, RetroArch-web continually improves performance and expands supported game platforms. Whether revisiting classic arcade titles or exploring vintage console games, RetroArch-web stands out as the ideal choice for retro gamers, combining powerful emulation with a user-friendly interface.
+
+
+      **Key Features:**
+
+      - Polished interface for browsing game collections with thumbnails and animated backgrounds
+
+      - Supports multiple emulators and game engines for running classic games and discs
+
+      - Next-frame response time for near-native hardware low-latency experience
+
+      - Highly configurable settings to tweak game performance and display options
+
+      - Automatic controller configuration for easy multiplayer gaming
+
+      - Shaders to enhance old game rendering and mimic CRT monitor effects
+
+      - Netplay for multiplayer gaming and spectator mode
+
+      - Achievements system to unlock trophies and badges in classic games
+
+      - Recording and streaming for capturing gameplay or live streaming
+
+
+      **Learn More:**
+
+      - [RetroArch Official Website](https://www.retroarch.com)
+
+      - [RetroArch GitHub Repository](https://github.com/libretro/RetroArch)'
+    es_ES: 'RetroArch-web is a web-based classic game emulator that enables users to enjoy a wide range of retro games directly in modern browsers. Supporting platforms like GBA, N64, DOS games, and NES (FC), it brings nostalgic gaming to life. Built on the open-source RetroArch project, RetroArch-web delivers robust features, including high-quality graphics rendering, audio processing, input controls, and save/load game progress, ensuring a precise and smooth emulation experience.
+
+
+      Designed for ease of use, RetroArch-web requires no complex software installation, running seamlessly in browsers. Its flexible configuration options let users customize controller setups, visual filters, and audio settings to suit individual preferences. With broad cross-platform compatibility, it ensures stable performance across devices, offering retro gaming enthusiasts a consistent experience on the go.
+
+
+      Backed by an active open-source community, RetroArch-web continually improves performance and expands supported game platforms. Whether revisiting classic arcade titles or exploring vintage console games, RetroArch-web stands out as the ideal choice for retro gamers, combining powerful emulation with a user-friendly interface.
+
+
+      **Key Features:**
+
+      - Polished interface for browsing game collections with thumbnails and animated backgrounds
+
+      - Supports multiple emulators and game engines for running classic games and discs
+
+      - Next-frame response time for near-native hardware low-latency experience
+
+      - Highly configurable settings to tweak game performance and display options
+
+      - Automatic controller configuration for easy multiplayer gaming
+
+      - Shaders to enhance old game rendering and mimic CRT monitor effects
+
+      - Netplay for multiplayer gaming and spectator mode
+
+      - Achievements system to unlock trophies and badges in classic games
+
+      - Recording and streaming for capturing gameplay or live streaming
+
+
+      **Learn More:**
+
+      - [RetroArch Official Website](https://www.retroarch.com)
+
+      - [RetroArch GitHub Repository](https://github.com/libretro/RetroArch)'
+  website: https://www.retroarch.com
+  repo: https://github.com/libretro/RetroArch
+  support: https://github.com/libretro/RetroArch/issues
+  docs: https://docs.libretro.com/

@@ -1,0 +1,323 @@
+name: archivebox
+services:
+  archivebox:
+    image: archivebox/archivebox:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    restart: unless-stopped
+    networks:
+    - archivebox_network
+    depends_on:
+    - archivebox_sonic
+    ports:
+    - target: 8000
+      published: '18010'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/archivebox/data
+      target: /data
+    environment:
+    - ADMIN_USERNAME=casaos
+    - ADMIN_PASSWORD=casaos
+    - ALLOWED_HOSTS=*
+    - CSRF_TRUSTED_ORIGINS=*
+    - PUBLIC_INDEX=True
+    - PUBLIC_SNAPSHOTS=True
+    - PUBLIC_ADD_VIEW=False
+    - SEARCH_BACKEND_ENGINE=sonic
+    - SEARCH_BACKEND_HOST_NAME=archivebox_sonic
+    - SEARCH_BACKEND_PASSWORD=SomeSecretPassword
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - --no-verbose
+      - --tries=1
+      - --spider
+      - http://localhost:8000
+      interval: 1m
+      timeout: 3s
+    x-casaos:
+      ports:
+      - container: '8000'
+        description:
+          en_US: ArchiveBox Web Interface Port
+          es_ES: ArchiveBox Web Interface Port
+      volumes:
+      - container: /data
+        description:
+          en_US: ArchiveBox Data Directory
+          es_ES: ArchiveBox Data Directory
+      envs:
+      - container: ADMIN_USERNAME
+        description:
+          en_US: Admin Username for Authentication
+          es_ES: Admin Username for Authentication
+      - container: ADMIN_PASSWORD
+        description:
+          en_US: Admin Password for Authentication
+          es_ES: Admin Password for Authentication
+      - container: ALLOWED_HOSTS
+        description:
+          en_US: Allowed Hosts for Web Interface
+          es_ES: Allowed Hosts for Web Interface
+      - container: CSRF_TRUSTED_ORIGINS
+        description:
+          en_US: Trusted Origins for CSRF Protection
+          es_ES: Trusted Origins for CSRF Protection
+      - container: PUBLIC_INDEX
+        description:
+          en_US: Allow Public Access to Snapshot List
+          es_ES: Allow Public Access to Snapshot List
+      - container: PUBLIC_SNAPSHOTS
+        description:
+          en_US: Allow Public Access to Snapshot Content
+          es_ES: Allow Public Access to Snapshot Content
+      - container: PUBLIC_ADD_VIEW
+        description:
+          en_US: Allow Public URL Submission
+          es_ES: Allow Public URL Submission
+      - container: SEARCH_BACKEND_ENGINE
+        description:
+          en_US: Search Backend Engine
+          es_ES: Search Backend Engine
+      - container: SEARCH_BACKEND_HOST_NAME
+        description:
+          en_US: Search Backend Host Name
+          es_ES: Search Backend Host Name
+      - container: SEARCH_BACKEND_PASSWORD
+        description:
+          en_US: Search Backend Password
+          es_ES: Search Backend Password
+  archivebox_scheduler:
+    image: archivebox/archivebox:0.7.4
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    restart: unless-stopped
+    networks:
+    - archivebox_network
+    depends_on:
+    - archivebox_sonic
+    command:
+    - schedule
+    - --foreground
+    - --update
+    - --every=day
+    environment:
+    - TIMEOUT=120
+    - SEARCH_BACKEND_ENGINE=sonic
+    - SEARCH_BACKEND_HOST_NAME=archivebox_sonic
+    - SEARCH_BACKEND_PASSWORD=SomeSecretPassword
+    volumes:
+    - type: bind
+      source: /DATA/AppData/archivebox/data
+      target: /data
+    x-casaos:
+      volumes:
+      - container: /data
+        description:
+          en_US: ArchiveBox Data Directory
+          es_ES: ArchiveBox Data Directory
+      envs:
+      - container: TIMEOUT
+        description:
+          en_US: Timeout for Download Operations
+          es_ES: Timeout for Download Operations
+      - container: SEARCH_BACKEND_ENGINE
+        description:
+          en_US: Search Backend Engine
+          es_ES: Search Backend Engine
+      - container: SEARCH_BACKEND_HOST_NAME
+        description:
+          en_US: Search Backend Host Name
+          es_ES: Search Backend Host Name
+      - container: SEARCH_BACKEND_PASSWORD
+        description:
+          en_US: Search Backend Password
+          es_ES: Search Backend Password
+  archivebox_sonic:
+    image: archivebox/sonic:1.4.9
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    restart: unless-stopped
+    networks:
+    - archivebox_network
+    expose:
+    - 1491
+    environment:
+    - SEARCH_BACKEND_PASSWORD=SomeSecretPassword
+    volumes:
+    - type: bind
+      source: /DATA/AppData/archivebox/data/sonic
+      target: /var/lib/sonic/store
+    x-casaos:
+      volumes:
+      - container: /var/lib/sonic/store
+        description:
+          en_US: Sonic Search Index Data Directory
+          es_ES: Sonic Search Index Data Directory
+      envs:
+      - container: SEARCH_BACKEND_PASSWORD
+        description:
+          en_US: Search Backend Password
+          es_ES: Search Backend Password
+  archivebox_novnc:
+    image: theasp/novnc:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    restart: unless-stopped
+    networks:
+    - archivebox_network
+    ports:
+    - target: 8080
+      published: '18082'
+      protocol: tcp
+    environment:
+    - DISPLAY_WIDTH=1920
+    - DISPLAY_HEIGHT=1080
+    - RUN_XTERM=no
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: NoVNC Web Interface Port
+          es_ES: NoVNC Web Interface Port
+      envs:
+      - container: DISPLAY_WIDTH
+        description:
+          en_US: Display Width in Pixels
+          es_ES: Display Width in Pixels
+      - container: DISPLAY_HEIGHT
+        description:
+          en_US: Display Height in Pixels
+          es_ES: Display Height in Pixels
+      - container: RUN_XTERM
+        description:
+          en_US: Run XTerm Terminal
+          es_ES: Run XTerm Terminal
+networks:
+  archivebox_network:
+    driver: bridge
+x-casaos:
+  id: es.alvin.zima.archivebox
+  main: archivebox
+  scheme: http
+  index: /
+  port_map: '18010'
+  version: 0.7.4
+  author: ArchiveBox
+  developer: ArchiveBox
+  category: Productivity
+  architectures:
+  - amd64
+  icon: icon.svg
+  title:
+    en_US: ArchiveBox
+    es_ES: ArchiveBox
+  tagline:
+    en_US: Self-hosted internet archiving solution
+    es_ES: Self-hosted internet archiving solution
+  description:
+    en_US: 'ArchiveBox is a powerful, self-hosted internet archiving solution that allows you to create your own personal archive of web pages, PDFs, videos, and more. It functions as a personal internet archive, saving content in multiple formats for long-term preservation.
+
+
+      The system consists of multiple components:
+
+      - **ArchiveBox**: The main application providing the web interface and archiving capabilities
+
+      - **Sonic**: A fast search backend for full-text search across archived content
+
+      - **ArchiveBox Scheduler**: A background service for scheduled archiving tasks
+
+      - **NoVNC**: A web-based VNC client for browser-based archiving
+
+
+      **Key Features:**
+
+      - Save web pages in multiple formats (HTML, PDF, screenshots, etc.)
+
+      - Full-text search across all archived content
+
+      - Scheduled archiving of websites and RSS feeds
+
+      - Browser-based archiving with NoVNC
+
+      - User authentication and access control
+
+      - Extract and save media files (videos, audio, PDFs, etc.)
+
+
+      **Learn More:**
+
+      - [ArchiveBox Official Website](https://archivebox.io)
+
+      - [ArchiveBox GitHub Repository](https://github.com/ArchiveBox/ArchiveBox)
+
+      - [ArchiveBox Documentation](https://github.com/ArchiveBox/ArchiveBox/wiki)'
+    es_ES: 'ArchiveBox is a powerful, self-hosted internet archiving solution that allows you to create your own personal archive of web pages, PDFs, videos, and more. It functions as a personal internet archive, saving content in multiple formats for long-term preservation.
+
+
+      The system consists of multiple components:
+
+      - **ArchiveBox**: The main application providing the web interface and archiving capabilities
+
+      - **Sonic**: A fast search backend for full-text search across archived content
+
+      - **ArchiveBox Scheduler**: A background service for scheduled archiving tasks
+
+      - **NoVNC**: A web-based VNC client for browser-based archiving
+
+
+      **Key Features:**
+
+      - Save web pages in multiple formats (HTML, PDF, screenshots, etc.)
+
+      - Full-text search across all archived content
+
+      - Scheduled archiving of websites and RSS feeds
+
+      - Browser-based archiving with NoVNC
+
+      - User authentication and access control
+
+      - Extract and save media files (videos, audio, PDFs, etc.)
+
+
+      **Learn More:**
+
+      - [ArchiveBox Official Website](https://archivebox.io)
+
+      - [ArchiveBox GitHub Repository](https://github.com/ArchiveBox/ArchiveBox)
+
+      - [ArchiveBox Documentation](https://github.com/ArchiveBox/ArchiveBox/wiki)'
+  website: https://archivebox.io
+  repo: https://github.com/ArchiveBox/ArchiveBox
+  support: https://github.com/ArchiveBox/ArchiveBox/issues
+  docs: https://github.com/ArchiveBox/ArchiveBox/wiki
+  tips:
+    before_install:
+      en_US: '**Default Account**
+
+
+        | Username | Password |
+
+        |----------|----------|
+
+        | `casaos`    | `casaos` |'
+      es_ES: '**Default Account**
+
+
+        | Username | Password |
+
+        |----------|----------|
+
+        | `casaos`    | `casaos` |'

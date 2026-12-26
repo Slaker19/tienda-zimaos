@@ -1,0 +1,63 @@
+name: filedrop
+services:
+  filedrop:
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: Europe/Madrid
+    image: noecl/filedrop:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 2048M
+    restart: unless-stopped
+    x-casaos:
+      envs:
+      - container: PUID
+        description:
+          en_US: for UserID
+          es_ES: for UserID
+      - container: PGID
+        description:
+          en_US: for GroupID
+          es_ES: for GroupID
+      - container: TZ
+        description:
+          en_US: specify a timezone to use, see this list.
+          es_ES: specify a timezone to use, see this list.
+      volumes:
+      - container: /var/file_drop_files
+        description:
+          en_US: Directory where your files are stored
+          es_ES: Directory where your files are stored
+    ports:
+    - target: 8000
+      published: '26121'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/filedrop/data
+      target: /var/file_drop_files
+x-casaos:
+  id: es.alvin.zima.filedrop
+  main: filedrop
+  scheme: http
+  index: /
+  port_map: '26121'
+  version: 1.0.1
+  author: Noé Favier
+  developer: Noé Favier (noe.favier@outlook.com)
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: FileDrop
+    es_ES: FileDrop
+  tagline:
+    en_US: FileDrop is a free, open source file sharing service
+    es_ES: FileDrop es un servicio gratuito de código abierto para compartir archivos.
+  description:
+    en_US: FileDrop is a self-hosted file sharing service that allows you to easily share files with family, friends, or colleagues. It's been designed to be easy to use and light on resources.
+    es_ES: FileDrop es un servicio de intercambio de archivos autoalojado que te permite compartir archivos fácilmente con familiares, amigos o compañeros de trabajo. Se ha diseñado para que sea fácil de usar y consuma pocos recursos.

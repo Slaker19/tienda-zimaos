@@ -1,0 +1,60 @@
+name: labelstudio
+services:
+  label-studio:
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: Europe/Madrid
+    image: heartexlabs/label-studio:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    network_mode: bridge
+    ports:
+    - target: 8080
+      published: '26127'
+      protocol: tcp
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/labelstudio/data
+      target: /label-studio/data
+    x-casaos:
+      envs:
+      - container: TZ
+        description:
+          en_US: timezone
+          es_ES: timezone
+      ports:
+      - container: '3080'
+        description:
+          en_US: WebUI HTTP Port
+          es_ES: WebUI HTTP Port
+x-casaos:
+  id: es.alvin.zima.labelstudio
+  main: label-studio
+  scheme: http
+  index: /
+  port_map: '26127'
+  version: 1.23.0
+  author: CorrectRoadH
+  developer: Yidadaa
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Label Studio
+    es_ES: Label Studio
+  tagline:
+    en_US: Label Studio is an open source data labeling tool. It lets you label data types like audio, text, images, videos, and time series with a simple and straightforward UI and export to various model formats. It can be used to prepare raw data or improve existing training data to get more accurate ML models.
+    es_ES: Label Studio is an open source data labeling tool. It lets you label data types like audio, text, images, videos, and time series with a simple and straightforward UI and export to various model formats. It can be used to prepare raw data or improve existing training data to get more accurate ML models.
+  description:
+    en_US: Label Studio is an open source data labeling tool. It lets you label data types like audio, text, images, videos, and time series with a simple and straightforward UI and export to various model formats. It can be used to prepare raw data or improve existing training data to get more accurate ML models.
+    es_ES: Label Studio is an open source data labeling tool. It lets you label data types like audio, text, images, videos, and time series with a simple and straightforward UI and export to various model formats. It can be used to prepare raw data or improve existing training data to get more accurate ML models.
+  website: https://labelstud.io/
+  repo: https://github.com/HumanSignal/label-studio
+  support: https://github.com/HumanSignal/label-studio/issues
+  docs: https://labelstud.io/guide/

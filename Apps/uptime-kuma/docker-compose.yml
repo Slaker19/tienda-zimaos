@@ -1,0 +1,69 @@
+name: uptime-kuma
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:latest
+    restart: unless-stopped
+    ports:
+      - target: 3001
+        published: "3001"
+        protocol: tcp
+    environment:
+      - TZ=Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/uptime-kuma/data
+        target: /app/data
+    x-casaos:
+      ports:
+        - container: "3001"
+          description:
+            en_US: Uptime Kuma web interface
+            es_ES: Interfaz web de Uptime Kuma
+      volumes:
+        - container: /app/data
+          description:
+            en_US: Monitors, history and SQLite database
+            es_ES: Monitores, historial y base de datos SQLite
+x-casaos:
+  id: es.alvin.zima.uptime-kuma
+  architectures:
+    - amd64
+    - arm64
+  main: uptime-kuma
+  scheme: http
+  index: /
+  port_map: "3001"
+  version: "2026.12.26"
+  author: Alvin
+  developer: Louis Lam
+  category: Networking
+  icon: icon.svg
+  title:
+    en_US: Uptime Kuma
+    es_ES: Uptime Kuma
+  tagline:
+    en_US: Self-hosted uptime monitor with beautiful status pages
+    es_ES: Monitor de disponibilidad autoalojado con páginas de estado
+  description:
+    en_US: |
+      Uptime Kuma monitors HTTP(S), TCP, ping, DNS and more every 20-60 seconds
+      and alerts you by Telegram, email, Discord, ntfy, webhook and 90+ services
+      when something goes down. It also offers certificate expiry checks and
+      public status pages.
+
+      Open http://<your-ZimaOS-IP>:3001, create the administrator account and add
+      your first monitor. Add Prowlarr, Home Assistant and the rest by IP:port.
+    es_ES: |
+      Uptime Kuma vigila HTTP(S), TCP, ping, DNS y más cada 20-60 segundos y te
+      avisa por Telegram, correo, Discord, ntfy, webhook y más de 90 servicios
+      cuando algo se cae. También comprueba la caducidad de certificados y crea
+      páginas de estado públicas.
+
+      Abre http://<IP-de-tu-ZimaOS>:3001, crea la cuenta de administrador y añade
+      tu primer monitor. Añade Prowlarr, Home Assistant y el resto por IP:puerto.
+  website: https://uptimekuma.org
+  repo: https://github.com/louislam/uptime-kuma
+  tips:
+    before_install:
+      en_US: Create the admin account on first open. Minimum 128 MB RAM; it normally uses 150-300 MB.
+      es_ES: Crea la cuenta de administrador en el primer acceso. Mínimo 128 MB de RAM; normalmente usa 150-300 MB.

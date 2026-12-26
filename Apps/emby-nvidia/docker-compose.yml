@@ -1,0 +1,105 @@
+name: emby-nvidia
+services:
+  emby:
+    environment:
+      UID: '1000'
+      GID: '100'
+      GIDLIST: '100'
+      TZ: Europe/Madrid
+      NVIDIA_VISIBLE_DEVICES: all
+    image: emby/embyserver:latest
+    runtime: nvidia
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+          devices:
+          - driver: nvidia
+            count: all
+            capabilities:
+            - gpu
+    ports:
+    - target: 8096
+      published: '26118'
+      protocol: tcp
+    - target: 8920
+      published: '26119'
+      protocol: tcp
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/emby-nvidia/config
+      target: /config
+    - type: bind
+      source: /DATA/Media/TV Shows
+      target: /data/tvshows
+    - type: bind
+      source: /DATA/Media/Movies
+      target: /data/movies
+    x-casaos:
+      envs:
+      - container: UID
+        description:
+          en_US: UID used to run Emby.
+          es_ES: UID used to run Emby.
+      - container: GID
+        description:
+          en_US: Primary GID used to run Emby.
+          es_ES: Primary GID used to run Emby.
+      - container: GIDLIST
+        description:
+          en_US: Comma-separated supplementary group IDs. The default includes users (100), video (44), and render (109); adjust these IDs if the host uses different values.
+          es_ES: Comma-separated supplementary group IDs. The default includes users (100), video (44), and render (109); adjust these IDs if the host uses different values.
+      - container: TZ
+        description:
+          en_US: ''
+          es_ES: ''
+      ports:
+      - container: '8096'
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: '8920'
+        description:
+          en_US: ''
+          es_ES: ''
+      volumes:
+      - container: /config
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: /data/tvshows
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: /data/movies
+        description:
+          en_US: ''
+          es_ES: ''
+x-casaos:
+  id: es.alvin.zima.emby-nvidia
+  main: emby
+  scheme: http
+  index: /
+  port_map: '26118'
+  version: 4.10.3.0
+  author: ZimaOS Team
+  developer: Emby Team
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Emby(Nvidia GPU)
+    es_ES: Emby(Nvidia GPU)
+  tagline:
+    en_US: TAKE YOUR MEDIA ANYWHERE WITH EMBY
+    es_ES: LLEVA TUS MEDIOS A CUALQUIER LUGAR CON EMBY
+  description:
+    en_US: Bringing all of your home videos, music, and photos together into one place has never been easier. Your personal Emby Server automatically converts and streams your media on-the-fly to play on any device.
+    es_ES: Juntar todos tus videos, música y fotos en un solo lugar nunca ha sido más fácil. Tu servidor Emby personal convierte y transmite tus medios en tiempo real para reproducirlos en cualquier dispositivo.
+  website: https://emby.media/
+  repo: https://hub.docker.com/r/emby/embyserver
+  support: https://support.emby.media/support
+  docs: https://www.zimaspace.com/docs/zimaos/app-store/setup-emby-server

@@ -1,0 +1,46 @@
+name: openspeedtest
+services:
+  openspeedtest:
+    image: openspeedtest/latest:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    network_mode: bridge
+    ports:
+    - target: 3000
+      published: '3004'
+      protocol: tcp
+    restart: always
+    x-casaos:
+      ports:
+      - container: '3000'
+        description:
+          en_US: ''
+          es_ES: ''
+x-casaos:
+  id: es.alvin.zima.openspeedtest
+  main: openspeedtest
+  scheme: http
+  index: /
+  port_map: '3004'
+  version: 2.0.9
+  author: OpenSpeedTest
+  developer: OpenSpeedTest
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: OpenSpeedTest
+    es_ES: OpenSpeedTest
+  tagline:
+    en_US: HTML5 Network Speed Test Server.
+    es_ES: Servidor de prueba de velocidad de red HTML5.
+  description:
+    en_US: An application for launching HTML5 Network Speed Test Server. You can test download & upload speed from any device within your network with a web browser that is IE10 or new.
+    es_ES: Una aplicación para iniciar un servidor de prueba de velocidad de red HTML5. Puede probar la velocidad de descarga y carga desde cualquier dispositivo dentro de su red con un navegador web que sea IE10 o superior.
+  repo: https://github.com/openspeedtest/Speed-Test
+  support: https://github.com/openspeedtest/Speed-Test/issues
+  docs: https://github.com/openspeedtest/Speed-Test#readme

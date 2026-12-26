@@ -1,0 +1,186 @@
+name: hugo
+services:
+  hugo:
+    image: ghcr.io/gohugoio/hugo:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    restart: unless-stopped
+    user: 0:0
+    ports:
+    - target: 1313
+      published: '1313'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/hugo/project
+      target: /project
+    - type: bind
+      source: /DATA/AppData/hugo/cache
+      target: /cache
+    command:
+    - server
+    - --bind=0.0.0.0
+    x-casaos:
+      ports:
+      - container: '1313'
+        description:
+          en_US: WebUI HTTP Port
+          es_ES: WebUI HTTP Port
+      volumes:
+      - container: /project
+        description:
+          en_US: Hugo Project Directory
+          es_ES: Hugo Project Directory
+      - container: /cache
+        description:
+          en_US: Hugo Cache Directory
+          es_ES: Hugo Cache Directory
+x-casaos:
+  id: es.alvin.zima.hugo
+  main: hugo
+  scheme: http
+  index: /
+  port_map: '1313'
+  version: 0.161.1
+  author: ZimaOS Team
+  developer: gohugoio
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Hugo
+    es_ES: Hugo
+  tagline:
+    en_US: The world's fastest framework for building websites
+    es_ES: The world's fastest framework for building websites
+  description:
+    en_US: 'Hugo is a high-speed static site generation platform written in Go, optimized for speed and designed for flexibility. Advanced templating system and fast asset pipelines render a complete website in seconds, ideal for creating documentation sites, landing pages, and various project websites.
+
+
+      Core features include optimized speed and a flexible framework. Concurrency in Go enables rapid rendering, supporting image processing (convert, resize, crop, rotate, adjust colors, apply filters, overlay text/images, extract EXIF data), JavaScript bundling (tree shaking, code splitting), Sass processing, and TailwindCSS support. Multilingual support and taxonomy system make it suitable for diverse sites like documentation, news, or events.
+
+
+      It includes an embedded web server for real-time previews of content, structure, and style changes during development. Frequent releases ensure ongoing feature enhancements, keeping it cutting-edge. With efficiency and flexibility at the core, the platform delivers a modern static site generation solution.
+
+
+      **Key Features:**
+
+      - High-speed rendering, generating sites in seconds
+
+      - Fast asset pipelines: image processing, JavaScript bundling, Sass, and TailwindCSS support
+
+      - Flexible framework with multilingual and taxonomy systems
+
+      - Embedded web server for real-time development previews
+
+      - Rich ecosystem of themes and plugins
+
+
+
+      **Prerequisites for Using Hugo:**
+
+
+      1. Open command line, navigate to `/DATA/AppData/hugo/project` directory
+
+
+      ```cd /DATA/AppData/hugo/project```
+
+
+      2. Initialize the `project` directory as an empty Git repository
+
+
+      ```git init```
+
+
+      3. Download the Ananke theme
+
+
+      ```git submodule add https://github.com/theNewDynamic/gohugo-theme-ananke.git themes/ananke```
+
+
+      4. Specify the current theme
+
+
+      ```echo "theme = ''ananke''" >> hugo.toml```
+
+
+      5. Restart Hugo
+
+
+
+      **Learn More:**
+
+      - [Hugo Official Website](https://gohugo.io/)
+
+      - [Hugo GitHub](https://github.com/gohugoio/hugo)'
+    es_ES: 'Hugo is a high-speed static site generation platform written in Go, optimized for speed and designed for flexibility. Advanced templating system and fast asset pipelines render a complete website in seconds, ideal for creating documentation sites, landing pages, and various project websites.
+
+
+      Core features include optimized speed and a flexible framework. Concurrency in Go enables rapid rendering, supporting image processing (convert, resize, crop, rotate, adjust colors, apply filters, overlay text/images, extract EXIF data), JavaScript bundling (tree shaking, code splitting), Sass processing, and TailwindCSS support. Multilingual support and taxonomy system make it suitable for diverse sites like documentation, news, or events.
+
+
+      It includes an embedded web server for real-time previews of content, structure, and style changes during development. Frequent releases ensure ongoing feature enhancements, keeping it cutting-edge. With efficiency and flexibility at the core, the platform delivers a modern static site generation solution.
+
+
+      **Key Features:**
+
+      - High-speed rendering, generating sites in seconds
+
+      - Fast asset pipelines: image processing, JavaScript bundling, Sass, and TailwindCSS support
+
+      - Flexible framework with multilingual and taxonomy systems
+
+      - Embedded web server for real-time development previews
+
+      - Rich ecosystem of themes and plugins
+
+
+
+      **Prerequisites for Using Hugo:**
+
+
+      1. Open command line, navigate to `/DATA/AppData/hugo/project` directory
+
+
+      ```cd /DATA/AppData/hugo/project```
+
+
+      2. Initialize the `project` directory as an empty Git repository
+
+
+      ```git init```
+
+
+      3. Download the Ananke theme
+
+
+      ```git submodule add https://github.com/theNewDynamic/gohugo-theme-ananke.git themes/ananke```
+
+
+      4. Specify the current theme
+
+
+      ```echo "theme = ''ananke''" >> hugo.toml```
+
+
+      5. Restart Hugo
+
+
+
+      **Learn More:**
+
+      - [Hugo Official Website](https://gohugo.io/)
+
+      - [Hugo GitHub](https://github.com/gohugoio/hugo)'
+  website: https://gohugo.io/
+  repo: https://github.com/gohugoio/hugo
+  support: https://github.com/gohugoio/hugo/issues
+  docs: https://gohugo.io/documentation/
+  tips:
+    before_install:
+      en_US: We recommend reviewing the [Quick Start](https://gohugo.io/getting-started/quick-start/) documentation to learn how to use Hugo.
+      es_ES: We recommend reviewing the [Quick Start](https://gohugo.io/getting-started/quick-start/) documentation to learn how to use Hugo.

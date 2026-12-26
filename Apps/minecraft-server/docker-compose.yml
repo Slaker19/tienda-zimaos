@@ -1,0 +1,95 @@
+name: minecraft-server
+services:
+  minecraft:
+    image: itzg/minecraft-server:latest
+    restart: unless-stopped
+    ports:
+      - target: 25565
+        published: "25566"
+        protocol: tcp
+    environment:
+      - EULA=TRUE
+      - TYPE=VANILLA
+      - VERSION=LATEST
+      - TZ=Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/minecraft-server/data
+        target: /data
+    stdin_open: true
+    tty: true
+    x-casaos:
+      ports:
+        - container: "25565"
+          description:
+            en_US: Minecraft Java Edition server (host port 25566)
+            es_ES: Servidor de Minecraft Java Edition (puerto host 25566)
+      volumes:
+        - container: /data
+          description:
+            en_US: World, server.jar, configuration and plugins/mods
+            es_ES: Mundo, server.jar, configuración y plugins/mods
+      envs:
+        - container: EULA
+          description:
+            en_US: Must stay TRUE to accept the Minecraft EULA
+            es_ES: Debe seguir siendo TRUE para aceptar el EULA de Minecraft
+        - container: TYPE
+          description:
+            en_US: VANILLA, PAPER, FABRIC, FORGE, NEOFORGE, PURPUR...
+            es_ES: VANILLA, PAPER, FABRIC, FORGE, NEOFORGE, PURPUR...
+        - container: VERSION
+          description:
+            en_US: Minecraft version or LATEST
+            es_ES: Versión de Minecraft o LATEST
+        - container: MEMORY
+          description:
+            en_US: Optional Java heap limit (for example 2G)
+            es_ES: Límite opcional de memoria Java (por ejemplo 2G)
+x-casaos:
+  id: es.alvin.zima.minecraft-server
+  architectures:
+    - amd64
+    - arm64
+  main: minecraft
+  scheme: http
+  index: /
+  port_map: "25566"
+  version: "2026.12.26"
+  author: Alvin
+  developer: itzg
+  category: Others
+  icon: icon.svg
+  title:
+    en_US: Minecraft Server
+    es_ES: Servidor de Minecraft
+  tagline:
+    en_US: A ready-to-play Java Edition server (Paper, Fabric, Forge...)
+    es_ES: Servidor de Java Edition listo para jugar (Paper, Fabric, Forge...)
+  description:
+    en_US: |
+      A ready-to-play Minecraft Java Edition server powered by the official itzg
+      Docker image. It accepts the Minecraft EULA, downloads the latest Vanilla
+      server and starts it; change TYPE to PAPER, FABRIC, FORGE, NEOFORGE and more
+      and add plugins or mods in the data folder when you want.
+
+      There is no web interface: add this server in Minecraft with address
+      <your-ZimaOS-IP> and port 25566. The world and configuration live in
+      /DATA/AppData/minecraft-server/data. For many servers or modpacks, install
+      DiscoPanel from this store instead. Open TCP 25566 in the ZimaOS firewall.
+    es_ES: |
+      Servidor de Minecraft Java Edition listo para jugar con la imagen oficial de
+      itzg. Acepta el EULA de Minecraft, descarga el servidor Vanilla más reciente
+      y lo arranca; cambia TYPE a PAPER, FABRIC, FORGE, NEOFORGE y más y añade
+      plugins o mods en la carpeta de datos cuando quieras.
+
+      No tiene interfaz web: añade el servidor en Minecraft con dirección
+      <IP-de-tu-ZimaOS> y puerto 25566. El mundo y la configuración están en
+      /DATA/AppData/minecraft-server/data. Para varios servidores o modpacks,
+      instala DiscoPanel de esta tienda. Abre TCP 25566 en el cortafuegos de ZimaOS.
+  website: https://minecraft.net
+  repo: https://github.com/itzg/docker-minecraft-server
+  tips:
+    before_install:
+      en_US: EULA=TRUE accepts Mojang's EULA. Connect with the Minecraft Java client to port 25566; there is no web UI.
+      es_ES: EULA=TRUE acepta el EULA de Mojang. Conéctate con el cliente Java de Minecraft al puerto 25566; no hay interfaz web.

@@ -1,0 +1,58 @@
+name: handbrake
+services:
+  handbrake:
+    image: jlesage/handbrake:latest
+    network_mode: bridge
+    ports:
+    - target: 5800
+      published: '5800'
+      protocol: tcp
+    privileged: true
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA
+      target: /storage
+    - type: bind
+      source: /DATA/AppData/handbrake/watch
+      target: /watch
+    - type: bind
+      source: /DATA/Media
+      target: /output
+    - type: bind
+      source: /DATA/AppData/handbrake/config
+      target: /config
+x-casaos:
+  id: es.alvin.zima.handbrake
+  main: handbrake
+  scheme: http
+  index: /
+  port_map: '5800'
+  version: 26.12.3
+  author: self
+  developer: self
+  category: Media
+  architectures:
+  - amd64
+  icon: icon.svg
+  title:
+    en_US: handbrake
+    es_ES: handbrake
+  tagline:
+    en_US: Liberate your videos and unleash infinite possibilities.
+    es_ES: Libera tus videos y desata infinitas posibilidades.
+  description:
+    en_US: Handbrake is a Docker-based application for video transcoding and compression, offering powerful and flexible multimedia processing across multiple platforms.
+    es_ES: Handbrake es una aplicación basada en Docker para transcodificar y comprimir videos, ofreciendo un potente y flexible procesamiento multimedia en múltiples plataformas.
+  website: https://handbrake.fr
+  repo: https://github.com/jlesage/docker-handbrake
+  support: https://github.com/jlesage/docker-handbrake/issues
+  docs: https://github.com/jlesage/docker-handbrake#readme
+  tips:
+    before_install:
+      en_US: '## Handbrake
+
+        #### Professional video transcoding.'
+      es_ES: '## Handbrake
+
+        #### Professional video transcoding.'

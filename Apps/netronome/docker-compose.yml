@@ -1,0 +1,69 @@
+name: netronome
+services:
+  netronome:
+    image: ghcr.io/autobrr/netronome:latest
+    restart: unless-stopped
+    entrypoint:
+    - /sbin/tini
+    - --
+    - /bin/sh
+    - -c
+    command:
+    - "config=/data/.config/netronome/config.toml\nif [ ! -f \"$$config\" ]; then\n  netronome generate-config\nfi\nexec netronome serve"
+    ports:
+    - target: 7575
+      published: '7575'
+      protocol: tcp
+    environment:
+      TZ: Europe/Madrid
+      NETRONOME__HOST: 0.0.0.0
+      NETRONOME__PORT: 7575
+    volumes:
+    - type: bind
+      source: /DATA/AppData/netronome/data
+      target: /data
+    cap_add:
+    - NET_RAW
+    x-casaos:
+      envs:
+      - container: TZ
+        description:
+          en_US: Time zone
+          es_ES: Time zone
+      ports:
+      - container: '7575'
+        description:
+          en_US: WebUI HTTP Port
+          es_ES: WebUI HTTP Port
+      volumes:
+      - container: /data
+        description:
+          en_US: Netronome data directory
+          es_ES: Netronome data directory
+x-casaos:
+  id: es.alvin.zima.netronome
+  main: netronome
+  scheme: http
+  index: /
+  port_map: '7575'
+  version: 0.13.0
+  author: autobrr
+  developer: autobrr
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.png
+  title:
+    en_US: Netronome
+    es_ES: Netronome
+  tagline:
+    en_US: Monitor, analyze, and alert on network performance.
+    es_ES: Monitor, analyze, and alert on network performance.
+  description:
+    en_US: Netronome is a complete network performance monitoring solution with speed tests, continuous packet-loss monitoring, distributed server agents, automated alerts, visualizations, and historical tracking.
+    es_ES: Netronome is a complete network performance monitoring solution with speed tests, continuous packet-loss monitoring, distributed server agents, automated alerts, visualizations, and historical tracking.
+  website: https://netrono.me
+  repo: https://github.com/autobrr/netronome
+  support: https://github.com/autobrr/netronome/issues
+  docs: https://netrono.me

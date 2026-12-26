@@ -1,0 +1,73 @@
+name: vaultwarden
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    restart: unless-stopped
+    ports:
+      - target: 80
+        published: "8080"
+        protocol: tcp
+    environment:
+      - TZ=Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/vaultwarden/data
+        target: /data
+    x-casaos:
+      ports:
+        - container: "80"
+          description:
+            en_US: Vaultwarden web vault
+            es_ES: Bóveda web de Vaultwarden
+      volumes:
+        - container: /data
+          description:
+            en_US: Encrypted vault database, attachments and signing keys
+            es_ES: Base de datos cifrada, adjuntos y claves de firma
+x-casaos:
+  id: es.alvin.zima.vaultwarden
+  architectures:
+    - amd64
+    - arm64
+  main: vaultwarden
+  scheme: http
+  index: /
+  port_map: "8080"
+  version: "2026.12.26"
+  author: Alvin
+  developer: Vaultwarden
+  category: Productivity
+  icon: icon.svg
+  title:
+    en_US: Vaultwarden
+    es_ES: Vaultwarden
+  tagline:
+    en_US: Lightweight Bitwarden-compatible password server
+    es_ES: Servidor de contraseñas ligero compatible con Bitwarden
+  description:
+    en_US: |
+      Vaultwarden is a lightweight, Rust-based implementation of the Bitwarden
+      server API. It works with the official Bitwarden browser extensions,
+      desktop and mobile apps, with organisations, collections, attachments,
+      TOTP and passkeys, using a fraction of the resources.
+
+      Open http://<your-ZimaOS-IP>:8080, create your account immediately and
+      export a backup. The web vault needs a secure context: use HTTPS through a
+      reverse proxy such as Nginx Proxy Manager for daily use. Sign-ups are open
+      by default; set SIGNUPS_ALLOWED=false once your accounts exist.
+    es_ES: |
+      Vaultwarden es una implementación ligera en Rust de la API del servidor de
+      Bitwarden. Funciona con las extensiones oficiales de navegador y las apps de
+      escritorio y móvil, con organizaciones, colecciones, adjuntos, TOTP y
+      passkeys, usando una fracción de los recursos.
+
+      Abre http://<IP-de-tu-ZimaOS>:8080, crea tu cuenta inmediatamente y exporta
+      una copia. La bóveda web necesita un contexto seguro: usa HTTPS mediante un
+      proxy inverso como Nginx Proxy Manager. El registro está abierto por defecto;
+      pon SIGNUPS_ALLOWED=false cuando ya tengas tus cuentas.
+  website: https://github.com/dani-garcia/vaultwarden
+  repo: https://github.com/dani-garcia/vaultwarden
+  tips:
+    before_install:
+      en_US: The web vault requires HTTPS (or localhost). Create your account right after installing and then disable sign-ups in the environment.
+      es_ES: La bóveda web requiere HTTPS (o localhost). Crea tu cuenta nada más instalar y después desactiva el registro en el entorno.

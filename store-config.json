@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "store_id": "es.alvin.zima-store",
+  "name": {
+    "en_US": "Alvin Store",
+    "es_ES": "Alvin Store"
+  },
+  "description": {
+    "en_US": "A curated, always-latest collection of self-hosted apps for ZimaOS: media, documents, home automation, AI, game servers, remote access and more.",
+    "es_ES": "Una colección seleccionada de apps autoalojadas siempre en su última versión para ZimaOS: multimedia, documentos, domótica, IA, servidores de juegos, acceso remoto y más."
+  },
+  "maintainer": "Alvin",
+  "url": "https://github.com/Slaker19/tienda-zimaos"
+}

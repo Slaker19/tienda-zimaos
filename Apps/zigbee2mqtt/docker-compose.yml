@@ -1,0 +1,91 @@
+name: zigbee2mqtt
+services:
+  zigbee2mqtt:
+    image: ghcr.io/koenkk/zigbee2mqtt:latest
+    restart: unless-stopped
+    ports:
+      - target: 8080
+        published: "9442"
+        protocol: tcp
+    environment:
+      - TZ=Europe/Madrid
+    devices:
+      - /dev/ttyACM0:/dev/ttyACM0
+    volumes:
+      - type: bind
+        source: /DATA/AppData/zigbee2mqtt/data
+        target: /app/data
+      - type: bind
+        source: /run/udev
+        target: /run/udev
+        read_only: true
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    x-casaos:
+      ports:
+        - container: "8080"
+          description:
+            en_US: Zigbee2MQTT frontend (host port 9442)
+            es_ES: Interfaz de Zigbee2MQTT (puerto host 9442)
+      volumes:
+        - container: /app/data
+          description:
+            en_US: Configuration, database and OTA files
+            es_ES: Configuración, base de datos y archivos OTA
+        - container: /run/udev
+          description:
+            en_US: Host udev data for adapter auto-detection
+            es_ES: Datos udev del host para detectar el adaptador
+      envs:
+        - container: TZ
+          description:
+            en_US: Timezone
+            es_ES: Zona horaria
+x-casaos:
+  id: es.alvin.zima.zigbee2mqtt
+  architectures:
+    - amd64
+    - arm64
+  main: zigbee2mqtt
+  scheme: http
+  index: /
+  port_map: "9442"
+  version: "2026.12.26"
+  author: Alvin
+  developer: Zigbee2MQTT
+  category: Home
+  icon: icon.svg
+  title:
+    en_US: Zigbee2MQTT
+    es_ES: Zigbee2MQTT
+  tagline:
+    en_US: Control Zigbee devices from any coordinator, without vendor hubs
+    es_ES: Controla dispositivos Zigbee con cualquier coordinador, sin hubs de marca
+  description:
+    en_US: |
+      Zigbee2MQTT bridges Zigbee devices from many vendors to MQTT (and therefore
+      to Home Assistant), so you can drop the proprietary bridges. It supports
+      thousands of devices, OTA updates and a web frontend for pairing.
+
+      Before installing, set your adapter path under Advanced (default
+      /dev/ttyACM0; many USB sticks appear as /dev/ttyUSB0). Open
+      http://<your-ZimaOS-IP>:9442, complete the onboarding wizard and use
+      mqtt://host.docker.internal:1883 (Mosquitto from this store) as the MQTT
+      server, then pair devices from the frontend.
+    es_ES: |
+      Zigbee2MQTT conecta dispositivos Zigbee de muchos fabricantes con MQTT (y
+      por tanto con Home Assistant) para que puedas prescindir de los puentes
+      propietarios. Admite miles de dispositivos, actualizaciones OTA y una
+      interfaz web para emparejar.
+
+      Antes de instalar, ajusta la ruta de tu adaptador en Avanzado (por defecto
+      /dev/ttyACM0; muchos USB son /dev/ttyUSB0). Abre
+      http://<IP-de-tu-ZimaOS>:9442, completa el asistente y usa
+      mqtt://host.docker.internal:1883 (Mosquitto de esta tienda) como servidor
+      MQTT; después empareja dispositivos desde la interfaz.
+  website: https://www.zigbee2mqtt.io
+  repo: https://github.com/Koenkk/zigbee2mqtt
+  tips:
+    before_install:
+      en_US: Set the real adapter path (e.g. /dev/ttyUSB0) before installing or the container will not start. Needs an MQTT broker such as Mosquitto from this store.
+      es_ES: Ajusta la ruta real del adaptador (p. ej. /dev/ttyUSB0) antes de instalar o el contenedor no arrancará. Necesita un broker MQTT como Mosquitto de esta tienda.

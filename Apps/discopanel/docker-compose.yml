@@ -1,0 +1,100 @@
+name: discopanel
+services:
+  discopanel:
+    image: nickheyer/discopanel:latest
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+      - type: bind
+        source: /DATA/AppData/discopanel/data
+        target: /app/data
+      - type: bind
+        source: /DATA/AppData/discopanel/backups
+        target: /app/backups
+      - type: bind
+        source: /DATA/AppData/discopanel/tmp
+        target: /app/tmp
+    environment:
+      - DISCOPANEL_DATA_DIR=/app/data
+      - DISCOPANEL_HOST_DATA_PATH=/DATA/AppData/discopanel/data
+      - DISCOPANEL_SERVER_PORT=8098
+      - TZ=Europe/Madrid
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    x-casaos:
+      volumes:
+        - container: /app/data
+          description:
+            en_US: Panel database and every Minecraft server's files
+            es_ES: Base de datos del panel y archivos de cada servidor de Minecraft
+        - container: /app/backups
+          description:
+            en_US: World backups created by the panel
+            es_ES: Copias de mundos creadas por el panel
+        - container: /app/tmp
+          description:
+            en_US: Temporary files (downloads, uploads)
+            es_ES: Archivos temporales (descargas, subidas)
+      envs:
+        - container: DISCOPANEL_SERVER_PORT
+          description:
+            en_US: Web interface port (host network)
+            es_ES: Puerto de la interfaz web (red host)
+        - container: DISCOPANEL_HOST_DATA_PATH
+          description:
+            en_US: Must match the host path mounted at /app/data
+            es_ES: Debe coincidir con la ruta del host montada en /app/data
+x-casaos:
+  id: es.alvin.zima.discopanel
+  architectures:
+    - amd64
+    - arm64
+  main: discopanel
+  scheme: http
+  index: /
+  port_map: "8098"
+  version: "2026.12.26"
+  author: Alvin
+  developer: Disco Haus
+  category: Others
+  icon: icon.svg
+  title:
+    en_US: DiscoPanel
+    es_ES: DiscoPanel
+  tagline:
+    en_US: One-click Minecraft servers, modpacks and a built-in proxy
+    es_ES: Servidores de Minecraft, modpacks y proxy integrado en un clic
+  description:
+    en_US: |
+      DiscoPanel is a self-hosted Minecraft server manager: create Vanilla,
+      Paper, Fabric, Forge, NeoForge and modpack servers in seconds, each in its
+      own container, with live console, RCON, automatic Java selection, CurseForge
+      and Modrinth modpacks, scheduled backups, sleep on empty and a smart proxy so
+      every server shares one port and is reached by hostname.
+
+      Runs on host networking with access to the Docker socket (the panel creates
+      and manages the server containers). Open http://<your-ZimaOS-IP>:8098 and
+      create the first administrator account. The web port is 8098 and the
+      Minecraft proxy uses TCP 25565. Server data lives in
+      /DATA/AppData/discopanel/data. Open the ports you use in the ZimaOS firewall.
+    es_ES: |
+      DiscoPanel es un gestor de servidores de Minecraft autoalojado: crea
+      servidores Vanilla, Paper, Fabric, Forge, NeoForge y modpacks en segundos,
+      cada uno en su contenedor, con consola en vivo, RCON, selección automática
+      de Java, modpacks de CurseForge y Modrinth, copias programadas, apagado en
+      vacío y un proxy inteligente para que todos compartan un puerto.
+
+      Usa la red del host con acceso al socket de Docker (el panel crea y gestiona
+      los contenedores de los servidores). Abre http://<IP-de-tu-ZimaOS>:8098 y
+      crea la primera cuenta de administrador. La web está en el puerto 8098 y el
+      proxy de Minecraft usa TCP 25565. Los datos están en
+      /DATA/AppData/discopanel/data. Abre los puertos que uses en el cortafuegos.
+  website: https://discopanel.app
+  repo: https://github.com/discohaus/discopanel
+  tips:
+    before_install:
+      en_US: Uses host networking and the Docker socket. Web UI on 8098, Minecraft proxy on TCP 25565. Requires the ZimaOS firewall to allow those ports.
+      es_ES: Usa la red del host y el socket de Docker. Web en 8098, proxy de Minecraft en TCP 25565. El cortafuegos de ZimaOS debe permitir esos puertos.

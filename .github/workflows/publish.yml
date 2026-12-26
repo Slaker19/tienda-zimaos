@@ -1,0 +1,82 @@
+name: Publicar tienda ZimaOS
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Construir tienda v2
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v7
+
+      - name: Configurar GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v6
+        with:
+          enablement: true
+
+      - name: Estampar versión de la tienda (fecha UTC)
+        # Las imágenes van en :latest; la versión que muestra ZimaOS es la fecha
+        # de la compilación. No hay versiones de apps que mantener a mano.
+        run: |
+          STAMP="$(date -u +%Y.%m.%d)-r${{ github.run_number }}"
+          python3 - "$STAMP" <<'PY'
+          import pathlib, re, sys
+          stamp = sys.argv[1]
+          for compose in sorted(pathlib.Path("Apps").glob("*/docker-compose.yml")):
+              text = compose.read_text(encoding="utf-8")
+              new_text, count = re.subn(r'(?m)^  version: .*$', f'  version: "{stamp}"', text)
+              if count != 1:
+                  raise SystemExit(f"No se pudo estampar la versión en {compose} ({count} coincidencias)")
+              compose.write_text(new_text, encoding="utf-8")
+          print(f"Versión estampada: {stamp}")
+          PY
+
+      - name: Construir salida v2 (protocolo oficial de ZimaOS)
+        uses: IceWhaleTech/build-appstore-action@v1
+        with:
+          source: .
+          output: dist
+          base-url: ${{ steps.pages.outputs.base_url }}
+          cache-file: .cache/build_appstore/image-size-cache.json
+          digest-cache-file: .cache/build_appstore/image-digest-cache.json
+
+      - name: Copiar catálogos de la tienda
+        run: cp category-list.json recommend-list.json dist/
+
+      - name: Resumen del contenido generado
+        run: |
+          echo "URL base: ${{ steps.pages.outputs.base_url }}"
+          find dist -maxdepth 2 -type f | sort | head -60
+          echo "Apps publicadas: $(jq '.app_count' dist/index.json)"
+
+      - name: Subir artefacto de Pages
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    name: Desplegar en GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Desplegar
+        id: deployment
+        uses: actions/deploy-pages@v5

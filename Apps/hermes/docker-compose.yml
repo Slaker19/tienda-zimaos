@@ -1,0 +1,133 @@
+name: hermes
+services:
+  hermes:
+    image: nousresearch/hermes-agent:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 1G
+    restart: unless-stopped
+    command:
+    - gateway
+    - run
+    ports:
+    - target: 8642
+      published: '8642'
+      protocol: tcp
+    - target: 9119
+      published: '9119'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/hermes/
+      target: /opt/data
+    environment:
+      HERMES_DASHBOARD: 1
+      HERMES_DASHBOARD_INSECURE: 1
+    x-casaos:
+      ports:
+      - container: '8642'
+        description:
+          en_US: Gateway API Port
+          es_ES: Gateway API Port
+      - container: '9119'
+        description:
+          en_US: Dashboard HTTP Port
+          es_ES: Dashboard HTTP Port
+      volumes:
+      - container: /opt/data
+        description:
+          en_US: Hermes User Data Directory
+          es_ES: Hermes User Data Directory
+      envs:
+      - container: HERMES_DASHBOARD
+        description:
+          en_US: Enables the Hermes web dashboard
+          es_ES: Enables the Hermes web dashboard
+      - container: HERMES_DASHBOARD_INSECURE
+        description:
+          en_US: Allows dashboard access from non-loopback hosts
+          es_ES: Allows dashboard access from non-loopback hosts
+x-casaos:
+  id: es.alvin.zima.hermes
+  main: hermes
+  scheme: http
+  index: /
+  port_map: '9119'
+  version: 0.16.0
+  author: Nous Research
+  developer: Nous Research
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Hermes
+    es_ES: Hermes
+  tagline:
+    en_US: A self-improving AI agent with memory, skills, messaging, and a web dashboard.
+    es_ES: A self-improving AI agent with memory, skills, messaging, and a web dashboard.
+  description:
+    en_US: 'Hermes Agent is a self-improving AI agent from Nous Research, designed to be a long-running collaborator rather than a one-off chatbot.
+
+      Its built-in learning loop combines persistent memory, cross-session recall, and reusable skills so it can keep context and improve recurring workflows over time.
+
+      With a unified gateway, rich toolsets, and a browser-based dashboard, Hermes fits research, automation, cross-platform communication, and ongoing operational work.
+
+
+      **Main Features:**
+
+      - Built-in learning loop with persistent memory, session search, and reusable skills
+
+      - One gateway for CLI, Telegram, Discord, Slack, WhatsApp, Signal, and more
+
+      - Tool-driven workflows with terminal access, web search, browser automation, file editing, and MCP integration
+
+      - Automation and coordination with cron jobs, subagents, the web dashboard, and an OpenAI-compatible API
+
+
+      **Learn More:**
+
+      - [Hermes Agent Official Website](https://hermes-agent.nousresearch.com/)
+
+      - [Hermes Agent GitHub](https://github.com/NousResearch/hermes-agent)
+
+      - [Hermes Agent Documentation](https://hermes-agent.nousresearch.com/docs/)'
+    es_ES: 'Hermes Agent is a self-improving AI agent from Nous Research, designed to be a long-running collaborator rather than a one-off chatbot.
+
+      Its built-in learning loop combines persistent memory, cross-session recall, and reusable skills so it can keep context and improve recurring workflows over time.
+
+      With a unified gateway, rich toolsets, and a browser-based dashboard, Hermes fits research, automation, cross-platform communication, and ongoing operational work.
+
+
+      **Main Features:**
+
+      - Built-in learning loop with persistent memory, session search, and reusable skills
+
+      - One gateway for CLI, Telegram, Discord, Slack, WhatsApp, Signal, and more
+
+      - Tool-driven workflows with terminal access, web search, browser automation, file editing, and MCP integration
+
+      - Automation and coordination with cron jobs, subagents, the web dashboard, and an OpenAI-compatible API
+
+
+      **Learn More:**
+
+      - [Hermes Agent Official Website](https://hermes-agent.nousresearch.com/)
+
+      - [Hermes Agent GitHub](https://github.com/NousResearch/hermes-agent)
+
+      - [Hermes Agent Documentation](https://hermes-agent.nousresearch.com/docs/)'
+  website: https://hermes-agent.nousresearch.com/
+  repo: https://github.com/NousResearch/hermes-agent
+  support: https://github.com/NousResearch/hermes-agent/issues
+  docs: https://hermes-agent.nousresearch.com/docs/
+  tips:
+    before_install:
+      en_US: 'In most cases, you can configure models and messaging directly from the Hermes WebUI.
+
+        If you cannot find the relevant option, see [this guide](https://www.zimaspace.com/docs/zimaos/hermes-agent-setup) and complete the configuration in the container terminal.'
+      es_ES: 'In most cases, you can configure models and messaging directly from the Hermes WebUI.
+
+        If you cannot find the relevant option, see [this guide](https://www.zimaspace.com/docs/zimaos/hermes-agent-setup) and complete the configuration in the container terminal.'

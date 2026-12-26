@@ -1,0 +1,78 @@
+name: stremio
+services:
+  stremio:
+    deploy:
+      resources:
+        limits:
+          memory: 1024M
+    environment:
+    - NO_CORS=1
+    - AUTO_SERVER_URL=1
+    image: tsaridas/stremio-docker:latest
+    volumes:
+    - type: bind
+      source: /DATA/AppData/stremio/config
+      target: /root/.stremio-server
+    ports:
+    - target: 11470
+      published: '11470'
+      protocol: tcp
+    - target: 8080
+      published: '8100'
+      protocol: tcp
+    restart: unless-stopped
+    network_mode: bridge
+    privileged: false
+    x-casaos:
+      ports:
+      - container: '11470'
+        description:
+          en_US: Server Port
+          es_ES: Server Port
+        protocol: tcp
+      - container: '8100'
+        description:
+          en_US: WebUI HTTPS Port
+          es_ES: WebUI HTTPS Port
+        protocol: tcp
+      envs:
+      - container: NO_CORS
+        description:
+          en_US: CORS config.
+          es_ES: CORS config.
+      - container: AUTO_SERVER_URL
+        description:
+          en_US: Enables automatic server URL detection for remote clients.
+          es_ES: Enables automatic server URL detection for remote clients.
+      volumes:
+      - container: /root/.stremio-server
+        description:
+          en_US: Stremio config directory.
+          es_ES: Stremio config directory.
+x-casaos:
+  id: es.alvin.zima.stremio
+  main: stremio
+  scheme: http
+  index: /
+  port_map: '8100'
+  version: 1.3.19
+  author: joaobosconff
+  developer: Andreas Tsarida / Stremio
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Stremio
+    es_ES: Stremio
+  tagline:
+    en_US: Stremio is a modern media center that gives you the freedom to watch everything you want.
+    es_ES: Stremio is a modern media center that gives you the freedom to watch everything you want.
+  description:
+    en_US: Stremio offers a secure, modern and seamless entertainment experience. With its easy-to-use interface and diverse content library, including 4K HDR support, users can enjoy their favorite movies and TV shows across all their devices. And with its commitment to security, Stremio is the ultimate choice for a worry-free, high-quality streaming experience.
+    es_ES: Stremio offers a secure, modern and seamless entertainment experience. With its easy-to-use interface and diverse content library, including 4K HDR support, users can enjoy their favorite movies and TV shows across all their devices. And with its commitment to security, Stremio is the ultimate choice for a worry-free, high-quality streaming experience.
+  website: https://www.stremio.com
+  repo: https://github.com/tsaridas/stremio-docker
+  support: https://github.com/tsaridas/stremio-docker/issues
+  docs: https://github.com/tsaridas/stremio-docker#readme

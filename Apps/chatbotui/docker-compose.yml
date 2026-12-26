@@ -1,0 +1,47 @@
+name: chatbotui
+services:
+  chatbot-ui:
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: Europe/Madrid
+    image: ghcr.io/mckaywrigley/chatbot-ui:main
+    network_mode: bridge
+    ports:
+    - target: 3000
+      published: '3080'
+      protocol: tcp
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '3000'
+        description:
+          en_US: WebUI HTTP Port
+          es_ES: WebUI HTTP Port
+x-casaos:
+  id: es.alvin.zima.chatbotui
+  main: chatbot-ui
+  scheme: http
+  index: /
+  port_map: '3080'
+  version: 0.0.1
+  author: ZimaOS Team
+  developer: Mckay Wrigley
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.jpg
+  title:
+    en_US: Chatbot UI
+    es_ES: Chatbot UI
+  tagline:
+    en_US: Open source chat UI for AI models
+    es_ES: Interfaz de chat de código abierto para modelos de IA
+  description:
+    en_US: Chatbot UI is an open source chat UI for AI models.
+    es_ES: Chatbot UI es una interfaz de chat de código abierto para modelos de IA.
+  website: https://www.chatbotui.com
+  repo: https://github.com/mckaywrigley/chatbot-ui
+  support: https://github.com/mckaywrigley/chatbot-ui/issues
+  docs: https://github.com/mckaywrigley/chatbot-ui#readme

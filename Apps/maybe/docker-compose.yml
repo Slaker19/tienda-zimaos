@@ -1,0 +1,227 @@
+name: maybe
+services:
+  maybe-web:
+    image: ghcr.io/maybe-finance/maybe:latest
+    volumes:
+    - type: bind
+      source: /DATA/AppData/maybe/app/storage
+      target: /rails/storage
+    ports:
+    - target: 3000
+      published: '26129'
+      protocol: tcp
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: maybe_user
+      POSTGRES_PASSWORD: maybe_password
+      POSTGRES_DB: maybe_production
+      SECRET_KEY_BASE: a7523c3d0ae56415046ad8abae168d71074a79534a7062258f8d1d51ac2f76d3c3bc86d86b6b0b307df30d9a6a90a2066a3fa9e67c5e6f374dbd7dd4e0778e13
+      SELF_HOSTED: 'true'
+      RAILS_FORCE_SSL: 'false'
+      RAILS_ASSUME_SSL: 'false'
+      DB_HOST: maybe-db
+      DB_PORT: 5432
+      REDIS_URL: redis://maybe-redis:6379/1
+      OPENAI_ACCESS_TOKEN: ${OPENAI_ACCESS_TOKEN}
+    depends_on:
+      maybe-db:
+        condition: service_healthy
+      maybe-redis:
+        condition: service_healthy
+    networks:
+    - maybe_net
+    deploy:
+      resources:
+        reservations:
+          memory: 1024M
+    x-casaos:
+      ports:
+      - container: '3000'
+        description:
+          en_US: Maybe Web Application Port
+          es_ES: Maybe Web Application Port
+      volumes:
+      - container: /rails/storage
+        description:
+          en_US: Maybe Application Storage
+          es_ES: Maybe Application Storage
+  maybe-worker:
+    image: ghcr.io/maybe-finance/maybe:latest
+    command:
+    - bundle
+    - exec
+    - sidekiq
+    restart: unless-stopped
+    depends_on:
+      maybe-redis:
+        condition: service_healthy
+    environment:
+      POSTGRES_USER: maybe_user
+      POSTGRES_PASSWORD: maybe_password
+      POSTGRES_DB: maybe_production
+      SECRET_KEY_BASE: a7523c3d0ae56415046ad8abae168d71074a79534a7062258f8d1d51ac2f76d3c3bc86d86b6b0b307df30d9a6a90a2066a3fa9e67c5e6f374dbd7dd4e0778e13
+      SELF_HOSTED: 'true'
+      RAILS_FORCE_SSL: 'false'
+      RAILS_ASSUME_SSL: 'false'
+      DB_HOST: maybe-db
+      DB_PORT: 5432
+      REDIS_URL: redis://maybe-redis:6379/1
+      OPENAI_ACCESS_TOKEN: ${OPENAI_ACCESS_TOKEN}
+    networks:
+    - maybe_net
+    deploy:
+      resources:
+        reservations:
+          memory: 1024M
+  maybe-db:
+    image: postgres:16
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/maybe/pgdata
+      target: /var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: maybe_user
+      POSTGRES_PASSWORD: maybe_password
+      POSTGRES_DB: maybe_production
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U maybe_user -d maybe_production
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+    - maybe_net
+    deploy:
+      resources:
+        reservations:
+          memory: 1024M
+    x-casaos:
+      volumes:
+      - container: /var/lib/postgresql/data
+        description:
+          en_US: PostgreSQL Data Directory
+          es_ES: PostgreSQL Data Directory
+  maybe-redis:
+    image: redis:8.2.1-alpine3.22
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/maybe/redis/data
+      target: /data
+    healthcheck:
+      test:
+      - CMD
+      - redis-cli
+      - ping
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+    - maybe_net
+    deploy:
+      resources:
+        reservations:
+          memory: 1024M
+    x-casaos:
+      volumes:
+      - container: /data
+        description:
+          en_US: Redis Data Directory
+          es_ES: Redis Data Directory
+networks:
+  maybe_net:
+    driver: bridge
+x-casaos:
+  id: es.alvin.zima.maybe
+  main: maybe-web
+  scheme: http
+  index: /
+  port_map: '26129'
+  version: 0.6.0
+  author: maybe-finance
+  developer: maybe-finance
+  category: Finance
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Maybe
+    es_ES: Maybe
+  tagline:
+    en_US: Personal finance management application
+    es_ES: Personal finance management application
+  description:
+    en_US: 'Maybe is a personal finance management application designed to help you track your expenses, income, and investments in one place. With an intuitive interface and powerful features, Maybe makes it easy to understand your financial situation and make informed decisions about your money.
+
+
+      **Key Features:**
+
+      - **Expense Tracking**: Easily log and categorize your expenses
+
+      - **Income Management**: Track multiple income sources
+
+      - **Investment Monitoring**: Keep an eye on your investments and their performance
+
+      - **Budget Planning**: Create and maintain budgets to control your spending
+
+      - **Financial Reports**: Generate detailed reports to understand your financial habits
+
+      - **AI-Powered Insights**: Get personalized financial advice using AI technology
+
+
+      **Use Cases:**
+
+      - Personal budget management
+
+      - Expense tracking and categorization
+
+      - Investment portfolio monitoring
+
+      - Financial goal setting and tracking
+
+      - Cash flow analysis
+
+
+      **Learn More:**
+
+      - [Maybe GitHub Repository](https://github.com/maybe-finance/maybe)'
+    es_ES: 'Maybe is a personal finance management application designed to help you track your expenses, income, and investments in one place. With an intuitive interface and powerful features, Maybe makes it easy to understand your financial situation and make informed decisions about your money.
+
+
+      **Key Features:**
+
+      - **Expense Tracking**: Easily log and categorize your expenses
+
+      - **Income Management**: Track multiple income sources
+
+      - **Investment Monitoring**: Keep an eye on your investments and their performance
+
+      - **Budget Planning**: Create and maintain budgets to control your spending
+
+      - **Financial Reports**: Generate detailed reports to understand your financial habits
+
+      - **AI-Powered Insights**: Get personalized financial advice using AI technology
+
+
+      **Use Cases:**
+
+      - Personal budget management
+
+      - Expense tracking and categorization
+
+      - Investment portfolio monitoring
+
+      - Financial goal setting and tracking
+
+      - Cash flow analysis
+
+
+      **Learn More:**
+
+      - [Maybe GitHub Repository](https://github.com/maybe-finance/maybe)'
+  repo: https://github.com/maybe-finance/maybe
+  support: https://github.com/maybe-finance/maybe/issues
+  docs: https://github.com/maybe-finance/maybe#readme

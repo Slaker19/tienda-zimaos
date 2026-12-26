@@ -1,0 +1,80 @@
+name: smokeping
+services:
+  smokeping:
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: Europe/London
+    image: linuxserver/smokeping:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    network_mode: bridge
+    ports:
+    - target: 80
+      published: '10280'
+      protocol: tcp
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/smokeping/config
+      target: /config
+    - type: bind
+      source: /DATA/AppData/smokeping/data
+      target: /data
+    x-casaos:
+      envs:
+      - container: PUID
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: PGID
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: TZ
+        description:
+          en_US: ''
+          es_ES: ''
+      ports:
+      - container: '80'
+        description:
+          en_US: ''
+          es_ES: ''
+      volumes:
+      - container: /config
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: /data
+        description:
+          en_US: ''
+          es_ES: ''
+x-casaos:
+  id: es.alvin.zima.smokeping
+  main: smokeping
+  scheme: http
+  index: /
+  port_map: '10280'
+  version: 2.9.0
+  author: ZimaOS Team
+  developer: Lazylibrarian Team
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Smokeping
+    es_ES: Smokeping
+  tagline:
+    en_US: Free open source network performance monitoring tool
+    es_ES: Herramienta de monitoreo de rendimiento de red de código abierto gratuita
+  description:
+    en_US: keeps track of your network latency.
+    es_ES: mantiene un registro de su latencia de red.
+  website: https://oss.oetiker.ch/smokeping/
+  repo: https://github.com/oetiker/SmokePing
+  support: https://github.com/oetiker/SmokePing/issues
+  docs: https://oss.oetiker.ch/smokeping/doc/

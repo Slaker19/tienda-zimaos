@@ -1,0 +1,49 @@
+name: deepseekharness
+services:
+  dsh:
+    command: null
+    entrypoint: null
+    image: ghcr.io/smanx/deepseek-harness:latest
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/deepseek.png
+    networks:
+    - default
+    ports:
+    - mode: ingress
+      target: 3080
+      published: '26114'
+      protocol: tcp
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/deepseekharness
+      target: /root/.dsh
+      bind:
+        create_host_path: true
+x-casaos:
+  id: es.alvin.zima.deepseekharness
+  main: dsh
+  scheme: http
+  index: /
+  port_map: '26114'
+  version: 0.1.0
+  author: ZimaOS Team
+  developer: DeepSeek
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.png
+  title:
+    en_US: DeepSeekHarness
+    es_ES: DeepSeekHarness
+  tagline:
+    en_US: DeepSeek Harness “Everything is a Plugin“.
+    es_ES: DeepSeek Harness "Todo es un plugin".
+  description:
+    en_US: DeepSeek Harness (dsh) is an open-source agent harness developed by DeepSeek AI.
+    es_ES: DeepSeek Harness (dsh) es un framework de agente de código abierto desarrollado por DeepSeek AI.
+  website: https://www.deepseek.com
+  repo: https://github.com/deepseek-ai/deepseek-harness
+  support: https://github.com/deepseek-ai/deepseek-harness/discussions
+  docs: https://api-docs.deepseek.com/

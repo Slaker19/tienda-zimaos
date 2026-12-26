@@ -1,0 +1,50 @@
+name: dispatcharr
+services:
+  dispatcharr:
+    image: ghcr.io/dispatcharr/dispatcharr:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+    restart: unless-stopped
+    ports:
+    - 9191:9191
+    x-casaos:
+      ports:
+      - container: '9191'
+        description:
+          en_US: Dispatcharr HTTP Port
+          es_ES: Dispatcharr HTTP Port
+    volumes:
+    - /DATA/AppData/dispatcharr/data:/data
+    environment:
+      DISPATCHARR_ENV: aio
+      REDIS_HOST: localhost
+      CELERY_BROKER_URL: redis://localhost:6379/0
+      DISPATCHARR_LOG_LEVEL: info
+x-casaos:
+  id: es.alvin.zima.dispatcharr
+  main: dispatcharr
+  scheme: http
+  index: /
+  port_map: '9191'
+  version: 0.29.0
+  author: yassinyl
+  developer: Dispatcharr
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.png
+  title:
+    en_US: Dispatcharr
+    es_ES: Dispatcharr
+  tagline:
+    en_US: IPTV Stream Management and DVR
+    es_ES: IPTV Stream Management and DVR
+  description:
+    en_US: Dispatcharr is an IPTV stream management platform for managing channels, streams, EPG data, VOD, and DVR functionality.
+    es_ES: Dispatcharr is an IPTV stream management platform for managing channels, streams, EPG data, VOD, and DVR functionality.
+  website: https://dispatcharr.io
+  repo: https://github.com/Dispatcharr/Dispatcharr
+  support: https://github.com/Dispatcharr/Dispatcharr/issues

@@ -1,0 +1,72 @@
+name: dozzle
+services:
+  dozzle:
+    image: amir20/dozzle:latest
+    restart: unless-stopped
+    ports:
+      - target: 8080
+        published: "8084"
+        protocol: tcp
+    environment:
+      - TZ=Europe/Madrid
+    volumes:
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+        read_only: true
+    x-casaos:
+      ports:
+        - container: "8080"
+          description:
+            en_US: Dozzle web interface (host port 8084)
+            es_ES: Interfaz web de Dozzle (puerto host 8084)
+      volumes:
+        - container: /var/run/docker.sock
+          description:
+            en_US: Read-only Docker socket to list containers and read logs
+            es_ES: Socket de Docker en solo lectura para listar contenedores y leer logs
+x-casaos:
+  id: es.alvin.zima.dozzle
+  architectures:
+    - amd64
+    - arm64
+  main: dozzle
+  scheme: http
+  index: /
+  port_map: "8084"
+  version: "2026.12.26"
+  author: Alvin
+  developer: Amir Raminfar
+  category: Developer
+  icon: icon.svg
+  title:
+    en_US: Dozzle
+    es_ES: Dozzle
+  tagline:
+    en_US: Real-time log viewer for all your containers
+    es_ES: Visor de logs en tiempo real para todos tus contenedores
+  description:
+    en_US: |
+      Dozzle is a small, fast web viewer for Docker container logs. See every
+      container on this ZimaOS machine, search and filter logs live, split the
+      screen between several containers and notice crashes without opening a
+      terminal or Portainer.
+
+      Open http://<your-ZimaOS-IP>:8084. The Docker socket is mounted read-only;
+      Dozzle has no login by default, and logs can contain secrets or tokens,
+      so keep it on your LAN or put it behind an authenticated proxy.
+    es_ES: |
+      Dozzle es un visor web pequeño y rápido de los logs de contenedores Docker.
+      Mira todos los contenedores de este ZimaOS, busca y filtra logs en vivo,
+      divide la pantalla entre varios contenedores y detecta caídas sin abrir
+      una terminal ni Portainer.
+
+      Abre http://<IP-de-tu-ZimaOS>:8084. El socket de Docker se monta en solo
+      lectura; Dozzle no tiene acceso por defecto y los logs pueden contener
+      secretos o tokens, así que mantenlo en tu LAN o tras un proxy con autenticación.
+  website: https://dozzle.dev
+  repo: https://github.com/amir20/dozzle
+  tips:
+    before_install:
+      en_US: No login by default. Anyone who can open the port can read every container log; keep it on the LAN.
+      es_ES: Sin acceso por defecto. Cualquiera que abra el puerto puede leer los logs de todos los contenedores; mantenlo en la LAN.

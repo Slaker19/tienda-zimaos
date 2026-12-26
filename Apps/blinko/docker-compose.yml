@@ -1,0 +1,197 @@
+name: blinko
+services:
+  blinko:
+    image: blinkospace/blinko:latest
+    restart: unless-stopped
+    networks:
+    - blinko-net
+    depends_on:
+      blinko-postgres:
+        condition: service_healthy
+    ports:
+    - target: 1111
+      published: '1111'
+      protocol: tcp
+    environment:
+      NODE_ENV: production
+      NEXTAUTH_URL: http://localhost:1111
+      NEXT_PUBLIC_BASE_URL: http://localhost:1111
+      NEXTAUTH_SECRET: 22PhaGVvvBTEC5E5G+U+5O1xqdmuzZKzjLeDMvdvB7I=
+      DATABASE_URL: postgresql://postgres:JWD9bxUR7Um9PaGg7FQZ@blinko-postgres:5432/postgres
+    volumes:
+    - type: bind
+      source: /DATA/AppData/blinko/blinko_data
+      target: /app/.blinko
+    logging:
+      options:
+        max-size: 10m
+        max-file: '3'
+    deploy:
+      resources:
+        reservations:
+          memory: 512m
+    x-casaos:
+      envs:
+      - container: NODE_ENV
+        description:
+          en_US: Node.js environment mode (development, production, or test)
+          es_ES: Node.js environment mode (development, production, or test)
+      - container: NEXTAUTH_URL
+        description:
+          en_US: Base URL for NextAuth.js authentication provider
+          es_ES: Base URL for NextAuth.js authentication provider
+      - container: NEXT_PUBLIC_BASE_URL
+        description:
+          en_US: Public base URL for client-side Next.js application
+          es_ES: Public base URL for client-side Next.js application
+      - container: NEXTAUTH_SECRET
+        description:
+          en_US: Secret key used to encrypt NextAuth.js JWT tokens
+          es_ES: Secret key used to encrypt NextAuth.js JWT tokens
+      - container: DATABASE_URL
+        description:
+          en_US: PostgreSQL database connection string with credentials
+          es_ES: PostgreSQL database connection string with credentials
+      ports:
+      - container: '1111'
+        description:
+          en_US: Main web interface port for Blinko application access
+          es_ES: Main web interface port for Blinko application access
+      volumes:
+      - container: /app/.blinko
+        description:
+          en_US: Blinko application data, uploads, and configuration files
+          es_ES: Blinko application data, uploads, and configuration files
+  blinko-postgres:
+    image: postgres:14
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: JWD9bxUR7Um9PaGg7FQZ
+      TZ: Europe/Madrid
+    networks:
+    - blinko-net
+    volumes:
+    - type: bind
+      source: /DATA/AppData/blinko/postgres_data
+      target: /var/lib/postgresql/data
+    deploy:
+      resources:
+        reservations:
+          memory: 256m
+    healthcheck:
+      test:
+      - CMD
+      - pg_isready
+      - -U
+      - postgres
+      - -d
+      - postgres
+      interval: 5s
+      timeout: 10s
+      retries: 5
+    x-casaos:
+      envs:
+      - container: POSTGRES_DB
+        description:
+          en_US: Name of the PostgreSQL database to create and use
+          es_ES: Name of the PostgreSQL database to create and use
+      - container: POSTGRES_USER
+        description:
+          en_US: PostgreSQL database user for authentication
+          es_ES: PostgreSQL database user for authentication
+      - container: POSTGRES_PASSWORD
+        description:
+          en_US: PostgreSQL database user password for authentication
+          es_ES: PostgreSQL database user password for authentication
+      - container: TZ
+        description:
+          en_US: Timezone setting for the PostgreSQL server
+          es_ES: Timezone setting for the PostgreSQL server
+      volumes:
+      - container: /var/lib/postgresql/data
+        description:
+          en_US: PostgreSQL data directory for persistent database storage
+          es_ES: PostgreSQL data directory for persistent database storage
+networks:
+  blinko-net:
+    driver: bridge
+x-casaos:
+  id: es.alvin.zima.blinko
+  main: blinko
+  scheme: http
+  index: /
+  port_map: '1111'
+  version: 1.8.9
+  author: blinkospace
+  developer: blinkospace
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Blinko
+    es_ES: Blinko
+  tagline:
+    en_US: Blinko is an AI-powered card note-taking project. Designed for individuals who want to quickly capture and organize their fleeting thoughts. Blinko allows users to seamlessly jot down ideas the moment they strike, ensuring that no spark of creativity is lost.
+    es_ES: Blinko is an AI-powered card note-taking project. Designed for individuals who want to quickly capture and organize their fleeting thoughts. Blinko allows users to seamlessly jot down ideas the moment they strike, ensuring that no spark of creativity is lost.
+  description:
+    en_US: 'Blinko is an open-source personal knowledge management and information recording platform, focused on providing users with a lightweight, efficient, and scalable note-taking and knowledge organization experience. Through modular design and a modern technology stack, it enables users to quickly capture ideas, organize knowledge, and build their own information system.
+
+
+      The project emphasizes simplicity and customizability, supporting flexible combinations of various content types (text, tags, links, etc.), while its clear structured design helps users efficiently retrieve and connect information. Blinko also provides excellent extensibility, making it easy for developers to customize and enhance functionality according to their needs.
+
+
+      In practical use, Blinko balances usability and functionality, offering a smooth experience for daily note-taking, knowledge accumulation, or project document management - an ideal knowledge tool for long-term personal growth.
+
+
+      **Main features:**
+
+
+      - Lightweight note system for quick content recording and editing
+
+      - Tags and structured organization to improve information retrieval efficiency
+
+      - Support for multiple content types (text, links, etc.)
+
+      - Extensible architecture for custom functionality and plugin development
+
+      - Clean interface design focused on content rather than complex operations
+
+
+      **Learn more:**
+
+
+      - [Blinko GitHub](https://github.com/blinkospace/blinko)'
+    es_ES: 'Blinko is an open-source personal knowledge management and information recording platform, focused on providing users with a lightweight, efficient, and scalable note-taking and knowledge organization experience. Through modular design and a modern technology stack, it enables users to quickly capture ideas, organize knowledge, and build their own information system.
+
+
+      The project emphasizes simplicity and customizability, supporting flexible combinations of various content types (text, tags, links, etc.), while its clear structured design helps users efficiently retrieve and connect information. Blinko also provides excellent extensibility, making it easy for developers to customize and enhance functionality according to their needs.
+
+
+      In practical use, Blinko balances usability and functionality, offering a smooth experience for daily note-taking, knowledge accumulation, or project document management - an ideal knowledge tool for long-term personal growth.
+
+
+      **Main features:**
+
+
+      - Lightweight note system for quick content recording and editing
+
+      - Tags and structured organization to improve information retrieval efficiency
+
+      - Support for multiple content types (text, links, etc.)
+
+      - Extensible architecture for custom functionality and plugin development
+
+      - Clean interface design focused on content rather than complex operations
+
+
+      **Learn more:**
+
+
+      - [Blinko GitHub](https://github.com/blinkospace/blinko)'
+  website: https://blinko.space/
+  repo: https://github.com/blinkospace/blinko
+  docs: https://docs.blinko.space/en/introduction

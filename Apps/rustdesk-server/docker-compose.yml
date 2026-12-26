@@ -1,0 +1,98 @@
+name: rustdesk-server
+services:
+  hbbs:
+    image: rustdesk/rustdesk-server:latest
+    command: hbbs
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - type: bind
+        source: /DATA/AppData/rustdesk/data
+        target: /root
+    depends_on:
+      - hbbr
+    x-casaos:
+      ports:
+        - container: "21115"
+          description:
+            en_US: NAT type test (TCP)
+            es_ES: Prueba de tipo de NAT (TCP)
+        - container: "21116"
+          description:
+            en_US: ID registry and hole punching (TCP and UDP)
+            es_ES: Registro de IDs y hole punching (TCP y UDP)
+        - container: "21118"
+          description:
+            en_US: Web client WebSocket (only if you use the web client)
+            es_ES: WebSocket para cliente web (solo si usas el cliente web)
+  hbbr:
+    image: rustdesk/rustdesk-server:latest
+    command: hbbr
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - type: bind
+        source: /DATA/AppData/rustdesk/data
+        target: /root
+    x-casaos:
+      ports:
+        - container: "21117"
+          description:
+            en_US: Relay traffic (TCP)
+            es_ES: Tráfico de retransmisión (TCP)
+        - container: "21119"
+          description:
+            en_US: Web client WebSocket relay (only if you use the web client)
+            es_ES: Retransmisión WebSocket para cliente web (solo si usas el cliente web)
+x-casaos:
+  id: es.alvin.zima.rustdesk-server
+  architectures:
+    - amd64
+    - arm64
+  main: hbbs
+  scheme: http
+  index: /
+  port_map: "21115"
+  version: "2026.12.26"
+  author: Alvin
+  developer: RustDesk
+  category: Networking
+  icon: icon.svg
+  title:
+    en_US: RustDesk Server
+    es_ES: RustDesk Server
+  tagline:
+    en_US: Your own remote desktop relay and ID server
+    es_ES: Tu propio servidor de escritorio remoto y retransmisión
+  description:
+    en_US: |
+      RustDesk Server (hbbs + hbbr, the open-source edition) is the self-hosted
+      rendezvous and relay server for RustDesk clients. Point your PCs, mobiles
+      and the people who connect to them at this server and remote desktop
+      sessions no longer depend on third-party relays.
+
+      This app has no web interface. Both containers use host networking, so the
+      server listens on 21115, 21116 (TCP+UDP), 21117 and, for web clients,
+      21118/21119. In the RustDesk client set the ID server to
+      <your-ZimaOS-IP> and the relay to <your-ZimaOS-IP>. The public key is in
+      /DATA/AppData/rustdesk/data/id_ed25519.pub (and printed in the hbbs logs).
+      Keep this service on your LAN or behind a VPN, and open the ports in the
+      ZimaOS firewall.
+    es_ES: |
+      RustDesk Server (hbbs + hbbr, edición open source) es el servidor de
+      encuentro y retransmisión autoalojado para clientes RustDesk. Apunta tus
+      equipos y móviles a este servidor y las sesiones de escritorio remoto ya no
+      dependerán de relés de terceros.
+
+      Esta app no tiene interfaz web. Ambos contenedores usan la red del host, así
+      que el servidor escucha en 21115, 21116 (TCP+UDP), 21117 y, para clientes
+      web, 21118/21119. En el cliente RustDesk pon como servidor de ID la
+      <IP-de-tu-ZimaOS> y como relé la misma IP. La clave pública está en
+      /DATA/AppData/rustdesk/data/id_ed25519.pub (y en los logs de hbbs).
+      Mantenlo en la LAN o tras una VPN y abre los puertos en el cortafuegos de ZimaOS.
+  website: https://rustdesk.com
+  repo: https://github.com/rustdesk/rustdesk-server
+  tips:
+    before_install:
+      en_US: Uses host networking with no web UI. Open TCP 21115-21119 and UDP 21116 in the ZimaOS firewall; without 21116/UDP clients cannot register.
+      es_ES: Usa la red del host y no tiene interfaz web. Abre TCP 21115-21119 y UDP 21116 en el cortafuegos de ZimaOS; sin 21116/UDP los clientes no podrán registrarse.

@@ -1,0 +1,153 @@
+name: pinchflat
+services:
+  pinchflat:
+    image: ghcr.io/kieraneglin/pinchflat:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    network_mode: bridge
+    ports:
+    - target: 8945
+      published: '8945'
+      protocol: tcp
+    restart: unless-stopped
+    environment:
+    - TZ=Europe/Madrid
+    - PUID=1000
+    - PGID=1000
+    volumes:
+    - type: bind
+      source: /DATA/AppData/pinchflat/config
+      target: /config
+    - type: bind
+      source: /DATA/Media/Downloads
+      target: /downloads
+    x-casaos:
+      ports:
+      - container: '8945'
+        description:
+          en_US: WebUI HTTP Port
+          es_ES: WebUI HTTP Port
+      volumes:
+      - container: /config
+        description:
+          en_US: Pinchflat config directory.
+          es_ES: Pinchflat config directory.
+      - container: /downloads
+        description:
+          en_US: Pinchflat downloads directory.
+          es_ES: Pinchflat downloads directory.
+x-casaos:
+  id: es.alvin.zima.pinchflat
+  main: pinchflat
+  scheme: http
+  index: /
+  port_map: '8945'
+  version: 2025.9.26
+  author: kieraneglin
+  developer: kieraneglin
+  category: Media
+  architectures:
+  - amd64
+  icon: icon.svg
+  title:
+    en_US: Pinchflat
+    es_ES: Pinchflat
+  tagline:
+    en_US: Your next YouTube media manager
+    es_ES: Your next YouTube media manager
+  description:
+    en_US: 'Pinchflat is a self-hosted app for downloading YouTube content built using yt-dlp. It''s designed to be lightweight, self-contained, and easy to use. You set up rules for how to download content from YouTube channels or playlists and it''ll do the rest, periodically checking for new content.
+
+
+      Key features include:
+
+      - Self-contained - just one Docker container with no external dependencies
+
+      - Powerful naming system so content is stored where and how you want it
+
+      - Easy-to-use web interface with presets to get you started right away
+
+      - First-class support for media center apps like Plex, Jellyfin, and Kodi
+
+      - Supports serving RSS feeds to your favourite podcast app
+
+      - Automatically downloads new content from channels and playlists
+
+      - Supports downloading audio content
+
+      - Custom rules for handling YouTube Shorts and livestreams
+
+      - Apprise support for notifications
+
+      - Optionally automatically delete old content
+
+      - Advanced options like setting cutoff dates and filtering by title
+
+      - Reliable hands-off operation
+
+      - Can pass cookies to YouTube to download your private playlists
+
+      - Sponsorblock integration
+
+      - Supports running custom scripts when after downloading/deleting media
+
+
+      Perfect for people who want to download content for use with a media center app or for those who want to archive media!'
+    es_ES: 'Pinchflat is a self-hosted app for downloading YouTube content built using yt-dlp. It''s designed to be lightweight, self-contained, and easy to use. You set up rules for how to download content from YouTube channels or playlists and it''ll do the rest, periodically checking for new content.
+
+
+      Key features include:
+
+      - Self-contained - just one Docker container with no external dependencies
+
+      - Powerful naming system so content is stored where and how you want it
+
+      - Easy-to-use web interface with presets to get you started right away
+
+      - First-class support for media center apps like Plex, Jellyfin, and Kodi
+
+      - Supports serving RSS feeds to your favourite podcast app
+
+      - Automatically downloads new content from channels and playlists
+
+      - Supports downloading audio content
+
+      - Custom rules for handling YouTube Shorts and livestreams
+
+      - Apprise support for notifications
+
+      - Optionally automatically delete old content
+
+      - Advanced options like setting cutoff dates and filtering by title
+
+      - Reliable hands-off operation
+
+      - Can pass cookies to YouTube to download your private playlists
+
+      - Sponsorblock integration
+
+      - Supports running custom scripts when after downloading/deleting media
+
+
+      Perfect for people who want to download content for use with a media center app or for those who want to archive media!'
+  repo: https://github.com/kieraneglin/pinchflat
+  support: https://github.com/kieraneglin/pinchflat/issues
+  docs: https://github.com/kieraneglin/pinchflat#readme
+  tips:
+    before_install:
+      en_US: 'Pinchflat will automatically create the necessary directories and start downloading content based on your configured sources.
+
+
+        Make sure you have enough storage space for your downloads. The app uses /downloads as the default download directory.
+
+
+        After installation, access the web interface to configure your YouTube channels and playlists for automatic downloading.'
+      es_ES: 'Pinchflat will automatically create the necessary directories and start downloading content based on your configured sources.
+
+
+        Make sure you have enough storage space for your downloads. The app uses /downloads as the default download directory.
+
+
+        After installation, access the web interface to configure your YouTube channels and playlists for automatic downloading.'

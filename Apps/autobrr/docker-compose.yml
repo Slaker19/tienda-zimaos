@@ -1,0 +1,59 @@
+name: autobrr
+services:
+  autobrr:
+    image: ghcr.io/autobrr/autobrr:latest
+    network_mode: bridge
+    restart: unless-stopped
+    environment:
+      TZ: Europe/Madrid
+    ports:
+    - target: 7474
+      published: '7474'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/autobrr/config
+      target: /config
+    x-casaos:
+      envs:
+      - container: TZ
+        description:
+          en_US: TimeZone
+          es_ES: TimeZone
+      ports:
+      - container: '7474'
+        description:
+          en_US: WebUI HTTP Port
+          es_ES: WebUI HTTP Port
+      volumes:
+      - container: /config
+        description:
+          en_US: Autobrr config directory
+          es_ES: Autobrr config directory
+x-casaos:
+  id: es.alvin.zima.autobrr
+  main: autobrr
+  scheme: http
+  index: /
+  port_map: '7474'
+  version: 1.94.0
+  author: Autobrr Team
+  developer: Autobrr Team
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Autobrr
+    es_ES: Autobrr
+  tagline:
+    en_US: Modern, easy to use download automation for torrents and usenet.
+    es_ES: Modern, easy to use download automation for torrents and usenet.
+  description:
+    en_US: Autobrr is the modern download automation tool for torrents and usenet. With inspiration and ideas from tools like trackarr, autodl-irssi and flexget we built one tool that can do it all, and then some.
+    es_ES: Autobrr is the modern download automation tool for torrents and usenet. With inspiration and ideas from tools like trackarr, autodl-irssi and flexget we built one tool that can do it all, and then some.
+  website: https://autobrr.com
+  repo: https://github.com/autobrr/autobrr
+  support: https://github.com/autobrr/autobrr/issues
+  docs: https://autobrr.com

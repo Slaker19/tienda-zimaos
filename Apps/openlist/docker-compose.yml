@@ -1,0 +1,125 @@
+name: openlist
+services:
+  openlist:
+    image: openlistteam/openlist:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    network_mode: bridge
+    restart: unless-stopped
+    user: 999:1000
+    ports:
+    - target: 5244
+      published: '26132'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/openlist/data
+      target: /opt/openlist/data
+    environment:
+      UMASK: '022'
+      OPENLIST_ADMIN_PASSWORD: casaos
+    x-casaos:
+      ports:
+      - container: '5244'
+        description:
+          en_US: WebUI HTTP Port
+          es_ES: WebUI HTTP Port
+      volumes:
+      - container: /opt/openlist/data
+        description:
+          en_US: OpenList Data Directory
+          es_ES: OpenList Data Directory
+      envs:
+      - container: UMASK
+        description:
+          en_US: Sets the default file creation mask for OpenList
+          es_ES: Sets the default file creation mask for OpenList
+x-casaos:
+  id: es.alvin.zima.openlist
+  main: openlist
+  scheme: http
+  index: /
+  port_map: '26132'
+  version: 4.2.2
+  author: OpenList Team
+  developer: OpenListTeam
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: OpenList
+    es_ES: OpenList
+  tagline:
+    en_US: Mount your cloud drive on your home NAS
+    es_ES: Mount your cloud drive on your home NAS
+  description:
+    en_US: 'OpenList is a community-driven, self-hosted file listing and cloud drive mounting service that supports multiple storage backends in one place.
+
+      It brings local storage plus services like OneDrive, Google Drive, S3, WebDAV, SMB, and many other providers into one browser-based file hub.
+
+      With previews, uploads, sharing, WebDAV, offline download, and package download built in, it works well for home NAS setups, personal cloud libraries, and lightweight team file portals.
+
+
+      **Main Features:**
+
+      - Connect local disks, cloud drives, object storage, and WebDAV or SMB endpoints in one place
+
+      - Preview documents, images, audio, video, code, Markdown, and Office files directly in the browser
+
+      - Upload, move, rename, copy, delete, and batch download files and folders from a single interface
+
+      - Enable WebDAV, protected routes, sharing, dark mode, and multi-language support
+
+      - Support offline downloads, cross-storage file copying, and multi-thread acceleration
+
+
+      **Learn More:**
+
+      - [OpenList Official Website](https://oplist.org/)
+
+      - [OpenList GitHub](https://github.com/OpenListTeam/OpenList)'
+    es_ES: 'OpenList is a community-driven, self-hosted file listing and cloud drive mounting service that supports multiple storage backends in one place.
+
+      It brings local storage plus services like OneDrive, Google Drive, S3, WebDAV, SMB, and many other providers into one browser-based file hub.
+
+      With previews, uploads, sharing, WebDAV, offline download, and package download built in, it works well for home NAS setups, personal cloud libraries, and lightweight team file portals.
+
+
+      **Main Features:**
+
+      - Connect local disks, cloud drives, object storage, and WebDAV or SMB endpoints in one place
+
+      - Preview documents, images, audio, video, code, Markdown, and Office files directly in the browser
+
+      - Upload, move, rename, copy, delete, and batch download files and folders from a single interface
+
+      - Enable WebDAV, protected routes, sharing, dark mode, and multi-language support
+
+      - Support offline downloads, cross-storage file copying, and multi-thread acceleration
+
+
+      **Learn More:**
+
+      - [OpenList Official Website](https://oplist.org/)
+
+      - [OpenList GitHub](https://github.com/OpenListTeam/OpenList)'
+  website: https://oplist.org/
+  repo: https://github.com/OpenListTeam/OpenList
+  support: https://github.com/OpenListTeam/OpenList/issues
+  docs: https://doc.oplist.org/
+  tips:
+    before_install:
+      en_US: 'Default username: `admin`
+
+        Default password: `casaos`
+
+        If you want to change the password, please modify it in the OpenList WebUI.'
+      es_ES: 'Default username: `admin`
+
+        Default password: `casaos`
+
+        If you want to change the password, please modify it in the OpenList WebUI.'

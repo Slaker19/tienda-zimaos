@@ -1,0 +1,187 @@
+name: karakeep
+services:
+  karakeep:
+    image: ghcr.io/karakeep-app/karakeep:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+    restart: unless-stopped
+    ports:
+    - target: 3000
+      published: '14592'
+      protocol: tcp
+    networks:
+    - karakeep
+    volumes:
+    - type: bind
+      source: /DATA/AppData/karakeep/data
+      target: /data
+    environment:
+      MEILI_ADDR: http://karakeep-meilisearch:7700
+      BROWSER_WEB_URL: http://karakeep-chrome:9222
+      DATA_DIR: /data
+      NEXTAUTH_URL: http://localhost:14592
+      NEXTAUTH_SECRET: change_this_to_a_long_random_string
+      MEILI_MASTER_KEY: change_this_to_a_long_random_string
+      OPENAI_API_KEY: ''
+    x-casaos:
+      ports:
+      - container: '3000'
+        description:
+          en_US: WebUI HTTP Port
+          es_ES: WebUI HTTP Port
+      volumes:
+      - container: /data
+        description:
+          en_US: Karakeep Data Directory
+          es_ES: Karakeep Data Directory
+      envs:
+      - container: NEXTAUTH_URL
+        description:
+          en_US: Sets the public URL used for authentication callbacks
+          es_ES: Sets the public URL used for authentication callbacks
+      - container: NEXTAUTH_SECRET
+        description:
+          en_US: Sets the secret used to sign sessions and authentication tokens
+          es_ES: Sets the secret used to sign sessions and authentication tokens
+      - container: MEILI_MASTER_KEY
+        description:
+          en_US: Sets the Meilisearch master key used by Karakeep
+          es_ES: Sets the Meilisearch master key used by Karakeep
+      - container: OPENAI_API_KEY
+        description:
+          en_US: Optional OpenAI API key for AI tagging and summarization
+          es_ES: Optional OpenAI API key for AI tagging and summarization
+  karakeep-chrome:
+    image: ghcr.io/karakeep-app/karakeep-chrome:release
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+    restart: unless-stopped
+    init: true
+    networks:
+    - karakeep
+    command:
+    - --disable-gpu
+    - --disable-dev-shm-usage
+    - --hide-scrollbars
+    - --disable-blink-features=AutomationControlled
+    - --window-size=1440,900
+  karakeep-meilisearch:
+    image: getmeili/meilisearch:v1.41.0
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    restart: unless-stopped
+    networks:
+    - karakeep
+    volumes:
+    - type: bind
+      source: /DATA/AppData/karakeep/meilisearch
+      target: /meili_data
+    environment:
+      MEILI_MASTER_KEY: change_this_to_a_long_random_string
+      MEILI_NO_ANALYTICS: 'true'
+    x-casaos:
+      volumes:
+      - container: /meili_data
+        description:
+          en_US: Karakeep Meilisearch Data Directory
+          es_ES: Karakeep Meilisearch Data Directory
+networks:
+  karakeep:
+    driver: bridge
+x-casaos:
+  id: es.alvin.zima.karakeep
+  main: karakeep
+  scheme: http
+  index: /
+  port_map: '14592'
+  version: 0.33.2
+  author: karakeep
+  developer: karakeep-app
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Karakeep
+    es_ES: Karakeep
+  tagline:
+    en_US: The Bookmark Everything App
+    es_ES: The Bookmark Everything App
+  description:
+    en_US: 'Karakeep is an open-source, self-hosted bookmark manager for links, notes, images, PDFs, and highlights, built to keep everything you want to save in one place.
+
+      It automatically fetches titles, descriptions, and previews, then helps you organize your library with AI tagging, full-text search, lists, and rule-based automation.
+
+      With browser extensions, mobile apps, RSS ingestion, and page archiving, Karakeep works well as both a read-later tool and a durable personal content archive.
+
+
+      **Main Features:**
+
+      - Save links, notes, images, PDFs, and text highlights in one library
+
+      - Auto-fetch titles, descriptions, images, and archived pages for later reading
+
+      - Use AI tagging, summarization, OCR, and full-text search to rediscover content quickly
+
+      - Organize content with tags, collaborative lists, RSS feeds, and rule-based workflows
+
+      - Access your collection through the web app, mobile apps, browser extensions, REST API, and CLI
+
+
+      **Learn More:**
+
+      - [Karakeep Official Website](https://karakeep.app/)
+
+      - [Karakeep GitHub](https://github.com/karakeep-app/karakeep)
+
+      - [Karakeep Documentation](https://docs.karakeep.app/)'
+    es_ES: 'Karakeep is an open-source, self-hosted bookmark manager for links, notes, images, PDFs, and highlights, built to keep everything you want to save in one place.
+
+      It automatically fetches titles, descriptions, and previews, then helps you organize your library with AI tagging, full-text search, lists, and rule-based automation.
+
+      With browser extensions, mobile apps, RSS ingestion, and page archiving, Karakeep works well as both a read-later tool and a durable personal content archive.
+
+
+      **Main Features:**
+
+      - Save links, notes, images, PDFs, and text highlights in one library
+
+      - Auto-fetch titles, descriptions, images, and archived pages for later reading
+
+      - Use AI tagging, summarization, OCR, and full-text search to rediscover content quickly
+
+      - Organize content with tags, collaborative lists, RSS feeds, and rule-based workflows
+
+      - Access your collection through the web app, mobile apps, browser extensions, REST API, and CLI
+
+
+      **Learn More:**
+
+      - [Karakeep Official Website](https://karakeep.app/)
+
+      - [Karakeep GitHub](https://github.com/karakeep-app/karakeep)
+
+      - [Karakeep Documentation](https://docs.karakeep.app/)'
+  website: https://karakeep.app/
+  repo: https://github.com/karakeep-app/karakeep
+  support: https://github.com/karakeep-app/karakeep/issues
+  docs: https://docs.karakeep.app/
+  tips:
+    before_install:
+      en_US: 'Set `NEXTAUTH_URL` to the address you will use to access Karakeep.
+
+        Use long random strings for `NEXTAUTH_SECRET` and `MEILI_MASTER_KEY`, and keep the `MEILI_MASTER_KEY` identical in both `karakeep` and `meilisearch`.
+
+        The first user to sign up on your instance becomes the admin.'
+      es_ES: 'Set `NEXTAUTH_URL` to the address you will use to access Karakeep.
+
+        Use long random strings for `NEXTAUTH_SECRET` and `MEILI_MASTER_KEY`, and keep the `MEILI_MASTER_KEY` identical in both `karakeep` and `meilisearch`.
+
+        The first user to sign up on your instance becomes the admin.'

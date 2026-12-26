@@ -1,0 +1,44 @@
+name: adminer
+services:
+  adminer:
+    image: library/adminer:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 32M
+    restart: unless-stopped
+    ports:
+    - 26109:8080
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: Adminer HTTP Port
+          es_ES: Adminer HTTP Port
+x-casaos:
+  id: es.alvin.zima.adminer
+  main: adminer
+  scheme: http
+  index: /
+  port_map: '26109'
+  version: 6.3.2
+  author: Tim Düsterhus
+  developer: Jakub Vrána
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Adminer
+    es_ES: Adminer
+  tagline:
+    en_US: Database management in a single PHP file
+    es_ES: Database management in a single PHP file
+  description:
+    en_US: Adminer (formerly phpMinAdmin) is a full-featured database management tool written in PHP. Conversely to phpMyAdmin, it consist of a single file ready to deploy to the target server. Adminer is available for MySQL, PostgreSQL, SQLite, MS SQL, Oracle, Firebird, SimpleDB, Elasticsearch and MongoDB.
+    es_ES: Adminer (formerly phpMinAdmin) is a full-featured database management tool written in PHP. Conversely to phpMyAdmin, it consist of a single file ready to deploy to the target server. Adminer is available for MySQL, PostgreSQL, SQLite, MS SQL, Oracle, Firebird, SimpleDB, Elasticsearch and MongoDB.
+  website: https://www.adminer.org
+  repo: https://github.com/vrana/adminer
+  support: https://github.com/vrana/adminer/issues
+  docs: https://www.adminer.org/en/

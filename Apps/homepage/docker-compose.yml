@@ -1,0 +1,83 @@
+name: homepage
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:latest
+    restart: unless-stopped
+    ports:
+      - target: 3000
+        published: "3002"
+        protocol: tcp
+    environment:
+      - TZ=Europe/Madrid
+      - HOMEPAGE_ALLOWED_HOSTS=*
+    volumes:
+      - type: bind
+        source: /DATA/AppData/homepage/config
+        target: /app/config
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+        read_only: true
+    x-casaos:
+      ports:
+        - container: "3000"
+          description:
+            en_US: Homepage dashboard
+            es_ES: Panel de Homepage
+      volumes:
+        - container: /app/config
+          description:
+            en_US: bookmarks.yaml, services.yaml, settings.yaml, widgets.yaml
+            es_ES: bookmarks.yaml, services.yaml, settings.yaml, widgets.yaml
+        - container: /var/run/docker.sock
+          description:
+            en_US: Read-only Docker socket for container status widgets
+            es_ES: Socket de Docker en solo lectura para ver el estado de contenedores
+x-casaos:
+  id: es.alvin.zima.homepage
+  architectures:
+    - amd64
+    - arm64
+  main: homepage
+  scheme: http
+  index: /
+  port_map: "3002"
+  version: "2026.12.26"
+  author: Alvin
+  developer: Homepage
+  category: Productivity
+  icon: icon.svg
+  title:
+    en_US: Homepage
+    es_ES: Homepage
+  tagline:
+    en_US: A modern, fast dashboard for all your services
+    es_ES: Un panel moderno y rápido para todos tus servicios
+  description:
+    en_US: |
+      Homepage is a highly customisable start page for your server: links to
+      every app, live status from 100+ service widgets, Docker container
+      integration, bookmarks, weather and search, all defined in YAML files.
+
+      Open http://<your-ZimaOS-IP>:3002. Edit services.yaml, settings.yaml,
+      widgets.yaml and bookmarks.yaml in /DATA/AppData/homepage/config (for
+      example with Gitea or the ZimaOS Files app) and reload the page.
+      HOMEPAGE_ALLOWED_HOSTS is set to * so it works with any LAN address;
+      put it behind an authenticated proxy or VPN before exposing it.
+    es_ES: |
+      Homepage es una página de inicio muy personalizable para tu servidor:
+      enlaces a todas tus apps, estado en vivo con más de 100 widgets de
+      servicios, integración con contenedores Docker, marcadores, clima y
+      búsqueda, definido en archivos YAML.
+
+      Abre http://<IP-de-tu-ZimaOS>:3002. Edita services.yaml, settings.yaml,
+      widgets.yaml y bookmarks.yaml en /DATA/AppData/homepage/config (por ejemplo
+      con Gitea o la app Archivos de ZimaOS) y recarga la página.
+      HOMEPAGE_ALLOWED_HOSTS está en * para funcionar con cualquier dirección
+      de la LAN; ponlo detrás de un proxy con autenticación o VPN antes de exponerlo.
+  website: https://gethomepage.dev
+  repo: https://github.com/gethomepage/homepage
+  tips:
+    before_install:
+      en_US: Configure your services in /DATA/AppData/homepage/config. HOMEPAGE_ALLOWED_HOSTS=* accepts any Host header; keep it on the LAN.
+      es_ES: Configura tus servicios en /DATA/AppData/homepage/config. HOMEPAGE_ALLOWED_HOSTS=* acepta cualquier Host; mantenlo en la red local.

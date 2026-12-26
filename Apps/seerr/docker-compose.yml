@@ -1,0 +1,79 @@
+name: seerr
+services:
+  seerr:
+    image: ghcr.io/seerr-team/seerr:latest
+    restart: unless-stopped
+    ports:
+      - target: 5055
+        published: "5055"
+        protocol: tcp
+    environment:
+      - TZ=Europe/Madrid
+      - LOG_LEVEL=info
+    volumes:
+      - type: bind
+        source: /DATA/AppData/seerr/config
+        target: /app/config
+    user: "1000:1000"
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5055/api/v1/settings/public || exit 1"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 20s
+    x-casaos:
+      ports:
+        - container: "5055"
+          description:
+            en_US: Seerr request portal
+            es_ES: Portal de peticiones de Seerr
+      volumes:
+        - container: /app/config
+          description:
+            en_US: Configuration and SQLite database
+            es_ES: Configuración y base de datos SQLite
+x-casaos:
+  id: es.alvin.zima.seerr
+  architectures:
+    - amd64
+    - arm64
+  main: seerr
+  scheme: http
+  index: /
+  port_map: "5055"
+  version: "2026.12.26"
+  author: Alvin
+  developer: Seerr
+  category: Media
+  icon: icon.svg
+  title:
+    en_US: Seerr
+    es_ES: Seerr
+  tagline:
+    en_US: Let family and friends request films and series
+    es_ES: Deja que familia y amigos pidan películas y series
+  description:
+    en_US: |
+      Seerr is the request and discovery portal for your media library: users
+      browse trending titles, request films or series and Seerr forwards them to
+      Radarr and Sonarr, with approvals, quotas and notifications.
+
+      Open http://<your-ZimaOS-IP>:5055 and run the setup wizard. Connect
+      Jellyfin at http://host.docker.internal:8096, Radarr at
+      http://host.docker.internal:7878 and Sonarr at http://host.docker.internal:8989.
+    es_ES: |
+      Seerr es el portal de peticiones y descubrimiento de tu biblioteca: tus
+      usuarios exploran títulos en tendencia, piden películas o series y Seerr las
+      envía a Radarr y Sonarr, con aprobaciones, cuotas y notificaciones.
+
+      Abre http://<IP-de-tu-ZimaOS>:5055 y completa el asistente. Conecta Jellyfin
+      en http://host.docker.internal:8096, Radarr en http://host.docker.internal:7878
+      y Sonarr en http://host.docker.internal:8989.
+  website: https://seerr.dev
+  repo: https://github.com/seerr-team/seerr
+  tips:
+    before_install:
+      en_US: The container runs as UID/GID 1000. Reach Jellyfin, Radarr and Sonarr through host.docker.internal.
+      es_ES: El contenedor se ejecuta como UID/GID 1000. Llega a Jellyfin, Radarr y Sonarr mediante host.docker.internal.

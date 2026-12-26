@@ -1,0 +1,186 @@
+name: deepseek-ocr-nvidia
+services:
+  deepseek-ocr-backend:
+    image: icewhaletech/deepseek-ocr-backend:v2.2.0
+    environment:
+      API_HOST: 0.0.0.0
+      API_PORT: '8000'
+      FRONTEND_PORT: '3000'
+      MODEL_NAME: deepseek-ai/DeepSeek-OCR
+      HF_HOME: /models
+      MAX_UPLOAD_SIZE_MB: '100'
+      BASE_SIZE: '1024'
+      IMAGE_SIZE: '640'
+      CROP_MODE: 'true'
+    volumes:
+    - /DATA/AppData/deepseek-ocr-nvidia/models:/models
+    deploy:
+      resources:
+        reservations:
+          devices:
+          - driver: nvidia
+            count: all
+            capabilities:
+            - gpu
+          memory: 8G
+    shm_size: 4g
+    ports:
+    - target: 8000
+      published: '22523'
+      protocol: tcp
+    networks:
+    - deepseek-ocr-network
+    x-casaos:
+      envs:
+      - container: API_HOST
+        description:
+          en_US: API Host
+          es_ES: API Host
+      - container: API_PORT
+        description:
+          en_US: API Port
+          es_ES: API Port
+      - container: FRONTEND_PORT
+        description:
+          en_US: Frontend Port
+          es_ES: Frontend Port
+      - container: MODEL_NAME
+        description:
+          en_US: Model Name
+          es_ES: Model Name
+      - container: HF_HOME
+        description:
+          en_US: Hugging Face Home Directory
+          es_ES: Hugging Face Home Directory
+      - container: MAX_UPLOAD_SIZE_MB
+        description:
+          en_US: Max Upload Size (MB)
+          es_ES: Max Upload Size (MB)
+      - container: BASE_SIZE
+        description:
+          en_US: Base Size
+          es_ES: Base Size
+      - container: IMAGE_SIZE
+        description:
+          en_US: Image Size
+          es_ES: Image Size
+      - container: CROP_MODE
+        description:
+          en_US: Crop Mode
+          es_ES: Crop Mode
+      ports:
+      - container: '8000'
+        description:
+          en_US: Backend API Port
+          es_ES: Backend API Port
+      volumes:
+      - container: /models
+        description:
+          en_US: Models Directory
+          es_ES: Models Directory
+  deepseek-ocr-frontend:
+    image: icewhaletech/deepseek-ocr-frontend:v2.2.0
+    ports:
+    - target: 80
+      published: '23000'
+      protocol: tcp
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+    depends_on:
+    - deepseek-ocr-backend
+    networks:
+    - deepseek-ocr-network
+    x-casaos:
+      ports:
+      - container: '80'
+        description:
+          en_US: Frontend Web Port
+          es_ES: Frontend Web Port
+networks:
+  deepseek-ocr-network:
+    driver: bridge
+x-casaos:
+  id: es.alvin.zima.deepseek-ocr-nvidia
+  main: deepseek-ocr-frontend
+  scheme: http
+  index: /
+  port_map: '23000'
+  version: 2.2.0
+  author: ZimaOS Team
+  developer: rdumasia303
+  category: AI
+  architectures:
+  - amd64
+  icon: icon.svg
+  title:
+    en_US: DeepSeek OCR(Nvidia GPU)
+    es_ES: DeepSeek OCR(Nvidia GPU)
+  tagline:
+    en_US: Powerful OCR powered by DeepSeek AI
+    es_ES: Powerful OCR powered by DeepSeek AI
+  description:
+    en_US: 'DeepSeek OCR is a powerful open-source OCR (Optical Character Recognition) tool based on the advanced DeepSeek-AI model. It enables accurate text extraction from images and document scans via a user-friendly web interface and API. Supports various image formats and offers configurations for image size, cropping, and upload limits. Additionally, DeepSeek OCR features four core recognition modes: Plain OCR for raw text extraction, Describe for intelligent image content descriptions, Find for keyword localization with visual bounding box returns, and Freeform for flexible image understanding tasks based on custom prompts.
+
+
+      **Key Features:**
+
+      - High-accuracy text recognition with DeepSeek-OCR, supporting images and multi-page PDF documents
+
+      - Preserves document layout including tables, formulas, and structural formatting
+
+      - Web frontend (React) and REST API (FastAPI) for easy usage and system integration
+
+      - Export results to Markdown, HTML, DOCX, or JSON formats
+
+      - Automatic extraction and embedding of images from PDF files
+
+      - GPU acceleration and Docker deployment for fast and scalable processing
+
+
+      **Prerequisites:**
+
+      - ZimaOS version 1.5.2 or higher, or NVIDIA Open Driver version 580 or higher
+
+      - NVIDIA GPU with >= 8 GB VRAM for optimal performance
+
+
+      **Learn More:**
+
+      - [DeepSeek OCR App (GitHub)](https://github.com/rdumasia303/deepseek_ocr_app)'
+    es_ES: 'DeepSeek OCR is a powerful open-source OCR (Optical Character Recognition) tool based on the advanced DeepSeek-AI model. It enables accurate text extraction from images and document scans via a user-friendly web interface and API. Supports various image formats and offers configurations for image size, cropping, and upload limits. Additionally, DeepSeek OCR features four core recognition modes: Plain OCR for raw text extraction, Describe for intelligent image content descriptions, Find for keyword localization with visual bounding box returns, and Freeform for flexible image understanding tasks based on custom prompts.
+
+
+      **Key Features:**
+
+      - High-accuracy text recognition with DeepSeek-OCR, supporting images and multi-page PDF documents
+
+      - Preserves document layout including tables, formulas, and structural formatting
+
+      - Web frontend (React) and REST API (FastAPI) for easy usage and system integration
+
+      - Export results to Markdown, HTML, DOCX, or JSON formats
+
+      - Automatic extraction and embedding of images from PDF files
+
+      - GPU acceleration and Docker deployment for fast and scalable processing
+
+
+      **Prerequisites:**
+
+      - ZimaOS version 1.5.2 or higher, or NVIDIA Open Driver version 580 or higher
+
+      - NVIDIA GPU with >= 8 GB VRAM for optimal performance
+
+
+      **Learn More:**
+
+      - [DeepSeek OCR App (GitHub)](https://github.com/rdumasia303/deepseek_ocr_app)'
+  repo: https://github.com/rdumasia303/deepseek_ocr_app
+  support: https://github.com/rdumasia303/deepseek_ocr_app/issues
+  docs: https://github.com/rdumasia303/deepseek_ocr_app#readme
+  tips:
+    before_install:
+      en_US: The first run will download the model (~5-10GB), which may take some time.
+      es_ES: The first run will download the model (~5-10GB), which may take some time.

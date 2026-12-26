@@ -1,0 +1,87 @@
+name: mosquitto
+services:
+  mosquitto:
+    image: eclipse-mosquitto:latest
+    restart: unless-stopped
+    user: "1000:1000"
+    ports:
+      - target: 1883
+        published: "1883"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/mosquitto/config
+        target: /mosquitto/config
+      - type: bind
+        source: /DATA/AppData/mosquitto/data
+        target: /mosquitto/data
+    command:
+      - sh
+      - -c
+      - |
+        [ -f /mosquitto/config/mosquitto.conf ] || printf 'listener 1883\nallow_anonymous true\npersistence true\npersistence_location /mosquitto/data/\nlog_dest stdout\n' > /mosquitto/config/mosquitto.conf
+        exec mosquitto -c /mosquitto/config/mosquitto.conf
+    x-casaos:
+      ports:
+        - container: "1883"
+          description:
+            en_US: MQTT broker port
+            es_ES: Puerto del broker MQTT
+      volumes:
+        - container: /mosquitto/config
+          description:
+            en_US: mosquitto.conf (created on first start, editable)
+            es_ES: mosquitto.conf (se crea al primer arranque, editable)
+        - container: /mosquitto/data
+          description:
+            en_US: Retained messages and subscriptions
+            es_ES: Mensajes retenidos y suscripciones
+x-casaos:
+  id: es.alvin.zima.mosquitto
+  architectures:
+    - amd64
+    - arm64
+  main: mosquitto
+  scheme: http
+  index: /
+  port_map: "1883"
+  version: "2026.12.26"
+  author: Alvin
+  developer: Eclipse Mosquitto
+  category: Home
+  icon: icon.svg
+  title:
+    en_US: Eclipse Mosquitto
+    es_ES: Eclipse Mosquitto
+  tagline:
+    en_US: Lightweight MQTT broker for your smart home
+    es_ES: Broker MQTT ligero para tu hogar conectado
+  description:
+    en_US: |
+      Eclipse Mosquitto is the reference open-source MQTT broker. It is the
+      messaging backbone for Zigbee2MQTT, ESPHome, Node-RED and Home Assistant:
+      devices publish state to topics and automations subscribe to them.
+
+      On first start it writes a minimal mosquitto.conf in
+      /DATA/AppData/mosquitto/config with a listener on 1883, persistence and
+      anonymous access enabled, which is fine on a trusted LAN. To require a
+      password, edit that file (allow_anonymous false, password_file ...) and
+      create the user with `mosquitto_passwd`. This app has no web interface;
+      it is a service for the other apps.
+    es_ES: |
+      Eclipse Mosquitto es el broker MQTT open source de referencia. Es la base
+      de mensajería de Zigbee2MQTT, ESPHome, Node-RED y Home Assistant: los
+      dispositivos publican su estado en topics y las automatizaciones se suscriben.
+
+      En el primer arranque crea un mosquitto.conf mínimo en
+      /DATA/AppData/mosquitto/config con escucha en 1883, persistencia y acceso
+      anónimo, aceptable en una red local de confianza. Para exigir contraseña,
+      edita ese archivo (allow_anonymous false, password_file ...) y crea el
+      usuario con `mosquitto_passwd`. Esta app no tiene interfaz web; es un
+      servicio para las demás apps.
+  website: https://mosquitto.org
+  repo: https://github.com/eclipse-mosquitto/mosquitto
+  tips:
+    before_install:
+      en_US: Listens on 1883 without authentication on first start. Use it only on your LAN or add a password file before exposing it.
+      es_ES: Escucha en 1883 sin autenticación en el primer arranque. Úsalo solo en tu LAN o añade un archivo de contraseñas antes de exponerlo.

@@ -1,0 +1,248 @@
+# Catálogo completo de Alvin Store
+
+Total: **191 apps**. La columna «Puertos» muestra el puerto principal (el que abre el mosaico de ZimaOS) y los demás puertos publicados; los puertos altos `26xxx` son reasignaciones automáticas para evitar choques entre apps.
+
+## 🎬 Media (61)
+
+| App | Puerto(s) host | Cont. | Qué hace |
+| --- | --- | ---: | --- |
+| **Audiobookshelf** | 13378 | 1 | Audiolibros y pódcasts autoalojados con apps móviles |
+| **Autobrr** | 7474 | 1 | Modern, easy to use download automation for torrents and usenet. |
+| **Bazarr** | 6767 | 1 | Subtítulos automáticos para tus películas y series |
+| **Calibre-web** | 26111 | 1 | Aplicación web para navegar, leer y descargar libros electrónicos almacenados en una base de datos Calibre |
+| **Crafty** | 8111, 8112, 19132, 26006-26106 | 1 | Toma el control de tus servidores de Minecraft. |
+| **Deluge** | 26116, 26115 | 1 | Un cliente ligero y gratuito de BitTorrent. |
+| **Dispatcharr** | 9191 | 1 | IPTV Stream Management and DVR |
+| **Downtify** | 8582 | 1 | Download Spotify music with album art and metadata |
+| **Emby** | 28096, 28920 | 1 | Emby brings together your personal videos, music, photos, and live television. |
+| **Emby(Nvidia GPU)** | 26118, 26119 | 1 | LLEVA TUS MEDIOS A CUALQUIER LUGAR CON EMBY |
+| **Embystat** | 6555 | 1 | Calcule todas las estadísticas de su servidor Emby o Jellyfin (local) |
+| **emulatorjs** | 88, 26120, 4001 | 1 | emulatorjs |
+| **FileFlows** | 19200 | 1 | ¡Procesamiento de archivos hecho fácil! |
+| **Gopeed** | 9999 | 1 | Open source, lightweight, native, supports (HTTP, BitTorrent, Magnet, etc.) for downloading. |
+| **handbrake** | 5800 | 1 | Libera tus videos y desata infinitas posibilidades. |
+| **HoloPlay** | 26122 | 1 | A web app to listen Youtube audio source. |
+| **Immich** | 2283 | 4 | Copia de seguridad de fotos y vídeos con búsqueda por IA |
+| **Jackett** | 9117 | 1 | Jackett funciona como un servidor proxy |
+| **JDownloader2** | 26123, 5900, 3129 | 1 | Free & open-source download management tool |
+| **Jellyfin** | 8096 | 1 | Servidor multimedia libre para películas, series, música y fotos |
+| **Jellyseerr** | 26124 | 1 | Jellyseerr is a free and open source software application for managing requests for your media library. |
+| **Kavita** | 5150 | 1 | Kavita is a free and open source web based Comic and Book Server. |
+| **Komga** | 26126 | 1 | Komga is a media server for your comics, mangas, BDs, magazines and eBooks. |
+| **Lazylibrarian** | 5299 | 1 | Descargador automático de libros electrónicos |
+| **Lidarr** | 8686 | 1 | Gestor de colecciones de música para usuarios de Usenet y BitTorrent |
+| **LyrionMusicServer** | 9000, 9090, 3483 | 1 | Lyrion Music Server is a streaming audio server for Squeezebox audio players. |
+| **Medusa** | 26130 | 1 | Medusa |
+| **MineOS** | 8444, 26000-26005 | 1 | Herramienta de administración de servidores de Minecraft gratuita y fácil de usar. |
+| **Mylar3** | 8090 | 1 | Descargador automático de cómics (cbr/cbz) |
+| **Navidrome** | 4533 | 1 | Tu servidor personal de música en streaming |
+| **nzbfast** | 6790 | 1 | Fast Usenet downloader with a SABnzbd-compatible API |
+| **Nzbget** | 6789 | 1 | Descargador de Usenet eficiente |
+| **Ombi** | 3579 | 1 | ¡Herramienta de solicitud de medios amigable, sincroniza automáticamente con tus servidores de medios! |
+| **oPodSync** | 8086 | 1 | Podcast synchronization service |
+| **Overseerr** | 26133 | 1 | Overseerr es una herramienta de gestión de solicitudes y descubrimiento de medios construida para funcionar con su ecosistema Plex existente. |
+| **Petio** | 7777 | 2 | Una aplicación complementaria de terceros disponible para los propietarios de servidores Plex que permite a sus usuarios solicitar, revisar y descubrir conte… |
+| **PhotoPrism** | 2342 | 1 | Navegar, organizar y compartir su colección de fotos |
+| **Pinchflat** | 8945 | 1 | Your next YouTube media manager |
+| **Plex** | 32400 | 1 | Stream Movies & TV Shows |
+| **Plex(Nvidia GPU)** | 32400 | 1 | Stream Movies & TV Shows |
+| **PodFetch** | 26138 | 1 | Sleek podcast downloader with GPodder sync |
+| **Prowlarr** | 9696 | 1 | Gestor de indexadores para Sonarr, Radarr y compañía |
+| **PyLoad** | 26143, 9666 | 1 | Free Downloader Manager. |
+| **qBittorrent** | 8085, 6881 | 1 | Cliente BitTorrent sencillo con interfaz web moderna |
+| **Qui** | 7476 | 2 | Fast, modern web interface for qBittorrent |
+| **Radarr** | 7878 | 1 | Gestor automático de tu colección de películas |
+| **Readarr** | 8787 | 1 | Administrador de colecciones de libros electrónicos y audiolibros para usuarios de Usenet y BitTorrent. |
+| **Real-Debrid Torrent Client** | 6500 | 1 | Real-Debrid Torrent Client |
+| **RetroArch** | 8183 | 1 | Online retro games emulator |
+| **RomM** | 8285 | 2 | RomM is a self-hosted ROM manager for managing and playing game collections. |
+| **Roon Server** | — | 1 | Software musical que transforma tu experiencia auditiva |
+| **Sabnzbd** | 8282 | 1 | Lector de noticias binarias gratuito y fácil de usar |
+| **Seerr** | 5055 | 1 | Deja que familia y amigos pidan películas y series |
+| **Sickchill** | 26149 | 1 | Administrador automático de bibliotecas de video para programas de televisión |
+| **Sonarr** | 8989 | 1 | Gestión y descarga automática de series |
+| **Stremio** | 8100, 11470 | 1 | Stremio is a modern media center that gives you the freedom to watch everything you want. |
+| **Swing Music** | 1970 | 1 | Swing Music is a beautifully designed, self-hosted music streaming server. Like a cooler Spotify ... but bring your own music. |
+| **Tautulli** | 26152 | 1 | Monitoree su servidor de medios Plex y mucho más. |
+| **Threadfin** | 34400 | 1 | M3U proxy server |
+| **Transmission** | 9091, 51413 | 1 | Transmission is a cross-platform BitTorrent client |
+| **Upload Assistant** | 5000 | 1 | Prepare and upload releases to private trackers |
+
+
+## 🗂️ Productivity (45)
+
+| App | Puerto(s) host | Cont. | Qué hace |
+| --- | --- | ---: | --- |
+| **2FAuth** | 26107 | 1 | Una aplicación web para administrar sus cuentas de autenticación de dos factores (2FA) y generar sus códigos de seguridad |
+| **Alist** | 5244 | 1 | Mount your cloud drive on your home NAS |
+| **Alist-Sync** | 52441 | 1 | An Alist storage synchronization tool based on the Web interface. |
+| **ArchiveBox** | 18010, 18082 | 4 | Self-hosted internet archiving solution |
+| **BeaverHabitTracker** | 15580 | 1 | A self-hosted, goal-free habit tracking tool. |
+| **BentoPDF** | 26110 | 1 | Privacy-first, self-hosted PDF toolkit |
+| **Blinko** | 1111 | 2 | Blinko is an AI-powered card note-taking project. Designed for individuals who want to quickly capture and organize their fleeting thoughts. Blinko allows us… |
+| **Clumoove** | 8380 | 5 | Self-hosted cloud data migration & sync manager |
+| **ConvertX** | 3333 | 1 | A versatile file conversion tool that supports multiple formats. |
+| **CopyParty** | 29708 | 1 | A simple, private file server. |
+| **Docmost** | 26117 | 3 | A modern wiki and knowledge base for teams |
+| **Duplicati** | 8200 | 1 | ¡Almacena copias de seguridad cifradas de forma segura en la nube! |
+| **Etherpad** | 9001 | 1 | Real-time collaborative document editor |
+| **Excalidraw** | 17638 | 1 | Virtual whiteboard for sketching hand-drawn like diagrams |
+| **FileDrop** | 26121 | 1 | FileDrop es un servicio gratuito de código abierto para compartir archivos. |
+| **FreshRSS** | 8749 | 1 | Un agregador de noticias gratuito y autoalojable... |
+| **Glances** | 61208, 61209 | 1 | Cross-platform monitoring tool. |
+| **HFS** | 8082 | 1 | Share files through your browser |
+| **Homepage** | 3002 | 1 | Un panel moderno y rápido para todos tus servicios |
+| **Karakeep** | 14592 | 3 | The Bookmark Everything App |
+| **Linkwarden** | 3428 | 3 | Self-hosted collaborative bookmark manager to collect, read, annotate, and fully preserve what matters, all in one place. |
+| **Logseq** | 3325, 12315 | 1 | A privacy-first, open-source platform for knowledge management and collaboration. |
+| **Memos** | 5230 | 1 | Notas y microblog autoalojado, ligero y rápido |
+| **n8n** | 5678 | 1 | Workflow automation tool |
+| **Nametag** | 10300 | 4 | Un CRM personal para las personas de tu vida |
+| **Netdata** | 19999 | 1 | Real-time Performance Monitoring |
+| **Nextcloud** | 10081, 10443 | 1 | La plataforma de productividad que te mantiene en control |
+| **Obsidian** | 15324, 15323 | 1 | Obsidian is a knowledge management app for creating, linking, and visually organizing Markdown notes. |
+| **OpenList** | 26132 | 1 | Mount your cloud drive on your home NAS |
+| **Paperless-ngx** | 8000 | 3 | Escanea, aplica OCR y encuentra todos tus documentos |
+| **PdfDing** | 26134 | 1 | Selfhosted PDF manager, viewer and editor |
+| **Pingvin-Share** | 3410 | 1 | Self-hosted file sharing with a modern web interface |
+| **Project NOMAD** | 26141, 26142 | 5 | Conocimiento disponible incluso sin conexión |
+| **PsiTransfer** | 13001 | 1 | A simple, open-source file sharing host. |
+| **resilio-sync** | 26148, 55555 | 1 | Libera el poder de la sincronización de archivos sin problemas. |
+| **SiYuan Note** | 6806 | 1 | Private personal knowledge management |
+| **snapdrop** | 89, 443 | 1 | Compartir archivos entre plataformas nunca fue tan fácil. |
+| **SnapOtter** | 1349 | 1 | Self-hosted file toolkit for images, video, audio, PDFs, and files |
+| **Stirling PDF** | 8081 | 1 | La navaja suiza de las herramientas PDF, 100 % autoalojada |
+| **Syncthing** | 8384 | 1 | Sincronización continua y privada de archivos entre tus dispositivos |
+| **Teable** | 3200 | 3 | Teable adopts a concise spreadsheet interface, yet creates powerful database applications |
+| **Trilium** | 26153 | 1 | Build your personal knowledge base with TriliumNext Notes |
+| **Vaultwarden** | 8080 | 1 | Servidor de contraseñas ligero compatible con Bitwarden |
+| **Wallabag** | 25661 | 1 | Save and classify articles. Read them later. Freely. |
+| **WebDAV** | 5005 | 1 | Un protocolo de intercambio y gestión de archivos basado en web |
+
+
+## 🏠 Home (9)
+
+| App | Puerto(s) host | Cont. | Qué hace |
+| --- | --- | ---: | --- |
+| **Eclipse Mosquitto** | 1883 | 1 | Broker MQTT ligero para tu hogar conectado |
+| **ESPHome** | 6052 | 1 | Crea y actualiza firmware ESP32/ESP8266 desde YAML |
+| **Frigate** | 8971, 8554, 8555 | 1 | Supervisa tus cámaras de seguridad con IA procesada localmente |
+| **Home Assistant** | 8123 | 1 | Domótica local que reúne todos tus dispositivos en un solo lugar |
+| **Homebridge** | 8581 | 1 | HomeKit support for the impatient. |
+| **Motioneye** | 8765 | 1 | A web frontend for the motion daemon. |
+| **OpenHAB** | 28080, 28443, 28101, 25007 | 1 | Empoderamiento del hogar inteligente |
+| **PeaNUT** | 26135 | 1 | UPS monitoring and power outage notification system |
+| **Zigbee2MQTT** | 9442 | 1 | Controla dispositivos Zigbee con cualquier coordinador, sin hubs de marca |
+
+
+## 🌐 Networking (26)
+
+| App | Puerto(s) host | Cont. | Qué hace |
+| --- | --- | ---: | --- |
+| **AdGuard Home** | 26108, 53, 853, 784 | 1 | Servidor DNS de bloqueo de anuncios y rastreadores a nivel de red |
+| **Cloudflared** | 14333 | 1 | A tunneling daemon by Cloudflare that safely exposes your web servers into the internet. |
+| **ddns-go** | 9876 | 1 | Simple and easy to use DDNS |
+| **ddns-updater** | 26113 | 1 | Simple and easy to use DDNS |
+| **duckdns** | — | 1 | DNS dinámico para su dominio, compatible con IPv4 e IPv6 |
+| **Firefly** | 50121 | 1 | Firefly, the easiest using of WireGuard VPN server, plus version of wg-easy. |
+| **FlareSolverr** | 8191 | 1 | FlareSolverr |
+| **gateway-go** | 34323 | 1 | A third-party client for casaos and zimaOS, remote access management interface, remote access to installed applications. |
+| **Lucky** | 16601 | 1 | Powerful networking tool |
+| **MySpeed** | 5216 | 1 | Analysis software that shows your internet speed for up to 30 days. |
+| **NetBird** | — | 1 | Connect your devices into a secure WireGuard®-based overlay network with SSO, MFA and granular access controls. |
+| **Netronome** | 7575 | 1 | Monitor, analyze, and alert on network performance. |
+| **Nginx Proxy Manager** | 8181, 8088, 8443 | 1 | Proxy inverso sencillo con certificados SSL gratuitos |
+| **OpenSpeedTest** | 3004 | 1 | Servidor de prueba de velocidad de red HTML5. |
+| **Pi-hole** | 8800, 53, 26136 | 1 | Network-wide Ad Blocking |
+| **Playit Agent** | — | 1 | Un proxy inverso gratuito para servicios de túnel (no autoalojado). |
+| **RustDesk Server** | 21115 | 2 | Tu propio servidor de escritorio remoto y retransmisión |
+| **Smokeping** | 10280 | 1 | Herramienta de monitoreo de rendimiento de red de código abierto gratuita |
+| **Tailscale** | 5252 | 1 | Connect your devices and users together in your own secure virtual private network. |
+| **Twingate** | — | 1 | Twingate Connector for CasaOS |
+| **Unifi Network Application** | 26158, 26156, 26159, 26157, 26160 | 2 | The Unifi network application software is a powerful, enterprise wireless software engine ideal for high-density client deployments requiring low latency and… |
+| **Unifi-controller [legacy]** | 8383, 3478, 10001, 26155, 1900, 8843… | 1 | El software Unifi-controller es un poderoso motor de software inalámbrico empresarial ideal para implementaciones de clientes de alta densidad que requieren… |
+| **Uptime Kuma** | 3001 | 1 | Monitor de disponibilidad autoalojado con páginas de estado |
+| **V2rayA** | 2017 | 1 | A web GUI client of Project V which supports VMess, VLESS, SS, SSR, Trojan, Tuic and Juicity protocols |
+| **WireGuard Easy** | 51821, 51820 | 1 | WEB UI para gestionar WireGuard VPN. |
+| **ZTnet** | 3050 | 2 | Self-hosted ZeroTier network controller with web UI for centralized management. |
+
+
+## 🤖 AI (24)
+
+| App | Puerto(s) host | Cont. | Qué hace |
+| --- | --- | ---: | --- |
+| **Anaconda3** | 8888 | 1 | Your machine learning Env work with Jupyter Lab |
+| **AnythingLLM** | 3051 | 1 | The all-in-one AI application. |
+| **Chatbot UI** | 3080 | 1 | Interfaz de chat de código abierto para modelos de IA |
+| **ChatGPT Next Web** | 26112 | 1 | A well-designed cross-platform ChatGPT UI. |
+| **DeepSeek OCR(Nvidia GPU)** | 23000, 22523 | 2 | Powerful OCR powered by DeepSeek AI |
+| **DeepSeekHarness** | 26114 | 1 | DeepSeek Harness "Todo es un plugin". |
+| **Dify** | 3701 | 10 | LLM App Development Platform |
+| **Flowise** | 3025 | 1 | An open source generative AI development platform for building AI Agents and LLM workflows |
+| **Hermes** | 9119, 8642 | 1 | A self-improving AI agent with memory, skills, messaging, and a web dashboard. |
+| **Index-TTS** | 17869 | 1 | An Industrial-Level Controllable and Efficient Zero-Shot Text-To-Speech System |
+| **Index-TTS(Nvidia GPU)** | 7867 | 1 | An Industrial-Level Controllable and Efficient Zero-Shot Text-To-Speech System |
+| **Label Studio** | 26127 | 1 | Label Studio is an open source data labeling tool. It lets you label data types like audio, text, images, videos, and time series with a simple and straightf… |
+| **Langflow** | 17860 | 2 | Open-source UI for building and debugging multi-agent and RAG applications |
+| **LibreChat** | 26128 | 5 | A full-featured, open-source AI chat interface |
+| **LLaMA Factory(Nvidia GPU)** | 18877 | 1 | Unified LLM Fine-Tuning with 100+ Models |
+| **llama.cpp** | 18080 | 1 | Ejecuta LLMs GGUF localmente con aceleración de GPU |
+| **Open WebUI + Ollama** | 3008 | 2 | Chat de IA privado estilo ChatGPT con modelos locales |
+| **OpenClaw** | 24190, 18790 | 2 | OpenClaw is a personal AI assistant you run on your own devices |
+| **OpenHands** | 13333 | 1 | Open-source AI-powered coding assistant |
+| **RagFlow** | 30080, 9380, 26147, 26144, 5679, 9382… | 8 | RagFlow is an open-source RAG engine based on deep document understanding. |
+| **Stable Diffusion** | 7860 | 1 | An AI model used to generate images conditioned on text descriptions. |
+| **TaskingAI** | 26151 | 8 | The developer-friendly cloud platform for building and running LLM agents for AI-native applications. |
+| **TurboDiffusion(Nvidia GPU)** | 27860 | 1 | An accelerated video generation framework that speeds up end-to-end diffusion while preserving video quality |
+| **WeKnora** | 1080, 19000, 19001, 46831, 46832, 45778… | 9 | WeKnora is an LLM-powered framework designed for deep document understanding and semantic retrieval, especially for handling complex, heterogeneous documents. |
+
+
+## 💰 Finance (4)
+
+| App | Puerto(s) host | Cont. | Qué hace |
+| --- | --- | ---: | --- |
+| **Actual Budget** | 5006 | 1 | Presupuesto rápido, privado y local, con sincronización bancaria opcional |
+| **Alby Hub ✨** | 58000 | 1 | Un nodo de Lightning de Bitcoin simple con una cartera, subcuentas y conexiones NWC. |
+| **Maybe** | 26129 | 4 | Personal finance management application |
+| **Sure** | 26150 | 4 | Personal finance management application |
+
+
+## 💬 Social (3)
+
+| App | Puerto(s) host | Cont. | Qué hace |
+| --- | --- | ---: | --- |
+| **Databag** | 7000 | 1 | Messenger for the Decentralized Web |
+| **Monica** | 18930 | 2 | A Personal Relationship Management tool to help you document your social life. |
+| **VoceChat** | 3009 | 1 | Have a Private Social Space Hosted on Your Site |
+
+
+## 🛠️ Developer (17)
+
+| App | Puerto(s) host | Cont. | Qué hace |
+| --- | --- | ---: | --- |
+| **Adminer** | 26109 | 1 | Database management in a single PHP file |
+| **CloudBeaver** | 8978 | 1 | Cloud Database Manager. |
+| **Dozzle** | 8084 | 1 | Visor de logs en tiempo real para todos tus contenedores |
+| **Gitea** | 3000, 2222 | 1 | Git autoalojado y ligero con issues, paquetes y CI |
+| **Grafana** | 3003 | 1 | Grafana es una pila de observabilidad completa que le permite monitorear y analizar métricas, registros y rastros. Le permite consultar, visualizar, alertar… |
+| **Hugo** | 1313 | 1 | The world's fastest framework for building websites |
+| **IT-Tools** | 8083 | 1 | Más de 70 utilidades para desarrolladores y sysadmin en una página |
+| **Jenkins CI/CD** | 26125 | 1 | Servidor de Integración Continua y Entrega de Jenkins. |
+| **LibreDB Studio** | 3016 | 1 | Open-source self-hosted SQL IDE. |
+| **MariaDB** | 3306 | 1 | MariaDB Server es uno de los servidores de bases de datos más populares del mundo. Está creado por los desarrolladores originales de MySQL y garantiza ser de… |
+| **MongoDB** | 27017 | 1 | Un programa de base de datos orientado a documentos, gratuito y de código abierto, que es multiplataforma. MongoDB se clasifica como un programa de base de d… |
+| **MongoDB 4** | 26131 | 1 | Un programa de base de datos orientado a documentos, gratuito y de código abierto, que es multiplataforma. MongoDB se clasifica como un programa de base de d… |
+| **Node-RED** | 1880 | 1 | Low-code programming for event-driven applications |
+| **PocketBase** | 26137 | 1 | Open Source realtime backend in 1 file |
+| **Portainer** | 26140, 26139, 9443 | 1 | Lightweight Docker management UI |
+| **PostgreSQL** | 5432 | 1 | PostgreSQL es un sistema de base de datos relacional avanzado, de clase empresarial y de código abierto. PostgreSQL admite consultas tanto SQL (relacional) c… |
+| **Virtual Machine Manager** | 8185 | 1 | Una interfaz web GTK Broadway para libvirt y virt-manager. |
+
+
+## 🎮 Others (2)
+
+| App | Puerto(s) host | Cont. | Qué hace |
+| --- | --- | ---: | --- |
+| **DiscoPanel** | 8098 | 1 | Servidores de Minecraft, modpacks y proxy integrado en un clic |
+| **Servidor de Minecraft** | 25566 | 1 | Servidor de Java Edition listo para jugar (Paper, Fabric, Forge...) |
+

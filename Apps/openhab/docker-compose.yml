@@ -1,0 +1,110 @@
+name: openhab
+services:
+  openhab:
+    environment:
+      CRYPTO_POLICY: unlimited
+      PGID: '1000'
+      PUID: '1000'
+    image: openhab/openhab:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /etc/localtime
+      target: /etc/localtime
+      read_only: true
+    - type: bind
+      source: /etc/timezone
+      target: /etc/timezone
+      read_only: true
+    - type: bind
+      source: /DATA/AppData/openhab/addons
+      target: /openhab/addons
+    - type: bind
+      source: /DATA/AppData/openhab/conf
+      target: /openhab/conf
+    - type: bind
+      source: /DATA/AppData/openhab/userdata
+      target: /openhab/userdata
+    x-casaos:
+      envs:
+      - container: CRYPTO_POLICY
+        description:
+          en_US: Crypto Policy
+          es_ES: Crypto Policy
+      - container: PUID
+        description:
+          en_US: Run OpenHAB as specified uid.
+          es_ES: Run OpenHAB as specified uid.
+      - container: PGID
+        description:
+          en_US: Run OpenHAB as specified gid.
+          es_ES: Run OpenHAB as specified gid.
+      volumes:
+      - container: /etc/localtime
+        description:
+          en_US: Ties the time of the container to the host's time, read only so the container cannot change the host's time.
+          es_ES: Ties the time of the container to the host's time, read only so the container cannot change the host's time.
+      - container: /etc/timezone
+        description:
+          en_US: Ties the timezone of the container to the host's time zone, read only so the container cannot change the host's time zone.
+          es_ES: Ties the timezone of the container to the host's time zone, read only so the container cannot change the host's time zone.
+      - container: /opt/openhab/addons
+        description:
+          en_US: Only needed if installing addons unavailable via UI or the Karaf Console.
+          es_ES: Only needed if installing addons unavailable via UI or the Karaf Console.
+      - container: /opt/openhab/conf
+        description:
+          en_US: 'Location of the conf folder for openHAB configurations (Note: you must create these folders on the host before running the container).
+
+            '
+          es_ES: 'Location of the conf folder for openHAB configurations (Note: you must create these folders on the host before running the container).
+
+            '
+      - container: /opt/openhab/userdata
+        description:
+          en_US: Location for logs, cache, persistence databases, etc.
+          es_ES: Location for logs, cache, persistence databases, etc.
+    ports:
+    - target: 8080
+      published: '28080'
+      protocol: tcp
+    - target: 8443
+      published: '28443'
+      protocol: tcp
+    - target: 8101
+      published: '28101'
+      protocol: tcp
+    - target: 5007
+      published: '25007'
+      protocol: tcp
+x-casaos:
+  id: es.alvin.zima.openhab
+  main: openhab
+  scheme: http
+  index: /
+  port_map: '28080'
+  version: 5.1.4
+  author: ZimaOS Team
+  developer: openHAB
+  category: Home
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: OpenHAB
+    es_ES: OpenHAB
+  tagline:
+    en_US: Empowering the smart home
+    es_ES: Empoderamiento del hogar inteligente
+  description:
+    en_US: The open Home Automation Bus (openHAB, pronounced ˈəʊpənˈhæb) is an open source, technology agnostic home automation platform which runs as the center of your smart home! Its ability to integrate a multitude of other devices and systems. openHAB includes other home automation systems, (smart) devices and other technologies into a single solution. To provide a uniform user interface and a common approach to automation rules across the entire system, regardless of the number of manufacturers and sub-systems involved. Giving you the most flexible tool available to make almost any home automation wish come true; if you can think it, odds are that you can implement it with openHAB.
+    es_ES: El open Home Automation Bus (openHAB, pronunciado ˈəʊpənˈhæb) es una plataforma de automatización doméstica de código abierto y tecnología agnóstica que funciona como el centro de su hogar inteligente. ¡Su capacidad para integrar una multitud de otros dispositivos y sistemas. openHAB incluye otros sistemas de automatización doméstica, dispositivos (inteligentes) y otras tecnologías en una sola solución. Para proporcionar una interfaz de usuario uniforme y un enfoque común a las reglas de automatización a lo largo de todo el sistema, independientemente del número de fabricantes y sub-sistemas involucrados. Dándote la herramienta más flexible disponible para hacer realidad casi cualquier deseo de automatización doméstica; si puedes pensar en ello, es probable que puedas implementarlo con openHAB.
+  website: https://www.openhab.org
+  repo: https://github.com/openhab/openhab-distro
+  support: https://community.openhab.org
+  docs: https://www.openhab.org/docs/

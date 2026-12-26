@@ -1,0 +1,250 @@
+name: romm
+services:
+  romm:
+    image: rommapp/romm:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+    networks:
+    - romm-network
+    restart: unless-stopped
+    ports:
+    - 8285:8080
+    environment:
+    - DB_HOST=romm-db
+    - DB_NAME=romm
+    - DB_USER=romm-user
+    - DB_PASSWD=casaos
+    - ROMM_AUTH_SECRET_KEY=""
+    - IGDB_CLIENT_ID=""
+    - IGDB_CLIENT_SECRET=""
+    - SCREENSCRAPER_USER=""
+    - SCREENSCRAPER_PASSWORD=""
+    - STEAMGRIDDB_API_KEY=""
+    volumes:
+    - /DATA/AppData/romm/resources:/romm/resources
+    - /DATA/AppData/romm/redis-data:/redis-data
+    - /DATA/AppData/romm/library:/romm/library
+    - /DATA/AppData/romm/assets:/romm/assets
+    - /DATA/AppData/romm/config:/romm/config
+    depends_on:
+      romm-db:
+        condition: service_healthy
+        restart: true
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: WebUI HTTP Port
+          es_ES: WebUI HTTP Port
+      volumes:
+      - container: /romm/resources
+        description:
+          en_US: Resources directory for storing resources fetched from IGDB, such as covers, screenshots, and other related files.
+          es_ES: Resources directory for storing resources fetched from IGDB, such as covers, screenshots, and other related files.
+      - container: /romm/redis-data
+        description:
+          en_US: Redis data directory.
+          es_ES: Redis data directory.
+      - container: /romm/library
+        description:
+          en_US: Game library directory.
+          es_ES: Game library directory.
+      - container: /romm/assets
+        description:
+          en_US: Assets directory for storing saves, states, and other related files.
+          es_ES: Assets directory for storing saves, states, and other related files.
+      - container: /romm/config
+        description:
+          en_US: Config directory.
+          es_ES: Config directory.
+      envs:
+      - container: DB_HOST
+        description:
+          en_US: Database Host
+          es_ES: Database Host
+      - container: DB_NAME
+        description:
+          en_US: Database Name
+          es_ES: Database Name
+      - container: DB_USER
+        description:
+          en_US: Database User
+          es_ES: Database User
+      - container: DB_PASSWD
+        description:
+          en_US: Database Password
+          es_ES: Database Password
+      - container: ROMM_AUTH_SECRET_KEY
+        description:
+          en_US: 'Authentication Secret Key: Generate a key with `openssl rand -hex 32`'
+          es_ES: 'Authentication Secret Key: Generate a key with `openssl rand -hex 32`'
+      - container: IGDB_CLIENT_ID
+        description:
+          en_US: IGDB Client ID
+          es_ES: IGDB Client ID
+      - container: IGDB_CLIENT_SECRET
+        description:
+          en_US: 'IGDB Client Secret: https://api-docs.igdb.com/#account-creation'
+          es_ES: 'IGDB Client Secret: https://api-docs.igdb.com/#account-creation'
+      - container: SCREENSCRAPER_USER
+        description:
+          en_US: ScreenScraper Username
+          es_ES: ScreenScraper Username
+      - container: SCREENSCRAPER_PASSWORD
+        description:
+          en_US: 'ScreenScraper Password: https://docs.romm.app/latest/Getting-Started/Metadata-Providers/#screenscraper'
+          es_ES: 'ScreenScraper Password: https://docs.romm.app/latest/Getting-Started/Metadata-Providers/#screenscraper'
+      - container: STEAMGRIDDB_API_KEY
+        description:
+          en_US: 'SteamGridDB API Key: https://github.com/rommapp/romm/wiki/Generate-API-Keys#steamgriddb'
+          es_ES: 'SteamGridDB API Key: https://github.com/rommapp/romm/wiki/Generate-API-Keys#steamgriddb'
+  romm-db:
+    image: mariadb:11.8.2
+    restart: unless-stopped
+    networks:
+    - romm-network
+    environment:
+    - MARIADB_ROOT_PASSWORD=casaos
+    - MARIADB_DATABASE=romm
+    - MARIADB_USER=romm-user
+    - MARIADB_PASSWORD=casaos
+    volumes:
+    - /DATA/AppData/romm/mysql:/var/lib/mysql
+    healthcheck:
+      test:
+      - CMD
+      - healthcheck.sh
+      - --connect
+      - --innodb_initialized
+      start_period: 30s
+      start_interval: 10s
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    x-casaos:
+      volumes:
+      - container: /var/lib/mysql
+        description:
+          en_US: MySQL data directory.
+          es_ES: MySQL data directory.
+      envs:
+      - container: MARIADB_ROOT_PASSWORD
+        description:
+          en_US: Root Password
+          es_ES: Root Password
+      - container: MARIADB_DATABASE
+        description:
+          en_US: Database Name
+          es_ES: Database Name
+      - container: MARIADB_USER
+        description:
+          en_US: Database User
+          es_ES: Database User
+      - container: MARIADB_PASSWORD
+        description:
+          en_US: Database Password
+          es_ES: Database Password
+networks:
+  romm-network:
+    driver: bridge
+x-casaos:
+  id: es.alvin.zima.romm
+  main: romm
+  scheme: http
+  index: /
+  port_map: '8285'
+  version: 4.8.1
+  author: rommapp
+  developer: rommapp
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: RomM
+    es_ES: RomM
+  tagline:
+    en_US: RomM is a self-hosted ROM manager for managing and playing game collections.
+    es_ES: RomM is a self-hosted ROM manager for managing and playing game collections.
+  description:
+    en_US: 'RomM is a self-hosted game collection management app designed for emulator enthusiasts, offering a convenient way to scan, enrich, browse, and play games. Its responsive Web interface allows users to manage collections via any modern browser, supporting over 400 platforms, ideal for retro gaming fans building personal game libraries.
+
+
+      The app''s core features include robust library management and seamless gameplay. It fetches metadata from IGDB, Screenscraper, and MobyGames, and custom artwork from SteamGridDB, enhancing the visual appeal of collections. Users can play games directly in the browser using EmulatorJS and RuffleRS, with support for multi-disk games, DLCs, patches, and manuals. It also enables parsing and filtering by filename tags for tailored organization. Additionally, it supports multi-user accounts with limited access permissions, allowing library sharing with friends and displaying RetroAchievements.
+
+
+      It can be flexibly deployed on personal servers or NAS devices, with official apps for Playnite and muOS enhancing cross-device access. Users can upload, update, or delete games via the Web interface, with community support documentation expanding functionality. Whether managing a personal retro game library or sharing with others, the app''s intuitive interface and high customizability deliver a modern game management platform, meeting diverse needs.
+
+
+      **Key Features:**
+
+      - Scan and enhance your game library with metadata from IGDB, Screenscraper and MobyGames
+
+      - Fetch custom artwork from SteamGridDB
+
+      - Display your achievements from Retroachievements
+
+      - Metadata available for 400+ platforms
+
+      - Play games directly from the browser using EmulatorJS and RuffleRS
+
+      - Share your library with friends with limited access and permissions
+
+      - Official apps for Playnite and muOS
+
+      - Supports multi-disk games, DLCs, mods, hacks, patches, and manuals
+
+      - Parse and filter by tags in filenames
+
+      - View, upload, update, and delete games from any modern web browser
+
+
+      **Learn More:**
+
+      - [RomM Official Website](https://romm.app)
+
+      - [RomM GitHub Repository](https://github.com/rommapp/romm)'
+    es_ES: 'RomM is a self-hosted game collection management app designed for emulator enthusiasts, offering a convenient way to scan, enrich, browse, and play games. Its responsive Web interface allows users to manage collections via any modern browser, supporting over 400 platforms, ideal for retro gaming fans building personal game libraries.
+
+
+      The app''s core features include robust library management and seamless gameplay. It fetches metadata from IGDB, Screenscraper, and MobyGames, and custom artwork from SteamGridDB, enhancing the visual appeal of collections. Users can play games directly in the browser using EmulatorJS and RuffleRS, with support for multi-disk games, DLCs, patches, and manuals. It also enables parsing and filtering by filename tags for tailored organization. Additionally, it supports multi-user accounts with limited access permissions, allowing library sharing with friends and displaying RetroAchievements.
+
+
+      It can be flexibly deployed on personal servers or NAS devices, with official apps for Playnite and muOS enhancing cross-device access. Users can upload, update, or delete games via the Web interface, with community support documentation expanding functionality. Whether managing a personal retro game library or sharing with others, the app''s intuitive interface and high customizability deliver a modern game management platform, meeting diverse needs.
+
+
+      **Key Features:**
+
+      - Scan and enhance your game library with metadata from IGDB, Screenscraper and MobyGames
+
+      - Fetch custom artwork from SteamGridDB
+
+      - Display your achievements from Retroachievements
+
+      - Metadata available for 400+ platforms
+
+      - Play games directly from the browser using EmulatorJS and RuffleRS
+
+      - Share your library with friends with limited access and permissions
+
+      - Official apps for Playnite and muOS
+
+      - Supports multi-disk games, DLCs, mods, hacks, patches, and manuals
+
+      - Parse and filter by tags in filenames
+
+      - View, upload, update, and delete games from any modern web browser
+
+
+      **Learn More:**
+
+      - [RomM Official Website](https://romm.app)
+
+      - [RomM GitHub Repository](https://github.com/rommapp/romm)'
+  website: https://romm.app
+  repo: https://github.com/rommapp/romm
+  support: https://github.com/rommapp/romm/issues
+  docs: https://docs.romm.app/

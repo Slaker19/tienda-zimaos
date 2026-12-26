@@ -1,0 +1,98 @@
+name: petio
+services:
+  petio:
+    image: ghcr.io/petio-team/petio:latest
+    restart: unless-stopped
+    networks:
+    - petio-network
+    depends_on:
+    - mongo
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      TZ: Europe/Madrid
+    x-casaos:
+      envs:
+      - container: PUID
+        description:
+          en_US: for UserID
+          es_ES: for UserID
+      - container: PGID
+        description:
+          en_US: for GroupID
+          es_ES: for GroupID
+      - container: TZ
+        description:
+          en_US: specify a timezone to use.
+          es_ES: specify a timezone to use.
+      volumes:
+      - container: /app/api/config
+        description:
+          en_US: Contains the config file.
+          es_ES: Contains the config file.
+      - container: /app/logs
+        description:
+          en_US: Contains the petio logs.
+          es_ES: Contains the petio logs.
+      ports:
+      - container: '7777'
+        description:
+          en_US: WebUI Port
+          es_ES: WebUI Port
+    ports:
+    - target: 7777
+      published: '7777'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/petio/config
+      target: /app/api/config
+    - type: bind
+      source: /DATA/AppData/petio/logs
+      target: /app/logs
+  mongo:
+    image: mongo:4.4.22
+    restart: unless-stopped
+    hostname: mongo
+    networks:
+    - petio-network
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      TZ: Europe/Madrid
+networks:
+  petio-network:
+    driver: bridge
+x-casaos:
+  id: es.alvin.zima.petio
+  main: petio
+  scheme: http
+  index: /
+  port_map: '7777'
+  version: 0.5.5
+  author: WisdomSky
+  developer: Petio Team
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Petio
+    es_ES: Petio
+  tagline:
+    en_US: A third party companion app available to Plex server owners to allow their users to request, review and discover content.
+    es_ES: Una aplicación complementaria de terceros disponible para los propietarios de servidores Plex que permite a sus usuarios solicitar, revisar y descubrir contenido.
+  description:
+    en_US: 'Petio is a third party companion app available to Plex server owners to allow their users to request, review and discover content. The app is built to appear instantly familiar and intuitive to even the most tech-agnostic users. Petio will help you manage requests from your users, connect to other third party apps such as Sonarr and Radarr, notify users when content is available and track request progress. Petio also allows users to discover media both on and off your server, quickly and easily find related content and review to leave their opinion for other users.
+
+
+      Petio is an ongoing, forever free, always evolving project currently in alpha prototype stage and now available!'
+    es_ES: 'Petio es una aplicación complementaria de terceros disponible para los propietarios de servidores Plex que permite a sus usuarios solicitar, revisar y descubrir contenido. La aplicación está diseñada para resultar instantáneamente familiar e intuitiva incluso para los usuarios menos familiarizados con la tecnología. Petio te ayudará a gestionar las solicitudes de tus usuarios, conectarte con otras aplicaciones de terceros como Sonarr y Radarr, notificar a los usuarios cuando haya contenido disponible y hacer un seguimiento del progreso de las solicitudes. Petio también permite a los usuarios descubrir contenido tanto en tu servidor como fuera de él, encontrar rápidamente contenido relacionado y dejar reseñas para otros usuarios.
+
+
+      ¡Petio es un proyecto en curso, siempre gratuito y en constante evolución, que actualmente se encuentra en la etapa de prototipo alfa y ya está disponible!'
+  website: https://petio.tv
+  repo: https://github.com/petio-team/petio
+  support: https://github.com/petio-team/petio/issues
+  docs: https://docs.petio.tv

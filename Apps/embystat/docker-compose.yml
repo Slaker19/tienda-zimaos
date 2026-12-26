@@ -1,0 +1,72 @@
+name: embystat
+services:
+  embystat:
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: Europe/London
+    image: linuxserver/embystat:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    network_mode: bridge
+    ports:
+    - target: 6555
+      published: '6555'
+      protocol: tcp
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/embystat/config
+      target: /config
+    x-casaos:
+      envs:
+      - container: PUID
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: PGID
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: TZ
+        description:
+          en_US: ''
+          es_ES: ''
+      ports:
+      - container: '6555'
+        description:
+          en_US: ''
+          es_ES: ''
+      volumes:
+      - container: /config
+        description:
+          en_US: ''
+          es_ES: ''
+x-casaos:
+  id: es.alvin.zima.embystat
+  main: embystat
+  scheme: http
+  index: /
+  port_map: '6555'
+  version: 0.2.0
+  author: ZimaOS Team
+  developer: Embystart Team
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Embystat
+    es_ES: Embystat
+  tagline:
+    en_US: Calculate all kinds of statistics from your (local) Emby or Jellyfin server
+    es_ES: Calcule todas las estadísticas de su servidor Emby o Jellyfin (local)
+  description:
+    en_US: EmbyStat is a personal web server that can calculate all kinds of statistics from your (local) Emby or Jellyfin server. Just install this on your server and let him calculate all kinds of fun stuff. This project is still in Alpha phase, but feel free to pull in on your computer and test it out yourself. When the time is right I will host a full informational website/release for common platforms and Wiki pages.
+    es_ES: EmbyStat es un servidor web personal que puede calcular todo tipo de estadísticas de su servidor Emby o Jellyfin (local). Simplemente instale esto en su servidor y déjelo calcular todo tipo de cosas divertidas. Este proyecto aún está en fase alfa, pero siéntase libre de descargarlo en su computadora y probarlo usted mismo. Cuando sea el momento, alojaré un sitio web informativo completo / lanzamiento para plataformas comunes y páginas de Wiki.
+  repo: https://github.com/mregni/EmbyStat
+  support: https://github.com/mregni/EmbyStat/issues
+  docs: https://github.com/mregni/EmbyStat/wiki

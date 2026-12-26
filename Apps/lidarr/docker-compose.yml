@@ -1,0 +1,87 @@
+name: lidarr
+services:
+  lidarr:
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: Europe/London
+    image: linuxserver/lidarr:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    network_mode: bridge
+    ports:
+    - target: 8686
+      published: '8686'
+      protocol: tcp
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/lidarr/config
+      target: /config
+    - type: bind
+      source: /DATA/Media/Music
+      target: /music
+    - type: bind
+      source: /DATA/Downloads
+      target: /downloads
+    x-casaos:
+      envs:
+      - container: PUID
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: PGID
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: TZ
+        description:
+          en_US: ''
+          es_ES: ''
+      ports:
+      - container: '8686'
+        description:
+          en_US: ''
+          es_ES: ''
+      volumes:
+      - container: /config
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: /music
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: /downloads
+        description:
+          en_US: ''
+          es_ES: ''
+x-casaos:
+  id: es.alvin.zima.lidarr
+  main: lidarr
+  scheme: http
+  index: /
+  port_map: '8686'
+  version: 3.1.6.5079
+  author: ZimaOS Team
+  developer: lidarr Team
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Lidarr
+    es_ES: Lidarr
+  tagline:
+    en_US: Music collection manager for Usenet and BitTorrent users
+    es_ES: Gestor de colecciones de música para usuarios de Usenet y BitTorrent
+  description:
+    en_US: Lidarr is a music collection manager for Usenet and BitTorrent users. It can monitor multiple RSS feeds for new albums from your favorite artists and will interface with clients and indexers to grab, sort, and rename them. It can also be configured to automatically upgrade the quality of existing files in the library when a better quality format becomes available.
+    es_ES: Lidarr es un administrador de colecciones de música para usuarios de Usenet y BitTorrent. Puede monitorear múltiples fuentes RSS para nuevos álbumes de sus artistas favoritos y se comunicará con clientes e indexadores para obtenerlos, ordenarlos y renombrarlos. También se puede configurar para actualizar automáticamente la calidad de los archivos existentes en la biblioteca cuando una calidad mejor está disponible.
+  website: https://lidarr.audio/
+  repo: https://github.com/Lidarr/Lidarr
+  support: https://github.com/Lidarr/Lidarr/issues
+  docs: https://wiki.servarr.com/lidarr

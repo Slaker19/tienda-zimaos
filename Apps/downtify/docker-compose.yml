@@ -1,0 +1,74 @@
+name: downtify
+services:
+  downtify:
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: Europe/Madrid
+    image: ghcr.io/henriquesebastiao/downtify:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 2048M
+    ports:
+    - target: 8000
+      published: '8582'
+      protocol: tcp
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/Downloads/downtify
+      target: /downloads
+    - type: bind
+      source: /DATA/AppData/downtify/data
+      target: /data
+    x-casaos:
+      envs:
+      - container: PUID
+        description:
+          en_US: for UserID
+          es_ES: for UserID
+      - container: PGID
+        description:
+          en_US: for GroupID
+          es_ES: for GroupID
+      - container: TZ
+        description:
+          en_US: specify a timezone to use, see this list.
+          es_ES: specify a timezone to use, see this list.
+      volumes:
+      - container: /downloads
+        description:
+          en_US: Directory where the files will be saved.
+          es_ES: Directory where the files will be saved.
+      - container: /data
+        description:
+          en_US: Directory where the app will save its data.
+          es_ES: Directory where the app will save its data.
+x-casaos:
+  id: es.alvin.zima.downtify
+  main: downtify
+  scheme: http
+  index: /
+  port_map: '8582'
+  version: 3.16.1
+  author: Henrique Sebastião
+  developer: Henrique Sebastião
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.png
+  title:
+    en_US: Downtify
+    es_ES: Downtify
+  tagline:
+    en_US: Download Spotify music with album art and metadata
+    es_ES: Download Spotify music with album art and metadata
+  description:
+    en_US: With Downtify you can download Spotify musics containing album art, track names, album title and other metadata about the songs. Just copy the Spotify link, whether it's a single song, an album, etc. As soon as your downloads are complete you will be notified!
+    es_ES: With Downtify you can download Spotify musics containing album art, track names, album title and other metadata about the songs. Just copy the Spotify link, whether it's a single song, an album, etc. As soon as your downloads are complete you will be notified!
+  website: https://downtify.henriquesebastiao.com
+  repo: https://github.com/henriquesebastiao/downtify
+  support: https://github.com/henriquesebastiao/downtify/issues
+  docs: https://github.com/henriquesebastiao/downtify#readme

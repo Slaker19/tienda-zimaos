@@ -1,0 +1,162 @@
+name: emby
+services:
+  emby:
+    environment:
+      UID: '1000'
+      GID: '100'
+      GIDLIST: '100'
+      TZ: Europe/Madrid
+    image: emby/embyserver:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+    ports:
+    - target: 8096
+      published: '28096'
+      protocol: tcp
+    - target: 8920
+      published: '28920'
+      protocol: tcp
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/emby/config
+      target: /config
+    - type: bind
+      source: /DATA/Media/TV Shows
+      target: /data/tvshows
+    - type: bind
+      source: /DATA/Media/Movies
+      target: /data/movies
+    x-casaos:
+      envs:
+      - container: UID
+        description:
+          en_US: UID used to run Emby.
+          es_ES: UID used to run Emby.
+      - container: GID
+        description:
+          en_US: Primary GID used to run Emby.
+          es_ES: Primary GID used to run Emby.
+      - container: GIDLIST
+        description:
+          en_US: Comma-separated supplementary group IDs. The default includes users (100), video (44), and render (109); adjust these IDs if the host uses different values.
+          es_ES: Comma-separated supplementary group IDs. The default includes users (100), video (44), and render (109); adjust these IDs if the host uses different values.
+      - container: TZ
+        description:
+          en_US: ''
+          es_ES: ''
+      ports:
+      - container: '8096'
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: '8920'
+        description:
+          en_US: ''
+          es_ES: ''
+      volumes:
+      - container: /config
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: /data/tvshows
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: /data/movies
+        description:
+          en_US: ''
+          es_ES: ''
+x-casaos:
+  id: es.alvin.zima.emby
+  main: emby
+  scheme: http
+  index: /
+  port_map: '28096'
+  version: 4.10.3.0
+  author: ZimaOS Team
+  developer: Emby Team
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Emby
+    es_ES: Emby
+  tagline:
+    en_US: Emby brings together your personal videos, music, photos, and live television.
+    es_ES: Emby brings together your personal videos, music, photos, and live television.
+  description:
+    en_US: 'Emby is a personal media management platform that brings home videos, music, and photos together, automatically converting and streaming to any device. An intuitive design makes it ideal for users to enjoy media content anytime, anywhere, meeting family entertainment and media management needs.
+
+
+      Core features include cross-device media streaming and easy access. It supports real-time conversion and streaming of personal media to any device for seamless playback. A connection service enables easy media access while away from home. Live TV functionality supports streaming, managing DVR, and accessing a library of recordings. Mobile sync delivers media to smartphones and tablets for offline access, automatically updating new content.
+
+
+      It offers parental controls to restrict children''s content access, set schedules and time limits, and remotely monitor sessions. Chromecast support enables easy streaming of videos, music, photos, and Live TV. Content is presented elegantly, enhancing visual experience. Cloud sync supports backup, archiving, and multi-resolution storage for optimized streaming. Web-based media management facilitates editing metadata, images, and searching subtitles, while DLNA integration auto-detects network devices for content streaming. With convenience and versatility at the core, the platform delivers a modern media management solution.
+
+
+      **Key Features:**
+
+      - Automatic conversion and streaming of media to any device
+
+      - Easy access via connection service while away from home
+
+      - Live TV streaming, DVR management, and recording library access
+
+      - Mobile sync to smartphones and tablets for offline access
+
+      - Parental controls with content restrictions, schedules, and remote monitoring
+
+      - Chromecast support for streaming videos, music, photos, and Live TV
+
+      - Cloud sync for backup and multi-resolution storage
+
+      - Web-based media management for editing metadata and searching subtitles
+
+      - DLNA integration for auto-detecting network devices and streaming content
+
+
+      **Learn More:**
+
+      - [Emby Official Website](https://emby.media/)'
+    es_ES: 'Emby is a personal media management platform that brings home videos, music, and photos together, automatically converting and streaming to any device. An intuitive design makes it ideal for users to enjoy media content anytime, anywhere, meeting family entertainment and media management needs.
+
+
+      Core features include cross-device media streaming and easy access. It supports real-time conversion and streaming of personal media to any device for seamless playback. A connection service enables easy media access while away from home. Live TV functionality supports streaming, managing DVR, and accessing a library of recordings. Mobile sync delivers media to smartphones and tablets for offline access, automatically updating new content.
+
+
+      It offers parental controls to restrict children''s content access, set schedules and time limits, and remotely monitor sessions. Chromecast support enables easy streaming of videos, music, photos, and Live TV. Content is presented elegantly, enhancing visual experience. Cloud sync supports backup, archiving, and multi-resolution storage for optimized streaming. Web-based media management facilitates editing metadata, images, and searching subtitles, while DLNA integration auto-detects network devices for content streaming. With convenience and versatility at the core, the platform delivers a modern media management solution.
+
+
+      **Key Features:**
+
+      - Automatic conversion and streaming of media to any device
+
+      - Easy access via connection service while away from home
+
+      - Live TV streaming, DVR management, and recording library access
+
+      - Mobile sync to smartphones and tablets for offline access
+
+      - Parental controls with content restrictions, schedules, and remote monitoring
+
+      - Chromecast support for streaming videos, music, photos, and Live TV
+
+      - Cloud sync for backup and multi-resolution storage
+
+      - Web-based media management for editing metadata and searching subtitles
+
+      - DLNA integration for auto-detecting network devices and streaming content
+
+
+      **Learn More:**
+
+      - [Emby Official Website](https://emby.media/)'
+  website: https://emby.media/
+  repo: https://hub.docker.com/r/emby/embyserver
+  support: https://support.emby.media/support
+  docs: https://www.zimaspace.com/docs/zimaos/app-store/setup-emby-server

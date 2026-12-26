@@ -1,0 +1,84 @@
+name: anaconda3
+services:
+  anaconda3:
+    image: continuumio/anaconda3:latest
+    network_mode: bridge
+    restart: unless-stopped
+    environment:
+    - LANG=C.UTF-8
+    - LC_ALL=C.UTF-8
+    - PATH=/opt/conda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    ports:
+    - target: 8888
+      published: '8888'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/anaconda3/notebooks
+      target: /opt/notebooks
+    command:
+    - /bin/bash
+    - -c
+    - conda install -c conda-forge jupyterlab -y --quiet && jupyter lab --notebook-dir=/opt/notebooks --ip='*' --port=8888 --no-browser --allow-root
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/LisonEvf/CasaOS-AppStore@main/Apps/Anaconda3/icon.svg
+    x-casaos:
+      envs:
+      - container: PATH
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: LANG
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: LC_ALL
+        description:
+          en_US: ''
+          es_ES: ''
+      ports:
+      - container: '8888'
+        description:
+          en_US: JupyterLab
+          es_ES: JupyterLab
+      volumes:
+      - container: /opt/notebooks
+        description:
+          en_US: Jupyter notebook directory
+          es_ES: Jupyter notebook directory
+x-casaos:
+  id: es.alvin.zima.anaconda3
+  main: anaconda3
+  scheme: http
+  index: /
+  port_map: '8888'
+  version: 2024.10-1
+  author: LisonEvf
+  developer: LisonEvf
+  category: AI
+  architectures:
+  - amd64
+  icon: icon.svg
+  title:
+    en_US: Anaconda3
+    es_ES: Anaconda3
+  tagline:
+    en_US: Your machine learning Env work with Jupyter Lab
+    es_ES: Your machine learning Env work with Jupyter Lab
+  description:
+    en_US: Your machine learning Env work with Jupyter Lab
+    es_ES: Your machine learning Env work with Jupyter Lab
+  website: https://www.anaconda.com
+  repo: https://github.com/anaconda/docker-images
+  support: https://github.com/anaconda/docker-images/issues
+  docs: https://docs.anaconda.com/anaconda/
+  tips:
+    en_US:
+      en_US: Your machine learning Env work with Jupyter Lab
+      es_ES: Your machine learning Env work with Jupyter Lab
+    zh_CN:
+      en_US: 私有炼丹炉
+      es_ES: 私有炼丹炉
+    before_install:
+      en_US: After installation, please check the token in the container log (Settings - TopRight - Terminal and Logs - Logs).
+      es_ES: After installation, please check the token in the container log (Settings - TopRight - Terminal and Logs - Logs).

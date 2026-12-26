@@ -1,0 +1,142 @@
+name: kavita
+services:
+  kavita:
+    image: jvmilazz0/kavita:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    network_mode: bridge
+    restart: unless-stopped
+    ports:
+    - target: 5000
+      published: '5150'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/kavita/config
+      target: /kavita/config
+    - type: bind
+      source: /DATA/Media/Manga
+      target: /manga
+    environment:
+      TZ: Europe/Madrid
+    x-casaos:
+      ports:
+      - container: '5000'
+        description:
+          en_US: WebUI HTTP Port
+          es_ES: WebUI HTTP Port
+      volumes:
+      - container: /kavita/config
+        description:
+          en_US: Config directory.
+          es_ES: Config directory.
+      - container: /manga
+        description:
+          en_US: Manga directory.
+          es_ES: Manga directory.
+      envs:
+      - container: TZ
+        description:
+          en_US: Time Zone Synchronization
+          es_ES: Time Zone Synchronization
+x-casaos:
+  id: es.alvin.zima.kavita
+  main: kavita
+  scheme: http
+  index: /
+  port_map: '5150'
+  version: 0.9.0-2
+  author: jvmilazz0
+  developer: jvmilazz0
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Kavita
+    es_ES: Kavita
+  tagline:
+    en_US: Kavita is a free and open source web based Comic and Book Server.
+    es_ES: Kavita is a free and open source web based Comic and Book Server.
+  description:
+    en_US: 'Kavita is a self-hosted digital library app designed for managing and reading comics, light novels, and e-books (supporting CBZ, CBR, EPUB, PDF, and more), offering a secure and convenient solution for personal reading collections. Its responsive Web interface allows users to access content effortlessly via any browser, with fullscreen reading and full localization support, ideal for comic and e-book enthusiasts building personalized digital libraries.
+
+
+      The app''s core features include robust library management and an enhanced reading experience. Users can organize content with collections, reading lists, and custom tags, editing metadata to keep libraries neatly arranged. The built-in manga reader supports dual-page mode, Webtoon scrolling, and image splitting, while the e-book reader offers customizable fonts, spacing, and themes, with by-line progress syncing across devices. The PDF reader provides light/dark modes and diverse settings. It supports multi-user management, allowing custom permissions for sharing libraries or restricting content access, perfect for family or team use. Bulk imports and full-text search streamline large collection management.
+
+
+      It can be flexibly deployed on personal servers or NAS devices, with an active community providing extensive documentation to enhance functionality. Folder monitoring automatically detects file changes without manual scans, and sending content to Kindle or other devices improves cross-device access. Whether creating a personal reading hub or sharing media with others, the app''s intuitive interface and high customizability deliver a modern management platform, meeting needs from casual reading to professional collections.
+
+
+      **Key Features:**
+
+      - Serve up Manga/Webtoons/Comics (cbr, cbz, zip/rar/rar5, 7zip, raw images) and Books (epub, pdf)
+
+      - First class responsive readers that work great on any device (phone, tablet, desktop)
+
+      - Customizable theming support: [Theme Repo](https://github.com/Kareadita/Themes) and [Documentation](https://wiki.kavitareader.com/guides/themes/)
+
+      - External metadata integration and scrobbling for read status, ratings, and reviews (available via Kavita+)
+
+      - Rich Metadata support with filtering and searching
+
+      - Ways to group reading material: Collections, Reading Lists (CBL Import), Want to Read
+
+      - Ability to manage users with rich Role-based management for age restrictions, abilities within the app, etc
+
+      - Rich web readers supporting webtoon, continuous reading mode (continue without leaving the reader), virtual pages (epub), etc
+
+      - Ability to customize your dashboard and side nav with smart filters, custom order and visibility toggles
+
+      - Ability to download metadata (available via Kavita+)
+
+
+      **Learn More:**
+
+      - [Kavita Official Website](https://www.kavitareader.com)
+
+      - [Kavita GitHub Repository](https://github.com/Kareadita/Kavita)'
+    es_ES: 'Kavita is a self-hosted digital library app designed for managing and reading comics, light novels, and e-books (supporting CBZ, CBR, EPUB, PDF, and more), offering a secure and convenient solution for personal reading collections. Its responsive Web interface allows users to access content effortlessly via any browser, with fullscreen reading and full localization support, ideal for comic and e-book enthusiasts building personalized digital libraries.
+
+
+      The app''s core features include robust library management and an enhanced reading experience. Users can organize content with collections, reading lists, and custom tags, editing metadata to keep libraries neatly arranged. The built-in manga reader supports dual-page mode, Webtoon scrolling, and image splitting, while the e-book reader offers customizable fonts, spacing, and themes, with by-line progress syncing across devices. The PDF reader provides light/dark modes and diverse settings. It supports multi-user management, allowing custom permissions for sharing libraries or restricting content access, perfect for family or team use. Bulk imports and full-text search streamline large collection management.
+
+
+      It can be flexibly deployed on personal servers or NAS devices, with an active community providing extensive documentation to enhance functionality. Folder monitoring automatically detects file changes without manual scans, and sending content to Kindle or other devices improves cross-device access. Whether creating a personal reading hub or sharing media with others, the app''s intuitive interface and high customizability deliver a modern management platform, meeting needs from casual reading to professional collections.
+
+
+      **Key Features:**
+
+      - Serve up Manga/Webtoons/Comics (cbr, cbz, zip/rar/rar5, 7zip, raw images) and Books (epub, pdf)
+
+      - First class responsive readers that work great on any device (phone, tablet, desktop)
+
+      - Customizable theming support: [Theme Repo](https://github.com/Kareadita/Themes) and [Documentation](https://wiki.kavitareader.com/guides/themes/)
+
+      - External metadata integration and scrobbling for read status, ratings, and reviews (available via Kavita+)
+
+      - Rich Metadata support with filtering and searching
+
+      - Ways to group reading material: Collections, Reading Lists (CBL Import), Want to Read
+
+      - Ability to manage users with rich Role-based management for age restrictions, abilities within the app, etc
+
+      - Rich web readers supporting webtoon, continuous reading mode (continue without leaving the reader), virtual pages (epub), etc
+
+      - Ability to customize your dashboard and side nav with smart filters, custom order and visibility toggles
+
+      - Ability to download metadata (available via Kavita+)
+
+
+      **Learn More:**
+
+      - [Kavita Official Website](https://www.kavitareader.com)
+
+      - [Kavita GitHub Repository](https://github.com/Kareadita/Kavita)'
+  website: https://www.kavitareader.com
+  repo: https://github.com/Kareadita/Kavita
+  support: https://github.com/Kareadita/Kavita/issues
+  docs: https://wiki.kavitareader.com/

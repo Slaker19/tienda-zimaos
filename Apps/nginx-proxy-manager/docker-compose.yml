@@ -1,0 +1,97 @@
+name: nginx-proxy-manager
+services:
+  nginx-proxy-manager:
+    image: jc21/nginx-proxy-manager:latest
+    restart: unless-stopped
+    ports:
+      - target: 80
+        published: "8088"
+        protocol: tcp
+      - target: 81
+        published: "8181"
+        protocol: tcp
+      - target: 443
+        published: "8443"
+        protocol: tcp
+      - target: 443
+        published: "8443"
+        protocol: udp
+    environment:
+      - TZ=Europe/Madrid
+      - DISABLE_IPV6=true
+    volumes:
+      - type: bind
+        source: /DATA/AppData/nginx-proxy-manager/data
+        target: /data
+      - type: bind
+        source: /DATA/AppData/nginx-proxy-manager/letsencrypt
+        target: /etc/letsencrypt
+    x-casaos:
+      ports:
+        - container: "81"
+          description:
+            en_US: Admin web interface
+            es_ES: Interfaz web de administración
+        - container: "80"
+          description:
+            en_US: HTTP traffic for proxied sites (host port 8088)
+            es_ES: Tráfico HTTP de los sitios proxificados (puerto host 8088)
+        - container: "443"
+          description:
+            en_US: HTTPS traffic for proxied sites (host ports 8443 TCP/UDP)
+            es_ES: Tráfico HTTPS de los sitios proxificados (puertos host 8443 TCP/UDP)
+      volumes:
+        - container: /data
+          description:
+            en_US: Nginx configs, proxy hosts and database
+            es_ES: Configuración de Nginx, hosts proxificados y base de datos
+        - container: /etc/letsencrypt
+          description:
+            en_US: Let's Encrypt certificates
+            es_ES: Certificados de Let's Encrypt
+x-casaos:
+  id: es.alvin.zima.nginx-proxy-manager
+  architectures:
+    - amd64
+    - arm64
+  main: nginx-proxy-manager
+  scheme: http
+  index: /
+  port_map: "8181"
+  version: "2026.12.26"
+  author: Alvin
+  developer: Nginx Proxy Manager
+  category: Networking
+  icon: icon.svg
+  title:
+    en_US: Nginx Proxy Manager
+    es_ES: Nginx Proxy Manager
+  tagline:
+    en_US: Friendly reverse proxy with free SSL certificates
+    es_ES: Proxy inverso sencillo con certificados SSL gratuitos
+  description:
+    en_US: |
+      Nginx Proxy Manager puts a clean web UI on top of Nginx: forward
+      subdomains to apps on this ZimaOS box or other LAN devices, add basic auth
+      or access lists, and request Let's Encrypt certificates with one click.
+
+      Admin UI: http://<your-ZimaOS-IP>:8181 (default admin@example.com /
+      changeme; change it immediately). ZimaOS already owns ports 80/443, so the
+      proxy listens on 8088 (HTTP) and 8443 (HTTPS). For Let's Encrypt HTTP
+      challenges forward port 80 of your router to 8088, or use a DNS challenge.
+    es_ES: |
+      Nginx Proxy Manager añade una interfaz web sencilla sobre Nginx: redirige
+      subdominios a apps de este ZimaOS o de otros equipos de la LAN, añade
+      autenticación básica o listas de acceso y pide certificados de Let's Encrypt
+      con un clic.
+
+      Interfaz: http://<IP-de-tu-ZimaOS>:8181 (inicial admin@example.com /
+      changeme; cámbialo ya). ZimaOS ya usa los puertos 80/443, así que el proxy
+      escucha en 8088 (HTTP) y 8443 (HTTPS). Para el desafío HTTP de Let's Encrypt
+      redirige el puerto 80 del router a 8088, o usa un desafío DNS.
+  website: https://nginxproxymanager.com
+  repo: https://github.com/NginxProxyManager/nginx-proxy-manager
+  tips:
+    before_install:
+      en_US: Default admin@example.com / changeme. Host ports are 8088 (HTTP), 8181 (admin) and 8443 (HTTPS) because ZimaOS uses 80/443.
+      es_ES: Acceso inicial admin@example.com / changeme. Los puertos son 8088 (HTTP), 8181 (administración) y 8443 (HTTPS) porque ZimaOS usa 80/443.

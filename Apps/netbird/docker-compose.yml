@@ -1,0 +1,177 @@
+name: netbird
+services:
+  netbird:
+    image: netbirdio/netbird:latest
+    network_mode: host
+    restart: unless-stopped
+    cap_add:
+    - NET_ADMIN
+    - SYS_ADMIN
+    - SYS_RESOURCE
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    environment:
+      NB_SETUP_KEY: ''
+      NB_MANAGEMENT_URL: ''
+      NB_HOSTNAME: Zima
+      NB_ENABLE_SSH_ROOT: 'true'
+      NB_ALLOW_SERVER_SSH: 'true'
+    volumes:
+    - type: bind
+      source: /DATA/AppData/netbird
+      target: /var/lib/netbird
+    x-casaos:
+      envs:
+      - container: NB_SETUP_KEY
+        description:
+          en_US: NetBird Setup Key (get from your dashboard at app.netbird.io or your self-hosted instance)
+          es_ES: NetBird Setup Key (get from your dashboard at app.netbird.io or your self-hosted instance)
+      - container: NB_MANAGEMENT_URL
+        description:
+          en_US: NetBird Management URL (optional, for self-hosted instances)
+          es_ES: NetBird Management URL (optional, for self-hosted instances)
+      - container: NB_HOSTNAME
+        description:
+          en_US: Hostname for this NetBird client
+          es_ES: Hostname for this NetBird client
+      - container: NB_ENABLE_SSH_ROOT
+        description:
+          en_US: Enable SSH access as root user
+          es_ES: Enable SSH access as root user
+      - container: NB_ALLOW_SERVER_SSH
+        description:
+          en_US: Allow SSH server access through NetBird
+          es_ES: Allow SSH server access through NetBird
+      volumes:
+      - container: /var/lib/netbird
+        description:
+          en_US: NetBird State Directory
+          es_ES: NetBird State Directory
+x-casaos:
+  id: es.alvin.zima.netbird
+  main: netbird
+  scheme: https
+  index: /
+  version: 0.62.3
+  author: NetBird Team
+  developer: NetBird GmbH
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: NetBird
+    es_ES: NetBird
+  tagline:
+    en_US: Connect your devices into a secure WireGuard®-based overlay network with SSO, MFA and granular access controls.
+    es_ES: Connect your devices into a secure WireGuard®-based overlay network with SSO, MFA and granular access controls.
+  description:
+    en_US: 'NetBird combines a WireGuard®-based overlay network with Zero Trust Network Access, providing a unified open source platform for reliable and secure connectivity.
+
+
+      - Secure Remote Access – Enable least privilege network access in a few clicks
+
+      - Zero-Config Deployment – Replace legacy VPNs with a peer-to-peer WireGuard®-based network
+
+      - Seamless SSO with MFA – Secure your network access with session-based SSO & MFA
+
+      - Dynamic Posture Checks – Grant access only to devices meeting your security rules
+
+      - Centralized Network Management – Control your private network from a single place
+
+      - Detailed Activity Logging – Identify who did what, and when in your network
+
+
+      **Learn More:**
+
+      - [NetBird Website](https://netbird.io)
+
+      - [Documentation](https://docs.netbird.io)
+
+      - [Self-Hosting Guide](https://docs.netbird.io/selfhosted/selfhosted-quickstart)
+
+      - [NetBird GitHub](https://github.com/netbirdio/netbird)
+
+      - [Slack Community](https://docs.netbird.io/slack-url)'
+    es_ES: 'NetBird combines a WireGuard®-based overlay network with Zero Trust Network Access, providing a unified open source platform for reliable and secure connectivity.
+
+
+      - Secure Remote Access – Enable least privilege network access in a few clicks
+
+      - Zero-Config Deployment – Replace legacy VPNs with a peer-to-peer WireGuard®-based network
+
+      - Seamless SSO with MFA – Secure your network access with session-based SSO & MFA
+
+      - Dynamic Posture Checks – Grant access only to devices meeting your security rules
+
+      - Centralized Network Management – Control your private network from a single place
+
+      - Detailed Activity Logging – Identify who did what, and when in your network
+
+
+      **Learn More:**
+
+      - [NetBird Website](https://netbird.io)
+
+      - [Documentation](https://docs.netbird.io)
+
+      - [Self-Hosting Guide](https://docs.netbird.io/selfhosted/selfhosted-quickstart)
+
+      - [NetBird GitHub](https://github.com/netbirdio/netbird)
+
+      - [Slack Community](https://docs.netbird.io/slack-url)'
+  website: https://netbird.io
+  repo: https://github.com/netbirdio/netbird
+  support: https://netbird.io/knowledge-hub/reporting-bugs-and-requesting-features-in-netbird
+  docs: https://docs.netbird.io
+  tips:
+    before_install:
+      en_US: '### Getting Started
+
+
+        1. Visit your NetBird dashboard ([app.netbird.io](https://app.netbird.io) or your self-hosted instance) and log in or create a new account
+
+        2. Navigate to the **Setup Keys** page
+
+        3. Click **Create Setup Key** to create a new key
+
+        4. Give your key a name (e.g., "Zima Server") and copy the generated setup key
+
+        5. In ZimaOS, click the settings icon in the top-right corner of the app tile
+
+        6. Paste the setup key in the **NB_SETUP_KEY** field
+
+        7. (Optional) If using a self-hosted NetBird dashboard, enter the URL in **NB_MANAGEMENT_URL**
+
+        8. (Optional) Customize the hostname in **NB_HOSTNAME** (default: Zima)
+
+        9. Save and restart the app
+
+
+        Your device will now appear in your NetBird dashboard and can connect to other devices in your mesh network.'
+      es_ES: '### Getting Started
+
+
+        1. Visit your NetBird dashboard ([app.netbird.io](https://app.netbird.io) or your self-hosted instance) and log in or create a new account
+
+        2. Navigate to the **Setup Keys** page
+
+        3. Click **Create Setup Key** to create a new key
+
+        4. Give your key a name (e.g., "Zima Server") and copy the generated setup key
+
+        5. In ZimaOS, click the settings icon in the top-right corner of the app tile
+
+        6. Paste the setup key in the **NB_SETUP_KEY** field
+
+        7. (Optional) If using a self-hosted NetBird dashboard, enter the URL in **NB_MANAGEMENT_URL**
+
+        8. (Optional) Customize the hostname in **NB_HOSTNAME** (default: Zima)
+
+        9. Save and restart the app
+
+
+        Your device will now appear in your NetBird dashboard and can connect to other devices in your mesh network.'

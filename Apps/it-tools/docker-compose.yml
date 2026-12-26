@@ -1,0 +1,58 @@
+name: it-tools
+services:
+  it-tools:
+    image: corentinth/it-tools:latest
+    restart: unless-stopped
+    ports:
+      - target: 80
+        published: "8083"
+        protocol: tcp
+    x-casaos:
+      ports:
+        - container: "80"
+          description:
+            en_US: IT-Tools web interface (host port 8083)
+            es_ES: Interfaz web de IT-Tools (puerto host 8083)
+x-casaos:
+  id: es.alvin.zima.it-tools
+  architectures:
+    - amd64
+    - arm64
+  main: it-tools
+  scheme: http
+  index: /
+  port_map: "8083"
+  version: "2026.12.26"
+  author: Alvin
+  developer: Corentin Thomasset
+  category: Developer
+  icon: icon.svg
+  title:
+    en_US: IT-Tools
+    es_ES: IT-Tools
+  tagline:
+    en_US: 70+ handy developer and sysadmin utilities in one page
+    es_ES: Más de 70 utilidades para desarrolladores y sysadmin en una página
+  description:
+    en_US: |
+      IT-Tools collects the little tools you always search for: hashes and
+      tokens, UUIDs, base64 and URL encoding, JWT parser, regex tester, cron
+      generator, converters (colors, dates, units, bases), network calculators,
+      text diff, QR codes and many more, all running client-side.
+
+      Open http://<your-ZimaOS-IP>:8083. No database, no configuration and no
+      data leaves your browser, so it is a perfect browser start page companion.
+    es_ES: |
+      IT-Tools reúne esas utilidades que siempre acabas buscando: hashes y
+      tokens, UUID, base64 y URL encode, lector de JWT, probador de regex,
+      generador de cron, conversores (colores, fechas, unidades, bases),
+      calculadoras de red, diff de texto, códigos QR y muchas más, todo en tu navegador.
+
+      Abre http://<IP-de-tu-ZimaOS>:8083. Sin base de datos ni configuración, y
+      ningún dato sale de tu navegador; perfecto como complemento de Homepage.
+  website: https://it-tools.tech
+  repo: https://github.com/CorentinTh/it-tools
+  tips:
+    before_install:
+      en_US: Stateless utility page. The upstream image has not changed since 2024; that is normal.
+      es_ES: Página de utilidades sin estado. La imagen oficial no cambia desde 2024; es normal.

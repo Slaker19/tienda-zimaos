@@ -1,0 +1,218 @@
+name: ztnet
+services:
+  ztnet:
+    image: sinamics/ztnet:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    restart: unless-stopped
+    working_dir: /app
+    ports:
+    - target: 3000
+      published: '3050'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/ztnet/zerotier-one
+      target: /var/lib/zerotier-one
+    environment:
+      ZT_ADDR: http://172.17.0.1:9993
+      POSTGRES_HOST: ztnet-postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_USER: ztnet
+      POSTGRES_PASSWORD: ztnetbl5hbv98wl89x9v
+      POSTGRES_DB: ztnet
+      NEXTAUTH_URL: http://0.0.0.0:3050
+      NEXTAUTH_SECRET: mn6vor005ncgnu9iuqxn8bg
+      NEXTAUTH_URL_INTERNAL: http://ztnet:3000
+    networks:
+    - ztnet-network
+    depends_on:
+    - ztnet-postgres
+    x-casaos:
+      ports:
+      - container: '3000'
+        description:
+          en_US: WebUI HTTP Port
+          es_ES: WebUI HTTP Port
+      volumes:
+      - container: /var/lib/zerotier-one
+        description:
+          en_US: ZeroTier One Directory
+          es_ES: ZeroTier One Directory
+      envs:
+      - container: ZT_ADDR
+        description:
+          en_US: ZeroTier controller address
+          es_ES: ZeroTier controller address
+      - container: POSTGRES_HOST
+        description:
+          en_US: PostgreSQL Host
+          es_ES: PostgreSQL Host
+      - container: POSTGRES_PORT
+        description:
+          en_US: PostgreSQL Port
+          es_ES: PostgreSQL Port
+      - container: POSTGRES_USER
+        description:
+          en_US: PostgreSQL User
+          es_ES: PostgreSQL User
+      - container: POSTGRES_PASSWORD
+        description:
+          en_US: PostgreSQL Password
+          es_ES: PostgreSQL Password
+      - container: POSTGRES_DB
+        description:
+          en_US: PostgreSQL Database Name
+          es_ES: PostgreSQL Database Name
+      - container: NEXTAUTH_URL
+        description:
+          en_US: Canonical URL of your site
+          es_ES: Canonical URL of your site
+      - container: NEXTAUTH_SECRET
+        description:
+          en_US: NextAuth Secret Key
+          es_ES: NextAuth Secret Key
+      - container: NEXTAUTH_URL_INTERNAL
+        description:
+          en_US: Server-side URL for NEXTAUTH
+          es_ES: Server-side URL for NEXTAUTH
+  ztnet-postgres:
+    image: postgres:15.2-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ztnet
+      POSTGRES_PASSWORD: ztnetbl5hbv98wl89x9v
+      POSTGRES_DB: ztnet
+    volumes:
+    - type: bind
+      source: /DATA/AppData/ztnet/postgres-data
+      target: /var/lib/postgresql/data
+    networks:
+    - ztnet-network
+    x-casaos:
+      envs:
+      - container: POSTGRES_USER
+        description:
+          en_US: PostgreSQL User
+          es_ES: PostgreSQL User
+      - container: POSTGRES_PASSWORD
+        description:
+          en_US: PostgreSQL Password
+          es_ES: PostgreSQL Password
+      - container: POSTGRES_DB
+        description:
+          en_US: PostgreSQL Database Name
+          es_ES: PostgreSQL Database Name
+      volumes:
+      - container: /var/lib/postgresql/data
+        description:
+          en_US: PostgreSQL Data Directory
+          es_ES: PostgreSQL Data Directory
+networks:
+  ztnet-network:
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+      - subnet: 172.31.255.0/29
+x-casaos:
+  id: es.alvin.zima.ztnet
+  main: ztnet
+  scheme: http
+  index: /
+  port_map: '3050'
+  version: 0.7.18
+  author: sinamics
+  developer: sinamics
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: ZTnet
+    es_ES: ZTnet
+  tagline:
+    en_US: Self-hosted ZeroTier network controller with web UI for centralized management.
+    es_ES: Self-hosted ZeroTier network controller with web UI for centralized management.
+  description:
+    en_US: 'ZTNET is a powerful ZeroTier network management tool that simplifies network configuration and management through an intuitive Web interface, ideal for teams and individual users. Its modern design and rich features provide an efficient solution for building secure, scalable virtual networks.
+
+
+      The tool centers on an intuitive Web interface and organization with multi-user support. Developed in TypeScript, it acts as an intermediary between users and the ZeroTier Controller API, enabling collaborative network management within organizations to streamline team tasks. Integration with ZeroTier Central API allows direct management of networks, nodes, and members through a user-friendly interface, enhancing configuration efficiency.
+
+
+      It supports custom private root servers to create isolated network environments, improving privacy and control. Personalized user spaces enable users to independently create and manage networks. Support for 6plane and rfc4193 IPv6 addressing enriches enterprise or personal networking capabilities. Compatibility with ARM64 and AMD64 architectures ensures broad device support. The tool focuses on user-friendly and flexible design to deliver a modern network management experience.
+
+
+      **Key Features:**
+
+      - Intuitive Web interface for simplified ZeroTier network management
+
+      - Organization and multi-user support for team collaboration
+
+      - Integration with ZeroTier Central API for managing networks and nodes
+
+      - Custom private root server for enhanced privacy and control
+
+      - Personalized user spaces for independent network creation and management
+
+      - Support for 6plane and rfc4193 IPv6 addressing
+
+      - Compatibility with ARM64 and AMD64 architectures for diverse devices
+
+
+      **Learn More:**
+
+      - [ZTnet Official Website](https://ztnet.network/)
+
+      - [ZTnet GitHub](https://github.com/sinamics/ztnet)'
+    es_ES: 'ZTNET is a powerful ZeroTier network management tool that simplifies network configuration and management through an intuitive Web interface, ideal for teams and individual users. Its modern design and rich features provide an efficient solution for building secure, scalable virtual networks.
+
+
+      The tool centers on an intuitive Web interface and organization with multi-user support. Developed in TypeScript, it acts as an intermediary between users and the ZeroTier Controller API, enabling collaborative network management within organizations to streamline team tasks. Integration with ZeroTier Central API allows direct management of networks, nodes, and members through a user-friendly interface, enhancing configuration efficiency.
+
+
+      It supports custom private root servers to create isolated network environments, improving privacy and control. Personalized user spaces enable users to independently create and manage networks. Support for 6plane and rfc4193 IPv6 addressing enriches enterprise or personal networking capabilities. Compatibility with ARM64 and AMD64 architectures ensures broad device support. The tool focuses on user-friendly and flexible design to deliver a modern network management experience.
+
+
+      **Key Features:**
+
+      - Intuitive Web interface for simplified ZeroTier network management
+
+      - Organization and multi-user support for team collaboration
+
+      - Integration with ZeroTier Central API for managing networks and nodes
+
+      - Custom private root server for enhanced privacy and control
+
+      - Personalized user spaces for independent network creation and management
+
+      - Support for 6plane and rfc4193 IPv6 addressing
+
+      - Compatibility with ARM64 and AMD64 architectures for diverse devices
+
+
+      **Learn More:**
+
+      - [ZTnet Official Website](https://ztnet.network/)
+
+      - [ZTnet GitHub](https://github.com/sinamics/ztnet)'
+  website: https://ztnet.network/
+  repo: https://github.com/sinamics/ztnet
+  support: https://github.com/sinamics/ztnet/issues
+  docs: https://ztnet.network/installation/docker-compose
+  tips:
+    before_install:
+      en_US: 'Prerequisites for using ZTnet:
+
+        1. Allow ZTNET to manage your local ZeroTier instance, refer to [Step 2 of the documentation: Configure ZeroTier](https://ztnet.network/usage/migrate)
+
+        2. (ZimaOS users do not need to perform this step) Modify the `ZT_ADDR` environment variable to your ZeroTier controller address'
+      es_ES: 'Prerequisites for using ZTnet:
+
+        1. Allow ZTNET to manage your local ZeroTier instance, refer to [Step 2 of the documentation: Configure ZeroTier](https://ztnet.network/usage/migrate)
+
+        2. (ZimaOS users do not need to perform this step) Modify the `ZT_ADDR` environment variable to your ZeroTier controller address'

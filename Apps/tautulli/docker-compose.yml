@@ -1,0 +1,73 @@
+name: tautulli
+services:
+  tautulli:
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: Europe/London
+    image: linuxserver/tautulli:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    network_mode: bridge
+    ports:
+    - target: 8181
+      published: '26152'
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/tautulli/config
+      target: /config
+    x-casaos:
+      envs:
+      - container: PUID
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: PGID
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: TZ
+        description:
+          en_US: ''
+          es_ES: ''
+      ports:
+      - container: '8181'
+        description:
+          en_US: ''
+          es_ES: ''
+        protocol: ''
+      volumes:
+      - container: /config
+        description:
+          en_US: ''
+          es_ES: ''
+x-casaos:
+  id: es.alvin.zima.tautulli
+  main: tautulli
+  scheme: http
+  index: /
+  port_map: '26152'
+  version: 2.17.1
+  author: Triskae
+  developer: Tautulli Team
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Tautulli
+    es_ES: Tautulli
+  tagline:
+    en_US: Monitor your Plex Media Server and much more.
+    es_ES: Monitoree su servidor de medios Plex y mucho más.
+  description:
+    en_US: Tautulli is a 3rd party application that you can run alongside your Plex Media Server to monitor activity and track various statistics.
+    es_ES: Tautulli es una aplicación de terceros que puede ejecutar junto con su servidor de medios Plex para monitorear la actividad y rastrear varias estadísticas.
+  website: https://tautulli.com
+  repo: https://github.com/Tautulli/Tautulli
+  support: https://github.com/Tautulli/Tautulli/issues
+  docs: https://github.com/Tautulli/Tautulli-Wiki/wiki

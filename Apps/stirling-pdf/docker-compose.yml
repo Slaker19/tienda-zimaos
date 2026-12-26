@@ -1,0 +1,114 @@
+name: stirling-pdf
+services:
+  stirling-pdf:
+    image: stirlingtools/stirling-pdf:latest
+    restart: unless-stopped
+    ports:
+      - target: 8080
+        published: "8081"
+        protocol: tcp
+    environment:
+      - TZ=Europe/Madrid
+      - SYSTEM_DEFAULTLOCALE=es-ES
+      - SYSTEM_ENABLEANALYTICS=false
+    volumes:
+      - type: bind
+        source: /DATA/AppData/stirling-pdf/configs
+        target: /configs
+      - type: bind
+        source: /DATA/AppData/stirling-pdf/logs
+        target: /logs
+      - type: bind
+        source: /DATA/AppData/stirling-pdf/customFiles
+        target: /customFiles
+      - type: bind
+        source: /DATA/AppData/stirling-pdf/pipeline
+        target: /pipeline
+      - type: bind
+        source: /DATA/AppData/stirling-pdf/storage
+        target: /storage
+      - type: bind
+        source: /DATA/AppData/stirling-pdf/tessdata
+        target: /usr/share/tessdata
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+        reservations:
+          memory: 512M
+    x-casaos:
+      ports:
+        - container: "8080"
+          description:
+            en_US: Stirling PDF web interface
+            es_ES: Interfaz web de Stirling PDF
+      volumes:
+        - container: /configs
+          description:
+            en_US: Settings, database and backups (always mount)
+            es_ES: Ajustes, base de datos y copias (montar siempre)
+        - container: /logs
+          description:
+            en_US: Application logs
+            es_ES: Registros de la aplicación
+        - container: /customFiles
+          description:
+            en_US: Branding overrides and signature files
+            es_ES: Personalización de marca y firmas
+        - container: /pipeline
+          description:
+            en_US: Watched and finished folders for automated pipelines
+            es_ES: Carpetas vigiladas y de salida para pipelines automáticos
+        - container: /storage
+          description:
+            en_US: Files saved on the server (always mount)
+            es_ES: Archivos guardados en el servidor (montar siempre)
+        - container: /usr/share/tessdata
+          description:
+            en_US: Extra Tesseract OCR language files
+            es_ES: Archivos de idioma extra para OCR de Tesseract
+x-casaos:
+  id: es.alvin.zima.stirling-pdf
+  architectures:
+    - amd64
+    - arm64
+  main: stirling-pdf
+  scheme: http
+  index: /
+  port_map: "8081"
+  version: "2026.12.26"
+  author: Alvin
+  developer: Stirling-Tools
+  category: Productivity
+  icon: icon.svg
+  title:
+    en_US: Stirling PDF
+    es_ES: Stirling PDF
+  tagline:
+    en_US: The Swiss army knife of PDF tools, fully self-hosted
+    es_ES: La navaja suiza de las herramientas PDF, 100 % autoalojada
+  description:
+    en_US: |
+      Stirling PDF bundles dozens of PDF operations in one web app: merge, split,
+      compress, convert to and from Office and images, OCR, rotate, watermark,
+      sign, redact, compare, repair and automation pipelines. Files never leave
+      your server or browser.
+
+      Open http://<your-ZimaOS-IP>:8081 and complete the first-run setup wizard
+      to create the administrator account. It uses around 4 GB of RAM with all
+      features (OCR, LibreOffice, Ghostscript and QPDF included).
+    es_ES: |
+      Stirling PDF reúne decenas de operaciones con PDF en una sola aplicación
+      web: unir, dividir, comprimir, convertir a y desde Office e imágenes, OCR,
+      rotar, marcas de agua, firmar, censurar, comparar, reparar y pipelines de
+      automatización. Los archivos no salen de tu servidor ni de tu navegador.
+
+      Abre http://<IP-de-tu-ZimaOS>:8081 y completa el asistente inicial para crear
+      la cuenta de administrador. Usa unos 4 GB de RAM con todas las funciones
+      (incluye OCR, LibreOffice, Ghostscript y QPDF).
+  website: https://www.stirlingpdf.com
+  repo: https://github.com/Stirling-Tools/Stirling-PDF
+  tips:
+    before_install:
+      en_US: Needs about 4 GB of RAM. The first-run wizard creates the administrator account.
+      es_ES: Necesita unos 4 GB de RAM. El asistente inicial crea la cuenta de administrador.

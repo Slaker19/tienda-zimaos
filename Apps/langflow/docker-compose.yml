@@ -1,0 +1,156 @@
+name: langflow
+services:
+  langflow:
+    image: langflowai/langflow:latest
+    user: 0:0
+    ports:
+    - target: 7860
+      published: '17860'
+      protocol: tcp
+    depends_on:
+    - langflow-postgres
+    networks:
+    - langflow-net
+    environment:
+    - LANGFLOW_DATABASE_URL=postgresql://langflow:langflow@langflow-postgres:5432/langflow
+    - LANGFLOW_CONFIG_DIR=/app/langflow
+    volumes:
+    - /DATA/AppData/langflow/backend:/app/langflow
+    x-casaos:
+      ports:
+      - container: '7860'
+        description:
+          en_US: Langflow Web Interface Port
+          es_ES: Langflow Web Interface Port
+      volumes:
+      - container: /app/langflow
+        description:
+          en_US: Langflow Configuration and Data Storage Directory
+          es_ES: Langflow Configuration and Data Storage Directory
+      envs:
+      - container: LANGFLOW_DATABASE_URL
+        description:
+          en_US: PostgreSQL Database Connection URL
+          es_ES: PostgreSQL Database Connection URL
+      - container: LANGFLOW_CONFIG_DIR
+        description:
+          en_US: Directory for Langflow Configuration Files
+          es_ES: Directory for Langflow Configuration Files
+  langflow-postgres:
+    image: postgres:16
+    environment:
+    - POSTGRES_USER=langflow
+    - POSTGRES_PASSWORD=langflow
+    - POSTGRES_DB=langflow
+    networks:
+    - langflow-net
+    volumes:
+    - type: bind
+      source: /DATA/AppData/langflow/postgres
+      target: /var/lib/postgresql/data
+    x-casaos:
+      volumes:
+      - container: /var/lib/postgresql/data
+        description:
+          en_US: PostgreSQL Data Storage Directory
+          es_ES: PostgreSQL Data Storage Directory
+      envs:
+      - container: POSTGRES_USER
+        description:
+          en_US: PostgreSQL Username
+          es_ES: PostgreSQL Username
+      - container: POSTGRES_PASSWORD
+        description:
+          en_US: PostgreSQL Password
+          es_ES: PostgreSQL Password
+      - container: POSTGRES_DB
+        description:
+          en_US: PostgreSQL Database Name
+          es_ES: PostgreSQL Database Name
+networks:
+  langflow-net:
+    driver: bridge
+x-casaos:
+  id: es.alvin.zima.langflow
+  main: langflow
+  scheme: http
+  index: /
+  port_map: '17860'
+  version: 1.9.3
+  author: langflowai
+  developer: langflowai
+  category: AI
+  architectures:
+  - amd64
+  icon: icon.svg
+  title:
+    en_US: Langflow
+    es_ES: Langflow
+  tagline:
+    en_US: Open-source UI for building and debugging multi-agent and RAG applications
+    es_ES: Open-source UI for building and debugging multi-agent and RAG applications
+  description:
+    en_US: 'Langflow is a powerful, open-source UI designed specifically for building and debugging multi-agent and Retrieval-Augmented Generation (RAG) applications. It provides a visual, drag-and-drop interface that simplifies the process of creating complex AI workflows.
+
+
+      The system consists of two main components:
+
+      - **Langflow**: The main application providing a visual interface for building AI workflows
+
+      - **PostgreSQL**: A robust database system for storing application data and configurations
+
+
+      **Key Features:**
+
+      - Visual, drag-and-drop interface for building AI workflows
+
+      - Support for multi-agent systems and RAG applications
+
+      - Integrated debugging tools for testing and optimization
+
+      - Persistent storage for workflows and configurations
+
+      - Easy deployment with Docker containers
+
+
+      **Learn More:**
+
+      - [Langflow Official Website](https://www.langflow.org)
+
+      - [Langflow GitHub Repository](https://github.com/langflow-ai/langflow)
+
+      - [Documentation](https://docs.langflow.org)'
+    es_ES: 'Langflow is a powerful, open-source UI designed specifically for building and debugging multi-agent and Retrieval-Augmented Generation (RAG) applications. It provides a visual, drag-and-drop interface that simplifies the process of creating complex AI workflows.
+
+
+      The system consists of two main components:
+
+      - **Langflow**: The main application providing a visual interface for building AI workflows
+
+      - **PostgreSQL**: A robust database system for storing application data and configurations
+
+
+      **Key Features:**
+
+      - Visual, drag-and-drop interface for building AI workflows
+
+      - Support for multi-agent systems and RAG applications
+
+      - Integrated debugging tools for testing and optimization
+
+      - Persistent storage for workflows and configurations
+
+      - Easy deployment with Docker containers
+
+
+      **Learn More:**
+
+      - [Langflow Official Website](https://www.langflow.org)
+
+      - [Langflow GitHub Repository](https://github.com/langflow-ai/langflow)
+
+      - [Documentation](https://docs.langflow.org)'
+  website: https://www.langflow.org
+  repo: https://github.com/langflow-ai/langflow
+  support: https://github.com/langflow-ai/langflow/issues
+  docs: https://docs.langflow.org

@@ -1,0 +1,69 @@
+name: nextcloud
+services:
+  nextcloud:
+    image: library/nextcloud:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+    network_mode: bridge
+    ports:
+    - target: 80
+      published: '10081'
+      protocol: tcp
+    - target: 443
+      published: '10443'
+      protocol: tcp
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/nextcloud/var/www/html
+      target: /var/www/html
+    x-casaos:
+      ports:
+      - container: '80'
+        description:
+          en_US: WebUI HTTP Port
+          es_ES: WebUI HTTP Port
+      - container: '443'
+        description:
+          en_US: WebUI HTTPS Port
+          es_ES: WebUI HTTPS Port
+      volumes:
+      - container: /var/www/html
+        description:
+          en_US: Nextcloud config directory.
+          es_ES: Nextcloud config directory.
+x-casaos:
+  id: es.alvin.zima.nextcloud
+  main: nextcloud
+  scheme: http
+  index: /
+  port_map: '10081'
+  version: 33.0.3
+  author: ZimaOS Team
+  developer: Nextcloud
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Nextcloud
+    es_ES: Nextcloud
+  tagline:
+    en_US: Content collaboration platform
+    es_ES: La plataforma de productividad que te mantiene en control
+  description:
+    en_US: 'Discover the ultimate solution for remote collaboration with Nextcloud. Unlike traditional office software, Nextcloud seamlessly integrates files, communication, and productivity tools into one platform, enhancing teamwork and streamlining your workflow. Say goodbye to the limitations of conventional tools and embrace a new era of collaboration.
+
+
+      Nextcloud stands out with its robust features tailored for every need. Enjoy secure file storage, real-time communication via Talk, comprehensive groupware, and powerful office integration, all in one place. Experience these top-notch features at an affordable price, making it accessible for everyone to elevate their collaboration game.
+
+
+      Deploying Nextcloud on a Zima private cloud device brings unparalleled convenience. Benefit from unlimited storage, secure data privacy, local network speeds, and multi-device access, ensuring you have everything you need at your fingertips.'
+    es_ES: Nextcloud pone sus datos a su alcance, bajo su control. Almacene sus documentos, calendario, contactos y fotos en un servidor en casa, en uno de nuestros proveedores o en un centro de datos que confíe.
+  website: https://nextcloud.com
+  repo: https://github.com/nextcloud/server
+  support: https://help.nextcloud.com
+  docs: https://docs.nextcloud.com/server/latest/admin_manual/

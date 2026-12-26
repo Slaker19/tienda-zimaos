@@ -1,0 +1,144 @@
+name: deluge
+services:
+  deluge:
+    environment:
+      DELUGE_LOGLEVEL: error
+      PGID: '1000'
+      PUID: '1000'
+      TZ: Europe/Madrid
+    image: linuxserver/deluge:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    network_mode: bridge
+    ports:
+    - target: 8112
+      published: '26116'
+      protocol: tcp
+    - target: 6881
+      published: '26115'
+      protocol: tcp
+    - target: 6881
+      published: '26115'
+      protocol: udp
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/deluge/config
+      target: /config
+    - type: bind
+      source: /DATA
+      target: /DATA
+    x-casaos:
+      envs:
+      - container: TZ
+        description:
+          en_US: TimeZone
+          es_ES: TimeZone
+      - container: PUID
+        description:
+          en_US: Run Deluge as specified uid.
+          es_ES: Run Deluge as specified uid.
+      - container: PGID
+        description:
+          en_US: Run Deluge as specified gid.
+          es_ES: Run Deluge as specified gid.
+      - container: DELUGE_LOGLEVEL
+        description:
+          en_US: Deluge Log Level
+          es_ES: Deluge Log Level
+      ports:
+      - container: '8112'
+        description:
+          en_US: WebUI HTTP Port
+          es_ES: WebUI HTTP Port
+      - container: '6881'
+        description:
+          en_US: Inbound torrent traffic (TCP)
+          es_ES: Inbound torrent traffic (TCP)
+      - container: '6881'
+        description:
+          en_US: Inbound torrent traffic (UDP)
+          es_ES: Inbound torrent traffic (UDP)
+        protocol: udp
+      volumes:
+      - container: /config
+        description:
+          en_US: Deluge config directory.
+          es_ES: Deluge config directory.
+      - container: /DATA
+        description:
+          en_US: Deluge Accessible directory.
+          es_ES: Deluge Accessible directory.
+x-casaos:
+  id: es.alvin.zima.deluge
+  main: deluge
+  scheme: http
+  index: /
+  port_map: '26116'
+  version: 2.2.0
+  author: ZimaOS Team
+  developer: Deluge Team
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Deluge
+    es_ES: Deluge
+  tagline:
+    en_US: A lightweight and free BitTorrent client.
+    es_ES: Un cliente ligero y gratuito de BitTorrent.
+  description:
+    en_US: Deluge contains the common features to BitTorrent clients such as Protocol Encryption, DHT, Local Peer Discovery (LSD), Peer Exchange (PEX), UPnP, NAT-PMP, Proxy support, Web seeds, global and per-torrent speed limits. As Deluge heavily utilises the ​libtorrent library it has a comprehensive list of the ​features provided.
+    es_ES: Deluge contiene las características comunes de los clientes BitTorrent como el cifrado de protocolo, DHT, descubrimiento de pares locales (LSD), intercambio de pares (PEX), UPnP, NAT-PMP, soporte de proxy, semillas web, límites de velocidad globales y por torrent. Como Deluge utiliza intensamente la biblioteca libtorrent, tiene una lista completa de las características proporcionadas.
+  website: https://deluge-torrent.org
+  repo: https://github.com/deluge-torrent/deluge
+  support: https://forum.deluge-torrent.org
+  docs: https://dev.deluge-torrent.org/wiki/UserGuide
+  tips:
+    before_install:
+      en_US: 'Default Password: `deluge`
+
+
+        Default Accessible Path in Deluge
+
+
+        | Name | Value |
+
+        | --- | --- |
+
+        | DATA Path | `/DATA` |
+
+        | Downloads Path | `/DATA/Downloads` |
+
+        | Media Path | `/DATA/Media` |
+
+
+        The paths of other DATA subdirectories in CasaOS are also similar.
+
+
+        Please make sure you use the correct path when using Deluge.'
+      es_ES: 'Default Password: `deluge`
+
+
+        Default Accessible Path in Deluge
+
+
+        | Name | Value |
+
+        | --- | --- |
+
+        | DATA Path | `/DATA` |
+
+        | Downloads Path | `/DATA/Downloads` |
+
+        | Media Path | `/DATA/Media` |
+
+
+        The paths of other DATA subdirectories in CasaOS are also similar.
+
+
+        Please make sure you use the correct path when using Deluge.'

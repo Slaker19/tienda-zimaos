@@ -1,0 +1,76 @@
+name: twingate
+services:
+  twingate-connector:
+    image: twingate/connector:latest
+    command:
+    - /connectord
+    environment:
+      TWINGATE_NETWORK: ''
+      TWINGATE_ACCESS_TOKEN: ''
+      TWINGATE_REFRESH_TOKEN: ''
+      TWINGATE_LABEL_HOSTNAME: ${HOSTNAME}
+    restart: unless-stopped
+    sysctls:
+      net.ipv4.ping_group_range: 0 2147483647
+    network_mode: default
+    privileged: false
+    cpu_shares: 90
+    x-casaos:
+      envs:
+      - container: TWINGATE_NETWORK
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: TWINGATE_ACCESS_TOKEN
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: TWINGATE_REFRESH_TOKEN
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: TWINGATE_LABEL_HOSTNAME
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: PATH
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: SSL_CERT_FILE
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: TWINGATE_API_ENDPOINT
+        description:
+          en_US: ''
+          es_ES: ''
+    deploy:
+      resources:
+        reservations:
+          memory: 500M
+x-casaos:
+  id: es.alvin.zima.twingate
+  main: twingate-connector
+  scheme: http
+  index: /
+  version: 1.0.0
+  author: Shubhankar Trivedi
+  developer: Twingate
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Twingate
+    es_ES: Twingate
+  tagline:
+    en_US: Twingate Connector for CasaOS
+    es_ES: Twingate Connector for CasaOS
+  description:
+    en_US: It's a connector for Twingate".
+    es_ES: It's a connector for Twingate".
+  website: https://www.twingate.com
+  support: https://www.twingate.com/support
+  docs: https://www.twingate.com/docs/connectors

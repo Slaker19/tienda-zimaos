@@ -1,0 +1,88 @@
+name: audiobookshelf
+services:
+  audiobookshelf:
+    image: ghcr.io/advplyr/audiobookshelf:latest
+    restart: unless-stopped
+    ports:
+      - target: 80
+        published: "13378"
+        protocol: tcp
+    environment:
+      - TZ=Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/Media/Audiobooks
+        target: /audiobooks
+      - type: bind
+        source: /DATA/Media/Podcasts
+        target: /podcasts
+      - type: bind
+        source: /DATA/AppData/audiobookshelf/metadata
+        target: /metadata
+      - type: bind
+        source: /DATA/AppData/audiobookshelf/config
+        target: /config
+    x-casaos:
+      ports:
+        - container: "80"
+          description:
+            en_US: Audiobookshelf web interface
+            es_ES: Interfaz web de Audiobookshelf
+      volumes:
+        - container: /audiobooks
+          description:
+            en_US: Audiobook library
+            es_ES: Biblioteca de audiolibros
+        - container: /podcasts
+          description:
+            en_US: Podcasts folder
+            es_ES: Carpeta de pódcasts
+        - container: /metadata
+          description:
+            en_US: Covers, metadata and cached images
+            es_ES: Carátulas, metadatos e imágenes en caché
+        - container: /config
+          description:
+            en_US: Configuration and database
+            es_ES: Configuración y base de datos
+x-casaos:
+  id: es.alvin.zima.audiobookshelf
+  architectures:
+    - amd64
+    - arm64
+  main: audiobookshelf
+  scheme: http
+  index: /
+  port_map: "13378"
+  version: "2026.12.26"
+  author: Alvin
+  developer: Audiobookshelf
+  category: Media
+  icon: icon.svg
+  title:
+    en_US: Audiobookshelf
+    es_ES: Audiobookshelf
+  tagline:
+    en_US: Self-hosted audiobooks and podcasts with mobile apps
+    es_ES: Audiolibros y pódcasts autoalojados con apps móviles
+  description:
+    en_US: |
+      Audiobookshelf streams your audiobooks and podcasts to web browsers and
+      Android/iOS apps, keeps your listening progress in sync, and supports
+      multiple users, collections, bookmarks and Chromecast.
+
+      Put audiobooks in /DATA/Media/Audiobooks and podcasts in /DATA/Media/Podcasts.
+      Create the administrator account the first time you open port 13378.
+    es_ES: |
+      Audiobookshelf reproduce tus audiolibros y pódcasts en navegadores y apps
+      Android/iOS, sincroniza el progreso de escucha y admite varios usuarios,
+      colecciones, marcadores y Chromecast.
+
+      Coloca los audiolibros en /DATA/Media/Audiobooks y los pódcasts en
+      /DATA/Media/Podcasts. Crea la cuenta de administrador al abrir el puerto 13378.
+  website: https://www.audiobookshelf.org
+  repo: https://github.com/advplyr/audiobookshelf
+  tips:
+    before_install:
+      en_US: Libraries are /DATA/Media/Audiobooks and /DATA/Media/Podcasts; the first account is the administrator.
+      es_ES: Las bibliotecas son /DATA/Media/Audiobooks y /DATA/Media/Podcasts; la primera cuenta es la de administrador.

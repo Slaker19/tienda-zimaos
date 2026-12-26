@@ -1,0 +1,362 @@
+name: librechat
+services:
+  librechat-api:
+    ports:
+    - 26128:3080
+    depends_on:
+    - librechat-mongodb
+    - librechat-rag-api
+    image: ghcr.io/danny-avila/librechat-dev:latest
+    restart: unless-stopped
+    extra_hosts:
+    - host.docker.internal:host-gateway
+    environment:
+    - ASSISTANTS_API_KEY=user_provided
+    - OPENAI_API_KEY=user_provided
+    - GOOGLE_KEY=user_provided
+    - ANTHROPIC_API_KEY=user_provided
+    - HOST=0.0.0.0
+    - PORT=3080
+    - DOMAIN_CLIENT=http://0.0.0.0:3080
+    - DOMAIN_SERVER=http://0.0.0.0:3080
+    - NO_INDEX=true
+    - TRUST_PROXY=1
+    - CONSOLE_JSON=false
+    - DEBUG_LOGGING=true
+    - DEBUG_CONSOLE=false
+    - MONGO_URI=mongodb://librechat-mongodb:27017/LibreChat
+    - MEILI_HOST=http://librechat-meilisearch:7700
+    - RAG_PORT=8000
+    - RAG_API_URL=http://librechat-rag-api:8000
+    - SEARCH=true
+    - MEILI_NO_ANALYTICS=true
+    - OPENAI_MODERATION=false
+    - BAN_VIOLATIONS=true
+    - BAN_DURATION=1000 * 60 * 60 * 2
+    - BAN_INTERVAL=20
+    - LOGIN_VIOLATION_SCORE=1
+    - REGISTRATION_VIOLATION_SCORE=1
+    - CONCURRENT_VIOLATION_SCORE=1
+    - MESSAGE_VIOLATION_SCORE=1
+    - NON_BROWSER_VIOLATION_SCORE=20
+    - TTS_VIOLATION_SCORE=0
+    - STT_VIOLATION_SCORE=0
+    - FORK_VIOLATION_SCORE=0
+    - IMPORT_VIOLATION_SCORE=0
+    - FILE_UPLOAD_VIOLATION_SCORE=0
+    - LOGIN_MAX=7
+    - LOGIN_WINDOW=5
+    - REGISTER_MAX=5
+    - REGISTER_WINDOW=60
+    - LIMIT_CONCURRENT_MESSAGES=true
+    - CONCURRENT_MESSAGE_MAX=2
+    - LIMIT_MESSAGE_IP=true
+    - MESSAGE_IP_MAX=40
+    - MESSAGE_IP_WINDOW=1
+    - LIMIT_MESSAGE_USER=false
+    - MESSAGE_USER_MAX=40
+    - MESSAGE_USER_WINDOW=1
+    - ILLEGAL_MODEL_REQ_SCORE=5
+    - ALLOW_EMAIL_LOGIN=true
+    - ALLOW_REGISTRATION=true
+    - ALLOW_SOCIAL_LOGIN=false
+    - ALLOW_SOCIAL_REGISTRATION=false
+    - ALLOW_PASSWORD_RESET=false
+    - ALLOW_UNVERIFIED_EMAIL_LOGIN=true
+    - SESSION_EXPIRY=1000 * 60 * 15
+    - REFRESH_TOKEN_EXPIRY=(1000 * 60 * 60 * 24) * 7
+    - JWT_SECRET=16f8c0ef4a5d391b26034086c628469d3f9f497f08163ab9b40137092f2909ef
+    - JWT_REFRESH_SECRET=eaa5191f2914e30b9387fd84e254e4ba6fc51b4654968a9b0803b456a54b8418
+    - CREDS_KEY=f34be427ebb29de8d88c107a71546019685ed8b241d8f2ed00c3df97ad2566f0
+    - CREDS_IV=e2341419ec3dd3d19b13a1a87fafcbfb
+    - DEBUG_PLUGINS=true
+    - DEBUG_OPENAI=false
+    volumes:
+    - type: bind
+      source: /DATA/AppData/librechat/images
+      target: /app/client/public/images
+    - type: bind
+      source: /DATA/AppData/librechat/uploads
+      target: /app/uploads
+    - type: bind
+      source: /DATA/AppData/librechat/logs
+      target: /app/api/logs
+    networks:
+    - librechat-net
+    deploy:
+      resources:
+        reservations:
+          memory: 1024M
+    x-casaos:
+      ports:
+      - container: '3080'
+        description:
+          en_US: WebUI HTTP Port
+          es_ES: WebUI HTTP Port
+      volumes:
+      - container: /app/client/public/images
+        description:
+          en_US: Images Directory
+          es_ES: Images Directory
+      - container: /app/uploads
+        description:
+          en_US: Uploads Directory
+          es_ES: Uploads Directory
+      - container: /app/api/logs
+        description:
+          en_US: Logs Directory
+          es_ES: Logs Directory
+      envs:
+      - container: HOST
+        description:
+          en_US: Host Address
+          es_ES: Host Address
+      - container: MONGO_URI
+        description:
+          en_US: MongoDB Connection URI
+          es_ES: MongoDB Connection URI
+      - container: MEILI_HOST
+        description:
+          en_US: MeiliSearch Host
+          es_ES: MeiliSearch Host
+      - container: RAG_PORT
+        description:
+          en_US: RAG API Port
+          es_ES: RAG API Port
+      - container: RAG_API_URL
+        description:
+          en_US: RAG API URL
+          es_ES: RAG API URL
+      - container: SEARCH
+        description:
+          en_US: Enable Search Functionality
+          es_ES: Enable Search Functionality
+      - container: MEILI_NO_ANALYTICS
+        description:
+          en_US: Disable MeiliSearch Analytics in API
+          es_ES: Disable MeiliSearch Analytics in API
+      - container: OPENAI_MODERATION
+        description:
+          en_US: Enable OpenAI Content Moderation
+          es_ES: Enable OpenAI Content Moderation
+      - container: JWT_SECRET
+        description:
+          en_US: JWT Secret Key for Authentication
+          es_ES: JWT Secret Key for Authentication
+      - container: JWT_REFRESH_SECRET
+        description:
+          en_US: JWT Refresh Secret Key
+          es_ES: JWT Refresh Secret Key
+  librechat-mongodb:
+    image: mongo:6.0
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/librechat/data-node
+      target: /data/db
+    command:
+    - mongod
+    - --noauth
+    networks:
+    - librechat-net
+    deploy:
+      resources:
+        reservations:
+          memory: 1024M
+    x-casaos:
+      volumes:
+      - container: /data/db
+        description:
+          en_US: MongoDB Data Directory
+          es_ES: MongoDB Data Directory
+      - container: MONGO_INITDB_ROOT_USERNAME
+        description:
+          en_US: MongoDB Root Username
+          es_ES: MongoDB Root Username
+      - container: MONGO_INITDB_ROOT_PASSWORD
+        description:
+          en_US: MongoDB Root Password
+          es_ES: MongoDB Root Password
+  librechat-meilisearch:
+    image: getmeili/meilisearch:v1.12.3
+    restart: unless-stopped
+    user: 1000:1000
+    environment:
+    - MEILI_HOST=http://librechat-meilisearch:7700
+    - MEILI_NO_ANALYTICS=true
+    - MEILI_MASTER_KEY=DrhYf7zENyR6AlUCKmnz0eYASOQdl6zxH7s7MKFSfFCt
+    volumes:
+    - type: bind
+      source: /DATA/AppData/librechat/meili_data_v1.12
+      target: /meili_data
+    networks:
+    - librechat-net
+    x-casaos:
+      volumes:
+      - container: /meili_data
+        description:
+          en_US: MeiliSearch Data Directory
+          es_ES: MeiliSearch Data Directory
+      envs:
+      - container: MEILI_HOST
+        description:
+          en_US: MeiliSearch Host Address
+          es_ES: MeiliSearch Host Address
+      - container: MEILI_NO_ANALYTICS
+        description:
+          en_US: Disable MeiliSearch Analytics
+          es_ES: Disable MeiliSearch Analytics
+      - container: MEILI_MASTER_KEY
+        description:
+          en_US: MeiliSearch Master Key
+          es_ES: MeiliSearch Master Key
+  librechat-vectordb:
+    image: ankane/pgvector:v0.5.1
+    environment:
+      POSTGRES_DB: mydatabase
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+    restart: unless-stopped
+    volumes:
+    - /DATA/AppData/librechat/postgresql/data:/var/lib/postgresql/data
+    networks:
+    - librechat-net
+    deploy:
+      resources:
+        reservations:
+          memory: 500M
+    x-casaos:
+      envs:
+      - container: POSTGRES_DB
+        description:
+          en_US: PostgreSQL Database Name
+          es_ES: PostgreSQL Database Name
+      - container: POSTGRES_USER
+        description:
+          en_US: PostgreSQL Username
+          es_ES: PostgreSQL Username
+      - container: POSTGRES_PASSWORD
+        description:
+          en_US: PostgreSQL Password
+          es_ES: PostgreSQL Password
+  librechat-rag-api:
+    image: ghcr.io/danny-avila/librechat-rag-api-dev-lite:v0.6.0
+    environment:
+    - DB_HOST=librechat-vectordb
+    - RAG_PORT=8000
+    restart: unless-stopped
+    depends_on:
+    - librechat-vectordb
+    networks:
+    - librechat-net
+    deploy:
+      resources:
+        reservations:
+          memory: 1024M
+    x-casaos:
+      envs:
+      - container: DB_HOST
+        description:
+          en_US: Database Host for RAG
+          es_ES: Database Host for RAG
+      - container: RAG_PORT
+        description:
+          en_US: RAG Service Port
+          es_ES: RAG Service Port
+networks:
+  librechat-net:
+    driver: bridge
+x-casaos:
+  id: es.alvin.zima.librechat
+  main: librechat-api
+  scheme: http
+  index: /
+  port_map: '26128'
+  version: 0.8.7-rc1
+  author: LibreChat
+  developer: LibreChat
+  category: AI
+  architectures:
+  - amd64
+  icon: icon.svg
+  title:
+    en_US: LibreChat
+    es_ES: LibreChat
+  tagline:
+    en_US: A full-featured, open-source AI chat interface
+    es_ES: A full-featured, open-source AI chat interface
+  description:
+    en_US: 'LibreChat is a full-featured, open-source AI chat interface that allows users to interact with multiple AI models through a unified platform. It supports various AI providers and offers advanced features like conversation management, plugin support, and customizable interfaces.
+
+      **Key Features:**
+
+      - Support for multiple AI models and providers
+
+      - Conversation history and management
+
+      - Plugin system for extended functionality
+
+      - Customizable themes and interfaces
+
+      - User authentication and management
+
+      - API integrations for various services
+
+      - Search functionality with MeiliSearch
+
+      - RAG (Retrieval-Augmented Generation) support
+
+      - File upload and processing capabilities
+
+      - Multi-language support
+
+
+      **Learn More:**
+
+      - [LibreChat Official Website](https://www.librechat.ai)
+
+      - [LibreChat GitHub Repository](https://github.com/danny-avila/LibreChat)
+
+
+      **extra:**
+
+      You can refer to the [Custom AI Endpoints](https://www.librechat.ai/docs/configuration/librechat_yaml/ai_endpoints) documentation to configure the relevant files for calling the APIs of Anyscale, ApiPie, Cohere, Deepseek, Databricks, Fireworks, Groq, HuggingFace, Mistral, OpenRouter, Perplexity, ShuttleAI, TogetherAI, Unify, and xAI.'
+    es_ES: 'LibreChat is a full-featured, open-source AI chat interface that allows users to interact with multiple AI models through a unified platform. It supports various AI providers and offers advanced features like conversation management, plugin support, and customizable interfaces.
+
+      **Key Features:**
+
+      - Support for multiple AI models and providers
+
+      - Conversation history and management
+
+      - Plugin system for extended functionality
+
+      - Customizable themes and interfaces
+
+      - User authentication and management
+
+      - API integrations for various services
+
+      - Search functionality with MeiliSearch
+
+      - RAG (Retrieval-Augmented Generation) support
+
+      - File upload and processing capabilities
+
+      - Multi-language support
+
+
+      **Learn More:**
+
+      - [LibreChat Official Website](https://www.librechat.ai)
+
+      - [LibreChat GitHub Repository](https://github.com/danny-avila/LibreChat)
+
+
+      **extra:**
+
+      You can refer to the [Custom AI Endpoints](https://www.librechat.ai/docs/configuration/librechat_yaml/ai_endpoints) documentation to configure the relevant files for calling the APIs of Anyscale, ApiPie, Cohere, Deepseek, Databricks, Fireworks, Groq, HuggingFace, Mistral, OpenRouter, Perplexity, ShuttleAI, TogetherAI, Unify, and xAI.'
+  website: https://www.librechat.ai
+  repo: https://github.com/danny-avila/LibreChat
+  support: https://github.com/danny-avila/LibreChat/issues
+  docs: https://www.librechat.ai/docs/configuration/librechat_yaml/ai_endpoints

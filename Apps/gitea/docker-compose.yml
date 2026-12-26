@@ -1,0 +1,100 @@
+name: gitea
+services:
+  server:
+    image: gitea/gitea:latest
+    restart: unless-stopped
+    ports:
+      - target: 3000
+        published: "3000"
+        protocol: tcp
+      - target: 22
+        published: "2222"
+        protocol: tcp
+    environment:
+      - USER_UID=1000
+      - USER_GID=1000
+      - GITEA__security__SECRET_KEY=9f2c7a4e8b1d6f3a0c5e9b2d7f4a1c8e3b6d9f2a5c8e1b4d7f0a3c6e9b2d5f8a
+      - GITEA__security__INTERNAL_TOKEN=Yk7Qm2Xp9Tz4Vr8Lw3Nc6Yb1Hd5Fj0SaE9uRg4Tz2Wq7Np5Kx8Bm3Vt6Zc0Ld
+      - TZ=Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/gitea
+        target: /data
+      - type: bind
+        source: /etc/timezone
+        target: /etc/timezone
+        read_only: true
+      - type: bind
+        source: /etc/localtime
+        target: /etc/localtime
+        read_only: true
+    x-casaos:
+      ports:
+        - container: "3000"
+          description:
+            en_US: Gitea web interface
+            es_ES: Interfaz web de Gitea
+        - container: "22"
+          description:
+            en_US: Git over SSH (host port 2222)
+            es_ES: Git por SSH (puerto host 2222)
+      volumes:
+        - container: /data
+          description:
+            en_US: Repositories, LFS, avatars, app.ini and database
+            es_ES: Repositorios, LFS, avatares, app.ini y base de datos
+      envs:
+        - container: GITEA__security__SECRET_KEY
+          description:
+            en_US: Unique secret key (change it before installing)
+            es_ES: Clave secreta única (cámbiala antes de instalar)
+        - container: GITEA__security__INTERNAL_TOKEN
+          description:
+            en_US: Internal API token (change it before installing)
+            es_ES: Token interno de API (cámbialo antes de instalar)
+x-casaos:
+  id: es.alvin.zima.gitea
+  architectures:
+    - amd64
+    - arm64
+  main: server
+  scheme: http
+  index: /
+  port_map: "3000"
+  version: "2026.12.26"
+  author: Alvin
+  developer: Gitea
+  category: Developer
+  icon: icon.svg
+  title:
+    en_US: Gitea
+    es_ES: Gitea
+  tagline:
+    en_US: Lightweight self-hosted Git with issues, packages and CI
+    es_ES: Git autoalojado y ligero con issues, paquetes y CI
+  description:
+    en_US: |
+      Gitea is a lightweight, fast self-hosted Git service: repositories, pull
+      requests, issues, a package registry, Gitea Actions (GitHub Actions
+      compatible) and a built-in SQLite database, all in one small container.
+
+      Open http://<your-ZimaOS-IP>:3000 and finish the installer. Set the Gitea
+      base URL to http://<your-ZimaOS-IP>:3000/ and the SSH server port to 2222
+      so clone URLs are correct. Data lives in /DATA/AppData/gitea and is owned
+      by UID/GID 1000.
+    es_ES: |
+      Gitea es un servicio Git autoalojado ligero y rápido: repositorios, pull
+      requests, issues, registro de paquetes, Gitea Actions (compatible con
+      GitHub Actions) y base de datos SQLite integrada, todo en un contenedor
+      pequeño.
+
+      Abre http://<IP-de-tu-ZimaOS>:3000 y termina el instalador. Pon la URL base
+      de Gitea en http://<IP-de-tu-ZimaOS>:3000/ y el puerto SSH en 2222 para que
+      las URLs de clonado sean correctas. Los datos están en /DATA/AppData/gitea
+      y pertenecen al UID/GID 1000.
+  website: https://about.gitea.com
+  repo: https://github.com/go-gitea/gitea
+  tips:
+    before_install:
+      en_US: Change the two GITEA__security__ values before installing. In the installer set SSH port 2222 and the base URL to http://192.168.1.4:3000/.
+      es_ES: Cambia los dos valores GITEA__security__ antes de instalar. En el instalador pon el puerto SSH 2222 y la URL base http://192.168.1.4:3000/.

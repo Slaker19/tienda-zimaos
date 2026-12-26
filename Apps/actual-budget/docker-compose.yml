@@ -1,0 +1,70 @@
+name: actual-budget
+services:
+  actual-budget:
+    image: actualbudget/actual-server:latest
+    restart: unless-stopped
+    ports:
+      - target: 5006
+        published: "5006"
+        protocol: tcp
+    environment:
+      - TZ=Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/actual-budget
+        target: /data
+    x-casaos:
+      ports:
+        - container: "5006"
+          description:
+            en_US: Actual web interface
+            es_ES: Interfaz web de Actual
+      volumes:
+        - container: /data
+          description:
+            en_US: Budget files, server settings and encrypted files
+            es_ES: Archivos de presupuesto, ajustes del servidor y archivos cifrados
+x-casaos:
+  id: es.alvin.zima.actual-budget
+  architectures:
+    - amd64
+    - arm64
+  main: actual-budget
+  scheme: http
+  index: /
+  port_map: "5006"
+  version: "2026.12.26"
+  author: Alvin
+  developer: Actual Budget
+  category: Finance
+  icon: icon.svg
+  title:
+    en_US: Actual Budget
+    es_ES: Actual Budget
+  tagline:
+    en_US: Fast, private, local-first budgeting with bank sync optional
+    es_ES: Presupuesto rápido, privado y local, con sincronización bancaria opcional
+  description:
+    en_US: |
+      Actual Budget is an envelope-budgeting app with a local-first web client
+      and mobile/desktop apps. Plan by month, assign every euro, track accounts
+      and investments, import bank statements and sync your budget across
+      devices through this server.
+
+      Open http://<your-ZimaOS-IP>:5006, set the server password from the page
+      and start a budget file. Data is stored in /DATA/AppData/actual-budget.
+    es_ES: |
+      Actual Budget es una aplicación de presupuestos por sobres con cliente web
+      local y apps móviles/escritorio. Planifica por meses, asigna cada euro,
+      controla cuentas e inversiones, importa extractos y sincroniza tu
+      presupuesto entre dispositivos a través de este servidor.
+
+      Abre http://<IP-de-tu-ZimaOS>:5006, define la contraseña del servidor desde
+      la página y crea un archivo de presupuesto. Los datos están en
+      /DATA/AppData/actual-budget.
+  website: https://actualbudget.org
+  repo: https://github.com/actualbudget/actual
+  tips:
+    before_install:
+      en_US: Set the server password the first time you open port 5006. Back up /DATA/AppData/actual-budget.
+      es_ES: Define la contraseña del servidor la primera vez que abras el puerto 5006. Haz copias de /DATA/AppData/actual-budget.

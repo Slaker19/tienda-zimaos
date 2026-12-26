@@ -1,0 +1,208 @@
+name: projectnomad
+services:
+  admin:
+    image: ghcr.io/crosstalk-solutions/project-nomad:latest
+    restart: unless-stopped
+    networks:
+    - default
+    extra_hosts:
+    - host.docker.internal:host-gateway
+    ports:
+    - target: 8080
+      published: '26141'
+      protocol: tcp
+    environment:
+      NODE_ENV: production
+      PORT: '8080'
+      HOST: 0.0.0.0
+      URL: http://localhost:8080
+      LOG_LEVEL: info
+      APP_KEY: project-nomad-change-this-app-key
+      NOMAD_STORAGE_PATH: /DATA/AppData/projectnomad/storage
+      DB_HOST: mysql
+      DB_PORT: '3306'
+      DB_DATABASE: nomad
+      DB_USER: nomad_user
+      DB_PASSWORD: nomad_change_this_password
+      DB_SSL: 'false'
+      REDIS_HOST: redis
+      REDIS_PORT: '6379'
+      DISABLE_COMPRESSION: 'false'
+      TZ: Europe/Madrid
+    volumes:
+    - type: bind
+      source: /DATA/AppData/projectnomad/storage
+      target: /app/storage
+    - type: bind
+      source: /var/run/docker.sock
+      target: /var/run/docker.sock
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+      - CMD
+      - curl
+      - -f
+      - http://localhost:8080/api/health
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+    x-casaos:
+      envs:
+      - container: URL
+        description:
+          en_US: Public URL used to access NOMAD, including the web port
+          es_ES: Public URL used to access NOMAD, including the web port
+      - container: APP_KEY
+        description:
+          en_US: Application key; use a unique value of at least 32 characters
+          es_ES: Application key; use a unique value of at least 32 characters
+      - container: NOMAD_STORAGE_PATH
+        description:
+          en_US: Host storage path; must match the /app/storage bind mount
+          es_ES: Host storage path; must match the /app/storage bind mount
+      ports:
+      - container: '8080'
+        description:
+          en_US: Command Center web interface
+          es_ES: Command Center web interface
+      volumes:
+      - container: /app/storage
+        description:
+          en_US: Offline content, models, uploads, and application storage
+          es_ES: Offline content, models, uploads, and application storage
+      - container: /var/run/docker.sock
+        description:
+          en_US: Docker access for installing and managing optional NOMAD tools
+          es_ES: Docker access for installing and managing optional NOMAD tools
+  mysql:
+    image: mysql:8.0.45
+    restart: unless-stopped
+    networks:
+    - default
+    environment:
+      MYSQL_ROOT_PASSWORD: nomad_change_this_root_password
+      MYSQL_DATABASE: nomad
+      MYSQL_USER: nomad_user
+      MYSQL_PASSWORD: nomad_change_this_password
+      TZ: Europe/Madrid
+    volumes:
+    - type: bind
+      source: /DATA/AppData/projectnomad/mysql
+      target: /var/lib/mysql
+    healthcheck:
+      test:
+      - CMD
+      - mysqladmin
+      - ping
+      - -h
+      - 127.0.0.1
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 60s
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+  redis:
+    image: redis:7.4.8-alpine
+    restart: unless-stopped
+    networks:
+    - default
+    volumes:
+    - type: bind
+      source: /DATA/AppData/projectnomad/redis
+      target: /data
+    healthcheck:
+      test:
+      - CMD
+      - redis-cli
+      - ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+  dozzle:
+    image: amir20/dozzle:v10.0.7
+    restart: unless-stopped
+    networks:
+    - default
+    environment:
+      DOZZLE_ENABLE_ACTIONS: 'false'
+      DOZZLE_ENABLE_SHELL: 'false'
+    ports:
+    - target: 8080
+      published: '26142'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /var/run/docker.sock
+      target: /var/run/docker.sock
+      read_only: true
+  disk-collector:
+    image: ghcr.io/crosstalk-solutions/project-nomad-disk-collector:latest
+    restart: unless-stopped
+    networks:
+    - default
+    volumes:
+    - type: bind
+      source: /
+      target: /host
+      read_only: true
+      bind:
+        propagation: rslave
+    - type: bind
+      source: /DATA/AppData/projectnomad/storage
+      target: /storage
+networks:
+  default:
+    name: project-nomad_default
+    driver: bridge
+x-casaos:
+  id: es.alvin.zima.projectnomad
+  main: admin
+  scheme: http
+  index: /
+  port_map: '26141'
+  version: 1.35.3
+  author: IceWhaleTech
+  developer: Crosstalk Solutions
+  category: Productivity
+  architectures:
+  - amd64
+  icon: icon.png
+  title:
+    en_US: Project NOMAD
+    es_ES: Project NOMAD
+  tagline:
+    en_US: Knowledge that never goes offline
+    es_ES: Conocimiento disponible incluso sin conexión
+  description:
+    en_US: 'Project NOMAD is an offline knowledge and education server with a browser-based Command Center. Install and manage offline Wikipedia and ebooks with Kiwix, educational courses with Kolibri, local AI with Ollama and Qdrant, offline maps, CyberChef, and notes from one interface.
+
+
+      This package includes the Command Center, MySQL, Redis, Dozzle for service logs, and host disk monitoring. Optional tools, AI models, and offline content are installed separately from the NOMAD interface.'
+    es_ES: 'Project NOMAD es un servidor de conocimiento y educación sin conexión con un centro de control accesible desde el navegador. Instala y gestiona Wikipedia y libros electrónicos con Kiwix, cursos con Kolibri, IA local con Ollama y Qdrant, mapas sin conexión, CyberChef y notas desde una sola interfaz.
+
+
+      Este paquete incluye el centro de control, MySQL, Redis, Dozzle para los registros de los servicios y la supervisión de los discos del equipo anfitrión. Las herramientas opcionales, los modelos de IA y el contenido sin conexión se instalan por separado desde NOMAD.'
+  website: https://www.projectnomad.us
+  repo: https://github.com/Crosstalk-Solutions/project-nomad
+  support: https://github.com/Crosstalk-Solutions/project-nomad/issues
+  docs: https://github.com/Crosstalk-Solutions/project-nomad#installation--quickstart
+  tips:
+    before_install:
+      en_US: 'Requires an amd64 device with at least 4 GB RAM and 10 GB free disk space for installation. AI models and offline content require additional resources. Set URL to your device''s address, choose a unique APP_KEY of at least 32 characters, and change DB_PASSWORD together with MYSQL_PASSWORD before first start; also change MYSQL_ROOT_PASSWORD. NOMAD has no login and can manage Docker containers: use it only on a trusted local network. Keep the nomad_admin container name and project-nomad_default network name. Update the Command Center through ZimaOS; the upstream self-updater is not included. Optional tools created by NOMAD are separate containers and must be removed in NOMAD before uninstalling this package.'
+      es_ES: 'Requiere un equipo amd64 con al menos 4 GB de RAM y 10 GB libres para la instalación. Los modelos de IA y el contenido sin conexión requieren recursos adicionales. Antes del primer inicio, configura URL con la dirección del equipo, elige un APP_KEY único de al menos 32 caracteres y cambia DB_PASSWORD junto con MYSQL_PASSWORD, además de MYSQL_ROOT_PASSWORD. NOMAD no tiene autenticación y puede gestionar contenedores Docker: úsalo solo en una red local de confianza. Conserva el nombre de contenedor nomad_admin y el nombre de red project-nomad_default. Actualiza el centro de control desde ZimaOS; no se incluye el actualizador autónomo del proyecto. Elimina las herramientas opcionales desde NOMAD antes de desinstalar este paquete, ya que funcionan como contenedores independientes.'

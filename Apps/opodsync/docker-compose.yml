@@ -1,0 +1,94 @@
+name: opodsync
+services:
+  opodsync:
+    image: ganeshlab/opodsync:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+    ports:
+    - target: 8080
+      published: '8086'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/opodsync
+      target: /var/www/server/data
+    x-casaos:
+      volumes:
+      - container: /var/www/server/data
+        description:
+          en_US: Data directory for server and podcasts
+          es_ES: Data directory for server and podcasts
+      ports:
+      - container: '8080'
+        description:
+          en_US: Web interface port
+          es_ES: Web interface port
+x-casaos:
+  id: es.alvin.zima.opodsync
+  main: opodsync
+  scheme: http
+  index: /
+  port_map: '8086'
+  version: 0.0.1
+  author: ganeshlab
+  developer: ganeshlab
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: oPodSync
+    es_ES: oPodSync
+  tagline:
+    en_US: Podcast synchronization service
+    es_ES: Podcast synchronization service
+  description:
+    en_US: 'oPodSync is a podcast synchronization service that allows users to sync their podcast subscriptions and listening progress across multiple devices. It provides a server-side solution for managing podcast data and ensures that users can seamlessly switch between their devices.
+
+
+      **Key Features:**
+
+      - Sync podcast subscriptions
+
+      - Track listening progress across devices
+
+      - Web-based management interface
+
+      - Support for multiple podcast clients
+
+      - Centralized data storage
+
+      - Easy setup and configuration
+
+
+      **Learn More:**
+
+      - [oPodSync GitHub Repo](https://github.com/kd2org/oPodSync)'
+    es_ES: 'oPodSync is a podcast synchronization service that allows users to sync their podcast subscriptions and listening progress across multiple devices. It provides a server-side solution for managing podcast data and ensures that users can seamlessly switch between their devices.
+
+
+      **Key Features:**
+
+      - Sync podcast subscriptions
+
+      - Track listening progress across devices
+
+      - Web-based management interface
+
+      - Support for multiple podcast clients
+
+      - Centralized data storage
+
+      - Easy setup and configuration
+
+
+      **Learn More:**
+
+      - [oPodSync GitHub Repo](https://github.com/kd2org/oPodSync)'
+  website: https://fossil.kd2.org/opodsync/
+  repo: https://github.com/kd2org/oPodSync
+  support: https://github.com/kd2org/oPodSync/issues
+  docs: https://github.com/kd2org/oPodSync#readme

@@ -1,0 +1,79 @@
+name: mongo
+services:
+  mongo:
+    image: library/mongo:latest
+    restart: unless-stopped
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      TZ: Europe/Madrid
+    x-casaos:
+      envs:
+      - container: PUID
+        description:
+          en_US: for UserID
+          es_ES: for UserID
+      - container: PGID
+        description:
+          en_US: for GroupID
+          es_ES: for GroupID
+      - container: TZ
+        description:
+          en_US: Specify a timezone to use.
+          es_ES: Especifique la zona horaria a utilizar.
+      volumes:
+      - container: /data/configdb
+        description:
+          en_US: MongoDB Config
+          es_ES: MongoDB Config
+      - container: /data/db
+        description:
+          en_US: MongoDB Database file
+          es_ES: MongoDB Database file
+      ports:
+      - container: '27017'
+        description:
+          en_US: MongoDB Port
+          es_ES: MongoDB Port
+    ports:
+    - target: 27017
+      published: 27017
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/mongo/data/configdb
+      target: /data/configdb
+    - type: bind
+      source: /DATA/AppData/mongo/data/db
+      target: /data/db
+x-casaos:
+  id: es.alvin.zima.mongo
+  main: mongo
+  scheme: http
+  index: /
+  port_map: '27017'
+  version: 8.2.2
+  author: WisdomSky
+  developer: MongoDB Inc.
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: MongoDB
+    es_ES: MongoDB
+  tagline:
+    en_US: A free and open-source cross-platform document-oriented database program. Classified as a NoSQL database program, MongoDB uses JSON-like documents with schemata.
+    es_ES: Un programa de base de datos orientado a documentos, gratuito y de código abierto, que es multiplataforma. MongoDB se clasifica como un programa de base de datos NoSQL y utiliza documentos similares a JSON con esquemas.
+  description:
+    en_US: MongoDB is a free and open-source cross-platform document-oriented database program. Classified as a NoSQL database program, MongoDB uses JSON-like documents with schemata. MongoDB is developed by MongoDB Inc., and is published under a combination of the Server Side Public License and the Apache License.
+    es_ES: MongoDB es un programa de base de datos orientado a documentos, gratuito y de código abierto, multiplataforma. MongoDB se clasifica como un programa de base de datos NoSQL y utiliza documentos similares a JSON con esquemas. MongoDB es desarrollado por MongoDB Inc. y se publica bajo una combinación de la Licencia Pública del Lado del Servidor y la Licencia Apache.
+  website: https://www.mongodb.com/
+  repo: https://github.com/mongodb/mongo
+  support: https://www.mongodb.com/community/forums/
+  docs: https://www.mongodb.com/docs/
+  tips:
+    before_install:
+      en_US: This version of MongoDB requires a CPU with AVX support. This version of MongoDB will not work with ZimaBoard.
+      es_ES: Esta versión de MongoDB requiere una CPU con soporte AVX. Esta versión de MongoDB no funcionará con ZimaBoard.

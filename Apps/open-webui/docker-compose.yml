@@ -1,0 +1,97 @@
+name: open-webui
+services:
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    tty: true
+    volumes:
+      - type: bind
+        source: /DATA/AppData/open-webui/ollama
+        target: /root/.ollama
+    x-casaos:
+      volumes:
+        - container: /root/.ollama
+          description:
+            en_US: Downloaded LLM models (several GB each)
+            es_ES: Modelos LLM descargados (varios GB cada uno)
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    restart: unless-stopped
+    ports:
+      - target: 8080
+        published: "3008"
+        protocol: tcp
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - TZ=Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/open-webui/data
+        target: /app/backend/data
+    depends_on:
+      - ollama
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    x-casaos:
+      ports:
+        - container: "8080"
+          description:
+            en_US: Open WebUI chat interface (host port 3008)
+            es_ES: Interfaz de chat de Open WebUI (puerto host 3008)
+      volumes:
+        - container: /app/backend/data
+          description:
+            en_US: Chats, users, settings and vector database
+            es_ES: Chats, usuarios, ajustes y base de datos vectorial
+x-casaos:
+  id: es.alvin.zima.open-webui
+  architectures:
+    - amd64
+    - arm64
+  main: open-webui
+  scheme: http
+  index: /
+  port_map: "3008"
+  version: "2026.12.26"
+  author: Alvin
+  developer: Open WebUI + Ollama
+  category: AI
+  icon: icon.svg
+  title:
+    en_US: Open WebUI + Ollama
+    es_ES: Open WebUI + Ollama
+  tagline:
+    en_US: ChatGPT-style private AI chat with local models
+    es_ES: Chat de IA privado estilo ChatGPT con modelos locales
+  description:
+    en_US: |
+      Open WebUI is a polished, offline-capable chat interface for local AI
+      models, bundled here with Ollama, the easiest way to run open LLMs on your
+      own hardware. Chat with models, use documents (RAG), web search, images,
+      multiple users and model management, all without sending data to the cloud.
+
+      Open http://<your-ZimaOS-IP>:3008 and create the account: the first user
+      becomes administrator. Download a model from the model selector (for
+      example llama3.2, qwen2.5 or a coding model) and start chatting. CPU-only
+      works but is slow; models are stored in /DATA/AppData/open-webui/ollama.
+      The official compose pulls the main branch of Open WebUI; it is updated
+      often and may occasionally need a fresh pull.
+    es_ES: |
+      Open WebUI es una interfaz de chat cuidada y funcional sin conexión para
+      modelos de IA locales, aquí junto a Ollama, la forma más fácil de ejecutar
+      LLM abiertos en tu propio hardware. Chatea con modelos, usa documentos
+      (RAG), búsqueda web, imágenes, varios usuarios y gestión de modelos, sin
+      enviar datos a la nube.
+
+      Abre http://<IP-de-tu-ZimaOS>:3008 y crea la cuenta: el primer usuario será
+      administrador. Descarga un modelo desde el selector (por ejemplo llama3.2,
+      qwen2.5 o uno de programación) y empieza a chatear. Solo con CPU funciona
+      pero es lento; los modelos se guardan en /DATA/AppData/open-webui/ollama.
+      El compose oficial usa la rama main de Open WebUI, que se actualiza a
+      menudo y puede necesitar algún pull puntual.
+  website: https://openwebui.com
+  repo: https://github.com/open-webui/open-webui
+  tips:
+    before_install:
+      en_US: The first account becomes administrator. Reserve several GB of disk for models; a GPU is recommended for speed.
+      es_ES: La primera cuenta será administrador. Reserva varios GB de disco para modelos; se recomienda GPU para ir rápido.

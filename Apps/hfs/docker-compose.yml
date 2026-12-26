@@ -1,0 +1,129 @@
+name: hfs
+services:
+  hfs:
+    image: rejetto/hfs:latest
+    restart: unless-stopped
+    network_mode: bridge
+    ports:
+    - target: 80
+      published: '8082'
+      protocol: tcp
+    environment:
+      HFS_PORT: '80'
+      HFS_INITIAL_ADMIN_PASSWORD: please-change
+    volumes:
+    - type: bind
+      source: /DATA/AppData/hfs/config
+      target: /data
+    - type: bind
+      source: /DATA/AppData/hfs/shares
+      target: /shares
+    x-casaos:
+      envs:
+      - container: HFS_INITIAL_ADMIN_PASSWORD
+        description:
+          en_US: Initial admin password, used only when no configuration file exists. After installation, change it in HFS Admin under Accounts.
+          es_ES: Initial admin password, used only when no configuration file exists. After installation, change it in HFS Admin under Accounts.
+      volumes:
+      - container: /data
+        description:
+          en_US: HFS configuration and accounts
+          es_ES: HFS configuration and accounts
+      - container: /shares
+        description:
+          en_US: Files to share. Choose a host folder; keep the container path /shares.
+          es_ES: Files to share. Choose a host folder; keep the container path /shares.
+      ports:
+      - container: '80'
+        description:
+          en_US: HFS web interface
+          es_ES: HFS web interface
+x-casaos:
+  id: es.alvin.zima.hfs
+  main: hfs
+  scheme: http
+  index: /~/admin/
+  port_map: '8082'
+  version: 3.4.3
+  author: rejetto
+  developer: rejetto
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: HFS
+    es_ES: HFS
+  tagline:
+    en_US: Share files through your browser
+    es_ES: Share files through your browser
+  description:
+    en_US: 'HFS is an HTTP file server with uploads, downloads, user accounts, permissions,
+
+      a virtual file system and plugins. Manage it through the Admin panel and share
+
+      files with users through the web interface.
+
+      This installation starts with a dedicated empty shared folder. To share an
+
+      existing folder, change the host path of the /shares volume in app settings.'
+    es_ES: 'HFS is an HTTP file server with uploads, downloads, user accounts, permissions,
+
+      a virtual file system and plugins. Manage it through the Admin panel and share
+
+      files with users through the web interface.
+
+      This installation starts with a dedicated empty shared folder. To share an
+
+      existing folder, change the host path of the /shares volume in app settings.'
+  website: https://rejetto.com/hfs/
+  repo: https://github.com/rejetto/hfs
+  support: https://github.com/rejetto/hfs/issues
+  docs: https://github.com/rejetto/hfs/wiki/Docker
+  tips:
+    before_install:
+      en_US: '**First login**
+
+
+        | Username | Password |
+
+        |----------|----------|
+
+        | `admin` | `please-change` |
+
+
+        After logging in, open **Accounts**, select **admin**, and change the password.
+
+
+        To choose your own password before installation, use Custom Installation
+
+        instead of Install. Under Environment Variables, replace the value of
+
+        HFS_INITIAL_ADMIN_PASSWORD with your password (not username:password).
+
+        This variable is only used when no configuration file exists.
+
+        After installation, change passwords in HFS Admin, not in app settings.'
+      es_ES: '**First login**
+
+
+        | Username | Password |
+
+        |----------|----------|
+
+        | `admin` | `please-change` |
+
+
+        After logging in, open **Accounts**, select **admin**, and change the password.
+
+
+        To choose your own password before installation, use Custom Installation
+
+        instead of Install. Under Environment Variables, replace the value of
+
+        HFS_INITIAL_ADMIN_PASSWORD with your password (not username:password).
+
+        This variable is only used when no configuration file exists.
+
+        After installation, change passwords in HFS Admin, not in app settings.'

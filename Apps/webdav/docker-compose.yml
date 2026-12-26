@@ -1,0 +1,73 @@
+name: webdav
+services:
+  webdav:
+    cpu_shares: 90
+    command: []
+    deploy:
+      resources:
+        limits:
+          memory: 15806M
+    environment:
+    - GID=1000
+    - PASSWORD=casaos
+    - TZ=Europe/Madrid
+    - UDI=1000
+    - USERNAME=casaos
+    image: ugeek/webdav:amd64
+    labels:
+      icon: https://icon.casaos.io/main/all/webdav.png
+    ports:
+    - target: 80
+      published: '5005'
+      protocol: tcp
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /media/ZimaOS-HD/Media
+      target: /media
+    network_mode: bridge
+    privileged: false
+x-casaos:
+  id: es.alvin.zima.webdav
+  main: webdav
+  scheme: http
+  index: /
+  port_map: '5005'
+  version: 0.0.1
+  author: ZimaOS Team
+  developer: ZimaOS Team
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.png
+  title:
+    en_US: WebDAV
+    es_ES: WebDAV
+  tagline:
+    en_US: A web-based file sharing and management protocol
+    es_ES: Un protocolo de intercambio y gestión de archivos basado en web
+  description:
+    en_US: WebDAV is a web-based protocol that allows you to share and manage files over the internet, providing a collaborative environment for file editing and versioning.
+    es_ES: WebDAV es un protocolo basado en web que le permite compartir y administrar archivos a través de Internet, proporcionando un entorno colaborativo para la edición y el control de versiones de archivos.
+  repo: https://github.com/ugeek/docker-webdav
+  support: https://github.com/ugeek/docker-webdav/issues
+  docs: https://github.com/ugeek/docker-webdav#readme
+  tips:
+    before_install:
+      en_US: 'Default Account
+
+
+        | Username | Password |
+
+        |----------|----------|
+
+        | `casaos`    | `casaos` |'
+      es_ES: 'Default Account
+
+
+        | Username | Password |
+
+        |----------|----------|
+
+        | `casaos`    | `casaos` |'

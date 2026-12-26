@@ -1,0 +1,49 @@
+name: snapdrop
+services:
+  snapdrop:
+    environment:
+    - PGID=1000
+    - PUID=1000
+    - TZ=Europe/Madrid
+    image: linuxserver/snapdrop:latest
+    network_mode: bridge
+    ports:
+    - target: 443
+      published: '443'
+      protocol: tcp
+    - target: 80
+      published: '89'
+      protocol: tcp
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/snapdrop/config
+      target: /config
+    privileged: false
+x-casaos:
+  id: es.alvin.zima.snapdrop
+  main: snapdrop
+  scheme: http
+  index: /
+  port_map: '89'
+  version: 0.0.0-version-eac78009
+  author: self
+  developer: self
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: snapdrop
+    es_ES: snapdrop
+  tagline:
+    en_US: Cross-platform file sharing made easy.
+    es_ES: Compartir archivos entre plataformas nunca fue tan fácil.
+  description:
+    en_US: Snapdrop is a Progressive Web App (PWA) that allows you to transfer files between devices in the same network without having to install anything.
+    es_ES: Snapdrop es una aplicación web progresiva (PWA) que le permite transferir archivos entre dispositivos en la misma red sin tener que instalar nada.
+  website: https://snapdrop.net
+  repo: https://github.com/RobinLinus/snapdrop
+  support: https://github.com/RobinLinus/snapdrop/issues
+  docs: https://github.com/RobinLinus/snapdrop#readme

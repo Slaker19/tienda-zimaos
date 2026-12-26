@@ -1,0 +1,161 @@
+name: komga
+services:
+  komga:
+    image: gotson/komga:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    network_mode: bridge
+    ports:
+    - target: 25600
+      published: '26126'
+      protocol: tcp
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/komga/config
+      target: /config
+    - type: bind
+      source: /DATA/AppData/komga/data
+      target: /data
+    - type: bind
+      source: /etc/timezone
+      target: /etc/timezone
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+    x-casaos:
+      ports:
+      - container: '25600'
+        description:
+          en_US: WebUI HTTP Port
+          es_ES: WebUI HTTP Port
+      volumes:
+      - container: /config
+        description:
+          en_US: Config directory.
+          es_ES: Config directory.
+      - container: /data
+        description:
+          en_US: Data directory.
+          es_ES: Data directory.
+      - container: /etc/timezone
+        description:
+          en_US: Time Zone Synchronization
+          es_ES: Time Zone Synchronization
+x-casaos:
+  id: es.alvin.zima.komga
+  main: komga
+  scheme: http
+  index: /
+  port_map: '26126'
+  version: 1.30.3
+  author: gotson
+  developer: gotson
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Komga
+    es_ES: Komga
+  tagline:
+    en_US: Komga is a media server for your comics, mangas, BDs, magazines and eBooks.
+    es_ES: Komga is a media server for your comics, mangas, BDs, magazines and eBooks.
+  description:
+    en_US: 'Komga is a self-hosted app designed for managing comics, manga, magazines, and e-books (supporting CBZ, CBR, PDF, and EPUB formats), offering a secure and convenient solution for personal media libraries. Its responsive Web interface enables users to access and manage content effortlessly via any browser, without complex local installations, ideal for comic and e-book enthusiasts.
+
+
+      The app''s core features include versatile content organization and diverse reading options. Users can arrange their library with collections and reading lists, edit metadata for series or books, and keep content neatly organized. It integrates a built-in Web reader, supports Mihon SDK extensions, or connects with third-party OPDS readers, catering to varied reading preferences. Whether managing a personal comic collection or sharing e-books with family, it supports multi-user access and delivers a smooth browsing experience. Bulk import streamlines large media library management, perfect for efficient content organization.
+
+
+      It can be flexibly deployed on personal servers or NAS devices, with an active community providing support documentation, enabling users to extend functionality through community resources. Whether building a personal digital library or a private media-sharing hub, the app''s intuitive interface and high customizability offer a secure, modern media management platform, meeting needs from casual reading to professional collections.
+
+
+      **Key Features:**
+
+      - Organize your library with collections and read lists
+
+      - Edit metadata for your series and books
+
+      - Import embedded metadata automatically
+
+      - Webreader with multiple reading modes
+
+      - Manage multiple users, with per-library access control, age restrictions, and labels restrictions
+
+      - Offers a REST API, many community tools and scripts can interact with Komga
+
+      - OPDS v1 and v2 support
+
+      - Kobo Sync with your Kobo eReader
+
+      - KOReader Sync
+
+      - Download book files, whole series, or read lists
+
+      - Duplicate files detection
+
+      - Duplicate pages detection and removal
+
+      - Import books from outside your libraries directly into your series folder
+
+      - Import ComicRack cbl read lists
+
+
+      **Learn More:**
+
+      - [Komga Official Website](https://komga.org)
+
+      - [Komga GitHub Repository](https://github.com/gotson/komga)'
+    es_ES: 'Komga is a self-hosted app designed for managing comics, manga, magazines, and e-books (supporting CBZ, CBR, PDF, and EPUB formats), offering a secure and convenient solution for personal media libraries. Its responsive Web interface enables users to access and manage content effortlessly via any browser, without complex local installations, ideal for comic and e-book enthusiasts.
+
+
+      The app''s core features include versatile content organization and diverse reading options. Users can arrange their library with collections and reading lists, edit metadata for series or books, and keep content neatly organized. It integrates a built-in Web reader, supports Mihon SDK extensions, or connects with third-party OPDS readers, catering to varied reading preferences. Whether managing a personal comic collection or sharing e-books with family, it supports multi-user access and delivers a smooth browsing experience. Bulk import streamlines large media library management, perfect for efficient content organization.
+
+
+      It can be flexibly deployed on personal servers or NAS devices, with an active community providing support documentation, enabling users to extend functionality through community resources. Whether building a personal digital library or a private media-sharing hub, the app''s intuitive interface and high customizability offer a secure, modern media management platform, meeting needs from casual reading to professional collections.
+
+
+      **Key Features:**
+
+      - Organize your library with collections and read lists
+
+      - Edit metadata for your series and books
+
+      - Import embedded metadata automatically
+
+      - Webreader with multiple reading modes
+
+      - Manage multiple users, with per-library access control, age restrictions, and labels restrictions
+
+      - Offers a REST API, many community tools and scripts can interact with Komga
+
+      - OPDS v1 and v2 support
+
+      - Kobo Sync with your Kobo eReader
+
+      - KOReader Sync
+
+      - Download book files, whole series, or read lists
+
+      - Duplicate files detection
+
+      - Duplicate pages detection and removal
+
+      - Import books from outside your libraries directly into your series folder
+
+      - Import ComicRack cbl read lists
+
+
+      **Learn More:**
+
+      - [Komga Official Website](https://komga.org)
+
+      - [Komga GitHub Repository](https://github.com/gotson/komga)'
+  website: https://komga.org
+  repo: https://github.com/gotson/komga
+  support: https://github.com/gotson/komga/issues
+  docs: https://komga.org/docs/introduction/

@@ -1,0 +1,160 @@
+name: qui
+services:
+  qui:
+    image: ghcr.io/autobrr/qui:latest
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    ports:
+    - 7476:7476
+    volumes:
+    - /DATA/AppData/qui/qui:/config
+    environment:
+      QUI__DATABASE_ENGINE: postgres
+      QUI__DATABASE_DSN: postgres://qui:qui@qui-postgres:5432/qui?sslmode=disable
+    networks:
+    - qui_network
+    x-casaos:
+      envs:
+      - container: QUI__DATABASE_ENGINE
+        description:
+          en_US: Database engine to use (postgres or sqlite).
+          es_ES: Database engine to use (postgres or sqlite).
+      - container: QUI__DATABASE_DSN
+        description:
+          en_US: PostgreSQL connection string (DSN).
+          es_ES: PostgreSQL connection string (DSN).
+      volumes:
+      - container: /config
+        description:
+          en_US: Qui configuration directory.
+          es_ES: Qui configuration directory.
+      ports:
+      - container: '7476'
+        description:
+          en_US: Web UI HTTP port.
+          es_ES: Web UI HTTP port.
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    environment:
+      POSTGRES_USER: qui
+      POSTGRES_PASSWORD: qui
+      POSTGRES_DB: qui
+    volumes:
+    - /DATA/AppData/qui/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+    - qui_network
+    x-casaos:
+      envs:
+      - container: POSTGRES_USER
+        description:
+          en_US: PostgreSQL database user.
+          es_ES: PostgreSQL database user.
+      - container: POSTGRES_PASSWORD
+        description:
+          en_US: PostgreSQL database password.
+          es_ES: PostgreSQL database password.
+      - container: POSTGRES_DB
+        description:
+          en_US: PostgreSQL database name.
+          es_ES: PostgreSQL database name.
+      volumes:
+      - container: /var/lib/postgresql/data
+        description:
+          en_US: PostgreSQL data directory.
+          es_ES: PostgreSQL data directory.
+networks:
+  qui_network:
+    driver: bridge
+x-casaos:
+  id: es.alvin.zima.qui
+  main: qui
+  scheme: http
+  index: /
+  port_map: '7476'
+  version: 1.28.0
+  author: CasaOS Team
+  developer: autobrr
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Qui
+    es_ES: Qui
+  tagline:
+    en_US: Fast, modern web interface for qBittorrent
+    es_ES: Fast, modern web interface for qBittorrent
+  description:
+    en_US: '**One dashboard for all your qBittorrent instances.** Qui is a fast, modern web interface for qBittorrent. Instead of juggling several separate WebUI tabs, you connect every qBittorrent instance to Qui and manage them all from a single, responsive dashboard. It ships as a lightweight single binary, so it stays quick and resource-friendly even when you are watching thousands of torrents.
+
+
+      **Automation and cross-seeding built in.** Built by the team behind autobrr, Qui goes well beyond basic torrent listing. It adds powerful rule-based automation, built-in cross-seeding that automatically finds and adds matching torrents across your trackers, scheduled backups with restore, and a clean multi-language interface. Point it at your Torznab-compatible indexers — such as Prowlarr or Jackett — to put cross-seeding on autopilot, then filter, search, and bulk-manage torrents across every instance at once.
+
+
+      **Made for your private cloud.** Running Qui on a private cloud device like Zima keeps everything in one place on hardware you control. Pair it with your qBittorrent containers for local-network speeds, full ownership of your data, and a single tidy interface for your entire download stack — accessible from any device in your home.'
+    es_ES: '**One dashboard for all your qBittorrent instances.** Qui is a fast, modern web interface for qBittorrent. Instead of juggling several separate WebUI tabs, you connect every qBittorrent instance to Qui and manage them all from a single, responsive dashboard. It ships as a lightweight single binary, so it stays quick and resource-friendly even when you are watching thousands of torrents.
+
+
+      **Automation and cross-seeding built in.** Built by the team behind autobrr, Qui goes well beyond basic torrent listing. It adds powerful rule-based automation, built-in cross-seeding that automatically finds and adds matching torrents across your trackers, scheduled backups with restore, and a clean multi-language interface. Point it at your Torznab-compatible indexers — such as Prowlarr or Jackett — to put cross-seeding on autopilot, then filter, search, and bulk-manage torrents across every instance at once.
+
+
+      **Made for your private cloud.** Running Qui on a private cloud device like Zima keeps everything in one place on hardware you control. Pair it with your qBittorrent containers for local-network speeds, full ownership of your data, and a single tidy interface for your entire download stack — accessible from any device in your home.'
+  website: https://getqui.com
+  repo: https://github.com/autobrr/qui
+  support: https://github.com/autobrr/qui/issues
+  docs: https://getqui.com/docs
+  tips:
+    before_install:
+      en_US: '## Getting Started
+
+
+        1. Open the Web UI at `http://<your-zima-ip>:7476`.
+
+        2. On first launch, create your administrator account on the setup screen.
+
+        3. Add one or more qBittorrent instances (host, port, username and password) to start managing them from Qui.
+
+
+        ## Cross-seeding & indexers
+
+
+        Qui can automatically find and add matching torrents across your trackers. Point it at your Torznab-compatible indexers (for example Prowlarr or Jackett) to enable cross-seeding.
+
+
+        > A PostgreSQL database is deployed automatically alongside Qui — no manual setup required.'
+      es_ES: '## Getting Started
+
+
+        1. Open the Web UI at `http://<your-zima-ip>:7476`.
+
+        2. On first launch, create your administrator account on the setup screen.
+
+        3. Add one or more qBittorrent instances (host, port, username and password) to start managing them from Qui.
+
+
+        ## Cross-seeding & indexers
+
+
+        Qui can automatically find and add matching torrents across your trackers. Point it at your Torznab-compatible indexers (for example Prowlarr or Jackett) to enable cross-seeding.
+
+
+        > A PostgreSQL database is deployed automatically alongside Qui — no manual setup required.'

@@ -1,0 +1,45 @@
+name: jenkin
+services:
+  jenkins:
+    image: jenkins/jenkins:latest
+    privileged: false
+    user: root
+    restart: always
+    network_mode: bridge
+    cpu_shares: 50
+    ports:
+    - target: 8080
+      published: '26125'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/jenkins/home
+      target: /var/jenkins_home
+    hostname: Jenkins
+x-casaos:
+  id: es.alvin.zima.jenkin
+  main: jenkins
+  scheme: http
+  index: /
+  port_map: '26125'
+  version: 2.569.0
+  author: bepp-boop
+  developer: bepp-boop
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.png
+  title:
+    en_US: Jenkins CI/CD
+    es_ES: Jenkins CI/CD
+  tagline:
+    en_US: Jenkins Continuous Integration and Delivery server.
+    es_ES: Servidor de Integración Continua y Entrega de Jenkins.
+  description:
+    en_US: A server for creating pipelines for Jenkins continuous integration and delivery.
+    es_ES: Un servidor para crear canalizaciones para la integración y entrega continua de Jenkins.
+  website: https://www.jenkins.io/
+  repo: https://github.com/jenkinsci/jenkins
+  support: https://www.jenkins.io/participate/
+  docs: https://www.jenkins.io/doc/

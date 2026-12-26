@@ -1,0 +1,132 @@
+name: beaverhabittracker
+services:
+  beaverhabittracker:
+    image: daya0576/beaverhabits:latest
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+        reservations:
+          memory: 128M
+    restart: unless-stopped
+    user: 1000:1000
+    ports:
+    - target: 8080
+      published: '15580'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/beaverhabittracker/
+      target: /app/.user
+    environment:
+      HABITS_STORAGE: USER_DISK
+      TRUSTED_LOCAL_EMAIL: your@email.com
+      INDEX_HABIT_DATE_COLUMNS: 5
+      ENABLE_IOS_STANDALONE: true
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: WebUI HTTP Port
+          es_ES: WebUI HTTP Port
+      volumes:
+      - container: /app/.user
+        description:
+          en_US: BeaverHabitTracker User Data Directory
+          es_ES: BeaverHabitTracker User Data Directory
+      envs:
+      - container: HABITS_STORAGE
+        description:
+          en_US: Sets the storage type for habits
+          es_ES: Sets the storage type for habits
+      - container: TRUSTED_LOCAL_EMAIL
+        description:
+          en_US: Sets the trusted local email
+          es_ES: Sets the trusted local email
+      - container: INDEX_HABIT_DATE_COLUMNS
+        description:
+          en_US: Customize the displayed dates for the index page
+          es_ES: Customize the displayed dates for the index page
+      - container: ENABLE_IOS_STANDALONE
+        description:
+          en_US: Enables iOS standalone mode
+          es_ES: Enables iOS standalone mode
+x-casaos:
+  id: es.alvin.zima.beaverhabittracker
+  main: beaverhabittracker
+  scheme: http
+  index: /
+  port_map: '15580'
+  version: 0.11.1
+  author: daya0576
+  developer: daya0576
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: BeaverHabitTracker
+    es_ES: BeaverHabitTracker
+  tagline:
+    en_US: A self-hosted, goal-free habit tracking tool.
+    es_ES: A self-hosted, goal-free habit tracking tool.
+  description:
+    en_US: 'Beaver Habit Tracker is a self-hosted habit tracking tool designed for users who want to effortlessly monitor daily behaviors without the stress of goal-setting. Its intuitive Web interface offers a pressure-free tracking experience, ideal for those focused on behavior observation and personal growth.
+
+
+      The tool''s core features include goal-free habit tracking and a minimalist interface. It allows users to log multiple habits easily, without focusing on streaks or targets, and provides simple visualizations to understand behavior patterns. Users can add daily notes to record specific activities or reflections, with a smooth, low-effort interface.
+
+
+      It uses a self-hosted approach, ensuring data privacy and full control, with a lightweight, efficient design requiring minimal server resources. Users can manually reorder habits for an optimized experience. The tool''s stress-free observation and intuitive operation help users gradually improve habits, delivering a modern habit management solution.
+
+
+      **Key Features:**
+
+      - Goal-free habit tracking focused on awareness, not achievement
+
+      - Clean, minimalist interface for effortless daily logging
+
+      - Lightweight and efficient, requiring minimal server resources
+
+      - Simple visualizations to understand behavior patterns
+
+      - Daily notes for recording activities or reflections
+
+
+      **Learn More:**
+
+      - [Beaver Habit Tracker Official Website](https://beaverhabits.com/)
+
+      - [Beaver Habit Tracker GitHub](https://github.com/daya0576/beaverhabits)'
+    es_ES: 'Beaver Habit Tracker is a self-hosted habit tracking tool designed for users who want to effortlessly monitor daily behaviors without the stress of goal-setting. Its intuitive Web interface offers a pressure-free tracking experience, ideal for those focused on behavior observation and personal growth.
+
+
+      The tool''s core features include goal-free habit tracking and a minimalist interface. It allows users to log multiple habits easily, without focusing on streaks or targets, and provides simple visualizations to understand behavior patterns. Users can add daily notes to record specific activities or reflections, with a smooth, low-effort interface.
+
+
+      It uses a self-hosted approach, ensuring data privacy and full control, with a lightweight, efficient design requiring minimal server resources. Users can manually reorder habits for an optimized experience. The tool''s stress-free observation and intuitive operation help users gradually improve habits, delivering a modern habit management solution.
+
+
+      **Key Features:**
+
+      - Goal-free habit tracking focused on awareness, not achievement
+
+      - Clean, minimalist interface for effortless daily logging
+
+      - Lightweight and efficient, requiring minimal server resources
+
+      - Simple visualizations to understand behavior patterns
+
+      - Daily notes for recording activities or reflections
+
+
+      **Learn More:**
+
+      - [Beaver Habit Tracker Official Website](https://beaverhabits.com/)
+
+      - [Beaver Habit Tracker GitHub](https://github.com/daya0576/beaverhabits)'
+  website: https://beaverhabits.com/
+  repo: https://github.com/daya0576/beaverhabits
+  support: https://github.com/daya0576/beaverhabits/issues
+  docs: https://github.com/daya0576/beaverhabits#readme

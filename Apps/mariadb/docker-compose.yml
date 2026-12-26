@@ -1,0 +1,107 @@
+name: mariadb
+services:
+  mariadb:
+    image: linuxserver/mariadb:latest
+    restart: unless-stopped
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      TZ: Europe/Madrid
+      MYSQL_ROOT_PASSWORD: casaos
+      MYSQL_DATABASE: casaos
+      MYSQL_USER: casaos
+      MYSQL_PASSWORD: casaos
+      REMOTE_SQL: ''
+    x-casaos:
+      envs:
+      - container: PUID
+        description:
+          en_US: for UserID
+          es_ES: for UserID
+      - container: PGID
+        description:
+          en_US: for GroupID
+          es_ES: for GroupID
+      - container: TZ
+        description:
+          en_US: specify a timezone to use, see this list.
+          es_ES: specify a timezone to use, see this list.
+      - container: MYSQL_ROOT_PASSWORD
+        description:
+          en_US: Set this to root password for installation (minimum 4 characters & non-alphanumeric passwords must be properly escaped).
+          es_ES: Set this to root password for installation (minimum 4 characters & non-alphanumeric passwords must be properly escaped).
+      - container: MYSQL_DATABASE
+        description:
+          en_US: Specify the name of a database to be created on image startup.
+          es_ES: Specify the name of a database to be created on image startup.
+      - container: MYSQL_USER
+        description:
+          en_US: This user will have superuser access to the database specified by MYSQL_DATABASE (do not use root here).
+          es_ES: This user will have superuser access to the database specified by MYSQL_DATABASE (do not use root here).
+      - container: MYSQL_PASSWORD
+        description:
+          en_US: Set this to the password you want to use for you MYSQL_USER (minimum 4 characters & non-alphanumeric passwords must be properly escaped).
+          es_ES: Set this to the password you want to use for you MYSQL_USER (minimum 4 characters & non-alphanumeric passwords must be properly escaped).
+      - container: REMOTE_SQL
+        description:
+          en_US: Set this to ingest sql files from an http/https endpoint (comma seperated array).
+          es_ES: Set this to ingest sql files from an http/https endpoint (comma seperated array).
+    ports:
+    - target: 3306
+      published: '3306'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/mariadb/config
+      target: /config
+x-casaos:
+  id: es.alvin.zima.mariadb
+  main: mariadb
+  scheme: http
+  index: /
+  port_map: '3306'
+  version: 11.4.8
+  author: WisdomSky
+  developer: MariaDB Foundation
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: MariaDB
+    es_ES: MariaDB
+  tagline:
+    en_US: MariaDB Server is one of the most popular database servers in the world. It's made by the original developers of MySQL and guaranteed to stay open source.
+    es_ES: MariaDB Server es uno de los servidores de bases de datos más populares del mundo. Está creado por los desarrolladores originales de MySQL y garantiza ser de código abierto.
+  description:
+    en_US: 'MariaDB Server is one of the most popular open source relational databases. It’s made by the original developers of MySQL and guaranteed to stay open source. It is part of most cloud offerings and the default in most Linux distributions.
+
+
+      It is built upon the values of performance, stability, and openness, and MariaDB Foundation ensures contributions will be accepted on technical merit. Recent new functionality includes advanced clustering with Galera Cluster 4, compatibility features with Oracle Database and Temporal Data Tables, allowing one to query the data as it stood at any point in the past.'
+    es_ES: 'MariaDB Server es una de las bases de datos relacionales de código abierto más populares. Está creado por los desarrolladores originales de MySQL y está garantizado que se mantendrá como código abierto. Es parte de la mayoría de las ofertas en la nube y es la opción predeterminada en la mayoría de las distribuciones de Linux.
+
+
+      Está construido sobre los valores de rendimiento, estabilidad y apertura, y la Fundación MariaDB garantiza que se aceptarán contribuciones basadas en méritos técnicos. Las últimas funcionalidades incluyen clustering avanzado con Galera Cluster 4, características de compatibilidad con Oracle Database y Tablas de Datos Temporales, lo que permite consultar los datos tal como estaban en cualquier momento en el pasado.'
+  website: https://mariadb.org/
+  repo: https://github.com/MariaDB/server
+  support: https://mariadb.com/docs/general-resources/community/community/faq/getting-help-with-mariadb
+  docs: https://mariadb.com/kb/en/documentation/
+  tips:
+    before_install:
+      en_US: 'Default user: `casaos`
+
+        Default password: `casaos`
+
+        Default database: `casaos`
+
+
+        Default root password: `casaos`'
+      es_ES: 'Default user: `casaos`
+
+        Default password: `casaos`
+
+        Default database: `casaos`
+
+
+        Default root password: `casaos`'

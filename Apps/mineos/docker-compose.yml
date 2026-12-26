@@ -1,0 +1,161 @@
+name: mineos
+services:
+  mineos:
+    image: hexparrot/mineos:latest
+    networks:
+    - mineos
+    restart: unless-stopped
+    stop_grace_period: 10m
+    volumes:
+    - /DATA/AppData/mineos/minecraft:/var/games/minecraft
+    environment:
+      USE_HTTPS: 'true'
+      SERVER_PORT: 8443
+      USER_NAME: mc
+      USER_UID: 1000
+      USER_PASSWORD: root
+    ports:
+    - 8444:8443/tcp
+    - 26000-26005:25565-25570/tcp
+    - 26000-26005:25565-25570/udp
+    x-casaos:
+      envs:
+      - container: USE_HTTPS
+        description:
+          en_US: Should the web interface use HTTPS or HTTP? Valid entries are "true" and "false" (with quotes)
+          es_ES: ¿Debe la interfaz web usar HTTPS o HTTP? Las entradas válidas son "true" y "false" (con comillas)
+      - container: SERVER_PORT
+        description:
+          en_US: What port should the web interface listen on? This is independent of the USE_HTTPS setting.
+          es_ES: ¿En qué puerto debe escuchar la interfaz web? Esto es independiente de la configuración USE_HTTPS.
+      - container: USER_NAME
+        description:
+          en_US: On startup, mineos will check if an account of the name "mc" exists. If it does not exist, one will be created. This account, and any other created with this variable will be permitted to login to the web interface.
+          es_ES: Al iniciar, mineos verificará si existe una cuenta con el nombre "mc". Si no existe, se creará una. Esta cuenta y cualquier otra creada con esta variable podrán iniciar sesión en la interfaz web.
+      - container: USER_UID
+        description:
+          en_US: If the "mc" account does not already exist, when mineos creates it, it will do so with UID same as the value of the variable. If an account with this UID already exists, account creation will be aborted.
+          es_ES: Si la cuenta "mc" aún no existe, cuando mineos la cree, lo hará con el mismo UID que el valor de la variable. Si ya existe una cuenta con este UID, se cancelará la creación de la cuenta.
+      - container: USER_PASSWORD
+        description:
+          en_US: If the "mc" account is being created, it will use the default password "root" (without quotes). It is recommended to change this to something more secure.
+          es_ES: Si se está creando la cuenta "mc", utilizará la contraseña "root" (sin comillas) por defecto. Es recomendable cambiar esto por algo más seguro.
+      ports:
+      - container: '8443'
+        description:
+          en_US: WebUI HTTP Port
+          es_ES: WebUI HTTP Port
+        protocol: tcp
+      - container: '25565'
+        description:
+          en_US: Minecraft listening Port (TCP)
+          es_ES: Minecraft listening Port (TCP)
+        protocol: tcp
+      - container: '25566'
+        description:
+          en_US: Minecraft listening Port (TCP)
+          es_ES: Minecraft listening Port (TCP)
+        protocol: tcp
+      - container: '25567'
+        description:
+          en_US: Minecraft listening Port (TCP)
+          es_ES: Minecraft listening Port (TCP)
+        protocol: tcp
+      - container: '25568'
+        description:
+          en_US: Minecraft listening Port (TCP)
+          es_ES: Minecraft listening Port (TCP)
+        protocol: tcp
+      - container: '25569'
+        description:
+          en_US: Minecraft listening Port (TCP)
+          es_ES: Minecraft listening Port (TCP)
+        protocol: tcp
+      - container: '25570'
+        description:
+          en_US: Minecraft listening Port (TCP)
+          es_ES: Minecraft listening Port (TCP)
+        protocol: tcp
+      - container: '25565'
+        description:
+          en_US: Minecraft listening Port (UDP)
+          es_ES: Minecraft listening Port (UDP)
+        protocol: udp
+      - container: '25566'
+        description:
+          en_US: Minecraft listening Port (UDP)
+          es_ES: Minecraft listening Port (UDP)
+        protocol: udp
+      - container: '25567'
+        description:
+          en_US: Minecraft listening Port (UDP)
+          es_ES: Minecraft listening Port (UDP)
+        protocol: udp
+      - container: '25568'
+        description:
+          en_US: Minecraft listening Port (UDP)
+          es_ES: Minecraft listening Port (UDP)
+        protocol: udp
+      - container: '25569'
+        description:
+          en_US: Minecraft listening Port (UDP)
+          es_ES: Minecraft listening Port (UDP)
+        protocol: udp
+      - container: '25570'
+        description:
+          en_US: Minecraft listening Port (UDP)
+          es_ES: Minecraft listening Port (UDP)
+        protocol: udp
+      volumes:
+      - container: /var/games/minecraft
+        description:
+          en_US: MineOS directory.
+          es_ES: MineOS directory.
+volumes:
+  mineos_data: null
+networks:
+  mineos: null
+x-casaos:
+  id: es.alvin.zima.mineos
+  main: mineos
+  scheme: https
+  index: /admin/index.html
+  port_map: '8444'
+  version: 1.2.2
+  author: Chàra Rose
+  developer: hexparrot
+  category: Media
+  architectures:
+  - amd64
+  icon: icon.svg
+  title:
+    en_US: MineOS
+    es_ES: MineOS
+  tagline:
+    en_US: Free and easy to use Minecraft server management tool.
+    es_ES: Herramienta de administración de servidores de Minecraft gratuita y fácil de usar.
+  description:
+    en_US: MineOS is a server front-end to ease managing Minecraft administrative tasks. This iteration using Node.js aims to enhance previous MineOS scripts (Python-based), by leveraging the event-triggering, asyncronous model of Node.JS and websockets.
+    es_ES: MineOS es una interfaz de servidor para facilitar la gestión de las tareas administrativas de Minecraft. Esta iteración que utiliza Node.js tiene como objetivo mejorar los scripts anteriores de MineOS (basados en Python), aprovechando el modelo asincrónico de activación de eventos de Node.JS y websockets.
+  website: https://www.mineos.net/
+  repo: https://github.com/hexparrot/mineos-node
+  support: https://github.com/hexparrot/mineos-node/issues
+  docs: https://www.mineos.net/
+  tips:
+    before_install:
+      en_US: 'Default Account
+
+
+        | Username | Password |
+
+        |----------|----------|
+
+        | `mc`    | `root` |'
+      es_ES: 'Cuenta predeterminada
+
+
+        | Nombre de usuario | Contraseña |
+
+        |----------|----------|
+
+        | `mc`    | `root` |'

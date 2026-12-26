@@ -1,0 +1,40 @@
+name: homebridge
+services:
+  homebridge:
+    image: homebridge/homebridge:latest
+    restart: always
+    network_mode: host
+    volumes:
+    - /DATA/AppData/homebridge/config:/homebridge
+    logging:
+      driver: json-file
+      options:
+        max-size: 10mb
+        max-file: '1'
+x-casaos:
+  id: es.alvin.zima.homebridge
+  main: homebridge
+  scheme: http
+  index: /
+  port_map: '8581'
+  version: 2.1.0
+  author: UnderCurve
+  developer: Homebridge
+  category: Home
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Homebridge
+    es_ES: Homebridge
+  tagline:
+    en_US: HomeKit support for the impatient.
+    es_ES: HomeKit support for the impatient.
+  description:
+    en_US: Homebridge is a lightweight NodeJS server you can run on your home network that emulates the iOS HomeKit API. It supports Plugins, which are community-contributed modules that provide a basic bridge from HomeKit to various 3rd-party APIs provided by manufacturers of "smart home" devices.
+    es_ES: Homebridge is a lightweight NodeJS server you can run on your home network that emulates the iOS HomeKit API. It supports Plugins, which are community-contributed modules that provide a basic bridge from HomeKit to various 3rd-party APIs provided by manufacturers of "smart home" devices.
+  website: https://homebridge.io/
+  repo: https://github.com/homebridge/homebridge
+  support: https://github.com/homebridge/homebridge/issues
+  docs: https://github.com/homebridge/homebridge/wiki

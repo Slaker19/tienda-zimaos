@@ -1,0 +1,113 @@
+name: photoprism
+services:
+  photoprism:
+    environment:
+      PHOTOPRISM_ADMIN_PASSWORD: casaos
+      PHOTOPRISM_UPLOAD_NSFW: 'true'
+      TZ: Europe/Madrid
+    image: photoprism/photoprism:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+    network_mode: bridge
+    ports:
+    - target: 2342
+      published: '2342'
+      protocol: tcp
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/photoprism/photoprism/storage
+      target: /photoprism/storage
+    - type: bind
+      source: /DATA/Gallery
+      target: /photoprism/originals
+    x-casaos:
+      envs:
+      - container: TZ
+        description:
+          en_US: TimeZone
+          es_ES: TimeZone
+      - container: PHOTOPRISM_UPLOAD_NSFW
+        description:
+          en_US: true or false, is it possible to upload NSFW
+          es_ES: true or false, is it possible to upload NSFW
+      - container: PHOTOPRISM_ADMIN_PASSWORD
+        description:
+          en_US: The password of admin
+          es_ES: The password of admin
+      ports:
+      - container: '2342'
+        description:
+          en_US: WebUI HTTP Port
+          es_ES: WebUI HTTP Port
+      volumes:
+      - container: /photoprism/storage
+        description:
+          en_US: PhotoPrism storage directory.
+          es_ES: PhotoPrism storage directory.
+      - container: /photoprism/originals
+        description:
+          en_US: PhotoPrism originals directory.
+          es_ES: PhotoPrism originals directory.
+x-casaos:
+  id: es.alvin.zima.photoprism
+  main: photoprism
+  scheme: http
+  index: /
+  port_map: '2342'
+  version: '260523'
+  author: ZimaOS Team
+  developer: PhotoPrism
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: PhotoPrism
+    es_ES: PhotoPrism
+  tagline:
+    en_US: Browse Your Life in Images
+    es_ES: Navegar, organizar y compartir su colección de fotos
+  description:
+    en_US: 'Your AI-Powered Photos App for the Decentralized Web
+
+
+      PhotoPrism brings the magic of AI to your home TV, phone, and multiple devices, revolutionizing the way you manage and share your photos. Unlike traditional photo albums that require manual organization, PhotoPrism automatically tags and finds your pictures, making it easier than ever to relive your memories. Whether you''re showing family photos on your TV or sharing vacation snapshots on your phone, PhotoPrism makes the experience seamless and enjoyable.
+
+
+      PhotoPrism offers a host of features designed to enhance your photo management experience. With powerful search capabilities, automatic tagging, and a user-friendly interface, you''ll find it easy to keep your photo collection organized. The app is free to use, with premium options available for those seeking additional features and support. Users can expect a smooth, intuitive experience that blends cutting-edge technology with everyday convenience.
+
+
+      Deploying PhotoPrism on Zima private cloud devices offers unparalleled convenience. Enjoy unlimited storage capacity, the speed of your local network, and access from multiple devices without the need for the internet. It''s the perfect solution for NAS enthusiasts who value privacy and performance.'
+    es_ES: PhotoPrism® es una aplicación impulsada por IA para navegar, organizar y compartir su colección de fotos. Hace uso de las últimas tecnologías para etiquetar y encontrar fotos automáticamente sin molestarte. Puedes ejecutarlo en casa, en un servidor privado o en la nube.
+  website: https://www.photoprism.app
+  repo: https://github.com/photoprism/photoprism
+  support: https://www.photoprism.app/contact
+  docs: https://docs.photoprism.app
+  tips:
+    before_install:
+      en_US: '## PhotoPrism
+
+
+        Default Account
+
+
+        | Username | Password |
+
+        | -------- | -------- |
+
+        | `admin`    | `casaos`   |'
+      es_ES: '## PhotoPrism
+
+
+        Default Account
+
+
+        | Username | Password |
+
+        | -------- | -------- |
+
+        | `admin`    | `casaos`   |'

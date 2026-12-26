@@ -1,0 +1,97 @@
+name: adguardhome
+services:
+  adguard-home:
+    image: adguard/adguardhome:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    network_mode: bridge
+    ports:
+    - target: 53
+      published: '53'
+      protocol: tcp
+    - target: 53
+      published: '53'
+      protocol: udp
+    - target: 3000
+      published: '26108'
+      protocol: tcp
+    - target: 853
+      published: '853'
+      protocol: tcp
+    - target: 784
+      published: '784'
+      protocol: udp
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/adguardhome/opt/adguardhome/work
+      target: /opt/adguardhome/work
+    - type: bind
+      source: /DATA/AppData/adguardhome/opt/adguardhome/conf
+      target: /opt/adguardhome/conf
+    x-casaos:
+      ports:
+      - container: '53'
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: '53'
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: '3000'
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: '853'
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: '784'
+        description:
+          en_US: ''
+          es_ES: ''
+      volumes:
+      - container: /opt/adguardhome/work
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: /opt/adguardhome/conf
+        description:
+          en_US: ''
+          es_ES: ''
+x-casaos:
+  id: es.alvin.zima.adguardhome
+  main: adguard-home
+  scheme: http
+  index: /
+  port_map: '26108'
+  version: 0.107.79
+  author: ZimaOS Team
+  developer: AdguardTeam
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: AdGuard Home
+    es_ES: AdGuard Home
+  tagline:
+    en_US: Network-wide ad and tracker blocking
+    es_ES: Servidor DNS de bloqueo de anuncios y rastreadores a nivel de red
+  description:
+    en_US: 'Difference from Traditional Ad Blockers. Unlike traditional ad-blocking plugins that work only on individual devices, AdGuard Home offers a network-wide solution. By setting it up, you can block ads and trackers across all your home devices without needing to install any additional software on each device. This means comprehensive protection with minimal effort.
+
+
+      How AdGuard Home Works and How to Use It. AdGuard Home functions as a DNS server that reroutes tracking domains to a "black hole," effectively preventing your devices from connecting to these servers. This blocks ads and trackers not only on your computer but also on your smartphone and smart home devices. To start using AdGuard Home, deploy it on your device, then change the DNS address assigned by DHCP on your router to the IP address of your AdGuard Home server.
+
+
+      Benefits of Deploying AdGuard Home on Zima Private Cloud. Deploying AdGuard Home on a Zima device simplifies network-wide ad and tracker blocking, providing a seamless and secure browsing experience for all your home devices. With Zima, you gain the flexibility to monitor network activity and create custom filtering rules tailored to your needs.'
+    es_ES: AdGuard Home es un software de red para bloquear anuncios y rastreo. Después de configurarlo, cubrirá todos sus dispositivos en el hogar y no necesitará ningún software cliente para ello. Obtenga más información en nuestro repositorio oficial de Github.
+  website: https://adguard.com/en/adguard-home/overview.html
+  repo: https://github.com/AdguardTeam/AdGuardHome
+  support: https://github.com/AdguardTeam/AdGuardHome/issues
+  docs: https://github.com/AdguardTeam/AdGuardHome/wiki

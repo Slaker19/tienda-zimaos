@@ -1,0 +1,36 @@
+name: holoplay
+services:
+  holoplay:
+    image: spout8301/holoplay:latest
+    ports:
+    - target: 3000
+      published: '26122'
+      protocol: tcp
+    privileged: true
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.holoplay
+  main: holoplay
+  scheme: http
+  index: /
+  port_map: '26122'
+  version: 1.12.3
+  author: Alvin Store
+  developer: Stéphane Richin
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: HoloPlay
+    es_ES: HoloPlay
+  tagline:
+    en_US: A web app to listen Youtube audio source.
+    es_ES: A web app to listen Youtube audio source.
+  description:
+    en_US: HoloPlay is a web based self-hosted using Invidious API for listening Youtube audio source.
+    es_ES: HoloPlay is a web based self-hosted using Invidious API for listening Youtube audio source.
+  repo: https://github.com/stephane-r/HoloPlay
+  support: https://github.com/stephane-r/HoloPlay/issues
+  docs: https://github.com/stephane-r/HoloPlay#readme

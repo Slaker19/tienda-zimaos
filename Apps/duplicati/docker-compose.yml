@@ -1,0 +1,87 @@
+name: duplicati
+services:
+  duplicati:
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: Europe/London
+    image: linuxserver/duplicati:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    network_mode: bridge
+    ports:
+    - target: 8200
+      published: '8200'
+      protocol: tcp
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/duplicati/config
+      target: /config
+    - type: bind
+      source: /DATA/Duplicati/backups
+      target: /backups
+    - type: bind
+      source: /DATA/Duplicati/source
+      target: /source
+    x-casaos:
+      envs:
+      - container: PUID
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: PGID
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: TZ
+        description:
+          en_US: ''
+          es_ES: ''
+      ports:
+      - container: '8200'
+        description:
+          en_US: ''
+          es_ES: ''
+      volumes:
+      - container: /config
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: /backups
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: /source
+        description:
+          en_US: ''
+          es_ES: ''
+x-casaos:
+  id: es.alvin.zima.duplicati
+  main: duplicati
+  scheme: http
+  index: /
+  port_map: '8200'
+  version: 2.1.0
+  author: ZimaOS Team
+  developer: duplicati
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Duplicati
+    es_ES: Duplicati
+  tagline:
+    en_US: Store securely encrypted backups in the cloud!
+    es_ES: ¡Almacena copias de seguridad cifradas de forma segura en la nube!
+  description:
+    en_US: Duplicati is a free, open source, backup client that securely stores encrypted, incremental, compressed backups on cloud storage services and remote file servers.
+    es_ES: Duplicati es un cliente de copia de seguridad gratuito y de código abierto que almacena de forma segura copias de seguridad cifradas, incrementales y comprimidas en servicios de almacenamiento en la nube y servidores de archivos remotos.
+  website: https://duplicati.com/
+  repo: https://github.com/duplicati/duplicati
+  support: https://forum.duplicati.com
+  docs: https://docs.duplicati.com

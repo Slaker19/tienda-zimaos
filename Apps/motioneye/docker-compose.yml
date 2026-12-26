@@ -1,0 +1,59 @@
+name: motioneye
+services:
+  motioneye:
+    image: ccrisan/motioneye:master-amd64
+    ports:
+    - target: 8765
+      published: '8765'
+      protocol: tcp
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/motioneye/config
+      target: /etc/motioneye
+    - type: bind
+      source: /DATA/Media/motioneye
+      target: /var/lib/motioneye
+    x-casaos:
+      ports:
+      - container: '8765'
+        description:
+          en_US: Motioneye Web Port
+          es_ES: Motioneye Web Port
+        host: '8765'
+      volumes:
+      - container: /etc/motioneye
+        description:
+          en_US: Config files
+          es_ES: Config files
+      - container: /var/lib/motioneye
+        description:
+          en_US: Media files
+          es_ES: Media files
+    network_mode: bridge
+    privileged: false
+x-casaos:
+  id: es.alvin.zima.motioneye
+  main: motioneye
+  scheme: http
+  index: /
+  port_map: '8765'
+  version: 0.44.0
+  author: f4bio
+  developer: Motioneye
+  category: Home
+  architectures:
+  - amd64
+  icon: icon.svg
+  title:
+    en_US: Motioneye
+    es_ES: Motioneye
+  tagline:
+    en_US: A web frontend for the motion daemon.
+    es_ES: A web frontend for the motion daemon.
+  description:
+    en_US: motionEye is a web-based frontend for motion. Check out the wiki for more details. Changelog is available on the releases page. https://github.com/motioneye-project/motioneye
+    es_ES: motionEye is a web-based frontend for motion. Check out the wiki for more details. Changelog is available on the releases page. https://github.com/motioneye-project/motioneye
+  repo: https://github.com/motioneye-project/motioneye
+  support: https://github.com/motioneye-project/motioneye/issues
+  docs: https://github.com/motioneye-project/motioneye/wiki

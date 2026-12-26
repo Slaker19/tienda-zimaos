@@ -1,0 +1,66 @@
+name: roonserver
+services:
+  roonserver:
+    image: ghcr.io/roonlabs/roonserver:latest
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      ROON_INSTALL_BRANCH: production
+      TZ: Europe/Madrid
+    volumes:
+    - type: bind
+      source: /DATA/AppData/roonserver/Roon
+      target: /Roon
+    - type: bind
+      source: /DATA/Media/Music
+      target: /Music
+    - type: bind
+      source: /DATA/AppData/roonserver/RoonBackups
+      target: /RoonBackups
+    - type: bind
+      source: /run/udev
+      target: /run/udev
+      read_only: true
+    cap_add:
+    - SYS_ADMIN
+    - DAC_READ_SEARCH
+    security_opt:
+    - apparmor:unconfined
+    - label:disable
+    group_add:
+    - audio
+    logging:
+      driver: local
+x-casaos:
+  id: es.alvin.zima.roonserver
+  main: roonserver
+  scheme: http
+  index: /
+  version: 1.0.8
+  author: ZimaOS Team
+  developer: Roon Labs
+  category: Media
+  architectures:
+  - amd64
+  icon: icon.svg
+  title:
+    en_US: Roon Server
+    es_ES: Roon Server
+  tagline:
+    en_US: Music software that transforms your listening experience
+    es_ES: Software musical que transforma tu experiencia auditiva
+  description:
+    en_US: 'Roon music software transforms your listening experience with rich metadata, discovery features, and audiophile sound. It works with streaming services and local files.
+
+
+      Roon brings all your music together and adds bios, reviews, photos, lyrics, tour dates, and cross-linked credits for performers, songwriters, producers, engineers, and composers. Everything about music - browsing, discovery, collecting, and listening - is more engaging with Roon.
+
+
+      RoonServer is the central server component. It runs on a Linux amd64/x86_64 host, stores the Roon database and settings, and serves your library to Roon Remote clients and audio endpoints on your local network. It is controlled from the Roon app and does not provide a browser-based WebUI.'
+    es_ES: Roon es un software musical con metadatos enriquecidos, funciones de descubrimiento y sonido para audiófilos. Funciona con servicios de streaming y archivos locales. RoonServer es el componente central de tu biblioteca y se controla desde la aplicación Roon; no ofrece WebUI.
+  website: https://roon.app
+  docs: https://help.roonlabs.com/portal/en/kb/articles/installing-the-roon-server-via-docker
+  tips:
+    before_install:
+      en_US: RoonServer has no WebUI. After installation, use the Roon app on a device on the same LAN to discover and configure this server.
+      es_ES: RoonServer no tiene WebUI. Después de la instalación, usa la aplicación Roon en un dispositivo de la misma LAN para descubrir y configurar este servidor.

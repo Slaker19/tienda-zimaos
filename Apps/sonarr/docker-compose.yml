@@ -1,0 +1,80 @@
+name: sonarr
+services:
+  sonarr:
+    image: lscr.io/linuxserver/sonarr:latest
+    restart: unless-stopped
+    ports:
+      - target: 8989
+        published: "8989"
+        protocol: tcp
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/sonarr/config
+        target: /config
+      - type: bind
+        source: /DATA/Media
+        target: /DATA/Media
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    x-casaos:
+      ports:
+        - container: "8989"
+          description:
+            en_US: Sonarr web interface
+            es_ES: Interfaz web de Sonarr
+      volumes:
+        - container: /config
+          description:
+            en_US: Configuration and database
+            es_ES: Configuración y base de datos
+        - container: /DATA/Media
+          description:
+            en_US: Shared media folder (series and downloads)
+            es_ES: Carpeta multimedia compartida (series y descargas)
+x-casaos:
+  id: es.alvin.zima.sonarr
+  architectures:
+    - amd64
+    - arm64
+  main: sonarr
+  scheme: http
+  index: /
+  port_map: "8989"
+  version: "2026.12.26"
+  author: Alvin
+  developer: Sonarr
+  category: Media
+  icon: icon.svg
+  title:
+    en_US: Sonarr
+    es_ES: Sonarr
+  tagline:
+    en_US: Automatic TV series management and downloads
+    es_ES: Gestión y descarga automática de series
+  description:
+    en_US: |
+      Sonarr monitors your wanted TV series, searches indexers through Prowlarr,
+      sends releases to qBittorrent and organises and renames the finished files
+      in your library.
+
+      Open http://<your-ZimaOS-IP>:8989. Mount the same /DATA/Media path in
+      Sonarr, qBittorrent and Jellyfin so imports are instant and hardlinks work.
+      Use host.docker.internal to reach Prowlarr or qBittorrent.
+    es_ES: |
+      Sonarr vigila las series que quieres, busca en los indexadores a través de
+      Prowlarr, envía las descargas a qBittorrent y organiza y renombra los archivos
+      terminados en tu biblioteca.
+
+      Abre http://<IP-de-tu-ZimaOS>:8989. Monta la misma ruta /DATA/Media en Sonarr,
+      qBittorrent y Jellyfin para que la importación sea instantánea. Usa
+      host.docker.internal para llegar a Prowlarr o qBittorrent.
+  website: https://sonarr.tv
+  repo: https://github.com/Sonarr/Sonarr
+  tips:
+    before_install:
+      en_US: Set the download client to host.docker.internal:8085 (qBittorrent) and the series folder to /DATA/Media/Series.
+      es_ES: Configura el cliente de descargas en host.docker.internal:8085 (qBittorrent) y la carpeta de series en /DATA/Media/Series.

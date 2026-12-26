@@ -1,0 +1,106 @@
+name: postgresql
+services:
+  postgresql:
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      TZ: Europe/Madrid
+      POSTGRES_USER: casaos
+      POSTGRES_PASSWORD: casaos
+      POSTGRES_DB: casaos
+    image: library/postgres:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 2048M
+    restart: unless-stopped
+    x-casaos:
+      envs:
+      - container: PUID
+        description:
+          en_US: for UserID
+          es_ES: for UserID
+      - container: PGID
+        description:
+          en_US: for GroupID
+          es_ES: for GroupID
+      - container: TZ
+        description:
+          en_US: specify a timezone to use, see this list.
+          es_ES: specify a timezone to use, see this list.
+      - container: POSTGRES_DB
+        description:
+          en_US: Specify the name of a database to be created on image startup.
+          es_ES: Specify the name of a database to be created on image startup.
+      - container: POSTGRES_USER
+        description:
+          en_US: Postgres server username
+          es_ES: Postgres server username
+      - container: POSTGRES_PASSWORD
+        description:
+          en_US: Postgres server password
+          es_ES: Postgres server password
+      volumes:
+      - container: /var/lib/postgresql/data
+        description:
+          en_US: Directory where Postgres database data is stored
+          es_ES: Directory where Postgres database data is stored
+    ports:
+    - target: 5432
+      published: '5432'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/postgresql/data
+      target: /var/lib/postgresql/data
+x-casaos:
+  id: es.alvin.zima.postgresql
+  main: postgresql
+  scheme: http
+  index: /
+  port_map: '5432'
+  version: 17.4.0
+  author: WisdomSky
+  developer: PostgreSQL Global Dev't Group
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: PostgreSQL
+    es_ES: PostgreSQL
+  tagline:
+    en_US: PostgreSQL is an advanced, enterprise-class, and open-source relational database system. PostgreSQL supports both SQL (relational) and JSON (non-relational) querying.
+    es_ES: PostgreSQL es un sistema de base de datos relacional avanzado, de clase empresarial y de código abierto. PostgreSQL admite consultas tanto SQL (relacional) como JSON (no relacional).
+  description:
+    en_US: 'PostgreSQL is a powerful, open source object-relational database system with over 35 years of active development that has earned it a strong reputation for reliability, feature robustness, and performance.
+
+
+      PostgreSQL is a highly stable database backed by more than 20 years of development by the open-source community.
+
+
+      PostgreSQL is used as a primary database for many web applications as well as mobile and analytics applications.'
+    es_ES: 'PostgreSQL es un sistema de gestión de bases de datos relacional de código abierto y potente que ha sido desarrollado activamente durante más de 35 años y ha ganado una sólida reputación en cuanto a confiabilidad, robustez de características y rendimiento.
+
+
+      PostgreSQL es una base de datos altamente estable respaldada por más de 20 años de desarrollo realizado por la comunidad de código abierto.
+
+
+      PostgreSQL se utiliza como base de datos principal en muchas aplicaciones web, así como en aplicaciones móviles y de análisis.'
+  website: https://www.postgresql.org
+  repo: https://github.com/postgres/postgres
+  support: https://www.postgresql.org/support/
+  docs: https://www.postgresql.org/docs/17/
+  tips:
+    before_install:
+      en_US: 'Default user: `casaos`
+
+        Default password: `casaos`
+
+        Default database: `casaos`'
+      es_ES: 'Default user: `casaos`
+
+        Default password: `casaos`
+
+        Default database: `casaos`'

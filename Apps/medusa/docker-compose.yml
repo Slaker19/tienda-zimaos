@@ -1,0 +1,53 @@
+name: medusa
+services:
+  medusa:
+    deploy:
+      resources:
+        limits:
+          memory: 7848M
+    environment:
+    - TZ= Europe/Madrid
+    image: pymedusa/medusa:latest
+    ports:
+    - target: 8081
+      published: '26130'
+      protocol: tcp
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/medusa
+      target: /config
+    - type: bind
+      source: /DATA/AppData/medusa/Downloads/Television
+      target: /downloads
+    - type: bind
+      source: /DATA/AppData/medusa/Media/Television
+      target: /tv
+    network_mode: bridge
+    privileged: false
+x-casaos:
+  id: es.alvin.zima.medusa
+  main: medusa
+  scheme: http
+  index: /
+  port_map: '26130'
+  version: 1.0.25
+  author: Jason McFeetors
+  developer: pyMedusa (https://github.com/pymedusa)
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Medusa
+    es_ES: Medusa
+  tagline:
+    en_US: Medusa
+    es_ES: Medusa
+  description:
+    en_US: Automatic Video Library Manager for TV Shows. It watches for new episodes of your favorite shows, and when they are posted it does its magic.
+    es_ES: Automatic Video Library Manager for TV Shows. It watches for new episodes of your favorite shows, and when they are posted it does its magic.
+  repo: https://github.com/pymedusa/Medusa
+  support: https://github.com/pymedusa/Medusa/issues
+  docs: https://github.com/pymedusa/Medusa/wiki

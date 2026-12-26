@@ -1,0 +1,137 @@
+name: immich
+services:
+  immich-server:
+    image: ghcr.io/immich-app/immich-server:release
+    restart: always
+    ports:
+      - target: 2283
+        published: "2283"
+        protocol: tcp
+    environment:
+      - TZ=Europe/Madrid
+      - DB_HOSTNAME=database
+      - DB_USERNAME=postgres
+      - DB_PASSWORD=Immich9f3K7q2Lx8Vb4Nc6
+      - DB_DATABASE_NAME=immich
+    volumes:
+      - type: bind
+        source: /DATA/AppData/immich/library
+        target: /data
+      - type: bind
+        source: /DATA/AppData/immich/cache
+        target: /cache
+      - type: bind
+        source: /etc/localtime
+        target: /etc/localtime
+        read_only: true
+    depends_on:
+      - redis
+      - database
+    x-casaos:
+      ports:
+        - container: "2283"
+          description:
+            en_US: Immich web interface and mobile app API
+            es_ES: Interfaz web de Immich y API para apps móviles
+      volumes:
+        - container: /data
+          description:
+            en_US: Uploaded photos and videos
+            es_ES: Fotos y vídeos subidos
+        - container: /cache
+          description:
+            en_US: Thumbnails and transcoding cache
+            es_ES: Caché de miniaturas y transcodificación
+      envs:
+        - container: DB_PASSWORD
+          description:
+            en_US: Database password (change it before the first start)
+            es_ES: Contraseña de la base de datos (cámbiala antes del primer arranque)
+  immich-machine-learning:
+    image: ghcr.io/immich-app/immich-machine-learning:release
+    restart: always
+    environment:
+      - TZ=Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/immich/model-cache
+        target: /cache
+    x-casaos:
+      volumes:
+        - container: /cache
+          description:
+            en_US: Downloaded AI models (search, faces, OCR)
+            es_ES: Modelos de IA descargados (búsqueda, caras, OCR)
+  redis:
+    image: docker.io/valkey/valkey:9
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  database:
+    image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0
+    restart: always
+    environment:
+      - POSTGRES_PASSWORD=Immich9f3K7q2Lx8Vb4Nc6
+      - POSTGRES_USER=postgres
+      - POSTGRES_DB=immich
+      - POSTGRES_INITDB_ARGS=--data-checksums
+    volumes:
+      - type: bind
+        source: /DATA/AppData/immich/postgres
+        target: /var/lib/postgresql/data
+    shm_size: 128mb
+    x-casaos:
+      volumes:
+        - container: /var/lib/postgresql/data
+          description:
+            en_US: PostgreSQL database (keep it on local SSD/NVMe, not a network share)
+            es_ES: Base de datos PostgreSQL (déjala en SSD/NVMe local, no en un recurso de red)
+x-casaos:
+  id: es.alvin.zima.immich
+  architectures:
+    - amd64
+    - arm64
+  main: immich-server
+  scheme: http
+  index: /
+  port_map: "2283"
+  version: "2026.12.26"
+  author: Alvin
+  developer: Immich
+  category: Media
+  icon: icon.svg
+  title:
+    en_US: Immich
+    es_ES: Immich
+  tagline:
+    en_US: Self-hosted photo and video backup with AI search
+    es_ES: Copia de seguridad de fotos y vídeos con búsqueda por IA
+  description:
+    en_US: |
+      Immich is a self-hosted alternative to Google Photos: automatic backup from
+      Android and iOS, albums, shared libraries, faces, map, memories, video
+      transcoding and natural-language search powered by local AI models.
+
+      Official four-container stack (server, machine learning, Valkey, PostgreSQL
+      with VectorChord). Open http://<your-ZimaOS-IP>:2283 and create the admin
+      account. The database password in this public file is a placeholder: change
+      it in both services before the first start. Keep the database on local disk.
+    es_ES: |
+      Immich es una alternativa autoalojada a Google Photos: copia automática desde
+      Android e iOS, álbumes, bibliotecas compartidas, caras, mapa, recuerdos,
+      transcodificación de vídeo y búsqueda por lenguaje natural con IA local.
+
+      Stack oficial de cuatro contenedores (servidor, machine learning, Valkey y
+      PostgreSQL con VectorChord). Abre http://<IP-de-tu-ZimaOS>:2283 y crea la
+      cuenta de administrador. La contraseña de la base de datos de este archivo
+      público es un marcador: cámbiala en ambos servicios antes del primer arranque.
+      Mantén la base de datos en disco local.
+  website: https://immich.app
+  repo: https://github.com/immich-app/immich
+  tips:
+    before_install:
+      en_US: Change DB_PASSWORD in immich-server and database before installing. First start downloads AI models and takes a few minutes.
+      es_ES: Cambia DB_PASSWORD en immich-server y database antes de instalar. El primer arranque descarga modelos de IA y tarda unos minutos.

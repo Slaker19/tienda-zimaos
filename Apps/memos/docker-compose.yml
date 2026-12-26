@@ -1,0 +1,67 @@
+name: memos
+services:
+  memos:
+    image: neosmemo/memos:stable
+    restart: unless-stopped
+    ports:
+      - target: 5230
+        published: "5230"
+        protocol: tcp
+    environment:
+      - TZ=Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/memos
+        target: /var/opt/memos
+    x-casaos:
+      ports:
+        - container: "5230"
+          description:
+            en_US: Memos web interface
+            es_ES: Interfaz web de Memos
+      volumes:
+        - container: /var/opt/memos
+          description:
+            en_US: Notes database, attachments and configuration
+            es_ES: Base de datos de notas, adjuntos y configuración
+x-casaos:
+  id: es.alvin.zima.memos
+  architectures:
+    - amd64
+    - arm64
+  main: memos
+  scheme: http
+  index: /
+  port_map: "5230"
+  version: "2026.12.26"
+  author: Alvin
+  developer: Memos
+  category: Productivity
+  icon: icon.svg
+  title:
+    en_US: Memos
+    es_ES: Memos
+  tagline:
+    en_US: A lightweight, self-hosted notes and micro-blogging app
+    es_ES: Notas y microblog autoalojado, ligero y rápido
+  description:
+    en_US: |
+      Memos is a lightweight note-taking app that feels like a private social
+      timeline: write short Markdown notes, tag and search them, attach images
+      and files, and keep everything under your control.
+
+      Open http://<your-ZimaOS-IP>:5230 and create the administrator account.
+      Single-user by default; more users can be enabled in Settings.
+    es_ES: |
+      Memos es una aplicación de notas ligera con aspecto de red social privada:
+      escribe notas cortas en Markdown, etiquétalas y búscalas, adjunta imágenes
+      y archivos y mantenlo todo bajo tu control.
+
+      Abre http://<IP-de-tu-ZimaOS>:5230 y crea la cuenta de administrador.
+      Es de un solo usuario por defecto; puedes activar más en Ajustes.
+  website: https://usememos.com
+  repo: https://github.com/usememos/memos
+  tips:
+    before_install:
+      en_US: Uses the stable release. Create the admin account on first open.
+      es_ES: Usa la versión estable. Crea la cuenta de administrador en el primer acceso.

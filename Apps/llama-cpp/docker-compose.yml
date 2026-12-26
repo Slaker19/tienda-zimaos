@@ -1,0 +1,100 @@
+name: llama-cpp
+services:
+  llamacpp:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    ports:
+    - target: 8080
+      published: '18080'
+      protocol: tcp
+    environment:
+    - LLAMA_ARG_N_GPU_LAYERS=999
+    - LLAMA_ARG_CONTEXT_SIZE=8192
+    volumes:
+    - type: bind
+      source: /DATA/AppData/llama-cpp/models
+      target: /models
+      bind:
+        create_host_path: true
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: llama.cpp Server Web UI and API Port
+          es_ES: Puerto del Web UI y la API del servidor llama.cpp
+      volumes:
+      - container: /models
+        description:
+          en_US: GGUF Model Files Directory
+          es_ES: Directorio de archivos de modelos GGUF
+x-casaos:
+  id: es.alvin.zima.llama-cpp
+  main: llamacpp
+  scheme: http
+  index: /
+  port_map: '18080'
+  version: 1.0.0
+  author: Alvin Store
+  developer: Alvin Store
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: llama.cpp
+    es_ES: llama.cpp
+  tagline:
+    en_US: Run GGUF LLMs locally with GPU acceleration
+    es_ES: Ejecuta LLMs GGUF localmente con aceleración de GPU
+  description:
+    en_US: 'llama.cpp is a pure C/C++ inference engine for GGUF large language models, with the official OpenAI-compatible server and a built-in Web UI.
+
+
+      **Key Features:**
+
+      - Run GGUF models (Llama, Qwen, DeepSeek, Gemma, Mistral and more) on CPU or GPU
+
+      - Vulkan backend works on AMD / Intel / NVIDIA GPUs out of the box
+
+      - Great fit for unified-memory machines (e.g. AMD Ryzen AI Max 395)
+
+      - OpenAI-compatible API for integration with Open WebUI, ChatGPT-Next-Web and more
+
+      - Built-in chat Web UI with runtime model loading
+
+
+      **Getting started:**
+
+      1. Put GGUF model files into the models volume (`/models`)
+
+      2. Open the Web UI at `http://<zima-ip>:18080` and load a model
+
+      3. Keep `/dev/dri` mapped for Vulkan acceleration; remove it for CPU-only mode'
+    es_ES: 'llama.cpp es un motor de inferencia en C/C++ puro para grandes modelos de lenguaje GGUF, con el servidor oficial compatible con OpenAI y una interfaz web integrada.
+
+
+      **Características clave:**
+
+      - Ejecuta modelos GGUF (Llama, Qwen, DeepSeek, Gemma, Mistral, etc.) en CPU o GPU
+
+      - El backend Vulkan funciona de serie en GPU AMD / Intel / NVIDIA
+
+      - Ideal para equipos con memoria unificada (p. ej. AMD Ryzen AI Max 395)
+
+      - API compatible con OpenAI para Open WebUI, ChatGPT-Next-Web, etc.
+
+      - Interfaz web de chat integrada con carga de modelos en tiempo de ejecución
+
+
+      **Cómo empezar:**
+
+      1. Coloque los archivos de modelo GGUF en el volumen de modelos (`/models`)
+
+      2. Abra la interfaz web en `http://<zima-ip>:18080` y cargue un modelo
+
+      3. Mantenga `/dev/dri` para la aceleración Vulkan; quítelo para el modo solo CPU'
+  website: https://github.com/ggml-org/llama.cpp
+  repo: https://github.com/ggml-org/llama.cpp
+  support: https://github.com/ggml-org/llama.cpp/issues
+  docs: https://github.com/ggml-org/llama.cpp/blob/master/docs/server.md

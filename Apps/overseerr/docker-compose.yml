@@ -1,0 +1,68 @@
+name: overseerr
+services:
+  overseerr:
+    image: linuxserver/overseerr:latest
+    restart: unless-stopped
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      TZ: Europe/Madrid
+    x-casaos:
+      envs:
+      - container: PUID
+        description:
+          en_US: for UserID
+          es_ES: for UserID
+      - container: PGID
+        description:
+          en_US: for GroupID
+          es_ES: for GroupID
+      - container: TZ
+        description:
+          en_US: Specify a timezone to use, see this list.
+          es_ES: Especifica una zona horaria para utilizar, consulta esta lista.
+      volumes:
+      - container: /config
+        description:
+          en_US: Contains all relevant configuration files.
+          es_ES: Contiene todos los archivos de configuración relevantes.
+      ports:
+      - container: '5055'
+        description:
+          en_US: Port for Overseerr's web interface.
+          es_ES: Puerto para la interfaz web de Overseerr.
+    ports:
+    - target: 5055
+      published: '26133'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/overseerr/config
+      target: /config
+x-casaos:
+  id: es.alvin.zima.overseerr
+  main: overseerr
+  scheme: http
+  index: /
+  port_map: '26133'
+  version: 1.35.0
+  author: WisdomSky
+  developer: LinuxServer.io
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Overseerr
+    es_ES: Overseerr
+  tagline:
+    en_US: Overseerr is a request management and media discovery tool built to work with your existing Plex ecosystem.
+    es_ES: Overseerr es una herramienta de gestión de solicitudes y descubrimiento de medios construida para funcionar con su ecosistema Plex existente.
+  description:
+    en_US: Overseerr is a free and open source software application for managing requests for your media library. It integrates with your existing services, such as Sonarr, Radarr, and Plex!
+    es_ES: Overseerr es una aplicación de software gratuita y de código abierto para gestionar solicitudes para tu biblioteca de medios. ¡Se integra con tus servicios existentes, como Sonarr, Radarr y Plex!
+  website: https://overseerr.dev
+  repo: https://github.com/sct/overseerr
+  support: https://github.com/sct/overseerr/issues
+  docs: https://docs.overseerr.dev

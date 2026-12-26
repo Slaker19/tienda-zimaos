@@ -1,0 +1,71 @@
+name: freshrss
+services:
+  freshrss:
+    restart: unless-stopped
+    environment:
+      TZ: ''
+      CRON_MIN: 1,31
+    image: freshrss/freshrss:latest
+    network_mode: bridge
+    ports:
+    - target: 80
+      published: '8749'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/freshrss/data
+      target: /var/www/FreshRSS/data
+    - type: bind
+      source: /DATA/AppData/freshrss/extensions
+      target: /var/www/FreshRSS/extensions
+    x-casaos:
+      envs:
+      - container: TZ
+        description:
+          en_US: Set the container timezone with this (default is ``UTC``).
+          es_ES: Set the container timezone with this (default is ``UTC``).
+      - container: CRON_MIN
+        description:
+          en_US: Set cron job interval to refresh feeds.
+          es_ES: Set cron job interval to refresh feeds.
+      ports:
+      - container: '80'
+        description:
+          en_US: GUI HTTP port
+          es_ES: GUI HTTP port
+      volumes:
+      - container: /var/www/FreshRSS/data
+        description:
+          en_US: FreshRSS data directory
+          es_ES: FreshRSS data directory
+      - container: /var/www/FreshRSS/extensions
+        description:
+          en_US: FreshRSS extensions directory
+          es_ES: FreshRSS extensions directory
+x-casaos:
+  id: es.alvin.zima.freshrss
+  main: freshrss
+  scheme: http
+  index: /
+  port_map: '8749'
+  version: 1.31.1
+  author: FreshRSS
+  developer: FreshRSS
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: FreshRSS
+    es_ES: FreshRSS
+  tagline:
+    en_US: A free, self-hostable news aggregator…
+    es_ES: Un agregador de noticias gratuito y autoalojable...
+  description:
+    en_US: FreshRSS is a self-hosted RSS and Atom feed aggregator. It is lightweight, easy to work with, powerful, and customizable.
+    es_ES: FreshRSS es un agregador RSS y Atom autoalojado. Es ligero, fácil de usar, potente y personalizable.
+  website: https://freshrss.org/
+  repo: https://github.com/FreshRSS/FreshRSS
+  support: https://github.com/FreshRSS/FreshRSS/issues
+  docs: https://freshrss.github.io/FreshRSS/en/

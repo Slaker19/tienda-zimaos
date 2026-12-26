@@ -1,0 +1,144 @@
+name: paperless-ngx
+services:
+  broker:
+    image: docker.io/valkey/valkey:9-alpine
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/paperless-ngx/redis
+        target: /data
+  db:
+    image: docker.io/library/postgres:18
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/paperless-ngx/pgdata
+        target: /var/lib/postgresql
+    environment:
+      - POSTGRES_DB=paperless
+      - POSTGRES_USER=paperless
+      - POSTGRES_PASSWORD=paperless
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U paperless -d paperless"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  webserver:
+    image: ghcr.io/paperless-ngx/paperless-ngx:latest
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      broker:
+        condition: service_started
+    ports:
+      - target: 8000
+        published: "8000"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/paperless-ngx/data
+        target: /usr/src/paperless/data
+      - type: bind
+        source: /DATA/AppData/paperless-ngx/media
+        target: /usr/src/paperless/media
+      - type: bind
+        source: /DATA/AppData/paperless-ngx/export
+        target: /usr/src/paperless/export
+      - type: bind
+        source: /DATA/AppData/paperless-ngx/consume
+        target: /usr/src/paperless/consume
+    environment:
+      - PAPERLESS_REDIS=redis://broker:6379
+      - PAPERLESS_DBHOST=db
+      - PAPERLESS_DBENGINE=postgresql
+      - PAPERLESS_DBUSER=paperless
+      - PAPERLESS_DBPASS=paperless
+      - PAPERLESS_DBNAME=paperless
+      - PAPERLESS_SECRET_KEY=Kp7Qm2Xp9Tz4Vr8Lw3Nc6Yb1Hd5Fj0SaE9uRg4Tz2Wq7
+      - PAPERLESS_TIME_ZONE=Europe/Madrid
+      - PAPERLESS_OCR_LANGUAGE=spa+eng
+      - PAPERLESS_URL=http://192.168.1.4:8000
+      - USERMAP_UID=1000
+      - USERMAP_GID=1000
+    x-casaos:
+      ports:
+        - container: "8000"
+          description:
+            en_US: Paperless-ngx web interface
+            es_ES: Interfaz web de Paperless-ngx
+      volumes:
+        - container: /usr/src/paperless/consume
+          description:
+            en_US: Drop documents here to import them automatically
+            es_ES: Deja aquí documentos para importarlos automáticamente
+        - container: /usr/src/paperless/media
+          description:
+            en_US: Original documents and archived PDFs with OCR
+            es_ES: Documentos originales y PDF archivados con OCR
+        - container: /usr/src/paperless/data
+          description:
+            en_US: Search index, settings and internal database files
+            es_ES: Índice de búsqueda, ajustes y archivos internos
+        - container: /usr/src/paperless/export
+          description:
+            en_US: Exports created from the web interface
+            es_ES: Exportaciones creadas desde la interfaz web
+      envs:
+        - container: PAPERLESS_SECRET_KEY
+          description:
+            en_US: Session signing secret (change it before installing)
+            es_ES: Secreto para firmar sesiones (cámbialo antes de instalar)
+        - container: PAPERLESS_URL
+          description:
+            en_US: Address you use to open Paperless, with scheme and port
+            es_ES: Dirección con la que abres Paperless, con esquema y puerto
+        - container: PAPERLESS_OCR_LANGUAGE
+          description:
+            en_US: OCR languages, separated by +
+            es_ES: Idiomas de OCR, separados por +
+x-casaos:
+  id: es.alvin.zima.paperless-ngx
+  architectures:
+    - amd64
+    - arm64
+  main: webserver
+  scheme: http
+  index: /
+  port_map: "8000"
+  version: "2026.12.26"
+  author: Alvin
+  developer: Paperless-ngx
+  category: Productivity
+  icon: icon.svg
+  title:
+    en_US: Paperless-ngx
+    es_ES: Paperless-ngx
+  tagline:
+    en_US: Scan, OCR and find every document you own
+    es_ES: Escanea, aplica OCR y encuentra todos tus documentos
+  description:
+    en_US: |
+      Paperless-ngx turns your paper into a searchable online archive: it
+      consumes documents from a folder, runs OCR in Spanish and English, detects
+      dates, correspondents, tags and document types with machine learning, and
+      lets you search everything by text or filters.
+
+      Open http://<your-ZimaOS-IP>:8000, log in with admin / admin and change the
+      password. Drop files into /DATA/AppData/paperless-ngx/consume. The stack
+      uses PostgreSQL, Valkey and a Tika/Gotenberg-powered official image.
+    es_ES: |
+      Paperless-ngx convierte tu papel en un archivo online con búsqueda: consume
+      documentos desde una carpeta, aplica OCR en español e inglés, detecta fechas,
+      corresponsales, etiquetas y tipos con aprendizaje automático y te deja buscar
+      por texto o filtros.
+
+      Abre http://<IP-de-tu-ZimaOS>:8000, entra con admin / admin y cambia la
+      contraseña. Deja archivos en /DATA/AppData/paperless-ngx/consume. Usa
+      PostgreSQL, Valkey y la imagen oficial con Tika y Gotenberg.
+  website: https://paperless-ngx.com
+  repo: https://github.com/paperless-ngx/paperless-ngx
+  tips:
+    before_install:
+      en_US: Change PAPERLESS_SECRET_KEY and set PAPERLESS_URL to your real address before installing. Default login is admin / admin.
+      es_ES: Cambia PAPERLESS_SECRET_KEY y ajusta PAPERLESS_URL a tu dirección real antes de instalar. El acceso inicial es admin / admin.

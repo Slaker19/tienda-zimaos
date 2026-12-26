@@ -1,0 +1,123 @@
+name: openhands
+services:
+  openhands:
+    image: ghcr.io/all-hands-ai/openhands:latest
+    environment:
+    - SANDBOX_RUNTIME_CONTAINER_IMAGE=ghcr.io/all-hands-ai/runtime:main-nikolaik
+    - WORKSPACE_MOUNT_PATH=/DATA/AppData/openhands/workspace
+    ports:
+    - 13333:3000
+    extra_hosts:
+    - host.docker.internal:host-gateway
+    volumes:
+    - /var/run/docker.sock:/var/run/docker.sock
+    - /DATA/AppData/openhands/openhands:/.openhands
+    - /DATA/AppData/openhands/workspace:/opt/workspace_base
+    stdin_open: true
+    tty: true
+    x-casaos:
+      ports:
+      - container: '3000'
+        description:
+          en_US: OpenHands Web Interface Port
+          es_ES: OpenHands Web Interface Port
+      volumes:
+      - container: /var/run/docker.sock
+        description:
+          en_US: Docker Socket Mount for Container Management
+          es_ES: Docker Socket Mount for Container Management
+      - container: /.openhands
+        description:
+          en_US: OpenHands Configuration and Data Directory
+          es_ES: OpenHands Configuration and Data Directory
+      - container: /opt/workspace_base
+        description:
+          en_US: Workspace Directory for Project Files
+          es_ES: Workspace Directory for Project Files
+      envs:
+      - container: SANDBOX_RUNTIME_CONTAINER_IMAGE
+        description:
+          en_US: Container Image for Runtime Environment
+          es_ES: Container Image for Runtime Environment
+      - container: SANDBOX_USER_ID
+        description:
+          en_US: User ID for Sandbox Environment
+          es_ES: User ID for Sandbox Environment
+      - container: WORKSPACE_MOUNT_PATH
+        description:
+          en_US: Mount Path for Workspace Directory
+          es_ES: Mount Path for Workspace Directory
+x-casaos:
+  id: es.alvin.zima.openhands
+  main: openhands
+  scheme: http
+  index: /
+  port_map: '13333'
+  version: 0.59.0
+  author: All-Hands-AI
+  developer: All-Hands-AI
+  category: AI
+  architectures:
+  - amd64
+  icon: icon.svg
+  title:
+    en_US: OpenHands
+    es_ES: OpenHands
+  tagline:
+    en_US: Open-source AI-powered coding assistant
+    es_ES: Open-source AI-powered coding assistant
+  description:
+    en_US: 'OpenHands is an open-source AI-powered coding assistant that provides developers with intelligent code completion, generation, and debugging capabilities. It runs in a sandboxed environment to ensure security and isolation while allowing access to various development tools and resources.
+
+
+      **Key Features:**
+
+      - AI-powered code completion and generation
+
+      - Interactive debugging and error resolution
+
+      - Support for multiple programming languages
+
+      - Secure sandboxed execution environment
+
+      - Customizable runtime configurations
+
+      - Integration with Docker for containerized workflows
+
+
+      **Learn More:**
+
+      - [OpenHands Official Website](https://www.all-hands.dev)
+
+      - [OpenHands GitHub Repository](https://github.com/All-Hands-AI/OpenHands)
+
+      - [Documentation](https://docs.all-hands.dev)'
+    es_ES: 'OpenHands is an open-source AI-powered coding assistant that provides developers with intelligent code completion, generation, and debugging capabilities. It runs in a sandboxed environment to ensure security and isolation while allowing access to various development tools and resources.
+
+
+      **Key Features:**
+
+      - AI-powered code completion and generation
+
+      - Interactive debugging and error resolution
+
+      - Support for multiple programming languages
+
+      - Secure sandboxed execution environment
+
+      - Customizable runtime configurations
+
+      - Integration with Docker for containerized workflows
+
+
+      **Learn More:**
+
+      - [OpenHands Official Website](https://www.all-hands.dev)
+
+      - [OpenHands GitHub Repository](https://github.com/All-Hands-AI/OpenHands)
+
+      - [Documentation](https://docs.all-hands.dev)'
+  website: https://www.openhands.dev/
+  repo: https://github.com/All-Hands-AI/OpenHands
+  support: https://github.com/All-Hands-AI/OpenHands/issues
+  docs: https://docs.openhands.dev/overview/introduction

@@ -1,0 +1,58 @@
+name: cloudbeaver
+services:
+  cloudbeaver:
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    image: dbeaver/cloudbeaver:latest
+    ports:
+    - target: 8978
+      published: '8978'
+      protocol: tcp
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/cloudbeaver/workspace
+      target: /opt/cloudbeaver/workspace
+    network_mode: bridge
+    privileged: false
+    x-casaos:
+      ports:
+      - container: '8978'
+        description:
+          en_US: WebUI HTTP Port
+          es_ES: WebUI HTTP Port
+        protocol: tcp
+      volumes:
+      - container: /opt/cloudbeaver/workspace
+        description:
+          en_US: Workspace directory.
+          es_ES: Workspace directory.
+x-casaos:
+  id: es.alvin.zima.cloudbeaver
+  main: cloudbeaver
+  scheme: http
+  index: /
+  port_map: '8978'
+  version: 26.0.5
+  author: joaobosconff
+  developer: dbeaver
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: CloudBeaver
+    es_ES: CloudBeaver
+  tagline:
+    en_US: Cloud Database Manager.
+    es_ES: Cloud Database Manager.
+  description:
+    en_US: CloudBeaver is a web-based database GUI tool which provides rich web interface. You can use it to manage PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, DB2, Firebird, H2, Trino.
+    es_ES: CloudBeaver is a web-based database GUI tool which provides rich web interface. You can use it to manage PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, DB2, Firebird, H2, Trino.
+  website: https://dbeaver.com/download/cloudbeaver/
+  repo: https://github.com/dbeaver/cloudbeaver
+  support: https://github.com/dbeaver/cloudbeaver/issues
+  docs: https://dbeaver.com/docs/cloudbeaver/

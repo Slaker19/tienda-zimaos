@@ -1,0 +1,80 @@
+name: radarr
+services:
+  radarr:
+    image: lscr.io/linuxserver/radarr:latest
+    restart: unless-stopped
+    ports:
+      - target: 7878
+        published: "7878"
+        protocol: tcp
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/radarr/config
+        target: /config
+      - type: bind
+        source: /DATA/Media
+        target: /DATA/Media
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    x-casaos:
+      ports:
+        - container: "7878"
+          description:
+            en_US: Radarr web interface
+            es_ES: Interfaz web de Radarr
+      volumes:
+        - container: /config
+          description:
+            en_US: Configuration and database
+            es_ES: Configuración y base de datos
+        - container: /DATA/Media
+          description:
+            en_US: Shared media folder (films and downloads)
+            es_ES: Carpeta multimedia compartida (películas y descargas)
+x-casaos:
+  id: es.alvin.zima.radarr
+  architectures:
+    - amd64
+    - arm64
+  main: radarr
+  scheme: http
+  index: /
+  port_map: "7878"
+  version: "2026.12.26"
+  author: Alvin
+  developer: Radarr
+  category: Media
+  icon: icon.svg
+  title:
+    en_US: Radarr
+    es_ES: Radarr
+  tagline:
+    en_US: Automatic movie collection manager
+    es_ES: Gestor automático de tu colección de películas
+  description:
+    en_US: |
+      Radarr monitors your wanted films, searches indexers through Prowlarr,
+      sends releases to qBittorrent and organises and renames the finished files
+      in your movie library.
+
+      Open http://<your-ZimaOS-IP>:7878. Mount the same /DATA/Media path in
+      Radarr, qBittorrent and Jellyfin so imports are instant and hardlinks work.
+      Use host.docker.internal to reach Prowlarr or qBittorrent.
+    es_ES: |
+      Radarr vigila las películas que quieres, busca en los indexadores a través de
+      Prowlarr, envía las descargas a qBittorrent y organiza y renombra los archivos
+      terminados en tu biblioteca de películas.
+
+      Abre http://<IP-de-tu-ZimaOS>:7878. Monta la misma ruta /DATA/Media en Radarr,
+      qBittorrent y Jellyfin para que la importación sea instantánea. Usa
+      host.docker.internal para llegar a Prowlarr o qBittorrent.
+  website: https://radarr.video
+  repo: https://github.com/Radarr/Radarr
+  tips:
+    before_install:
+      en_US: Set the download client to host.docker.internal:8085 (qBittorrent) and the movie folder to /DATA/Media/Peliculas.
+      es_ES: Configura el cliente de descargas en host.docker.internal:8085 (qBittorrent) y la carpeta de películas en /DATA/Media/Peliculas.

@@ -1,0 +1,53 @@
+name: flaresolverr
+services:
+  flaresolverr:
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: Europe/Madrid
+      UMASK: '002'
+      LOG_LEVEL: info
+      LOG_HTML: 'false'
+      CAPTCHA_SOLVER: none
+    cpu_shares: 50
+    command: []
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    image: ghcr.io/flaresolverr/flaresolverr:latest
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/FlareSolverr/icon.svg
+    ports:
+    - target: 8191
+      published: '8191'
+      protocol: tcp
+    restart: unless-stopped
+    network_mode: bridge
+    privileged: false
+x-casaos:
+  id: es.alvin.zima.flaresolverr
+  main: flaresolverr
+  scheme: http
+  index: /
+  port_map: '8191'
+  version: 3.5.2
+  author: calganaygun
+  developer: calganaygun
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: FlareSolverr
+    es_ES: FlareSolverr
+  tagline:
+    en_US: FlareSolverr
+    es_ES: FlareSolverr
+  description:
+    en_US: FlareSolverr
+    es_ES: FlareSolverr
+  repo: https://github.com/FlareSolverr/FlareSolverr
+  support: https://github.com/FlareSolverr/FlareSolverr/issues
+  docs: https://github.com/FlareSolverr/FlareSolverr#readme

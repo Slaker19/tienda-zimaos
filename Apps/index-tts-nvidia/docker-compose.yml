@@ -1,0 +1,118 @@
+name: index-tts-nvidia
+services:
+  index-tts-nvidia:
+    image: icewhaletech/index-tts:2.0
+    restart: unless-stopped
+    ports:
+    - target: 7860
+      published: '7867'
+      protocol: tcp
+    environment:
+      NVIDIA_VISIBLE_DEVICES: all
+    deploy:
+      resources:
+        reservations:
+          memory: 8G
+          devices:
+          - driver: nvidia
+            count: all
+            capabilities:
+            - gpu
+    x-casaos:
+      envs:
+      - container: NVIDIA_VISIBLE_DEVICES
+        description:
+          en_US: Visible NVIDIA devices for GPU acceleration
+          es_ES: Visible NVIDIA devices for GPU acceleration
+      ports:
+      - container: '7860'
+        description:
+          en_US: Gradio WebUI port
+          es_ES: Gradio WebUI port
+x-casaos:
+  id: es.alvin.zima.index-tts-nvidia
+  main: index-tts-nvidia
+  scheme: http
+  index: /
+  port_map: '7867'
+  version: 2.0.0
+  author: index-tts
+  developer: icewhaletech
+  category: AI
+  architectures:
+  - amd64
+  icon: icon.svg
+  title:
+    en_US: Index-TTS(Nvidia GPU)
+    es_ES: Index-TTS(Nvidia GPU)
+  tagline:
+    en_US: An Industrial-Level Controllable and Efficient Zero-Shot Text-To-Speech System
+    es_ES: An Industrial-Level Controllable and Efficient Zero-Shot Text-To-Speech System
+  description:
+    en_US: 'IndexTTS2 is an advanced zero-shot text-to-speech model that innovatively achieves complete decoupling of emotional expression and speaker identity. The model supports precise speech duration control and multimodal emotion control, capable of maintaining the target timbre while accurately reproducing the specified emotional intonation.
+
+
+      The model employs a three-stage training paradigm and introduces GPT latent representations, ensuring excellent speech clarity and stability even under high emotional expression. Through the Qwen-based soft instruction mechanism, users can easily control the emotional characteristics of generated speech using natural language descriptions.
+
+
+      In multi-dataset evaluations, IndexTTS2 surpasses existing zero-shot TTS models in key metrics such as word error rate, speaker similarity, and emotion fidelity, providing industry-leading speech synthesis quality.
+
+
+      **Key Features:**
+
+      - Zero-shot TTS capability to replicate any timbre without training
+
+      - Independent control of emotion and timbre with multimodal emotion input
+
+      - Precise duration control with explicit token count specification for perfect audio-video synchronization
+
+      - Natural language-based emotion control to guide speech generation through text descriptions
+
+
+      **Prerequisites:**
+
+      - Please ensure available memory > 12 GB, otherwise the application may not run properly
+
+      - NVIDIA GPU with ≥ 8 GB VRAM (recommended for optimal performance)
+
+      - NVIDIA CUDA Toolkit version ≥ 12.8
+
+
+      **Learn More:**
+
+      - [IndexTTS GitHub](https://github.com/index-tts/index-tts)'
+    es_ES: 'IndexTTS2 is an advanced zero-shot text-to-speech model that innovatively achieves complete decoupling of emotional expression and speaker identity. The model supports precise speech duration control and multimodal emotion control, capable of maintaining the target timbre while accurately reproducing the specified emotional intonation.
+
+
+      The model employs a three-stage training paradigm and introduces GPT latent representations, ensuring excellent speech clarity and stability even under high emotional expression. Through the Qwen-based soft instruction mechanism, users can easily control the emotional characteristics of generated speech using natural language descriptions.
+
+
+      In multi-dataset evaluations, IndexTTS2 surpasses existing zero-shot TTS models in key metrics such as word error rate, speaker similarity, and emotion fidelity, providing industry-leading speech synthesis quality.
+
+
+      **Key Features:**
+
+      - Zero-shot TTS capability to replicate any timbre without training
+
+      - Independent control of emotion and timbre with multimodal emotion input
+
+      - Precise duration control with explicit token count specification for perfect audio-video synchronization
+
+      - Natural language-based emotion control to guide speech generation through text descriptions
+
+
+      **Prerequisites:**
+
+      - Please ensure available memory > 12 GB, otherwise the application may not run properly
+
+      - NVIDIA GPU with ≥ 8 GB VRAM (recommended for optimal performance)
+
+      - NVIDIA CUDA Toolkit version ≥ 12.8
+
+
+      **Learn More:**
+
+      - [IndexTTS GitHub](https://github.com/index-tts/index-tts)'
+  repo: https://github.com/index-tts/index-tts
+  support: https://github.com/index-tts/index-tts/issues
+  docs: https://github.com/index-tts/index-tts#readme

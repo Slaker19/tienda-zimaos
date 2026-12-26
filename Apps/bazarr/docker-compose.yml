@@ -1,0 +1,79 @@
+name: bazarr
+services:
+  bazarr:
+    image: lscr.io/linuxserver/bazarr:latest
+    restart: unless-stopped
+    ports:
+      - target: 6767
+        published: "6767"
+        protocol: tcp
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/bazarr/config
+        target: /config
+      - type: bind
+        source: /DATA/Media
+        target: /DATA/Media
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    x-casaos:
+      ports:
+        - container: "6767"
+          description:
+            en_US: Bazarr web interface
+            es_ES: Interfaz web de Bazarr
+      volumes:
+        - container: /config
+          description:
+            en_US: Configuration and database
+            es_ES: Configuración y base de datos
+        - container: /DATA/Media
+          description:
+            en_US: Shared media folder (films and series)
+            es_ES: Carpeta multimedia compartida (películas y series)
+x-casaos:
+  id: es.alvin.zima.bazarr
+  architectures:
+    - amd64
+    - arm64
+  main: bazarr
+  scheme: http
+  index: /
+  port_map: "6767"
+  version: "2026.12.26"
+  author: Alvin
+  developer: Bazarr
+  category: Media
+  icon: icon.svg
+  title:
+    en_US: Bazarr
+    es_ES: Bazarr
+  tagline:
+    en_US: Automatic subtitles for your films and series
+    es_ES: Subtítulos automáticos para tus películas y series
+  description:
+    en_US: |
+      Bazarr finds and downloads subtitles in your language for everything Radarr
+      and Sonarr manage, including forced subtitles and automatic upgrades when
+      a better match appears.
+
+      Open http://<your-ZimaOS-IP>:6767, add Radarr and Sonarr using
+      host.docker.internal as hostname, pick your languages and enable the
+      providers you want.
+    es_ES: |
+      Bazarr busca y descarga subtítulos en tu idioma para todo lo que gestionan
+      Radarr y Sonarr, incluidos subtítulos forzados y mejoras automáticas cuando
+      aparece una coincidencia mejor.
+
+      Abre http://<IP-de-tu-ZimaOS>:6767, añade Radarr y Sonarr usando
+      host.docker.internal como host, elige tus idiomas y activa los proveedores.
+  website: https://www.bazarr.media
+  repo: https://github.com/morpheus65535/bazarr
+  tips:
+    before_install:
+      en_US: When adding Radarr/Sonarr in Bazarr use the hostname host.docker.internal and ports 7878 / 8989.
+      es_ES: Al añadir Radarr/Sonarr en Bazarr usa el host host.docker.internal y los puertos 7878 / 8989.

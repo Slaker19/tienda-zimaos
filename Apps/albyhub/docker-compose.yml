@@ -1,0 +1,91 @@
+name: albyhub
+services:
+  albyhub:
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: Europe/Madrid
+      UMASK: '002'
+      WORK_DIR: /data/albyhub
+      LOG_EVENTS: true
+    command: []
+    image: ghcr.io/getalby/hub:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 1024M
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/getAlby/hub@master/frontend/public/icon-512.png
+    ports:
+    - target: 8080
+      published: '58000'
+      protocol: tcp
+    restart: on-failure
+    stop_grace_period: 1m
+    volumes:
+    - type: bind
+      source: /DATA/AppData/albyhub/data
+      target: /data
+    network_mode: bridge
+    privileged: false
+x-casaos:
+  id: es.alvin.zima.albyhub
+  main: albyhub
+  scheme: http
+  index: /
+  port_map: '58000'
+  version: 1.24.11
+  author: calganaygun
+  developer: calganaygun
+  category: Finance
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.png
+  title:
+    en_US: Alby Hub ✨
+    es_ES: Alby Hub ✨
+  tagline:
+    en_US: Self-custodial Bitcoin Lightning wallet with integrated node and app connections.
+    es_ES: Un nodo de Lightning de Bitcoin simple con una cartera, subcuentas y conexiones NWC.
+  description:
+    en_US: 'Alby Hub is an open-source, self-custodial Bitcoin Lightning wallet, with the easiest-to-use Lightning Network node for everyone.
+
+      Whether you''re an individual, creator, or developer, Alby Hub is your centre for seamless Bitcoin payments.
+
+      Effortlessly connect to a variety of apps like the Alby Browser Extension or Alby Go mobile app, create sub-wallets for family and friends, and take full control of your funds—all within an intuitive interface and developer-ready APIs.
+
+
+      **USEFUL LINKS**
+
+      - [Source Repository](https://github.com/getAlby/hub)
+
+      - [Support](https://support.getalby.com/)
+
+      - [Marketing Site](https://albyhub.com/)
+
+      - [Community of users and developers](https://discord.getalby.com)
+
+      - [Feedback Board, feature requests, bug reports[(https://feedback.getalby.com)'
+    es_ES: 'Alby Hub is an open-source, self-custodial Bitcoin Lightning wallet, with the easiest-to-use Lightning Network node for everyone.
+
+      Whether you''re an individual, creator, or developer, Alby Hub is your centre for seamless Bitcoin payments.
+
+      Effortlessly connect to a variety of apps like the Alby Browser Extension or Alby Go mobile app, create sub-wallets for family and friends, and take full control of your funds—all within an intuitive interface and developer-ready APIs.
+
+
+      **USEFUL LINKS**
+
+      - [Source Repository](https://github.com/getAlby/hub)
+
+      - [Support](https://support.getalby.com/)
+
+      - [Marketing Site](https://albyhub.com/)
+
+      - [Community of users and developers](https://discord.getalby.com)
+
+      - [Feedback Board, feature requests, bug reports[(https://feedback.getalby.com)'
+  website: https://albyhub.com/
+  repo: https://github.com/getAlby/hub
+  support: https://support.getalby.com/
+  docs: https://guides.getalby.com/user-guide/alby-hub

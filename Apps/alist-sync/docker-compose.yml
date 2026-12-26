@@ -1,0 +1,43 @@
+name: alist-sync
+services:
+  alist-sync:
+    image: xjxjin/alist-sync:latest
+    restart: unless-stopped
+    ports:
+    - 52441:52441
+    volumes:
+    - type: bind
+      source: /DATA/AppData/alist-sync/data
+      target: /app/data
+    environment:
+    - TZ=Asia/Shanghai
+x-casaos:
+  id: es.alvin.zima.alist-sync
+  main: alist-sync
+  scheme: http
+  index: /
+  port_map: '52441'
+  version: 1.1.5
+  author: xjxjin
+  developer: xjxjin
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Alist-Sync
+    es_ES: Alist-Sync
+  tagline:
+    en_US: An Alist storage synchronization tool based on the Web interface.
+    es_ES: An Alist storage synchronization tool based on the Web interface.
+  description:
+    en_US: Alist-Sync is a storage synchronization tool based on the Web interface. It can achieve data synchronization and mutual backup among multiple network disks, and also has practical functions such as multi-task management, scheduled synchronization and difference handling.
+    es_ES: Alist-Sync is a storage synchronization tool based on the Web interface. It can achieve data synchronization and mutual backup among multiple network disks, and also has practical functions such as multi-task management, scheduled synchronization and difference handling.
+  repo: https://github.com/xjxjin/alist-sync
+  support: https://github.com/xjxjin/alist-sync/issues
+  docs: https://github.com/xjxjin/alist-sync#readme
+  tips:
+    before_install:
+      en_US: The default login password is admin/admin.
+      es_ES: The default login password is admin/admin.

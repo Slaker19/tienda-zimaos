@@ -1,0 +1,196 @@
+name: docmost
+services:
+  docmost:
+    image: docmost/docmost:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+    restart: unless-stopped
+    ports:
+    - target: 3000
+      published: '26117'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/docmost/storage
+      target: /app/data/storage
+    environment:
+      APP_URL: http://192.168.1.4:26117
+      APP_SECRET: gxahngf9wc9ak9ahgpjp03zp1akcr7ry
+      DATABASE_URL: postgresql://docmost:jcui51lw747yuuk4zrpm@docmost-db:5432/docmost?schema=public
+      REDIS_URL: redis://docmost-redis:6379
+    networks:
+    - docmost-network
+    depends_on:
+    - docmost-db
+    - docmost-redis
+    x-casaos:
+      ports:
+      - container: '3000'
+        description:
+          en_US: WebUI HTTP Port
+          es_ES: WebUI HTTP Port
+      volumes:
+      - container: /app/data/storage
+        description:
+          en_US: Docmost Data Storage Directory
+          es_ES: Docmost Data Storage Directory
+      envs:
+      - container: APP_URL
+        description:
+          en_US: The base URL of your application
+          es_ES: The base URL of your application
+      - container: APP_SECRET
+        description:
+          en_US: Application Secret Key
+          es_ES: Application Secret Key
+      - container: DATABASE_URL
+        description:
+          en_US: Database Connection URL
+          es_ES: Database Connection URL
+      - container: REDIS_URL
+        description:
+          en_US: Redis Connection URL
+          es_ES: Redis Connection URL
+  docmost-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: docmost
+      POSTGRES_USER: docmost
+      POSTGRES_PASSWORD: jcui51lw747yuuk4zrpm
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/docmost/pgdata
+      target: /var/lib/postgresql/data
+    networks:
+    - docmost-network
+    x-casaos:
+      envs:
+      - container: POSTGRES_DB
+        description:
+          en_US: PostgreSQL Database Name
+          es_ES: PostgreSQL Database Name
+      - container: POSTGRES_USER
+        description:
+          en_US: PostgreSQL User
+          es_ES: PostgreSQL User
+      - container: POSTGRES_PASSWORD
+        description:
+          en_US: PostgreSQL Password
+          es_ES: PostgreSQL Password
+      volumes:
+      - container: /var/lib/postgresql/data
+        description:
+          en_US: PostgreSQL Data Directory
+          es_ES: PostgreSQL Data Directory
+  docmost-redis:
+    image: redis:7.2-alpine
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/docmost/redis
+      target: /data
+    networks:
+    - docmost-network
+    x-casaos:
+      volumes:
+      - container: /data
+        description:
+          en_US: Redis Data Directory
+          es_ES: Redis Data Directory
+networks:
+  docmost-network:
+    driver: bridge
+x-casaos:
+  id: es.alvin.zima.docmost
+  main: docmost
+  scheme: http
+  index: /
+  port_map: '26117'
+  version: 0.98.2
+  author: docmost
+  developer: docmost
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Docmost
+    es_ES: Docmost
+  tagline:
+    en_US: A modern wiki and knowledge base for teams
+    es_ES: A modern wiki and knowledge base for teams
+  description:
+    en_US: 'Docmost is a self-hosted collaborative wiki and documentation tool designed for real-time collaboration, allowing multiple users to edit the same page simultaneously without conflicts. Its intuitive interface is ideal for teams managing knowledge bases, project documentation, or wikis, offering an efficient knowledge creation and sharing experience.
+
+
+      The tool''s core features include real-time collaborative editing and space organization. It supports multiple users editing pages in real time for seamless collaboration and organizes pages into ''spaces'' for teams, projects, or departments, each with independent permission settings. A rich text editor with Markdown shortcuts simplifies content creation. Built-in Draw.io, Excalidraw, and Mermaid tools provide robust diagramming capabilities.
+
+
+      It offers permissions management, assigning access via user groups for content security. Pages can be publicly shared via links for external access. Comments enhance communication and feedback, while page history tracks changes. Features like nested navigation, quick search, file attachments, and Markdown/HTML import/export are supported. The tool’s collaboration and flexibility deliver a modern documentation solution.
+
+
+      **Key Features:**
+
+      - Real-time collaborative editing for multiple users
+
+      - Spaces for organizing pages by team, project or department
+
+      - Permissions management with user group access control
+
+      - Rich text editor with Markdown shortcuts
+
+      - Built-in Draw.io, Excalidraw, Mermaid diagramming tools
+
+      - Public page sharing via links
+
+      - Page comments for communication and feedback
+
+      - Page history, nested navigation, search, and file attachments
+
+
+      **Learn More:**
+
+      - [Docmost Official Website](https://docmost.com/)
+
+      - [Docmost GitHub](https://github.com/docmost/docmost)'
+    es_ES: 'Docmost is a self-hosted collaborative wiki and documentation tool designed for real-time collaboration, allowing multiple users to edit the same page simultaneously without conflicts. Its intuitive interface is ideal for teams managing knowledge bases, project documentation, or wikis, offering an efficient knowledge creation and sharing experience.
+
+
+      The tool''s core features include real-time collaborative editing and space organization. It supports multiple users editing pages in real time for seamless collaboration and organizes pages into ''spaces'' for teams, projects, or departments, each with independent permission settings. A rich text editor with Markdown shortcuts simplifies content creation. Built-in Draw.io, Excalidraw, and Mermaid tools provide robust diagramming capabilities.
+
+
+      It offers permissions management, assigning access via user groups for content security. Pages can be publicly shared via links for external access. Comments enhance communication and feedback, while page history tracks changes. Features like nested navigation, quick search, file attachments, and Markdown/HTML import/export are supported. The tool’s collaboration and flexibility deliver a modern documentation solution.
+
+
+      **Key Features:**
+
+      - Real-time collaborative editing for multiple users
+
+      - Spaces for organizing pages by team, project or department
+
+      - Permissions management with user group access control
+
+      - Rich text editor with Markdown shortcuts
+
+      - Built-in Draw.io, Excalidraw, Mermaid diagramming tools
+
+      - Public page sharing via links
+
+      - Page comments for communication and feedback
+
+      - Page history, nested navigation, search, and file attachments
+
+
+      **Learn More:**
+
+      - [Docmost Official Website](https://docmost.com/)
+
+      - [Docmost GitHub](https://github.com/docmost/docmost)'
+  website: https://docmost.com/
+  repo: https://github.com/docmost/docmost
+  support: https://github.com/docmost/docmost/issues
+  docs: https://docmost.com/docs

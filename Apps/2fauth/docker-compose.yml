@@ -1,0 +1,58 @@
+name: 2fauth
+services:
+  2fauth:
+    image: 2fauth/2fauth:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    network_mode: bridge
+    ports:
+    - target: 8000
+      published: '26107'
+      protocol: tcp
+    restart: always
+    volumes:
+    - type: bind
+      source: /DATA/AppData/2fauth
+      target: /2fauth
+    environment:
+      APP_KEY: SomeRandomStringOf32CharsExactly
+    x-casaos:
+      ports:
+      - container: '8000'
+        description:
+          en_US: ''
+          es_ES: ''
+      volumes:
+      - container: /2fauth
+        description:
+          en_US: ''
+          es_ES: ''
+x-casaos:
+  id: es.alvin.zima.2fauth
+  main: 2fauth
+  scheme: http
+  index: /
+  port_map: '26107'
+  version: 6.1.3
+  author: ZimaOS Team
+  developer: Bubka
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: 2FAuth
+    es_ES: 2FAuth
+  tagline:
+    en_US: A web app to manage your Two-Factor Authentication (2FA) accounts and generate their security codes
+    es_ES: Una aplicación web para administrar sus cuentas de autenticación de dos factores (2FA) y generar sus códigos de seguridad
+  description:
+    en_US: 2FAuth is a web based self-hosted alternative to One Time Passcode (OTP) generators like Google Authenticator, designed for both mobile and desktop.
+    es_ES: 2FAuth es una alternativa autohospedada basada en web a los generadores de códigos de un solo uso (OTP) como Google Authenticator, diseñada para móviles y escritorio.
+  website: https://2fauth.app
+  repo: https://github.com/Bubka/2FAuth
+  support: https://github.com/Bubka/2FAuth/issues
+  docs: https://docs.2fauth.app

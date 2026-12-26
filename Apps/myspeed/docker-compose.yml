@@ -1,0 +1,58 @@
+name: myspeed
+services:
+  myspeed:
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+    image: germannewsmaker/myspeed:latest
+    ports:
+    - target: 5216
+      published: '5216'
+      protocol: tcp
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/myspeed/data
+      target: /myspeed/data
+    network_mode: bridge
+    privileged: false
+    x-casaos:
+      ports:
+      - container: '5216'
+        description:
+          en_US: WebUI HTTP Port
+          es_ES: WebUI HTTP Port
+        protocol: tcp
+      volumes:
+      - container: /myspeed/data
+        description:
+          en_US: MySpeed data folder
+          es_ES: MySpeed data folder
+x-casaos:
+  id: es.alvin.zima.myspeed
+  main: myspeed
+  scheme: http
+  index: /
+  port_map: '5216'
+  version: 1.0.9
+  author: joaobosconff
+  developer: Mathias Wagner
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: MySpeed
+    es_ES: MySpeed
+  tagline:
+    en_US: Analysis software that shows your internet speed for up to 30 days.
+    es_ES: Analysis software that shows your internet speed for up to 30 days.
+  description:
+    en_US: MySpeed is a speed test analysis software that stores the speed of your internet for up to 30 days. This can also be useful if you want to know when your network might have drops or if you want to check if your internet matches the booked values from your contract.
+    es_ES: MySpeed is a speed test analysis software that stores the speed of your internet for up to 30 days. This can also be useful if you want to know when your network might have drops or if you want to check if your internet matches the booked values from your contract.
+  website: https://myspeed.dev
+  repo: https://github.com/gnmyt/myspeed
+  support: https://github.com/gnmyt/myspeed/issues
+  docs: https://docs.myspeed.dev

@@ -1,0 +1,119 @@
+name: gopeed
+services:
+  gopeed:
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+        reservations:
+          memory: 256M
+    image: liwei2633/gopeed:latest
+    ports:
+    - target: 9999
+      published: '9999'
+      protocol: tcp
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/gopeed/data
+      target: /app/storage
+    - type: bind
+      source: /DATA/Downloads
+      target: /app/Downloads
+    network_mode: bridge
+    privileged: false
+    x-casaos:
+      ports:
+      - container: '9999'
+        description:
+          en_US: WebUI HTTP Port
+          es_ES: WebUI HTTP Port
+        protocol: tcp
+      volumes:
+      - container: /app/storage
+        description:
+          en_US: Gopeed data folder
+          es_ES: Gopeed data folder
+      - container: /app/Downloads
+        description:
+          en_US: Gopeed download folder
+          es_ES: Gopeed download folder
+x-casaos:
+  id: es.alvin.zima.gopeed
+  main: gopeed
+  scheme: http
+  index: /
+  port_map: '9999'
+  version: 1.9.3
+  author: joaobosconff
+  developer: GopeedLab
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Gopeed
+    es_ES: Gopeed
+  tagline:
+    en_US: Open source, lightweight, native, supports (HTTP, BitTorrent, Magnet, etc.) for downloading.
+    es_ES: Open source, lightweight, native, supports (HTTP, BitTorrent, Magnet, etc.) for downloading.
+  description:
+    en_US: 'Gopeed is a modern high-speed download tool supporting HTTP, BitTorrent, and Magnet protocols, offering a beautiful interface and powerful functionality. Its lightweight design and multi-platform support make it ideal for efficient file downloading across various devices.
+
+
+      The tool''s core features include high-speed downloading and an elegant interface. It leverages Golang coroutines for concurrent downloading, supporting HTTP, HTTPS, BitTorrent, and Magnet protocols for fast, stable performance. The interface follows Material Design standards, including a dark mode, balancing aesthetics and usability. Advanced features include seeding, DHT, PEX, uTP, Webtorrent, and UPnP support, with daily automatic tracker list updates to enhance download efficiency.
+
+
+      It provides a RESTful API for open integration, allowing users to remotely control download tasks, pause, or delete them. Decentralized extensions enable JavaScript plugins to enhance functionality, such as downloading videos or music from websites. The tool''s speed, flexibility, and user-friendly design deliver a modern download solution.
+
+
+      **Key Features:**
+
+      - High-speed downloading with HTTP, BitTorrent, Magnet protocols
+
+      - Seeding, DHT, PEX, uTP, Webtorrent, UPnP
+
+      - Daily automatic tracker list updates
+
+      - RESTful API for remote download task control
+
+      - Decentralized extensions with JavaScript plugins
+
+
+      **Learn More:**
+
+      - [Gopeed Official Website](https://gopeed.com)
+
+      - [Gopeed GitHub Repository](https://github.com/gopeedlab/gopeed)'
+    es_ES: 'Gopeed is a modern high-speed download tool supporting HTTP, BitTorrent, and Magnet protocols, offering a beautiful interface and powerful functionality. Its lightweight design and multi-platform support make it ideal for efficient file downloading across various devices.
+
+
+      The tool''s core features include high-speed downloading and an elegant interface. It leverages Golang coroutines for concurrent downloading, supporting HTTP, HTTPS, BitTorrent, and Magnet protocols for fast, stable performance. The interface follows Material Design standards, including a dark mode, balancing aesthetics and usability. Advanced features include seeding, DHT, PEX, uTP, Webtorrent, and UPnP support, with daily automatic tracker list updates to enhance download efficiency.
+
+
+      It provides a RESTful API for open integration, allowing users to remotely control download tasks, pause, or delete them. Decentralized extensions enable JavaScript plugins to enhance functionality, such as downloading videos or music from websites. The tool''s speed, flexibility, and user-friendly design deliver a modern download solution.
+
+
+      **Key Features:**
+
+      - High-speed downloading with HTTP, BitTorrent, Magnet protocols
+
+      - Seeding, DHT, PEX, uTP, Webtorrent, UPnP
+
+      - Daily automatic tracker list updates
+
+      - RESTful API for remote download task control
+
+      - Decentralized extensions with JavaScript plugins
+
+
+      **Learn More:**
+
+      - [Gopeed Official Website](https://gopeed.com)
+
+      - [Gopeed GitHub Repository](https://github.com/gopeedlab/gopeed)'
+  website: https://gopeed.com
+  repo: https://github.com/gopeedlab/gopeed
+  support: https://github.com/GopeedLab/gopeed/issues
+  docs: https://gopeed.com/docs

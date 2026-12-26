@@ -1,0 +1,48 @@
+name: lucky
+services:
+  lucky:
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    image: gdy666/lucky:latest
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/lucky
+      target: /goodluck
+    environment:
+      TZ: Europe/Madrid
+    network_mode: host
+    privileged: false
+x-casaos:
+  id: es.alvin.zima.lucky
+  main: lucky
+  scheme: http
+  index: /
+  port_map: '16601'
+  version: 2.27.2
+  author: IceWhaleTech
+  developer: gdy666
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Lucky
+    es_ES: Lucky
+  tagline:
+    en_US: Powerful networking tool
+    es_ES: Powerful networking tool
+  description:
+    en_US: A powerful tool for port forwarding, reverse proxy, dynamic DNS, wake-on-LAN, IPv4 NAT traversal, webdav services, task scheduling, and automatic certificate management.
+    es_ES: A powerful tool for port forwarding, reverse proxy, dynamic DNS, wake-on-LAN, IPv4 NAT traversal, webdav services, task scheduling, and automatic certificate management.
+  website: https://lucky666.cn/
+  repo: https://github.com/gdy666/lucky
+  support: https://github.com/gdy666/lucky/issues
+  docs: https://lucky666.cn/docs/
+  tips:
+    before_install:
+      en_US: Default login account `666`, Default login password `666`,tips:`Before each update, remember to back up the configuration`.
+      es_ES: Default login account `666`, Default login password `666`,tips:`Before each update, remember to back up the configuration`.

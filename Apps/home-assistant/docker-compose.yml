@@ -1,0 +1,76 @@
+name: home-assistant
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    restart: unless-stopped
+    network_mode: host
+    privileged: true
+    environment:
+      - TZ=Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/home-assistant/config
+        target: /config
+      - type: bind
+        source: /etc/localtime
+        target: /etc/localtime
+        read_only: true
+      - type: bind
+        source: /run/dbus
+        target: /run/dbus
+        read_only: true
+    x-casaos:
+      volumes:
+        - container: /config
+          description:
+            en_US: configuration.yaml, database, logs and backups
+            es_ES: configuration.yaml, base de datos, registros y copias
+x-casaos:
+  id: es.alvin.zima.home-assistant
+  architectures:
+    - amd64
+    - arm64
+  main: homeassistant
+  scheme: http
+  index: /
+  port_map: "8123"
+  version: "2026.12.26"
+  author: Alvin
+  developer: Home Assistant
+  category: Home
+  icon: icon.svg
+  title:
+    en_US: Home Assistant
+    es_ES: Home Assistant
+  tagline:
+    en_US: Local-first home automation that puts your devices in one place
+    es_ES: Domótica local que reúne todos tus dispositivos en un solo lugar
+  description:
+    en_US: |
+      Home Assistant is an open-source home automation platform that runs
+      locally: dashboards, automations, scripts, energy monitoring and
+      integrations for thousands of smart home devices and services.
+
+      Official container in host network mode with privileged access for USB
+      devices, Bluetooth and discovery. Open http://<your-ZimaOS-IP>:8123 to
+      create the owner account. Configuration lives in
+      /DATA/AppData/home-assistant/config. Add-on store is not available in the
+      container install; run any add-on as its own ZimaOS app (Zigbee2MQTT,
+      Mosquitto, ESPHome and Node-RED are here).
+    es_ES: |
+      Home Assistant es una plataforma de domótica libre que funciona en local:
+      paneles, automatizaciones, scripts, monitorización de energía e
+      integraciones para miles de dispositivos y servicios.
+
+      Contenedor oficial en modo de red host con acceso privilegiado para USB,
+      Bluetooth y descubrimiento. Abre http://<IP-de-tu-ZimaOS>:8123 para crear la
+      cuenta de propietario. La configuración está en
+      /DATA/AppData/home-assistant/config. La tienda de add-ons no existe en la
+      instalación por contenedor; ejecuta cada complemento como app de ZimaOS
+      (Zigbee2MQTT, Mosquitto, ESPHome y Node-RED están en esta tienda).
+  website: https://www.home-assistant.io
+  repo: https://github.com/home-assistant/core
+  tips:
+    before_install:
+      en_US: Uses host networking (port 8123) and privileged mode. Back up /DATA/AppData/home-assistant/config regularly.
+      es_ES: Usa red host (puerto 8123) y modo privilegiado. Haz copias de /DATA/AppData/home-assistant/config con regularidad.

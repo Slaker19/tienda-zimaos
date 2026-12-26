@@ -1,0 +1,57 @@
+name: anythingllm
+services:
+  anythingllm:
+    image: mintplexlabs/anythingllm:latest
+    ports:
+    - target: 3001
+      published: 3051
+      protocol: tcp
+    cap_add:
+    - SYS_ADMIN
+    volumes:
+    - type: bind
+      source: /DATA/AppData/anythingllm/storage
+      target: /app/server/storage
+    environment:
+    - STORAGE_DIR=/app/server/storage
+    restart: always
+    extra_hosts:
+    - host.docker.internal:host-gateway
+x-casaos:
+  id: es.alvin.zima.anythingllm
+  main: anythingllm
+  scheme: http
+  index: /
+  port_map: '3051'
+  version: 1.14.2
+  author: Alvin Store
+  developer: Mintplex Labs
+  category: AI
+  architectures:
+  - amd64
+  icon: icon.svg
+  title:
+    en_US: AnythingLLM
+    es_ES: AnythingLLM
+  tagline:
+    en_US: The all-in-one AI application.
+    es_ES: The all-in-one AI application.
+  description:
+    en_US: AnythingLLM is the easiest to use, all-in-one AI application that can do RAG, AI Agents, and much more with no code or infrastructure headaches.
+    es_ES: AnythingLLM is the easiest to use, all-in-one AI application that can do RAG, AI Agents, and much more with no code or infrastructure headaches.
+  website: https://anythingllm.com
+  repo: https://github.com/Mintplex-Labs/anything-llm
+  support: https://github.com/Mintplex-Labs/anything-llm/issues
+  docs: https://docs.anythingllm.com
+  tips:
+    before_install:
+      en_US: '**Usage Tips**
+
+        AnythingLLM supports but does not directly provide various LLMs backends, you need to configure the backends you need yourself.
+
+        Please refer to the [official documentation](https://docs.anythingllm.com) for more information.'
+      es_ES: '**Usage Tips**
+
+        AnythingLLM supports but does not directly provide various LLMs backends, you need to configure the backends you need yourself.
+
+        Please refer to the [official documentation](https://docs.anythingllm.com) for more information.'

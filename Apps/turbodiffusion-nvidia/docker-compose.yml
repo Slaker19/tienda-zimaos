@@ -1,0 +1,256 @@
+name: turbodiffusion-nvidia
+services:
+  turbodiffusion:
+    image: icewhaletech/turbodiffusion:20260312
+    deploy:
+      resources:
+        reservations:
+          memory: 40G
+          devices:
+          - driver: nvidia
+            count: all
+            capabilities:
+            - gpu
+    environment:
+      MODEL_PATHS: /workspace/TurboDiffusion/checkpoints_host,/workspace/TurboDiffusion/checkpoints
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility,video
+      CUDA_HOME: /usr/local/cuda
+      PYTHONPATH: /workspace/TurboDiffusion/turbodiffusion
+    ports:
+    - target: 7860
+      published: '27860'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/turbodiffusion-nvidia/models
+      target: /workspace/TurboDiffusion/checkpoints_host
+    - type: bind
+      source: /DATA/AppData/turbodiffusion-nvidia/outputs
+      target: /workspace/TurboDiffusion/outputs
+    working_dir: /workspace/TurboDiffusion
+    command:
+    - python
+    - turbodiffusion/app_gradio.py
+    x-casaos:
+      envs:
+      - container: NVIDIA_VISIBLE_DEVICES
+        description:
+          en_US: Visible NVIDIA devices for GPU acceleration
+          es_ES: Visible NVIDIA devices for GPU acceleration
+      - container: NVIDIA_DRIVER_CAPABILITIES
+        description:
+          en_US: NVIDIA driver capabilities
+          es_ES: NVIDIA driver capabilities
+      - container: CUDA_HOME
+        description:
+          en_US: CUDA installation directory
+          es_ES: CUDA installation directory
+      - container: PYTHONPATH
+        description:
+          en_US: Python path for Turbodiffusion modules
+          es_ES: Python path for Turbodiffusion modules
+      ports:
+      - container: '7860'
+        description:
+          en_US: Gradio WebUI port
+          es_ES: Gradio WebUI port
+      volumes:
+      - container: /workspace/TurboDiffusion/outputs
+        description:
+          en_US: Output directory for generated videos and images
+          es_ES: Output directory for generated videos and images
+      - container: /workspace/TurboDiffusion/checkpoints_host
+        description:
+          en_US: Directory for model checkpoints and weights
+          es_ES: Directory for model checkpoints and weights
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.turbodiffusion-nvidia
+  main: turbodiffusion
+  scheme: http
+  index: /
+  port_map: '27860'
+  version: 2026.03.12
+  author: thu-ml
+  developer: thu-ml
+  category: AI
+  architectures:
+  - amd64
+  icon: icon.png
+  title:
+    en_US: TurboDiffusion(Nvidia GPU)
+    es_ES: TurboDiffusion(Nvidia GPU)
+  tagline:
+    en_US: An accelerated video generation framework that speeds up end-to-end diffusion while preserving video quality
+    es_ES: An accelerated video generation framework that speeds up end-to-end diffusion while preserving video quality
+  description:
+    en_US: 'TurboDiffusion is an accelerated text-to-video generation framework based on the Latent Consistency Model (LCM). It leverages various TurboWan2 models to rapidly generate high-quality videos from text descriptions. The framework supports both image and video generation and provides optimized checkpoints for different GPU configurations.
+
+
+      **Key Features:**
+
+      - Ultra-fast video and image generation
+
+      - Intuitive Gradio WebUI
+
+      - Optimized for different GPU configurations
+
+      - Quantized and unquantized checkpoints
+
+      - Flexible model configuration
+
+
+      **Hardware Requirements:**
+
+      - Recommended: RTX 3090 or above
+
+      - GPU VRAM: > 30 GB
+
+      - System RAM: > 40 GB
+
+      - CUDA-compatible NVIDIA drivers
+
+
+      **Learn More:**
+
+      - [TurboDiffusion GitHub](https://github.com/thu-ml/TurboDiffusion)'
+    es_ES: 'TurboDiffusion is an accelerated text-to-video generation framework based on the Latent Consistency Model (LCM). It leverages various TurboWan2 models to rapidly generate high-quality videos from text descriptions. The framework supports both image and video generation and provides optimized checkpoints for different GPU configurations.
+
+
+      **Key Features:**
+
+      - Ultra-fast video and image generation
+
+      - Intuitive Gradio WebUI
+
+      - Optimized for different GPU configurations
+
+      - Quantized and unquantized checkpoints
+
+      - Flexible model configuration
+
+
+      **Hardware Requirements:**
+
+      - Recommended: RTX 3090 or above
+
+      - GPU VRAM: > 30 GB
+
+      - System RAM: > 40 GB
+
+      - CUDA-compatible NVIDIA drivers
+
+
+      **Learn More:**
+
+      - [TurboDiffusion GitHub](https://github.com/thu-ml/TurboDiffusion)'
+  repo: https://github.com/thu-ml/TurboDiffusion
+  support: https://github.com/thu-ml/TurboDiffusion/issues
+  docs: https://github.com/thu-ml/TurboDiffusion#readme
+  tips:
+    before_install:
+      en_US: 'Built-in model: TurboWan2.1-T2V-1.3B-480P
+
+
+        1. Officially supported model list (TurboDiffusion official HF org)
+
+        Text-to-Video (T2V)
+
+        - [TurboDiffusion/TurboWan2.1-T2V-1.3B-480P](https://huggingface.co/TurboDiffusion/TurboWan2.1-T2V-1.3B-480P)
+
+        - [TurboDiffusion/TurboWan2.1-T2V-14B-480P](https://huggingface.co/TurboDiffusion/TurboWan2.1-T2V-14B-480P)
+
+        - [TurboDiffusion/TurboWan2.1-T2V-14B-720P](https://huggingface.co/TurboDiffusion/TurboWan2.1-T2V-14B-720P)
+
+        Image-to-Video (I2V)
+
+        - [TurboDiffusion/TurboWan2.2-I2V-A14B-720P](https://huggingface.co/TurboDiffusion/TurboWan2.2-I2V-A14B-720P)
+
+
+        2. Install hf download (Hugging Face CLI) (Run in terminal)
+
+
+        - Method A (Recommended): Official one-click installation script
+
+        `curl -LsSf https://hf.co/cli/install.sh | bash`
+
+
+        - Method B: pip install (suitable for existing Python environments)
+
+        `pip install -U huggingface_hub`
+
+
+        - Verify after installation:
+
+        `hf --help`
+
+
+        3.  Download specific model weights to a fixed directory (Recommended command template)
+
+        Template:
+
+        `hf download <repo_id> <filename> --local-dir /DATA/AppData/turbodiffusion_nvidia/models`
+
+        Example: Download 14B 720P quant weights (adjust based on actual filename in repo)
+
+        `hf download TurboDiffusion/TurboWan2.1-T2V-14B-720P TurboWan2.1-T2V-14B-720P-quant.pth  --local-dir /DATA/AppData/turbodiffusion_nvidia/models`
+
+
+        4. How to apply after download is complete
+
+        - Confirm weights file is at: `/DATA/AppData/turbodiffusion_nvidia/models`
+
+        - Refresh the model list in the WebUI, click discover model / refresh model list'
+      es_ES: 'Built-in model: TurboWan2.1-T2V-1.3B-480P
+
+
+        1. Officially supported model list (TurboDiffusion official HF org)
+
+        Text-to-Video (T2V)
+
+        - [TurboDiffusion/TurboWan2.1-T2V-1.3B-480P](https://huggingface.co/TurboDiffusion/TurboWan2.1-T2V-1.3B-480P)
+
+        - [TurboDiffusion/TurboWan2.1-T2V-14B-480P](https://huggingface.co/TurboDiffusion/TurboWan2.1-T2V-14B-480P)
+
+        - [TurboDiffusion/TurboWan2.1-T2V-14B-720P](https://huggingface.co/TurboDiffusion/TurboWan2.1-T2V-14B-720P)
+
+        Image-to-Video (I2V)
+
+        - [TurboDiffusion/TurboWan2.2-I2V-A14B-720P](https://huggingface.co/TurboDiffusion/TurboWan2.2-I2V-A14B-720P)
+
+
+        2. Install hf download (Hugging Face CLI) (Run in terminal)
+
+
+        - Method A (Recommended): Official one-click installation script
+
+        `curl -LsSf https://hf.co/cli/install.sh | bash`
+
+
+        - Method B: pip install (suitable for existing Python environments)
+
+        `pip install -U huggingface_hub`
+
+
+        - Verify after installation:
+
+        `hf --help`
+
+
+        3.  Download specific model weights to a fixed directory (Recommended command template)
+
+        Template:
+
+        `hf download <repo_id> <filename> --local-dir /DATA/AppData/turbodiffusion_nvidia/models`
+
+        Example: Download 14B 720P quant weights (adjust based on actual filename in repo)
+
+        `hf download TurboDiffusion/TurboWan2.1-T2V-14B-720P TurboWan2.1-T2V-14B-720P-quant.pth  --local-dir /DATA/AppData/turbodiffusion_nvidia/models`
+
+
+        4. How to apply after download is complete
+
+        - Confirm weights file is at: `/DATA/AppData/turbodiffusion_nvidia/models`
+
+        - Refresh the model list in the WebUI, click discover model / refresh model list'

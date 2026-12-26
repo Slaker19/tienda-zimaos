@@ -1,0 +1,69 @@
+name: emulatorjs
+services:
+  emulatorjs:
+    environment:
+    - PGID=1000
+    - PUID=1000
+    - SUBFOLDER=/
+    - TZ=Europe/Madrid
+    image: linuxserver/emulatorjs:latest
+    network_mode: bridge
+    ports:
+    - target: 3000
+      published: '26120'
+      protocol: tcp
+    - target: 4001
+      published: '4001'
+      protocol: tcp
+    - target: 80
+      published: '88'
+      protocol: tcp
+    privileged: true
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/emulatorjs/config
+      target: /config
+    - type: bind
+      source: /DATA/AppData/emulatorjs/data
+      target: /data
+    - type: bind
+      source: /DATA/AppData/emulatorjs/roms/nes
+      target: /data/nes/roms
+    x-casaos:
+      ports:
+      - container: '80'
+        description:
+          en_US: Play Game
+          es_ES: Play Game
+      - container: '3000'
+        description:
+          en_US: Manage ROMS
+          es_ES: Manage ROMS
+x-casaos:
+  id: es.alvin.zima.emulatorjs
+  main: emulatorjs
+  scheme: http
+  index: /
+  port_map: '88'
+  version: 1.9.2
+  author: self
+  developer: self
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: emulatorjs
+    es_ES: emulatorjs
+  tagline:
+    en_US: emulatorjs
+    es_ES: emulatorjs
+  description:
+    en_US: EmulatorJS is a Docker-based emulator application that can simulate various operating systems and device environments within containers for development, testing, and learning purposes.
+    es_ES: EmulatorJS es una aplicación de emulador basada en Docker que puede simular varios sistemas operativos y entornos de dispositivos dentro de contenedores con fines de desarrollo, pruebas y aprendizaje.
+  website: https://emulatorjs.org/
+  repo: https://github.com/linuxserver/emulatorjs
+  support: https://github.com/linuxserver/emulatorjs/issues
+  docs: https://docs.linuxserver.io/deprecated_images/docker-emulatorjs/

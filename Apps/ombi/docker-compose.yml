@@ -1,0 +1,78 @@
+name: ombi
+services:
+  ombi:
+    environment:
+      BASE_URL: /ombi
+      PGID: '1000'
+      PUID: '1000'
+      TZ: Europe/London
+    image: linuxserver/ombi:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    network_mode: bridge
+    ports:
+    - target: 3579
+      published: '3579'
+      protocol: tcp
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/ombi/config
+      target: /config
+    x-casaos:
+      envs:
+      - container: PUID
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: PGID
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: TZ
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: BASE_URL
+        description:
+          en_US: ''
+          es_ES: ''
+      ports:
+      - container: '3579'
+        description:
+          en_US: ''
+          es_ES: ''
+      volumes:
+      - container: /config
+        description:
+          en_US: ''
+          es_ES: ''
+x-casaos:
+  id: es.alvin.zima.ombi
+  main: ombi
+  scheme: http
+  index: /
+  port_map: '3579'
+  version: 4.53.10
+  author: ZimaOS Team
+  developer: Sabnzbd Team
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Ombi
+    es_ES: Ombi
+  tagline:
+    en_US: Friendly media request tool, automatically syncs with your media servers!
+    es_ES: ¡Herramienta de solicitud de medios amigable, sincroniza automáticamente con tus servidores de medios!
+  description:
+    en_US: Ombi is a self-hosted web application that automatically gives your shared Plex or Emby users the ability to request content by themselves! Ombi can be linked to multiple TV Show and Movie DVR tools to create a seamless end-to-end experience for your users.
+    es_ES: Ombi es una aplicación web autohospedada que le permite a sus usuarios de Plex o Emby compartir solicitar contenido por sí mismos. ¡Ombi se puede vincular a varias herramientas DVR de TV Show y Movie para crear una experiencia sin interrupciones para sus usuarios!
+  website: https://ombi.io
+  repo: https://github.com/Ombi-app/Ombi
+  support: https://github.com/Ombi-app/Ombi/issues
+  docs: https://docs.ombi.app

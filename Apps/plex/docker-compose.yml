@@ -1,0 +1,75 @@
+name: plex
+services:
+  plex:
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      VERSION: docker
+    image: lscr.io/linuxserver/plex:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/plex/config
+      target: /config
+    - type: bind
+      source: /DATA/Media
+      target: /Media
+    x-casaos:
+      envs:
+      - container: PUID
+        description:
+          en_US: Run Plex as specified uid.
+          es_ES: Run Plex as specified uid.
+      - container: PGID
+        description:
+          en_US: Run Plex as specified gid.
+          es_ES: Run Plex as specified gid.
+      - container: VERSION
+        description:
+          en_US: Let Docker handle the Plex Version
+          es_ES: Let Docker handle the Plex Version
+      volumes:
+      - container: /config
+        description:
+          en_US: Plex config directory.
+          es_ES: Plex config directory.
+      - container: /Media
+        description:
+          en_US: Plex Media directory.
+          es_ES: Plex Media directory.
+x-casaos:
+  id: es.alvin.zima.plex
+  main: plex
+  scheme: http
+  index: /web/index.html
+  port_map: '32400'
+  version: 1.43.6
+  author: ZimaOS Team
+  developer: Plex
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Plex
+    es_ES: Plex
+  tagline:
+    en_US: Stream Movies & TV Shows
+    es_ES: Stream Movies & TV Shows
+  description:
+    en_US: "Transform your home into a cinematic oasis with your very own media server. Unlike streaming platforms that compress and limit the quality of your content, a Plex server in your home allows you to maintain the pristine, high-bitrate glory of Blu-ray and beyond. Imagine pairing this high-fidelity, uninterrupted media access with cutting-edge home theater tech like VR headsets, 75-inch UHD TVs, or 100-inch laser projectors. The result? A breathtaking visual and auditory experience that streams seamlessly across TVs and mobile devices alike, right from the comfort of your couch. \n\nDeploy Plex on a Zima devices and unlock the ultimate in home entertainment convenience. Enjoy ALMOST limitless storage capacity for your entire media library, lightning-fast local network speeds, and the ability to stream content effortlessly to any device in your home. Experience a world where your favorite shows and movies are always just a click away, stored securely and privately on your own terms."
+    es_ES: "Transform your home into a cinematic oasis with your very own media server. Unlike streaming platforms that compress and limit the quality of your content, a Plex server in your home allows you to maintain the pristine, high-bitrate glory of Blu-ray and beyond. Imagine pairing this high-fidelity, uninterrupted media access with cutting-edge home theater tech like VR headsets, 75-inch UHD TVs, or 100-inch laser projectors. The result? A breathtaking visual and auditory experience that streams seamlessly across TVs and mobile devices alike, right from the comfort of your couch. \n\nDeploy Plex on a Zima devices and unlock the ultimate in home entertainment convenience. Enjoy ALMOST limitless storage capacity for your entire media library, lightning-fast local network speeds, and the ability to stream content effortlessly to any device in your home. Experience a world where your favorite shows and movies are always just a click away, stored securely and privately on your own terms."
+  website: https://www.plex.tv
+  repo: https://github.com/linuxserver/docker-plex
+  support: https://support.plex.tv
+  docs: https://support.plex.tv
+  tips:
+    before_install:
+      en_US: "## Plex\n\n#### Stream Movies & TV Shows <br>\n\n*FAQ*\nAuthorized Files and Data to Plex\n\n1. Click setting via top right menu of App icon\n2. map your device's media location in 'Host Path' and link it to Plex's 'Container Path' at /Media for seamless access.\n  To add a media library in Plex\n3. Go to Plex settings\n4. click 'Add Library'\n5. select your media type, and specify the path, such as /Media, where your media files are stored for Plex to catalog and include in your library."
+      es_ES: "## Plex\n\n#### Stream Movies & TV Shows <br>\n\n*FAQ*\nAuthorized Files and Data to Plex\n\n1. Click setting via top right menu of App icon\n2. map your device's media location in 'Host Path' and link it to Plex's 'Container Path' at /Media for seamless access.\n  To add a media library in Plex\n3. Go to Plex settings\n4. click 'Add Library'\n5. select your media type, and specify the path, such as /Media, where your media files are stored for Plex to catalog and include in your library."

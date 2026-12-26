@@ -1,0 +1,631 @@
+name: weknora
+services:
+  weknora:
+    image: wechatopenai/weknora-ui:latest
+    ports:
+    - target: 80
+      published: '1080'
+      protocol: tcp
+    environment:
+    - MAX_FILE_SIZE_MB=50
+    depends_on:
+      app:
+        condition: service_healthy
+    networks:
+    - weknora-network
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    x-casaos:
+      envs:
+      - container: MAX_FILE_SIZE_MB
+        description:
+          en_US: Maximum file size allowed for upload in megabytes
+          es_ES: Maximum file size allowed for upload in megabytes
+      ports:
+      - container: '80'
+        description:
+          en_US: Main web interface port
+          es_ES: Main web interface port
+  app:
+    image: wechatopenai/weknora-app:v0.2.14
+    volumes:
+    - type: bind
+      source: /DATA/AppData/weknora/files
+      target: /data/files
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+    healthcheck:
+      test:
+      - CMD
+      - curl
+      - -f
+      - http://localhost:8080/health
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    environment:
+    - OTEL_EXPORTER_OTLP_ENDPOINT=jaeger:4317
+    - OTEL_SERVICE_NAME=WeKnora
+    - OTEL_TRACES_EXPORTER=otlp
+    - OTEL_METRICS_EXPORTER=none
+    - OTEL_LOGS_EXPORTER=none
+    - OTEL_PROPAGATORS=tracecontext,baggage
+    - QDRANT_HOST=qdrant
+    - QDRANT_PORT=6334
+    - QDRANT_COLLECTION=weknora_embeddings
+    - QDRANT_API_KEY=
+    - QDRANT_USE_TLS=false
+    - MINIO_ENDPOINT=minio:9000
+    - MINIO_ACCESS_KEY_ID=minioadmin
+    - MINIO_SECRET_ACCESS_KEY=minioadmin
+    - MINIO_BUCKET_NAME=weknora
+    - GIN_MODE=release
+    - DISABLE_REGISTRATION=false
+    - DB_DRIVER=postgres
+    - DB_HOST=weknora-postgres
+    - DB_PORT=5432
+    - DB_USER=postgres
+    - DB_PASSWORD=postgres123!@#
+    - DB_NAME=WeKnora
+    - TZ=Europe/Madrid
+    - RETRIEVE_DRIVER=postgres
+    - DOCREADER_ADDR=weknora-docreader:50051
+    - STORAGE_TYPE=minio
+    - LOCAL_STORAGE_BASE_DIR=/data/files
+    - AUTO_RECOVER_DIRTY=true
+    - OLLAMA_BASE_URL=http://host.docker.internal:11434
+    - STREAM_MANAGER_TYPE=redis
+    - REDIS_ADDR=weknora-redis:6379
+    - REDIS_PASSWORD=redis123!@#
+    - REDIS_DB=0
+    - REDIS_PREFIX="stream:"
+    - TENANT_AES_KEY=weknorarag-api-key-secret-secret
+    - CONCURRENCY_POOL_SIZE=5
+    - JWT_SECRET=weknora-jwt-secret
+    - MAX_FILE_SIZE_MB=50
+    depends_on:
+      weknora-redis:
+        condition: service_started
+      weknora-postgres:
+        condition: service_healthy
+      weknora-docreader:
+        condition: service_healthy
+    networks:
+    - weknora-network
+    restart: unless-stopped
+    extra_hosts:
+    - host.docker.internal:host-gateway
+    x-casaos:
+      envs:
+      - container: GIN_MODE
+        description:
+          en_US: Gin framework mode (debug/release)
+          es_ES: Gin framework mode (debug/release)
+      - container: DISABLE_REGISTRATION
+        description:
+          en_US: Disable user registration
+          es_ES: Disable user registration
+      - container: DB_DRIVER
+        description:
+          en_US: Database driver type
+          es_ES: Database driver type
+      - container: DB_HOST
+        description:
+          en_US: Database server hostname
+          es_ES: Database server hostname
+      - container: DB_PORT
+        description:
+          en_US: Database server port
+          es_ES: Database server port
+      - container: DB_USER
+        description:
+          en_US: Database username
+          es_ES: Database username
+      - container: DB_PASSWORD
+        description:
+          en_US: Database password
+          es_ES: Database password
+      - container: DB_NAME
+        description:
+          en_US: Database name
+          es_ES: Database name
+      - container: TZ
+        description:
+          en_US: Timezone setting
+          es_ES: Timezone setting
+      - container: RETRIEVE_DRIVER
+        description:
+          en_US: Retrieval driver type
+          es_ES: Retrieval driver type
+      - container: DOCREADER_ADDR
+        description:
+          en_US: Document reader service address
+          es_ES: Document reader service address
+      - container: STORAGE_TYPE
+        description:
+          en_US: Storage type configuration
+          es_ES: Storage type configuration
+      - container: LOCAL_STORAGE_BASE_DIR
+        description:
+          en_US: Base directory for local storage
+          es_ES: Base directory for local storage
+      - container: AUTO_RECOVER_DIRTY
+        description:
+          en_US: Auto recover dirty documents
+          es_ES: Auto recover dirty documents
+      - container: OLLAMA_BASE_URL
+        description:
+          en_US: Ollama API base URL
+          es_ES: Ollama API base URL
+      - container: STREAM_MANAGER_TYPE
+        description:
+          en_US: Stream manager type
+          es_ES: Stream manager type
+      - container: REDIS_ADDR
+        description:
+          en_US: Redis server address
+          es_ES: Redis server address
+      - container: REDIS_PASSWORD
+        description:
+          en_US: Redis password
+          es_ES: Redis password
+      - container: REDIS_DB
+        description:
+          en_US: Redis database number
+          es_ES: Redis database number
+      - container: REDIS_PREFIX
+        description:
+          en_US: Redis key prefix
+          es_ES: Redis key prefix
+      - container: TENANT_AES_KEY
+        description:
+          en_US: AES key for tenant encryption
+          es_ES: AES key for tenant encryption
+      - container: CONCURRENCY_POOL_SIZE
+        description:
+          en_US: Concurrency pool size
+          es_ES: Concurrency pool size
+      - container: JWT_SECRET
+        description:
+          en_US: JWT secret token
+          es_ES: JWT secret token
+      - container: MAX_FILE_SIZE_MB
+        description:
+          en_US: Maximum file size allowed for upload in megabytes
+          es_ES: Maximum file size allowed for upload in megabytes
+      volumes:
+      - container: /data/files
+        description:
+          en_US: Document files storage
+          es_ES: Document files storage
+  weknora-docreader:
+    image: wechatopenai/weknora-docreader:v0.2.14
+    environment:
+    - MAX_FILE_SIZE_MB=50
+    - MINIO_ENDPOINT=minio:9000
+    - MINIO_ACCESS_KEY_ID=minioadmin
+    - MINIO_SECRET_ACCESS_KEY=minioadmin
+    - MINIO_BUCKET_NAME=weknora
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    healthcheck:
+      test:
+      - CMD
+      - grpc_health_probe
+      - -addr=:50051
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    networks:
+    - weknora-network
+    restart: unless-stopped
+    extra_hosts:
+    - host.docker.internal:host-gateway
+    x-casaos:
+      envs:
+      - container: MAX_FILE_SIZE_MB
+        description:
+          en_US: Maximum file size allowed for upload in megabytes
+          es_ES: Maximum file size allowed for upload in megabytes
+  weknora-postgres:
+    image: paradedb/paradedb:v0.18.9-pg17
+    environment:
+    - POSTGRES_USER=postgres
+    - POSTGRES_PASSWORD=postgres123!@#
+    - POSTGRES_DB=WeKnora
+    volumes:
+    - type: bind
+      source: /DATA/AppData/weknora/data
+      target: /var/lib/postgresql/data
+    networks:
+    - weknora-network
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U postgres
+      interval: 10s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+    restart: unless-stopped
+    stop_grace_period: 1m
+    x-casaos:
+      envs:
+      - container: POSTGRES_USER
+        description:
+          en_US: PostgreSQL superuser name
+          es_ES: PostgreSQL superuser name
+      - container: POSTGRES_PASSWORD
+        description:
+          en_US: PostgreSQL superuser password
+          es_ES: PostgreSQL superuser password
+      - container: POSTGRES_DB
+        description:
+          en_US: Default database name
+          es_ES: Default database name
+      volumes:
+      - container: /var/lib/postgresql/data
+        description:
+          en_US: PostgreSQL data directory
+          es_ES: PostgreSQL data directory
+  weknora-redis:
+    image: redis:7.0-alpine
+    command:
+    - redis-server
+    - --requirepass redis123!@#
+    - --appendonly
+    - true
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    restart: unless-stopped
+    networks:
+    - weknora-network
+  minio:
+    image: minio/minio:RELEASE.2025-09-07T16-13-09Z
+    ports:
+    - target: 9000
+      published: '19000'
+      protocol: tcp
+    - target: 9001
+      published: '19001'
+      protocol: tcp
+    environment:
+    - MINIO_ROOT_USER=minioadmin
+    - MINIO_ROOT_PASSWORD=minioadmin
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+    command:
+    - server
+    - /data
+    - --console-address
+    - :9001
+    volumes:
+    - type: bind
+      source: /DATA/AppData/weknora/minio-data
+      target: /data
+    healthcheck:
+      test:
+      - CMD
+      - curl
+      - -f
+      - http://localhost:9000/minio/health/live
+      interval: 30s
+      timeout: 20s
+      retries: 3
+    networks:
+    - weknora-network
+    restart: unless-stopped
+    x-casaos:
+      envs:
+      - container: MINIO_ROOT_USER
+        description:
+          en_US: MinIO root user
+          es_ES: MinIO root user
+      - container: MINIO_ROOT_PASSWORD
+        description:
+          en_US: MinIO root password
+          es_ES: MinIO root password
+      ports:
+      - container: '9000'
+        description:
+          en_US: MinIO S3 API port
+          es_ES: MinIO S3 API port
+      - container: '9001'
+        description:
+          en_US: MinIO web console port
+          es_ES: MinIO web console port
+      volumes:
+      - container: /data
+        description:
+          en_US: MinIO object storage data
+          es_ES: MinIO object storage data
+  jaeger:
+    image: jaegertracing/all-in-one:1.76.0
+    ports:
+    - target: 6831
+      published: '46831'
+      protocol: udp
+    - target: 6832
+      published: '46832'
+      protocol: udp
+    - target: 5778
+      published: '45778'
+      protocol: tcp
+    - target: 16686
+      published: '16686'
+      protocol: tcp
+    - target: 4317
+      published: '44317'
+      protocol: tcp
+    - target: 4318
+      published: '44318'
+      protocol: tcp
+    - target: 14250
+      published: '14250'
+      protocol: tcp
+    - target: 14268
+      published: '14268'
+      protocol: tcp
+    - target: 9411
+      published: '49411'
+      protocol: tcp
+    environment:
+    - COLLECTOR_OTLP_ENABLED=true
+    - COLLECTOR_ZIPKIN_HOST_PORT=:9411
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+    volumes:
+    - type: bind
+      source: /DATA/AppData/weknora/jaeger
+      target: /var/lib/jaeger
+    networks:
+    - weknora-network
+    restart: unless-stopped
+    x-casaos:
+      envs:
+      - container: COLLECTOR_OTLP_ENABLED
+        description:
+          en_US: Enable OTLP collector
+          es_ES: Enable OTLP collector
+      - container: COLLECTOR_ZIPKIN_HOST_PORT
+        description:
+          en_US: Zipkin collector host and port
+          es_ES: Zipkin collector host and port
+      ports:
+      - container: '6831'
+        description:
+          en_US: Jaeger agent UDP compact thrift protocol
+          es_ES: Jaeger agent UDP compact thrift protocol
+      - container: '6832'
+        description:
+          en_US: Jaeger agent UDP binary thrift protocol
+          es_ES: Jaeger agent UDP binary thrift protocol
+      - container: '5778'
+        description:
+          en_US: Jaeger agent configuration server
+          es_ES: Jaeger agent configuration server
+      - container: '16686'
+        description:
+          en_US: Jaeger web UI port
+          es_ES: Jaeger web UI port
+      - container: '4317'
+        description:
+          en_US: Jaeger OTLP gRPC receiver
+          es_ES: Jaeger OTLP gRPC receiver
+      - container: '4318'
+        description:
+          en_US: Jaeger OTLP HTTP receiver
+          es_ES: Jaeger OTLP HTTP receiver
+      - container: '14250'
+        description:
+          en_US: Jaeger gRPC receiver
+          es_ES: Jaeger gRPC receiver
+      - container: '14268'
+        description:
+          en_US: Jaeger HTTP collector
+          es_ES: Jaeger HTTP collector
+      - container: '9411'
+        description:
+          en_US: Zipkin compatible HTTP endpoint
+          es_ES: Zipkin compatible HTTP endpoint
+      volumes:
+      - container: /var/lib/jaeger
+        description:
+          en_US: Jaeger tracing data storage
+          es_ES: Jaeger tracing data storage
+  neo4j:
+    image: neo4j:2025.10.1
+    profiles:
+    - neo4j
+    - full
+    volumes:
+    - type: bind
+      source: /DATA/AppData/weknora/neo4j-data
+      target: /data
+    environment:
+    - NEO4J_AUTH=neo4j/password
+    - NEO4J_apoc_export_file_enabled=true
+    - NEO4J_apoc_import_file_enabled=true
+    - NEO4J_apoc_import_file_use__neo4j__config=true
+    - NEO4JLABS_PLUGINS=["apoc"]
+    ports:
+    - target: 7474
+      published: '47474'
+      protocol: tcp
+    - target: 7687
+      published: '47687'
+      protocol: tcp
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    networks:
+    - weknora-network
+    x-casaos:
+      envs:
+      - container: NEO4J_AUTH
+        description:
+          en_US: Neo4j authentication credentials
+          es_ES: Neo4j authentication credentials
+      - container: NEO4J_apoc_export_file_enabled
+        description:
+          en_US: Enable APOC export file procedures
+          es_ES: Enable APOC export file procedures
+      - container: NEO4J_apoc_import_file_enabled
+        description:
+          en_US: Enable APOC import file procedures
+          es_ES: Enable APOC import file procedures
+      - container: NEO4J_apoc_import_file_use__neo4j__config
+        description:
+          en_US: Use neo4j config for APOC import
+          es_ES: Use neo4j config for APOC import
+      - container: NEO4JLABS_PLUGINS
+        description:
+          en_US: Neo4j labs plugins to install
+          es_ES: Neo4j labs plugins to install
+      ports:
+      - container: '7474'
+        description:
+          en_US: Neo4j web interface port
+          es_ES: Neo4j web interface port
+      - container: '7687'
+        description:
+          en_US: Neo4j bolt protocol port
+          es_ES: Neo4j bolt protocol port
+      volumes:
+      - container: /data
+        description:
+          en_US: Neo4j graph database storage
+          es_ES: Neo4j graph database storage
+  qdrant:
+    image: qdrant/qdrant:v1.16.2
+    profiles:
+    - qdrant
+    - full
+    ports:
+    - target: 6333
+      published: '46333'
+      protocol: tcp
+    - target: 6334
+      published: '46334'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/weknora/storage
+      target: /qdrant/storage
+    networks:
+    - weknora-network
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    x-casaos:
+      ports:
+      - container: '6333'
+        description:
+          en_US: Qdrant REST API port
+          es_ES: Qdrant REST API port
+      - container: '6334'
+        description:
+          en_US: Qdrant gRPC API port
+          es_ES: Qdrant gRPC API port
+      volumes:
+      - container: /qdrant/storage
+        description:
+          en_US: Qdrant vector database storage
+          es_ES: Qdrant vector database storage
+networks:
+  weknora-network:
+    driver: bridge
+x-casaos:
+  id: es.alvin.zima.weknora
+  main: weknora
+  scheme: http
+  index: /
+  port_map: '1080'
+  version: 0.2.14
+  author: tencent
+  developer: Tencent
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: WeKnora
+    es_ES: WeKnora
+  tagline:
+    en_US: WeKnora is an LLM-powered framework designed for deep document understanding and semantic retrieval, especially for handling complex, heterogeneous documents.
+    es_ES: WeKnora is an LLM-powered framework designed for deep document understanding and semantic retrieval, especially for handling complex, heterogeneous documents.
+  description:
+    en_US: 'WeKnora is a deep document understanding and semantic retrieval framework based on Large Language Models (LLM), specifically designed for document scenarios with complex structures and heterogeneous content. It adopts a modular architecture, integrating key technologies such as multimodal preprocessing, semantic vector indexing, intelligent retrieval, and large model inference. Based on the Retrieval-Augmented Generation (RAG) paradigm, it achieves context-aware, high-quality Q&A capabilities. WeKnora can deeply understand document content in different formats, combine relevant document fragments with language model inference, and output accurate, coherent semantic results.
+
+
+      **Key Features:**
+
+      - Multimodal Deep Parsing: Supports structured content extraction from various formats such as PDF, Word, TXT, images, including OCR image text recognition.
+
+      - Semantic Vector Indexing and Intelligent Retrieval: Achieves high-precision semantic matching and recall through a combination of vector retrieval, keyword retrieval, and even knowledge graph-enhanced retrieval.
+
+      - RAG Closed-Loop Q&A Generation: Generates accurate and coherent content answers by leveraging large language model inference and retrieval fragment fusion.
+
+      - Agent Mode Enhanced Capabilities: Supports ReACT Agent mode, which can call built-in tools, external web search, etc., during multi-round iterations, to improve complex task processing capabilities.
+
+      - Multi-type Knowledge Base Management: Can create FAQ and document-type knowledge bases, and flexibly manage tags, batch import files or URLs.
+
+      - Configurable Dialogue Strategy and UI: Provides an intuitive Web interface and REST API, allowing online adjustment of models, retrieval thresholds, and Prompt to control dialogue behavior.
+
+
+      **Learn More:**
+
+      - [Official Website](https://weknora.weixin.qq.com)
+
+      - [GitHub Link](https://github.com/Tencent/WeKnora)'
+    es_ES: 'WeKnora is a deep document understanding and semantic retrieval framework based on Large Language Models (LLM), specifically designed for document scenarios with complex structures and heterogeneous content. It adopts a modular architecture, integrating key technologies such as multimodal preprocessing, semantic vector indexing, intelligent retrieval, and large model inference. Based on the Retrieval-Augmented Generation (RAG) paradigm, it achieves context-aware, high-quality Q&A capabilities. WeKnora can deeply understand document content in different formats, combine relevant document fragments with language model inference, and output accurate, coherent semantic results.
+
+
+      **Key Features:**
+
+      - Multimodal Deep Parsing: Supports structured content extraction from various formats such as PDF, Word, TXT, images, including OCR image text recognition.
+
+      - Semantic Vector Indexing and Intelligent Retrieval: Achieves high-precision semantic matching and recall through a combination of vector retrieval, keyword retrieval, and even knowledge graph-enhanced retrieval.
+
+      - RAG Closed-Loop Q&A Generation: Generates accurate and coherent content answers by leveraging large language model inference and retrieval fragment fusion.
+
+      - Agent Mode Enhanced Capabilities: Supports ReACT Agent mode, which can call built-in tools, external web search, etc., during multi-round iterations, to improve complex task processing capabilities.
+
+      - Multi-type Knowledge Base Management: Can create FAQ and document-type knowledge bases, and flexibly manage tags, batch import files or URLs.
+
+      - Configurable Dialogue Strategy and UI: Provides an intuitive Web interface and REST API, allowing online adjustment of models, retrieval thresholds, and Prompt to control dialogue behavior.
+
+
+      **Learn More:**
+
+      - [Official Website](https://weknora.weixin.qq.com)
+
+      - [GitHub Link](https://github.com/Tencent/WeKnora)'
+  website: https://weknora.weixin.qq.com
+  repo: https://github.com/Tencent/WeKnora
+  support: https://github.com/Tencent/WeKnora/issues
+  docs: https://github.com/Tencent/WeKnora#readme

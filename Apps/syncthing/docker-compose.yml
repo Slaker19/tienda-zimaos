@@ -1,0 +1,75 @@
+name: syncthing
+services:
+  syncthing:
+    image: syncthing/syncthing:latest
+    restart: unless-stopped
+    hostname: syncthing
+    network_mode: host
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - STGUIADDRESS=0.0.0.0:8384
+    volumes:
+      - type: bind
+        source: /DATA/AppData/syncthing
+        target: /var/syncthing
+      - type: bind
+        source: /DATA/Media
+        target: /media
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fkLsS -m 2 127.0.0.1:8384/rest/noauth/health | grep -o OK || exit 1"]
+      interval: 1m
+      timeout: 10s
+      retries: 3
+    x-casaos:
+      volumes:
+        - container: /var/syncthing
+          description:
+            en_US: Syncthing configuration, keys, index database and versions
+            es_ES: Configuración de Syncthing, claves, índice y versiones
+        - container: /media
+          description:
+            en_US: Folder offered to share as /media (your /DATA/Media)
+            es_ES: Carpeta disponible para compartir como /media (tu /DATA/Media)
+x-casaos:
+  id: es.alvin.zima.syncthing
+  architectures:
+    - amd64
+    - arm64
+  main: syncthing
+  scheme: http
+  index: /
+  port_map: "8384"
+  version: "2026.12.26"
+  author: Alvin
+  developer: Syncthing
+  category: Productivity
+  icon: icon.svg
+  title:
+    en_US: Syncthing
+    es_ES: Syncthing
+  tagline:
+    en_US: Continuous, private file sync between your devices
+    es_ES: Sincronización continua y privada de archivos entre tus dispositivos
+  description:
+    en_US: |
+      Syncthing synchronises folders between your computers, phones and this
+      ZimaOS box directly, end-to-end encrypted, with no cloud account. It runs
+      in host network mode as upstream recommends so local discovery works.
+
+      Open http://<your-ZimaOS-IP>:8384, set a GUI password in Actions → Settings
+      → GUI, then add /media as a folder and pair your devices by ID.
+    es_ES: |
+      Syncthing sincroniza carpetas entre tus ordenadores, móviles y este ZimaOS
+      directamente, cifradas de extremo a extremo y sin cuentas en la nube. Usa
+      el modo de red del host, como recomienda el proyecto, para el descubrimiento
+      local.
+
+      Abre http://<IP-de-tu-ZimaOS>:8384, pon una contraseña de interfaz en
+      Acciones → Ajustes → GUI, añade /media como carpeta y empareja tus equipos.
+  website: https://syncthing.net
+  repo: https://github.com/syncthing/syncthing
+  tips:
+    before_install:
+      en_US: Runs on the host network (GUI 8384, sync 22000). Set a GUI password right away; the web UI has no login by default.
+      es_ES: Usa la red del host (interfaz 8384, sincronización 22000). Pon una contraseña de interfaz cuanto antes; por defecto no tiene acceso.

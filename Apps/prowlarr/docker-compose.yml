@@ -1,0 +1,73 @@
+name: prowlarr
+services:
+  prowlarr:
+    image: lscr.io/linuxserver/prowlarr:latest
+    restart: unless-stopped
+    ports:
+      - target: 9696
+        published: "9696"
+        protocol: tcp
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/prowlarr/config
+        target: /config
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    x-casaos:
+      ports:
+        - container: "9696"
+          description:
+            en_US: Prowlarr web interface
+            es_ES: Interfaz web de Prowlarr
+      volumes:
+        - container: /config
+          description:
+            en_US: Configuration and database
+            es_ES: Configuración y base de datos
+x-casaos:
+  id: es.alvin.zima.prowlarr
+  architectures:
+    - amd64
+    - arm64
+  main: prowlarr
+  scheme: http
+  index: /
+  port_map: "9696"
+  version: "2026.12.26"
+  author: Alvin
+  developer: Prowlarr
+  category: Media
+  icon: icon.svg
+  title:
+    en_US: Prowlarr
+    es_ES: Prowlarr
+  tagline:
+    en_US: Indexer manager for Sonarr, Radarr and friends
+    es_ES: Gestor de indexadores para Sonarr, Radarr y compañía
+  description:
+    en_US: |
+      Prowlarr centralises the indexers (public and private trackers, Usenet
+      indexers) used by Sonarr, Radarr and other *arr apps. You configure each
+      indexer once and Prowlarr syncs it to all your apps, including categories
+      and API keys.
+
+      Open http://<your-ZimaOS-IP>:9696 and complete the setup wizard. To reach
+      another app of this store from Prowlarr use http://host.docker.internal:PORT.
+    es_ES: |
+      Prowlarr centraliza los indexadores (trackers públicos y privados, indexadores
+      Usenet) que usan Sonarr, Radarr y el resto de apps *arr. Configuras cada
+      indexador una sola vez y Prowlarr lo sincroniza con todas tus apps, incluidas
+      categorías y claves API.
+
+      Abre http://<IP-de-tu-ZimaOS>:9696 y completa el asistente. Para llegar a otra
+      app de esta tienda desde Prowlarr usa http://host.docker.internal:PUERTO.
+  website: https://prowlarr.com
+  repo: https://github.com/Prowlarr/Prowlarr
+  tips:
+    before_install:
+      en_US: Use host.docker.internal as the hostname to reach Sonarr, Radarr or qBittorrent from this app.
+      es_ES: Usa host.docker.internal como host para llegar a Sonarr, Radarr o qBittorrent desde esta app.

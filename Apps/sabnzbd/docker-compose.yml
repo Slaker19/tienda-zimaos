@@ -1,0 +1,87 @@
+name: sabnzbd
+services:
+  sabnzbd:
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: Europe/London
+    image: linuxserver/sabnzbd:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    network_mode: bridge
+    ports:
+    - target: 8080
+      published: '8282'
+      protocol: tcp
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/Downloads
+      target: /incomplete-downloads
+    - type: bind
+      source: /DATA/AppData/sabnzbd/config
+      target: /config
+    - type: bind
+      source: /DATA/Downloads
+      target: /downloads
+    x-casaos:
+      envs:
+      - container: PUID
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: PGID
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: TZ
+        description:
+          en_US: ''
+          es_ES: ''
+      ports:
+      - container: '8080'
+        description:
+          en_US: ''
+          es_ES: ''
+      volumes:
+      - container: /incomplete-downloads
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: /config
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: /downloads
+        description:
+          en_US: ''
+          es_ES: ''
+x-casaos:
+  id: es.alvin.zima.sabnzbd
+  main: sabnzbd
+  scheme: http
+  index: /
+  port_map: '8282'
+  version: 5.0.3
+  author: ZimaOS Team
+  developer: Sabnzbd Team
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Sabnzbd
+    es_ES: Sabnzbd
+  tagline:
+    en_US: Free and easy binary newsreader
+    es_ES: Lector de noticias binarias gratuito y fácil de usar
+  description:
+    en_US: SABnzbd is an Open Source Binary Newsreader written in Python. It's totally free, easy to use, and works practically everywhere. SABnzbd makes Usenet as simple and streamlined as possible by automating everything we can. All you have to do is add an .nzb. SABnzbd takes over from there, where it will be automatically downloaded, verified, repaired, extracted and filed away with zero human interaction. SABnzbd offers an easy setup wizard and has self-analysis tools to verify your setup.
+    es_ES: SABnzbd es un lector de noticias binarias de código abierto escrito en Python. Es totalmente gratuito, fácil de usar y funciona prácticamente en todas partes. SABnzbd hace que Usenet sea lo más simple y eficiente posible mediante la automatización de todo lo que podemos hacer. Todo lo que tienes que hacer es agregar un .nzb. SABnzbd toma el control desde ahí, donde se descargará automáticamente, se verificará, reparará, extraerá y archivará sin intervención humana. SABnzbd ofrece un asistente de configuración fácil y tiene herramientas de análisis autónomas para verificar su configuración.
+  website: https://sabnzbd.org
+  repo: https://github.com/sabnzbd/sabnzbd
+  support: https://forums.sabnzbd.org
+  docs: https://sabnzbd.org/wiki/

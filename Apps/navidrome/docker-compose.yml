@@ -1,0 +1,79 @@
+name: navidrome
+services:
+  navidrome:
+    image: deluan/navidrome:latest
+    restart: unless-stopped
+    ports:
+      - target: 4533
+        published: "4533"
+        protocol: tcp
+    environment:
+      - TZ=Europe/Madrid
+      - ND_SCANSCHEDULE=1h
+      - ND_LOGLEVEL=info
+      - ND_SESSIONTIMEOUT=24h
+      - ND_BASEURL=
+    volumes:
+      - type: bind
+        source: /DATA/AppData/navidrome/data
+        target: /data
+      - type: bind
+        source: /DATA/Media
+        target: /music
+        read_only: true
+    x-casaos:
+      ports:
+        - container: "4533"
+          description:
+            en_US: Navidrome web player
+            es_ES: Reproductor web de Navidrome
+      volumes:
+        - container: /data
+          description:
+            en_US: Database, cache and playlists
+            es_ES: Base de datos, caché y listas de reproducción
+        - container: /music
+          description:
+            en_US: Music library (read-only)
+            es_ES: Biblioteca de música (solo lectura)
+x-casaos:
+  id: es.alvin.zima.navidrome
+  architectures:
+    - amd64
+    - arm64
+  main: navidrome
+  scheme: http
+  index: /
+  port_map: "4533"
+  version: "2026.12.26"
+  author: Alvin
+  developer: The Navidrome Authors
+  category: Media
+  icon: icon.svg
+  title:
+    en_US: Navidrome
+    es_ES: Navidrome
+  tagline:
+    en_US: Your personal music streaming server
+    es_ES: Tu servidor personal de música en streaming
+  description:
+    en_US: |
+      Navidrome is an open-source music server and streamer that lets you listen
+      to your collection from any browser or mobile client (Subsonic-compatible),
+      with smart playlists, covers, lyrics and transcoding.
+
+      It scans /music read-only; put your music in /DATA/Media. Create the first
+      admin account when you open http://<your-ZimaOS-IP>:4533.
+    es_ES: |
+      Navidrome es un servidor y reproductor de música libre que te permite escuchar
+      tu colección desde cualquier navegador o app móvil (compatible con Subsonic),
+      con listas inteligentes, carátulas, letras y transcodificación.
+
+      Escanea /music en solo lectura; coloca tu música en /DATA/Media. Crea la
+      primera cuenta de administrador al abrir http://<IP-de-tu-ZimaOS>:4533.
+  website: https://www.navidrome.org
+  repo: https://github.com/navidrome/navidrome
+  tips:
+    before_install:
+      en_US: Music is read from /DATA/Media. The first account you create is the administrator.
+      es_ES: La música se lee de /DATA/Media. La primera cuenta que crees será la de administrador.

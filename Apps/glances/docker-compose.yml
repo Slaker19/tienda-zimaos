@@ -1,0 +1,81 @@
+name: glances
+services:
+  glances:
+    image: nicolargo/glances:latest
+    pid: host
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    environment:
+      GLANCES_OPT: -w
+    restart: unless-stopped
+    network_mode: bridge
+    privileged: false
+    volumes:
+    - type: bind
+      source: /var/run/docker.sock
+      target: /var/run/docker.sock
+    - type: bind
+      source: /mnt
+      target: /mnt
+    ports:
+    - target: 61208
+      published: '61208'
+      protocol: tcp
+    - target: 61209
+      published: '61209'
+      protocol: tcp
+    x-casaos:
+      envs:
+      - container: GLANCES_OPT
+        description:
+          en_US: Glances mode
+          es_ES: Glances mode
+      ports:
+      - container: '61208'
+        description:
+          en_US: WebUI HTTP Port
+          es_ES: WebUI HTTP Port
+        protocol: tcp
+      - container: '61209'
+        description:
+          en_US: Glances API port
+          es_ES: Glances API port
+        protocol: tcp
+      volumes:
+      - container: /var/run/docker.sock
+        description:
+          en_US: Docker socket
+          es_ES: Docker socket
+      - container: /mnt
+        description:
+          en_US: Drivers mount folder
+          es_ES: Drivers mount folder
+x-casaos:
+  id: es.alvin.zima.glances
+  main: glances
+  scheme: http
+  index: /
+  port_map: '61208'
+  version: 4.5.4
+  author: joaobosconff
+  developer: Nicolas Hennion
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Glances
+    es_ES: Glances
+  tagline:
+    en_US: Cross-platform monitoring tool.
+    es_ES: Cross-platform monitoring tool.
+  description:
+    en_US: Glances is an open-source system cross-platform monitoring tool. It allows real-time monitoring of various aspects of your system such as CPU, memory, disk, network usage etc.
+    es_ES: Glances is an open-source system cross-platform monitoring tool. It allows real-time monitoring of various aspects of your system such as CPU, memory, disk, network usage etc.
+  website: https://nicolargo.github.io/glances/
+  repo: https://github.com/nicolargo/glances
+  support: https://github.com/nicolargo/glances/issues
+  docs: https://glances.readthedocs.io/

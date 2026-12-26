@@ -1,0 +1,87 @@
+name: podfetch
+services:
+  podfetch:
+    image: samuel19982/podfetch:latest
+    environment:
+      DATABASE_URL: sqlite:///app/db/podcast.db
+      POLLING_INTERVAL: '300'
+      BASIC_AUTH: 'false'
+      GPODDER_INTEGRATION_ENABLED: 'false'
+    network_mode: bridge
+    ports:
+    - target: 8000
+      published: '26138'
+      protocol: tcp
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/podfetch/podcasts
+      target: /app/podcasts
+    - type: bind
+      source: /DATA/AppData/podfetch/db
+      target: /app/db
+    x-casaos:
+      envs:
+      - container: DATABASE_URL
+        description:
+          en_US: SQLite database location (or a PostgreSQL connection string)
+          es_ES: SQLite database location (or a PostgreSQL connection string)
+      - container: POLLING_INTERVAL
+        description:
+          en_US: Minutes between checks for new episodes
+          es_ES: Minutes between checks for new episodes
+      - container: BASIC_AUTH
+        description:
+          en_US: Set to true to enable login (required for GPodder sync); also set USERNAME and PASSWORD
+          es_ES: Set to true to enable login (required for GPodder sync); also set USERNAME and PASSWORD
+      - container: GPODDER_INTEGRATION_ENABLED
+        description:
+          en_US: Set to true to enable the GPodder-compatible sync API for apps like AntennaPod
+          es_ES: Set to true to enable the GPodder-compatible sync API for apps like AntennaPod
+      ports:
+      - container: '8000'
+        description:
+          en_US: Web UI port
+          es_ES: Web UI port
+      volumes:
+      - container: /app/podcasts
+        description:
+          en_US: Downloaded podcast episodes
+          es_ES: Downloaded podcast episodes
+      - container: /app/db
+        description:
+          en_US: SQLite database
+          es_ES: SQLite database
+x-casaos:
+  id: es.alvin.zima.podfetch
+  main: podfetch
+  scheme: http
+  index: /
+  port_map: '26138'
+  version: 5.2.3
+  author: SamTV12345
+  developer: SamTV12345
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.png
+  title:
+    en_US: PodFetch
+    es_ES: PodFetch
+  tagline:
+    en_US: Sleek podcast downloader with GPodder sync
+    es_ES: Sleek podcast downloader with GPodder sync
+  description:
+    en_US: 'PodFetch is a sleek and efficient self-hosted podcast manager written in Rust. It automatically downloads new episodes of your favorite podcasts on a configurable interval and lets you listen to them from a clean, fast web UI on any device.
+
+
+      Its standout feature is a GPodder-compatible sync API: keep using mobile podcast apps like AntennaPod while subscriptions, episode actions, and playback positions stay in sync with your server. PodFetch also supports multi-user setups with invites and roles, playlists, favorites, OPML import and export, podcast search via iTunes or Podcast Index, and optional OIDC or basic authentication.'
+    es_ES: 'PodFetch is a sleek and efficient self-hosted podcast manager written in Rust. It automatically downloads new episodes of your favorite podcasts on a configurable interval and lets you listen to them from a clean, fast web UI on any device.
+
+
+      Its standout feature is a GPodder-compatible sync API: keep using mobile podcast apps like AntennaPod while subscriptions, episode actions, and playback positions stay in sync with your server. PodFetch also supports multi-user setups with invites and roles, playlists, favorites, OPML import and export, podcast search via iTunes or Podcast Index, and optional OIDC or basic authentication.'
+  website: https://samtv12345.github.io/PodFetch/
+  repo: https://github.com/SamTV12345/PodFetch
+  support: https://github.com/SamTV12345/PodFetch/issues
+  docs: https://samtv12345.github.io/PodFetch/

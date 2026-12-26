@@ -1,0 +1,100 @@
+name: libredbstudio
+services:
+  libredb-studio:
+    image: libredb/libredb-studio:latest
+    restart: unless-stopped
+    ports:
+    - target: 3000
+      published: '3016'
+      protocol: tcp
+    environment:
+      ADMIN_EMAIL: admin@libredb.org
+      ADMIN_PASSWORD: ''
+      JWT_SECRET: ''
+      STORAGE_PROVIDER: sqlite
+      STORAGE_SQLITE_PATH: /app/data/libredb-storage.db
+      AUTH_COOKIE_SECURE: 'false'
+    volumes:
+    - type: bind
+      source: /DATA/AppData/libredbstudio/data
+      target: /app/data
+    healthcheck:
+      test:
+      - CMD
+      - node
+      - -e
+      - require('http').get('http://127.0.0.1:3000/api/db/health',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    network_mode: bridge
+    privileged: false
+    x-casaos:
+      envs:
+      - container: ADMIN_EMAIL
+        description:
+          en_US: Email address for the initial admin account created on first start.
+          es_ES: Email address for the initial admin account created on first start.
+      - container: ADMIN_PASSWORD
+        description:
+          en_US: Leave empty and the app generates a strong password on first start and prints it once to the container log. Set your own only if you prefer to choose it. It applies on the first start only. To change the password later, set this to the new value, add ADMIN_PASSWORD_RESET=true, restart, then remove that variable.
+          es_ES: Leave empty and the app generates a strong password on first start and prints it once to the container log. Set your own only if you prefer to choose it. It applies on the first start only. To change the password later, set this to the new value, add ADMIN_PASSWORD_RESET=true, restart, then remove that variable.
+      - container: JWT_SECRET
+        description:
+          en_US: Leave empty and a strong secret is generated on first start. This value also encrypts saved connection passwords, so never reuse a value published anywhere. If you set your own it must be at least 32 characters, or the container exits at boot.
+          es_ES: Leave empty and a strong secret is generated on first start. This value also encrypts saved connection passwords, so never reuse a value published anywhere. If you set your own it must be at least 32 characters, or the container exits at boot.
+      - container: STORAGE_PROVIDER
+        description:
+          en_US: Storage backend. Keep as "sqlite" for a self-contained setup.
+          es_ES: Storage backend. Keep as "sqlite" for a self-contained setup.
+      - container: STORAGE_SQLITE_PATH
+        description:
+          en_US: Path to the SQLite database file inside the persistent data volume.
+          es_ES: Path to the SQLite database file inside the persistent data volume.
+      - container: AUTH_COOKIE_SECURE
+        description:
+          en_US: Keep "false" so the auth cookie works over plain HTTP on the LAN, otherwise login fails.
+          es_ES: Keep "false" so the auth cookie works over plain HTTP on the LAN, otherwise login fails.
+      ports:
+      - container: '3000'
+        description:
+          en_US: WebUI HTTP Port
+          es_ES: WebUI HTTP Port
+        protocol: tcp
+      volumes:
+      - container: /app/data
+        description:
+          en_US: LibreDB Studio data directory (SQLite database).
+          es_ES: LibreDB Studio data directory (SQLite database).
+x-casaos:
+  id: es.alvin.zima.libredbstudio
+  main: libredb-studio
+  scheme: http
+  index: /
+  port_map: '3016'
+  version: 1.2.0
+  author: libredb
+  developer: libredb
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: LibreDB Studio
+    es_ES: LibreDB Studio
+  tagline:
+    en_US: Open-source self-hosted SQL IDE.
+    es_ES: Open-source self-hosted SQL IDE.
+  description:
+    en_US: LibreDB Studio is an open-source (MIT), self-hosted SQL IDE. It provides a modern web-based interface to connect to forty-one database engines (PostgreSQL, MySQL, Oracle, Db2, SQL Server, MongoDB, Redis, ClickHouse, Cassandra, Elasticsearch, Prometheus, Apache Kafka, Neo4j, Qdrant, Milvus, InfluxDB, etcd and more), browse schemas, and write and run queries from any browser on your LAN. Some are read-only because their own SQL is. Druid, Elasticsearch and OpenSearch have no `UPDATE` and no `CREATE TABLE` at all. Several more are read-only by construction. Data is stored locally in a SQLite database, so everything stays under your control.
+    es_ES: LibreDB Studio is an open-source (MIT), self-hosted SQL IDE. It provides a modern web-based interface to connect to forty-one database engines (PostgreSQL, MySQL, Oracle, Db2, SQL Server, MongoDB, Redis, ClickHouse, Cassandra, Elasticsearch, Prometheus, Apache Kafka, Neo4j, Qdrant, Milvus, InfluxDB, etcd and more), browse schemas, and write and run queries from any browser on your LAN. Some are read-only because their own SQL is. Druid, Elasticsearch and OpenSearch have no `UPDATE` and no `CREATE TABLE` at all. Several more are read-only by construction. Data is stored locally in a SQLite database, so everything stays under your control.
+  website: https://libredb.org
+  repo: https://github.com/libredb/libredb-studio
+  support: https://github.com/libredb/libredb-studio/issues
+  docs: https://github.com/libredb/libredb-studio/tree/main/docs

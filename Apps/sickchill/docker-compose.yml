@@ -1,0 +1,87 @@
+name: sickchill
+services:
+  sickchill:
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: Europe/London
+    image: linuxserver/sickchill:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    network_mode: bridge
+    ports:
+    - target: 8081
+      published: '26149'
+      protocol: tcp
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/sickchill/config
+      target: /config
+    - type: bind
+      source: /DATA/Downloads
+      target: /downloads
+    - type: bind
+      source: /DATA/Media/TV Shows
+      target: /tv
+    x-casaos:
+      envs:
+      - container: PUID
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: PGID
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: TZ
+        description:
+          en_US: ''
+          es_ES: ''
+      ports:
+      - container: '8081'
+        description:
+          en_US: ''
+          es_ES: ''
+      volumes:
+      - container: /config
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: /downloads
+        description:
+          en_US: ''
+          es_ES: ''
+      - container: /tv
+        description:
+          en_US: ''
+          es_ES: ''
+x-casaos:
+  id: es.alvin.zima.sickchill
+  main: sickchill
+  scheme: http
+  index: /
+  port_map: '26149'
+  version: 2023.6.27
+  author: ZimaOS Team
+  developer: Sickchill Team
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Sickchill
+    es_ES: Sickchill
+  tagline:
+    en_US: Automatic video library manager for TV Shows
+    es_ES: Administrador automático de bibliotecas de video para programas de televisión
+  description:
+    en_US: 'SickChill is an automatic Video Library Manager for TV Shows. It watches for new episodes of your favorite shows, and when they are posted it does its magic: automatic torrent/nzb searching, downloading, and processing at the qualities you want.'
+    es_ES: 'SickChill es un administrador automático de bibliotecas de video para programas de televisión. Vigila nuevas episodios de tus programas favoritos, y cuando se publican, hace su magia: búsqueda automática de torrents / nzbs, descarga y procesamiento en las calidades que desea.'
+  website: https://sickchill.github.io
+  repo: https://github.com/SickChill/SickChill
+  support: https://github.com/SickChill/SickChill/issues
+  docs: https://github.com/SickChill/SickChill/wiki
