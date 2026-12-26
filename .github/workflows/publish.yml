@@ -1,5 +1,12 @@
 name: Publicar tienda ZimaOS
 
+# Compila la tienda con la acción oficial de IceWhale y publica dist/ en la
+# rama gh-pages. jsDelivr sirve esa rama por HTTPS:
+#   https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/store.json
+#
+# No necesita GitHub Pages habilitado ni permisos especiales en el token:
+# usa el GITHUB_TOKEN efímero del propio workflow (contents: write).
+
 on:
   push:
     branches:
@@ -7,31 +14,23 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
-  group: pages
+  group: publish-store
   cancel-in-progress: false
 
 jobs:
-  build:
-    name: Construir tienda v2
+  publish:
+    name: Construir y publicar tienda v2
     runs-on: ubuntu-latest
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v7
 
-      - name: Configurar GitHub Pages
-        id: pages
-        uses: actions/configure-pages@v6
-        with:
-          enablement: true
-
       - name: Estampar versión de la tienda (fecha UTC)
-        # Las imágenes van en :latest; la versión que muestra ZimaOS es la fecha
-        # de la compilación. No hay versiones de apps que mantener a mano.
+        # Las imágenes principales van en :latest; la versión que muestra
+        # ZimaOS es la fecha de compilación. No hay versiones que mantener.
         run: |
           STAMP="$(date -u +%Y.%m.%d)-r${{ github.run_number }}"
           python3 - "$STAMP" <<'PY'
@@ -51,7 +50,7 @@ jobs:
         with:
           source: .
           output: dist
-          base-url: ${{ steps.pages.outputs.base_url }}
+          base-url: https://cdn.jsdelivr.net/gh/${{ github.repository }}@gh-pages
           cache-file: .cache/build_appstore/image-size-cache.json
           digest-cache-file: .cache/build_appstore/image-digest-cache.json
 
@@ -60,23 +59,20 @@ jobs:
 
       - name: Resumen del contenido generado
         run: |
-          echo "URL base: ${{ steps.pages.outputs.base_url }}"
           find dist -maxdepth 2 -type f | sort | head -60
           echo "Apps publicadas: $(jq '.app_count' dist/index.json)"
+          echo "URL de la tienda: https://cdn.jsdelivr.net/gh/${{ github.repository }}@gh-pages/store.json"
 
-      - name: Subir artefacto de Pages
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: dist
-
-  deploy:
-    name: Desplegar en GitHub Pages
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Desplegar
-        id: deployment
-        uses: actions/deploy-pages@v5
+      - name: Publicar dist/ en la rama gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cd dist
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Tienda ZimaOS $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+          echo "Rama gh-pages actualizada."

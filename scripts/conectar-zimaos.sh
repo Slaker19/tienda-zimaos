@@ -6,13 +6,13 @@
 #  Uso:
 #    ./scripts/conectar-zimaos.sh [IP] [URL_STORE_JSON]
 #
-#  Por defecto: 192.168.1.4 y https://slaker19.github.io/tienda-zimaos/store.json
+#  Por defecto: 192.168.1.4 y https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/store.json
 #  Pide usuario y contraseña de ZimaOS por teclado; no se guardan en disco.
 # =============================================================================
 set -euo pipefail
 
 ZIMA="${1:-192.168.1.4}"
-STORE_URL="${2:-https://slaker19.github.io/tienda-zimaos/store.json}"
+STORE_URL="${2:-https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/store.json}"
 
 read -r -p "Usuario de ZimaOS: " ZIMA_USER
 read -r -s -p "Contraseña de ZimaOS: " ZIMA_PASS

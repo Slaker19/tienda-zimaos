@@ -6,7 +6,7 @@ Tienda propia para ZimaOS en el **protocolo oficial v2** (`store.json` + `index.
 - **Siempre en la última versión**: las imágenes principales usan `latest` (o la etiqueta móvil oficial del proyecto: `stable`, `release`, `main`, `server`) siempre que el proyecto la publique. No hay versiones de apps que mantener a mano.
 - **Definiciones basadas en los repositorios oficiales** de cada aplicación (compose, volúmenes, variables y puertos recomendados por el proyecto). En stacks de varios contenedores (bases de datos, motores de búsqueda, etc.) solo la imagen principal va en `latest`; las dependencias conservan la etiqueta oficial que exige la app para no romper compatibilidades.
 - **Sin choques de puertos**: cuando dos apps usaban el mismo puerto, las importadas se han reasignado automáticamente a puertos `26xxx` (el mosaico de ZimaOS abre el puerto correcto). Única excepción intencional: AdGuard Home y Pi-hole comparten el puerto 53; elige una de las dos.
-- **Compilada con la acción oficial** [`IceWhaleTech/build-appstore-action`](https://github.com/IceWhaleTech/build-appstore-action) y publicada en GitHub Pages.
+- **Compilada con la acción oficial** [`IceWhaleTech/build-appstore-action`](https://github.com/IceWhaleTech/build-appstore-action), publicada en la rama `gh-pages` y servida por **jsDelivr**. La alternativa es GitHub Pages (ver más abajo).
 - **Bilingüe**: textos en español e inglés (`es_ES` / `en_US`).
 
 📚 **[Catálogo completo de las 191 apps](APPS.md)** — una tabla por categoría con puertos, número de contenedores y descripción.
@@ -89,31 +89,31 @@ Tienda propia para ZimaOS en el **protocolo oficial v2** (`store.json` + `index.
 >
 > **Notas de convivencia:** AdGuard Home y Pi-hole no pueden usar el puerto 53 a la vez (elige una). Las variantes `[GPU]` y apps como Virtual Machine Manager, Frigate, Zigbee2MQTT o las que montan dispositivos necesitan el hardware correspondiente (NVIDIA, `/dev/kvm`, cámaras, adaptador USB...); si no existe, el contenedor no arrancará hasta editar sus dispositivos en *Avanzado*. Algunas apps importadas traen credenciales de ejemplo del catálogo oficial (Docmost, Dify, LibreChat, etc.): cámbialas si las expones fuera de tu LAN.
 
-## Publicación (ya hecha en GitHub Pages)
+## Publicación (ya hecha)
 
-La tienda está publicada desde el repositorio público [`Slaker19/tienda-zimaos`](https://github.com/Slaker19/tienda-zimaos) con GitHub Pages:
+La tienda está publicada desde el repositorio público [`Slaker19/tienda-zimaos`](https://github.com/Slaker19/tienda-zimaos). El workflow construye `dist/` y lo publica en la rama `gh-pages`; **jsDelivr** sirve esa rama por HTTPS con CORS y tipo de contenido correctos:
 
 ```text
-https://slaker19.github.io/tienda-zimaos/store.json
+https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/store.json
 ```
 
 Cada push a `main` (o lanzar a mano el workflow **Publicar tienda ZimaOS** desde la pestaña Actions) hace lo siguiente:
 
 - estampa la versión de la tienda con la fecha UTC y el número de ejecución (`YYYY.MM.DD-rN`),
-- ejecuta la acción oficial `IceWhaleTech/build-appstore-action@v1` con la URL base de Pages (`actions/configure-pages`),
+- ejecuta la acción oficial `IceWhaleTech/build-appstore-action@v1` con `base-url` apuntando a jsDelivr,
 - copia `category-list.json` y `recommend-list.json`,
-- despliega `dist/` en GitHub Pages.
+- hace commit y push forzado de `dist/` a la rama `gh-pages` con el `GITHUB_TOKEN` del propio workflow (no hace falta habilitar GitHub Pages ni tocar permisos del token).
 
-Requisito en el repositorio: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+> ¿Prefieres `https://slaker19.github.io/tienda-zimaos/`? Activa **Settings → Pages → Source: GitHub Actions** y se puede añadir un job de despliegue a Pages; mientras tanto la URL de jsDelivr funciona sin configurar nada y es la que usa la tienda.
 
 ## Añadir la tienda a ZimaOS
 
-**Desde la interfaz:** App Store → tienda de la comunidad / fuentes personalizadas → **+** → pega `https://slaker19.github.io/tienda-zimaos/store.json` → confirmar. La tienda aparece como un grupo propio (**Alvin Store**) y sus apps se instalan con el botón normal.
+**Desde la interfaz:** App Store → tienda de la comunidad / fuentes personalizadas → **+** → pega `https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/store.json` → confirmar. La tienda aparece como un grupo propio (**Alvin Store**) y sus apps se instalan con el botón normal.
 
 **Desde la terminal (API oficial de ZimaOS):**
 
 ```bash
-./scripts/conectar-zimaos.sh 192.168.1.4 https://slaker19.github.io/tienda-zimaos/store.json
+./scripts/conectar-zimaos.sh 192.168.1.4 https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/store.json
 ```
 
 Pide usuario y contraseña de ZimaOS (no los guarda). Hace el mismo `POST /v3/app_store/repo` que la interfaz.

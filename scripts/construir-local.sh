@@ -15,7 +15,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 WORK="${TMPDIR:-/tmp}/zima-store-build"
 ACTION_REF="${ACTION_REF:-v1}"
-BASE_URL="${BASE_URL:-https://slaker19.github.io/tienda-zimaos}"
+BASE_URL="${BASE_URL:-https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages}"
 
 mkdir -p "$WORK/action" "$WORK/libs" "$WORK/cache"
 
