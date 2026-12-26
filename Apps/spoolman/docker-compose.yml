@@ -1,0 +1,57 @@
+name: spoolman
+services:
+  spoolman:
+    image: ghcr.io/donkie/spoolman:latest
+    ports:
+    - target: 8000
+      published: '27344'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/spoolman/data
+      target: /home/app/.local/share/spoolman
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      TZ: Europe/Madrid
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8000'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /home/app/.local/share/spoolman
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.spoolman
+  main: spoolman
+  scheme: http
+  index: /
+  port_map: '27344'
+  version: 2026.12.26
+  author: Alvin
+  developer: Spoolman
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: Spoolman
+    es_ES: Spoolman
+  tagline:
+    en_US: 3D printing filament spool inventory manager
+    es_ES: Gestor de inventario de bobinas de filamento para impresión 3D
+  description:
+    en_US: 'Spoolman tracks your 3D printer filament spools: register filament types, colors, vendors, spool weights, costs and locations, record usage and remaining weight, link spools to printers via OctoPrint or Klipper plugins and query everything through its API.'
+    es_ES: 'Spoolman gestiona tus bobinas de filamento de impresión 3D: registra tipos de filamento, colores, fabricantes, pesos de bobina, costes y ubicaciones, anota uso y peso restante, enlaza bobinas con impresoras mediante plugins de OctoPrint o Klipper y consulta todo por API.'
+  website: https://github.com/Donkie/Spoolman
+  repo: https://github.com/Donkie/Spoolman
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27344 and start adding your spools; data is stored in /DATA/AppData/spoolman/data.
+      es_ES: Abre http://192.168.1.4:27344 y empieza a añadir bobinas; los datos están en /DATA/AppData/spoolman/data.

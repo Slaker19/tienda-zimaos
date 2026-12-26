@@ -1,0 +1,56 @@
+name: maintainerr
+services:
+  maintainerr:
+    image: ghcr.io/maintainerr/maintainerr:latest
+    ports:
+    - target: 6246
+      published: '27350'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/maintainerr/data
+      target: /opt/data
+    environment:
+      TZ: Europe/Madrid
+    user: 1000:1000
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '6246'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /opt/data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.maintainerr
+  main: maintainerr
+  scheme: http
+  index: /
+  port_map: '27350'
+  version: 2026.12.26
+  author: Alvin
+  developer: Maintainerr
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: Maintainerr
+    es_ES: Maintainerr
+  tagline:
+    en_US: Automated media library cleanup and collection rules for Plex and Jellyfin
+    es_ES: Limpieza automática de bibliotecas y reglas de colecciones para Plex y Jellyfin
+  description:
+    en_US: 'Maintainerr automates media library maintenance: define rules based on watch status, ratings, age, size and more to mark media for deletion or add it to collections, and schedule automatic cleanup jobs for Plex, Jellyfin and Emby.'
+    es_ES: 'Maintainerr automatiza el mantenimiento de tu biblioteca: define reglas basadas en estado de visionado, valoraciones, antigüedad, tamaño y más para marcar medios para borrar o añadirlos a colecciones, y programa tareas automáticas para Plex, Jellyfin y Emby.'
+  website: https://github.com/Maintainerr/Maintainerr
+  repo: https://github.com/Maintainerr/Maintainerr
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27350 and connect your media server in settings; data is in /DATA/AppData/maintainerr/data.
+      es_ES: Abre http://192.168.1.4:27350 y conecta tu servidor multimedia en ajustes; los datos están en /DATA/AppData/maintainerr/data.

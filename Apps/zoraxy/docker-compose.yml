@@ -1,0 +1,85 @@
+name: zoraxy
+services:
+  zoraxy:
+    image: zoraxydocker/zoraxy:latest
+    ports:
+    - target: 80
+      published: '27309'
+      protocol: tcp
+    - target: 443
+      published: '27310'
+      protocol: tcp
+    - target: 443
+      published: '27311'
+      protocol: udp
+    - target: 8000
+      published: '27312'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/zoraxy/zoraxy-data-0
+      target: /opt/zoraxy/config
+    - type: bind
+      source: /DATA/AppData/zoraxy/zoraxy-data-1
+      target: /opt/zoraxy/plugin
+    environment:
+      DOCKER: 'false'
+      PORT: '8000'
+      TZ: Europe/Madrid
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '80'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      - container: '443'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      - container: 443/udp
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      - container: '8000'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /opt/zoraxy/config
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /opt/zoraxy/plugin
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.zoraxy
+  main: zoraxy
+  scheme: http
+  index: /
+  port_map: '27312'
+  version: 2026.12.26
+  author: Alvin
+  developer: Zoraxy
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: Zoraxy
+    es_ES: Zoraxy
+  tagline:
+    en_US: General-purpose HTTP reverse proxy and forwarder with web UI
+    es_ES: Proxy inverso y reenviador HTTP general con interfaz web
+  description:
+    en_US: 'Zoraxy is a reverse proxy and forwarder aimed at homelabs: virtual hosts, subdomains, path rules, automatic HTTPS with Let''s Encrypt or ZeroSSL, basic auth, access lists, redirects, load balancing, stream proxying and monitoring, managed from a web UI.'
+    es_ES: 'Zoraxy es un proxy inverso y reenviador pensado para homelabs: hosts virtuales, subdominios, reglas por ruta, HTTPS automático con Let''s Encrypt o ZeroSSL, autenticación básica, listas de acceso, redirecciones, balanceo, proxy TCP/UDP y monitorización desde una interfaz web.'
+  website: https://zoraxy.aroz.org/
+  repo: https://github.com/tobychui/zoraxy
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27312 for the management UI. HTTP/HTTPS traffic can be published on ports 27309/27310 from the environment; configure your hosts inside.
+      es_ES: Abre http://192.168.1.4:27312 para la interfaz de gestión. El tráfico HTTP/HTTPS se publica en los puertos 27309/27310; configura tus hosts dentro.

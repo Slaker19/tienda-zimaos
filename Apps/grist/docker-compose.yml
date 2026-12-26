@@ -1,0 +1,55 @@
+name: grist
+services:
+  grist:
+    image: gristlabs/grist:latest
+    ports:
+    - target: 8484
+      published: '27340'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/grist/data
+      target: /persist
+    environment:
+      GRIST_SESSION_SECRET: e2dd6bd1740920e77e3cdf0baecc939f75fb523e0d07c5d8f714ab7ac04e653a
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8484'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /persist
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.grist
+  main: grist
+  scheme: http
+  index: /
+  port_map: '27340'
+  version: 2026.12.26
+  author: Alvin
+  developer: Grist
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: Grist
+    es_ES: Grist
+  tagline:
+    en_US: Spreadsheet-database hybrid for data and workflows
+    es_ES: Híbrido de hoja de cálculo y base de datos para datos y flujos
+  description:
+    en_US: 'Grist combines spreadsheets with a relational database: build tables with typed columns, formulas and references, create custom widgets, forms, dashboards and views, share documents, and automate workflows with Python formulas and API access.'
+    es_ES: 'Grist combina hojas de cálculo con base de datos relacional: crea tablas con columnas tipadas, fórmulas y referencias, widgets, formularios, paneles y vistas personalizadas, comparte documentos y automatiza flujos con fórmulas Python y API.'
+  website: https://www.getgrist.com/
+  repo: https://github.com/gristlabs/grist-core
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27340; the first-run boot key is printed in the container logs (docker logs <container>). Data is in /DATA/AppData/grist/data.
+      es_ES: Abre http://192.168.1.4:27340; la clave de primer inicio aparece en los logs del contenedor (docker logs <container>). Los datos están en /DATA/AppData/grist/data.

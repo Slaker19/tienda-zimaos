@@ -1,0 +1,60 @@
+name: sqlpage
+services:
+  sqlpage:
+    image: lovasoa/sqlpage:latest-duckdb
+    ports:
+    - target: 8080
+      published: '27332'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/sqlpage/website
+      target: /var/www
+    - type: bind
+      source: /DATA/AppData/sqlpage/data
+      target: /var/lib/sqlpage
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /var/www
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /var/lib/sqlpage
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.sqlpage
+  main: sqlpage
+  scheme: http
+  index: /
+  port_map: '27332'
+  version: 2026.12.26
+  author: Alvin
+  developer: SQLPage
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: SQLPage
+    es_ES: SQLPage
+  tagline:
+    en_US: Build web apps from SQL queries with SQLPage
+    es_ES: Crea aplicaciones web a partir de consultas SQL con SQLPage
+  description:
+    en_US: 'SQLPage is a web application server that builds pages from SQL files: write SQL queries and simple .sql files to create dashboards, forms, tables, charts and CRUD apps backed by SQLite, DuckDB or PostgreSQL, without a frontend framework.'
+    es_ES: 'SQLPage es un servidor de aplicaciones web que construye páginas a partir de archivos SQL: escribe consultas y archivos .sql sencillos para crear paneles, formularios, tablas, gráficas y apps CRUD con SQLite, DuckDB o PostgreSQL sin framework frontend.'
+  website: https://sql-page.com/
+  repo: https://github.com/sqlpage/SQLPage
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27332; put your .sql files in /DATA/AppData/sqlpage/website. The default DuckDB database is in /DATA/AppData/sqlpage/data.
+      es_ES: Abre http://192.168.1.4:27332; coloca tus archivos .sql en /DATA/AppData/sqlpage/website. La base DuckDB por defecto está en /DATA/AppData/sqlpage/data.

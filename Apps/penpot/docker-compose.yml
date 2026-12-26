@@ -1,0 +1,173 @@
+name: penpot
+services:
+  db:
+    image: docker.io/library/postgres:15
+    volumes:
+    - type: bind
+      source: /DATA/AppData/penpot/penpot-database
+      target: /var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: penpot
+      POSTGRES_USER: penpot
+      POSTGRES_PASSWORD: 8e1636cbebbf4033572f8d48772649876d4d363fcb25ff084613f3e974d60bd4
+      POSTGRES_INITDB_ARGS: --data-checksums
+    stop_signal: SIGINT
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U penpot -d penpot
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    x-casaos:
+      volumes:
+      - container: /var/lib/postgresql/data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+  valkey:
+    image: docker.io/valkey/valkey:8.1
+    stop_signal: SIGTERM
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD
+      - valkey-cli
+      - ping
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  backend:
+    image: docker.io/penpotapp/backend:latest
+    volumes:
+    - type: bind
+      source: /DATA/AppData/penpot/penpot-assets
+      target: /opt/data/assets
+    environment:
+      PENPOT_FLAGS: enable-registration disable-email-verification disable-smtp disable-secure-session-cookies disable-admin-console disable-mcp
+      PENPOT_PUBLIC_URI: http://192.168.1.4:27365
+      PENPOT_SECRET_KEY: 62b1c28c401a6f91184f54c1a7b3ae4e49a9ab042d81c46c9810711bc7063541
+      PENPOT_DATABASE_URI: postgresql://db/penpot
+      PENPOT_DATABASE_USERNAME: penpot
+      PENPOT_DATABASE_PASSWORD: 8e1636cbebbf4033572f8d48772649876d4d363fcb25ff084613f3e974d60bd4
+      PENPOT_REDIS_URI: redis://valkey/0
+      PENPOT_OBJECTS_STORAGE_BACKEND: fs
+      PENPOT_OBJECTS_STORAGE_FS_DIRECTORY: /opt/data/assets
+      PENPOT_TELEMETRY_ENABLED: 'false'
+    entrypoint:
+    - /bin/bash
+    - -ec
+    - uri="${PENPOT_DATABASE_URI#postgresql://}"; authority="${uri%%/*}"; if [[ "$authority" = *@* ]]; then uri="${uri#*@}"; fi; export PENPOT_DATABASE_URI="postgresql://$uri"; exec /bin/bash run.sh
+    depends_on:
+      db:
+        condition: service_healthy
+      valkey:
+        condition: service_healthy
+    healthcheck:
+      interval: 3s
+      retries: 40
+      start_period: 10s
+      test:
+      - CMD
+      - curl
+      - --fail
+      - --silent
+      - http://127.0.0.1:6060/readyz
+      timeout: 4s
+    stop_signal: SIGTERM
+    restart: unless-stopped
+    x-casaos:
+      volumes:
+      - container: /opt/data/assets
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+  exporter:
+    image: docker.io/penpotapp/exporter:latest
+    environment:
+      PENPOT_FLAGS: enable-registration disable-email-verification disable-smtp disable-secure-session-cookies disable-admin-console disable-mcp
+      PENPOT_PUBLIC_URI: http://192.168.1.4:27365
+      PENPOT_SECRET_KEY: 62b1c28c401a6f91184f54c1a7b3ae4e49a9ab042d81c46c9810711bc7063541
+      PENPOT_INTERNAL_URI: http://frontend:8080
+      PENPOT_REDIS_URI: redis://valkey/0
+    depends_on:
+      valkey:
+        condition: service_healthy
+    healthcheck:
+      interval: 3s
+      retries: 40
+      start_period: 10s
+      test:
+      - CMD
+      - curl
+      - --fail
+      - --silent
+      - http://127.0.0.1:6061/readyz
+      timeout: 4s
+    stop_signal: SIGTERM
+    restart: unless-stopped
+  frontend:
+    image: docker.io/penpotapp/frontend:latest
+    ports:
+    - target: 8080
+      published: '27365'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/penpot/penpot-assets
+      target: /opt/data/assets
+    environment:
+      PENPOT_FLAGS: enable-registration disable-email-verification disable-smtp disable-secure-session-cookies disable-admin-console disable-mcp
+      PENPOT_PUBLIC_URI: http://192.168.1.4:27365
+    entrypoint:
+    - /bin/bash
+    - -ec
+    - read -r backend _ < <(getent ahostsv4 backend); read -r exporter _ < <(getent ahostsv4 exporter); [[ -n "$backend" && -n "$exporter" ]]; export PENPOT_BACKEND_URI="http://$backend:6060" PENPOT_EXPORTER_URI="http://$exporter:6061"; exec /bin/bash /entrypoint.sh nginx -g "daemon off;"
+    depends_on:
+      backend:
+        condition: service_healthy
+      exporter:
+        condition: service_healthy
+    stop_signal: SIGTERM
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /opt/data/assets
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.penpot
+  main: frontend
+  scheme: http
+  index: /
+  port_map: '27365'
+  version: 2026.12.26
+  author: Alvin
+  developer: Penpot
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.png
+  title:
+    en_US: Penpot
+    es_ES: Penpot
+  tagline:
+    en_US: Open-source design and prototyping platform for teams
+    es_ES: Plataforma de diseño y prototipado open source para equipos
+  description:
+    en_US: 'Penpot is a collaborative design platform: create designs, wireframes, interactive prototypes and design systems in the browser, work in real time with your team, inspect code and hand off assets, using open formats and self-hosted storage.'
+    es_ES: 'Penpot es una plataforma de diseño colaborativo: crea diseños, wireframes, prototipos interactivos y sistemas de diseño en el navegador, trabaja en tiempo real con tu equipo, inspecciona código y entrega recursos, con formatos abiertos y almacenamiento propio.'
+  website: https://penpot.app/
+  repo: https://github.com/penpot/penpot
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27365 and create the first account; it becomes administrator. The stack runs 5 services (PostgreSQL, Valkey, backend, exporter, frontend); allow ~2-4 GB RAM.
+      es_ES: Abre http://192.168.1.4:27365 y crea la primera cuenta; será administradora. El stack usa 5 servicios (PostgreSQL, Valkey, backend, exporter, frontend); reserva 2-4 GB de RAM.

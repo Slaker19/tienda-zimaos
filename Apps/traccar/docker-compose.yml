@@ -1,0 +1,60 @@
+name: traccar
+services:
+  traccar:
+    image: traccar/traccar:latest
+    ports:
+    - target: 8082
+      published: '27362'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/traccar/data
+      target: /opt/traccar/data
+    - type: bind
+      source: /DATA/AppData/traccar/logs
+      target: /opt/traccar/logs
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8082'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /opt/traccar/data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /opt/traccar/logs
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.traccar
+  main: traccar
+  scheme: http
+  index: /
+  port_map: '27362'
+  version: 2026.12.26
+  author: Alvin
+  developer: Traccar
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: Traccar
+    es_ES: Traccar
+  tagline:
+    en_US: GPS tracking server for vehicles, phones and IoT devices
+    es_ES: Servidor de rastreo GPS para vehículos, móviles y dispositivos IoT
+  description:
+    en_US: 'Traccar is a GPS tracking platform: receive positions from hundreds of GPS trackers and phone apps via supported protocols, view live maps and trips, set geofences, speed and movement alerts, and generate reports and notifications.'
+    es_ES: 'Traccar es una plataforma de rastreo GPS: recibe posiciones de cientos de localizadores y apps móviles mediante protocolos compatibles, muestra mapas y viajes en vivo, define geocercas, alertas de velocidad y movimiento y genera informes y notificaciones.'
+  website: https://www.traccar.org/
+  repo: https://github.com/traccar/traccar
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27362; the default login is admin / admin. Change the password and configure your devices to send positions to this server.
+      es_ES: Abre http://192.168.1.4:27362; el acceso por defecto es admin / admin. Cambia la contraseña y configura tus dispositivos para enviar posiciones a este servidor.

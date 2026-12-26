@@ -1,0 +1,57 @@
+name: maloja
+services:
+  maloja:
+    image: krateng/maloja:latest
+    ports:
+    - target: 42010
+      published: '27349'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/maloja/data
+      target: /data
+    environment:
+      MALOJA_DATA_DIRECTORY: /data
+      MALOJA_SKIP_SETUP: 'true'
+      MALOJA_FORCE_PASSWORD: cambia-esta-clave
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '42010'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.maloja
+  main: maloja
+  scheme: http
+  index: /
+  port_map: '27349'
+  version: 2026.12.26
+  author: Alvin
+  developer: Maloja
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: Maloja
+    es_ES: Maloja
+  tagline:
+    en_US: Self-hosted music scrobbling and listening history
+    es_ES: Scrobbling y historial de escucha de música autoalojado
+  description:
+    en_US: 'Maloja is a music scrobbling server: record the tracks you listen to from browsers, media players and services, show charts and listening history, merge scrobbles across sources and explore your music taste with a fast web interface and API.'
+    es_ES: 'Maloja es un servidor de scrobbling musical: registra las pistas que escuchas desde navegadores, reproductores y servicios, muestra gráficas e historial, combina scrobbles de varias fuentes y explora tus gustos con una interfaz web rápida y API.'
+  website: https://maloja.krateng.ch/
+  repo: https://github.com/krateng/maloja
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27349; admin access uses the password cambia-esta-clave. Configure your scrobbler clients against http://192.168.1.4:27349.
+      es_ES: Abre http://192.168.1.4:27349; el acceso de administración usa la contraseña cambia-esta-clave. Configura tus clientes de scrobbling en http://192.168.1.4:27349.

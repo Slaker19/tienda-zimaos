@@ -1,0 +1,57 @@
+name: shiori
+services:
+  shiori:
+    image: ghcr.io/go-shiori/shiori:latest
+    ports:
+    - target: 8080
+      published: '27321'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/shiori/data
+      target: /srv/shiori
+    environment:
+      SHIORI_DIR: /srv/shiori
+    command:
+    - serve
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /srv/shiori
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.shiori
+  main: shiori
+  scheme: http
+  index: /
+  port_map: '27321'
+  version: 2026.12.26
+  author: Alvin
+  developer: Shiori
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: Shiori
+    es_ES: Shiori
+  tagline:
+    en_US: Simple bookmark manager with offline archives
+    es_ES: Gestor de marcadores sencillo con archivos offline
+  description:
+    en_US: 'Shiori is a bookmark manager written in Go: save links from the web UI or browser extension, add tags and descriptions, archive the page content for offline reading, search your library and import/export bookmarks from Netscape or other tools.'
+    es_ES: 'Shiori es un gestor de marcadores escrito en Go: guarda enlaces desde la web o extensión del navegador, añade etiquetas y descripciones, archiva el contenido para leer sin conexión, busca en tu biblioteca e importa/exporta marcadores.'
+  website: https://github.com/go-shiori/shiori
+  repo: https://github.com/go-shiori/shiori
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27321; the default login is shiori / gopher. Change it immediately. Data is stored in /DATA/AppData/shiori/data.
+      es_ES: Abre http://192.168.1.4:27321; el acceso por defecto es shiori / gopher. Cámbialo de inmediato. Los datos están en /DATA/AppData/shiori/data.

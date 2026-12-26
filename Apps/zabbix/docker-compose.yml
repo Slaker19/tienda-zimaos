@@ -1,0 +1,132 @@
+name: zabbix
+services:
+  db:
+    image: docker.io/library/postgres:17-alpine
+    volumes:
+    - type: bind
+      source: /DATA/AppData/zabbix/database
+      target: /var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: zabbix
+      POSTGRES_USER: zabbix
+      POSTGRES_PASSWORD: 629d1afd3737f446edc5b907c591a87a86bb8e53766aa35231467bf964ea3f1c
+    healthcheck:
+      test:
+      - CMD
+      - pg_isready
+      - -h
+      - 127.0.0.1
+      - -U
+      - zabbix
+      - -d
+      - zabbix
+      interval: 5s
+      timeout: 3s
+      retries: 36
+    restart: unless-stopped
+    x-casaos:
+      volumes:
+      - container: /var/lib/postgresql/data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+  server:
+    image: docker.io/zabbix/zabbix-server-pgsql:alpine-7.0-latest
+    ports:
+    - target: 10051
+      published: '27371'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/zabbix/server-export
+      target: /var/lib/zabbix/export
+    - type: bind
+      source: /DATA/AppData/zabbix/server-snmptraps
+      target: /var/lib/zabbix/snmptraps
+    environment:
+      POSTGRES_DB: zabbix
+      POSTGRES_USER: zabbix
+      POSTGRES_PASSWORD: 629d1afd3737f446edc5b907c591a87a86bb8e53766aa35231467bf964ea3f1c
+      DB_SERVER_HOST: db
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+      - CMD
+      - /bin/sh
+      - -ec
+      - grep -qsE ':2743[[:space:]]+[^[:space:]]+[[:space:]]+0A[[:space:]]' /proc/net/tcp /proc/net/tcp6
+      interval: 5s
+      timeout: 3s
+      retries: 48
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '10051'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /var/lib/zabbix/export
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /var/lib/zabbix/snmptraps
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+  zabbix:
+    image: docker.io/zabbix/zabbix-web-nginx-pgsql:alpine-7.0-latest
+    ports:
+    - target: 8080
+      published: '27372'
+      protocol: tcp
+    environment:
+      POSTGRES_DB: zabbix
+      POSTGRES_USER: zabbix
+      POSTGRES_PASSWORD: 629d1afd3737f446edc5b907c591a87a86bb8e53766aa35231467bf964ea3f1c
+      DB_SERVER_HOST: db
+      ZBX_SERVER_HOST: server
+      PHP_TZ: Europe/Madrid
+    depends_on:
+      db:
+        condition: service_healthy
+      server:
+        condition: service_healthy
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+x-casaos:
+  id: es.alvin.zima.zabbix
+  main: zabbix
+  scheme: http
+  index: /
+  port_map: '27372'
+  version: 2026.12.26
+  author: Alvin
+  developer: Zabbix
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: Zabbix
+    es_ES: Zabbix
+  tagline:
+    en_US: Enterprise-class network and server monitoring platform
+    es_ES: Monitorización de redes y servidores de nivel empresarial
+  description:
+    en_US: 'Zabbix monitors servers, networks, containers, databases and applications: collect metrics with agents and agentless checks, trigger alerts with escalations, visualize graphs and dashboards, discover hosts automatically and generate capacity and availability reports.'
+    es_ES: 'Zabbix monitoriza servidores, redes, contenedores, bases de datos y aplicaciones: recoge métricas con agentes y chequeos sin agente, lanza alertas con escalado, visualiza gráficas y paneles, descubre hosts automáticamente y genera informes de capacidad y disponibilidad.'
+  website: https://www.zabbix.com/
+  repo: https://github.com/zabbix/zabbix-docker
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27372 and log in as Admin / zabbix; change the password immediately. Zabbix server listens for agents on TCP 27371; the stack runs PostgreSQL + server + web.
+      es_ES: Abre http://192.168.1.4:27372 e inicia sesión como Admin / zabbix; cambia la contraseña de inmediato. El servidor Zabbix escucha agentes en TCP 27371; el stack usa PostgreSQL + servidor + web.

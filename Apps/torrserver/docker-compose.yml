@@ -1,0 +1,64 @@
+name: torrserver
+services:
+  torrserver:
+    image: ghcr.io/yourok/torrserver:latest
+    ports:
+    - target: 8090
+      published: '27352'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/torrserver/config
+      target: /opt/ts/config
+    - type: bind
+      source: /DATA/AppData/torrserver/torrents
+      target: /opt/ts/torrents
+    environment:
+      TS_CONF_PATH: /opt/ts/config
+      TS_TORR_DIR: /opt/ts/torrents
+      TS_HTTPAUTH: '0'
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8090'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /opt/ts/config
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /opt/ts/torrents
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.torrserver
+  main: torrserver
+  scheme: http
+  index: /
+  port_map: '27352'
+  version: 2026.12.26
+  author: Alvin
+  developer: TorrServer
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.png
+  title:
+    en_US: TorrServer
+    es_ES: TorrServer
+  tagline:
+    en_US: Torrent streamer that watches torrents without full download
+    es_ES: Reproductor de torrents que permite ver sin descargar completo
+  description:
+    en_US: 'TorrServer streams torrent video content: add magnet links or .torrent files, browse files inside, start playback in the built-in web player or external players before the download finishes, and cache pieces on disk.'
+    es_ES: 'TorrServer emite contenido de vídeo por torrent: añade enlaces magnet o archivos .torrent, explora los archivos internos, reproduce en el reproductor web integrado o externo antes de terminar la descarga y guarda fragmentos en caché.'
+  website: https://github.com/YouROK/TorrServer
+  repo: https://github.com/YouROK/TorrServer
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27352; HTTP authentication is disabled by default, so keep it on your LAN or VPN. Data is in /DATA/AppData/torrserver/config and /DATA/AppData/torrserver/torrents.
+      es_ES: Abre http://192.168.1.4:27352; la autenticación HTTP está desactivada por defecto, así que mantenlo en tu LAN o VPN. Los datos están en /DATA/AppData/torrserver/config y /DATA/AppData/torrserver/torrents.

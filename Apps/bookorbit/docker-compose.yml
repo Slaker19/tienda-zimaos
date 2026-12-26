@@ -1,0 +1,105 @@
+name: bookorbit
+services:
+  postgres:
+    image: pgvector/pgvector:pg18
+    volumes:
+    - type: bind
+      source: /DATA/AppData/bookorbit/bookorbit-db
+      target: /var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: bookorbit
+      POSTGRES_PASSWORD: 90d2700e39ef5a38df535f6b9114769affe71885eb110e8acf3d16a4976f66f3
+      POSTGRES_DB: bookorbit
+      PGDATA: /var/lib/postgresql/data/pgdata
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U bookorbit -d bookorbit
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+    x-casaos:
+      volumes:
+      - container: /var/lib/postgresql/data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+  app:
+    image: ghcr.io/bookorbit/bookorbit:latest
+    ports:
+    - target: 3000
+      published: '27373'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/bookorbit/bookorbit-data
+      target: /data
+    - type: bind
+      source: /DATA/Media/Books
+      target: /books
+    environment:
+      NODE_ENV: production
+      PORT: '3000'
+      DATABASE_URL: postgresql://bookorbit:90d2700e39ef5a38df535f6b9114769affe71885eb110e8acf3d16a4976f66f3@postgres:5432/bookorbit
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: '5432'
+      POSTGRES_USER: bookorbit
+      POSTGRES_PASSWORD: 90d2700e39ef5a38df535f6b9114769affe71885eb110e8acf3d16a4976f66f3
+      POSTGRES_DB: bookorbit
+      JWT_SECRET: 5df018f33a601f855372ee2bde08e04254dc31c80afcb7658e4dfe19644a635c
+      SETUP_BOOTSTRAP_TOKEN: cambia-esta-clave
+      APP_URL: http://192.168.1.4:27373
+      CLIENT_URL: http://192.168.1.4:27373
+      TZ: Europe/Madrid
+      PUID: '1000'
+      PGID: '1000'
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '3000'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /books
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.bookorbit
+  main: app
+  scheme: http
+  index: /
+  port_map: '27373'
+  version: 2026.12.26
+  author: Alvin
+  developer: BookOrbit
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: BookOrbit
+    es_ES: BookOrbit
+  tagline:
+    en_US: Self-hosted eBook and light novel library with OPDS
+    es_ES: Biblioteca autoalojada de eBooks y novelas ligeras con OPDS
+  description:
+    en_US: 'BookOrbit manages your eBook and light novel library: organize files and metadata, scrape covers and details with metadata providers, read in the browser or send to e-readers via OPDS, sync progress and share your library with multiple users.'
+    es_ES: 'BookOrbit gestiona tu biblioteca de eBooks y novelas ligeras: organiza archivos y metadatos, obtiene portadas y detalles con proveedores, lee en el navegador o envía a lectores por OPDS, sincroniza progreso y comparte la biblioteca con varios usuarios.'
+  website: https://bookorbit.net/
+  repo: https://github.com/bookorbit/bookorbit
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27373 and enter the bootstrap token cambia-esta-clave during setup; books are read from /DATA/Media/Books. The stack runs PostgreSQL with pgvector + BookOrbit.
+      es_ES: Abre http://192.168.1.4:27373 e introduce el token de inicio cambia-esta-clave durante la configuración; los libros se leen desde /DATA/Media/Books. El stack usa PostgreSQL con pgvector + BookOrbit.

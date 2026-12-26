@@ -1,0 +1,67 @@
+name: traefik
+services:
+  traefik:
+    image: traefik:v3.7
+    ports:
+    - target: 80
+      published: '27313'
+      protocol: tcp
+    - target: 443
+      published: '27314'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/traefik/config
+      target: /etc/traefik
+    command:
+    - --ping=true
+    - --ping.entryPoint=web
+    - --entrypoints.web.address=:80
+    - --entrypoints.websecure.address=:443
+    - --providers.file.directory=/etc/traefik/dynamic
+    - --providers.file.watch=true
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '80'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      - container: '443'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /etc/traefik
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.traefik
+  main: traefik
+  scheme: http
+  index: /
+  port_map: '27313'
+  version: 2026.12.26
+  author: Alvin
+  developer: Traefik
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: Traefik
+    es_ES: Traefik
+  tagline:
+    en_US: Cloud-native reverse proxy and load balancer
+    es_ES: Proxy inverso y balanceador de carga para contenedores
+  description:
+    en_US: 'Traefik is a modern HTTP reverse proxy and load balancer that integrates with containers and services: entrypoints for web and websecure, routers, services, middlewares, TLS/ACME and a dashboard. This deployment includes default entrypoints on {port80}/{port443} ready for your configuration.'
+    es_ES: 'Traefik es un proxy inverso y balanceador HTTP moderno que se integra con contenedores y servicios: entrypoints web y websecure, routers, servicios, middlewares, TLS/ACME y panel. Este despliegue publica los entrypoints en {port80}/{port443} listos para configurar.'
+  website: https://traefik.io/traefik/
+  repo: https://github.com/traefik/traefik
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27313 (ping endpoint) or the dashboard if enabled. Add your dynamic configuration in /DATA/AppData/traefik/config.
+      es_ES: Abre http://192.168.1.4:27313 (endpoint ping) o el panel si lo activas. Añade tu configuración dinámica en /DATA/AppData/traefik/config.

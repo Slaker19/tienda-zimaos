@@ -1,0 +1,53 @@
+name: artalk
+services:
+  artalk:
+    image: docker.io/artalk/artalk-go:latest
+    ports:
+    - target: 23366
+      published: '27364'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/artalk/data
+      target: /data
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '23366'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.artalk
+  main: artalk
+  scheme: http
+  index: /
+  port_map: '27364'
+  version: 2026.12.26
+  author: Alvin
+  developer: Artalk
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.png
+  title:
+    en_US: Artalk
+    es_ES: Artalk
+  tagline:
+    en_US: Self-hosted comment system for websites and blogs
+    es_ES: Sistema de comentarios autoalojado para webs y blogs
+  description:
+    en_US: 'Artalk is a self-hosted comment system: embed comments in static sites, blogs or documentation, manage comments from a central dashboard with moderation, receive notifications via email, Telegram, DingTalk, Slack and other channels, and protect forms with captcha and spam checks.'
+    es_ES: 'Artalk es un sistema de comentarios autoalojado: incrusta comentarios en webs estáticas, blogs o documentación, modera desde un panel central, recibe avisos por correo, Telegram, DingTalk, Slack y otros canales y protege los formularios con captcha y antispam.'
+  website: https://artalk.js.org/
+  repo: https://github.com/ArtalkJS/Artalk
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27364 to verify the service. Create an administrator or configure the dashboard through the Artalk CLI inside the container; data is stored in /DATA/AppData/artalk/data.
+      es_ES: Abre http://192.168.1.4:27364 para comprobar el servicio. Crea un administrador o configura el panel con la CLI de Artalk dentro del contenedor; los datos están en /DATA/AppData/artalk/data.

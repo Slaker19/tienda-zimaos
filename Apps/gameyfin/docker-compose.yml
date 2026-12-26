@@ -1,0 +1,98 @@
+name: gameyfin
+services:
+  gameyfin:
+    image: ghcr.io/gameyfin/gameyfin:2
+    ports:
+    - target: 8080
+      published: '27347'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/gameyfin/db
+      target: /opt/gameyfin/db
+    - type: bind
+      source: /DATA/AppData/gameyfin/data
+      target: /opt/gameyfin/data
+    - type: bind
+      source: /DATA/AppData/gameyfin/backups
+      target: /opt/gameyfin/backups
+    - type: bind
+      source: /DATA/AppData/gameyfin/plugindata
+      target: /opt/gameyfin/plugindata
+    - type: bind
+      source: /DATA/AppData/gameyfin/plugins-installed
+      target: /opt/gameyfin/plugins-installed
+    - type: bind
+      source: /DATA/AppData/gameyfin/logs
+      target: /opt/gameyfin/logs
+    - type: bind
+      source: /DATA/Media/Games
+      target: /games
+    environment:
+      APP_KEY: base64:vQpf56LpGut6KhHhwCY5G26STLAUxe/7s+ApOfhcqmE=
+      APP_URL: http://192.168.1.4:27347
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /opt/gameyfin/db
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /opt/gameyfin/data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /opt/gameyfin/backups
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /opt/gameyfin/plugindata
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /opt/gameyfin/plugins-installed
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /opt/gameyfin/logs
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /games
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.gameyfin
+  main: gameyfin
+  scheme: http
+  index: /
+  port_map: '27347'
+  version: 2026.12.26
+  author: Alvin
+  developer: Gameyfin
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: Gameyfin
+    es_ES: Gameyfin
+  tagline:
+    en_US: Self-hosted video game library and launcher
+    es_ES: Biblioteca y lanzador de videojuegos autoalojado
+  description:
+    en_US: 'Gameyfin is a self-hosted game library: scan folders to catalog PC games, browse and search by metadata, covers and genres, download and launch games from the browser using Gameyfin Agent, and keep track of playtime.'
+    es_ES: 'Gameyfin es una biblioteca de juegos autoalojada: escanea carpetas para catalogar juegos de PC, navega y busca por metadatos, portadas y géneros, descarga y lanza juegos desde el navegador con Gameyfin Agent y registra el tiempo de juego.'
+  website: https://gameyfin.org/
+  repo: https://github.com/gameyfin/gameyfin
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27347 and complete the first-run setup. Put your games in /DATA/Media/Games (or change the library path in Gameyfin).
+      es_ES: Abre http://192.168.1.4:27347 y completa la configuración inicial. Coloca tus juegos en /DATA/Media/Games (o cambia la ruta de biblioteca en Gameyfin).

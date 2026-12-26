@@ -1,0 +1,55 @@
+name: homarr
+services:
+  homarr:
+    image: ghcr.io/homarr-labs/homarr:latest
+    ports:
+    - target: 7575
+      published: '27306'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/homarr/appdata
+      target: /appdata
+    environment:
+      SECRET_ENCRYPTION_KEY: 7abd49113a36ffc9c7640c2f74c7cc6e01b749c9dbd7a93d712859eb67b88ffd
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '7575'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /appdata
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.homarr
+  main: homarr
+  scheme: http
+  index: /
+  port_map: '27306'
+  version: 2026.12.26
+  author: Alvin
+  developer: Homarr
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: Homarr
+    es_ES: Homarr
+  tagline:
+    en_US: Customizable homepage dashboard for your self-hosted services
+    es_ES: Panel de inicio personalizable para tus servicios autoalojados
+  description:
+    en_US: 'Homarr is a sleek dashboard for your homelab: arrange app icons in customizable grids, add widgets for weather, system resources, calendars and media, and integrate Docker, Sonarr, Radarr, Plex, Jellyfin, Pi-hole and many other services through built-in integrations.'
+    es_ES: 'Homarr es un panel elegante para tu homelab: organiza iconos de apps en rejillas personalizables, añade widgets de clima, recursos del sistema, calendarios y medios e integra Docker, Sonarr, Radarr, Plex, Jellyfin, Pi-hole y muchos más con integraciones integradas.'
+  website: https://homarr.dev/
+  repo: https://github.com/homarr-labs/homarr
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27306 and create the first administrator account. The encryption key is generated; keep it with your backups.
+      es_ES: Abre http://192.168.1.4:27306 y crea la primera cuenta de administrador. La clave de cifrado se genera; guárdala con tus copias.

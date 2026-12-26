@@ -2,14 +2,14 @@
 
 Tienda propia para ZimaOS en el **protocolo oficial v2** (`store.json` + `index.json`), pensada para desplegar muchas apps autoalojadas en un clic desde el App Store de ZimaOS.
 
-- **246 apps** de multimedia, productividad, domótica, redes, IA, finanzas, desarrollo, juegos y acceso remoto: 85 definidas a medida desde repositorios oficiales (30 iniciales + 35 + 20 localizadas revisando el catálogo de ProxMenux) y 161 importadas del catálogo oficial de IceWhale (CasaOS-AppStore) y adaptadas a esta tienda.
+- **309 apps** de multimedia, productividad, domótica, redes, IA, finanzas, desarrollo, juegos y acceso remoto: 148 definidas a medida desde repositorios oficiales (30 iniciales + 35 + 20 localizadas revisando el catálogo de ProxMenux + 63 del lote actual) y 161 importadas del catálogo oficial de IceWhale (CasaOS-AppStore) y adaptadas a esta tienda.
 - **Siempre en la última versión**: las imágenes principales usan `latest` (o la etiqueta móvil oficial del proyecto: `stable`, `release`, `main`, `server`) siempre que el proyecto la publique. No hay versiones de apps que mantener a mano.
 - **Definiciones basadas en los repositorios oficiales** de cada aplicación (compose, volúmenes, variables y puertos recomendados por el proyecto). En stacks de varios contenedores (bases de datos, motores de búsqueda, etc.) solo la imagen principal va en `latest`; las dependencias conservan la etiqueta oficial que exige la app para no romper compatibilidades.
 - **Sin choques de puertos**: cuando dos apps usaban el mismo puerto, las importadas se han reasignado automáticamente a puertos `26xxx` (el mosaico de ZimaOS abre el puerto correcto). Única excepción intencional: AdGuard Home y Pi-hole comparten el puerto 53; elige una de las dos.
 - **Compilada con la acción oficial** [`IceWhaleTech/build-appstore-action`](https://github.com/IceWhaleTech/build-appstore-action), publicada en la rama `gh-pages` y servida por **jsDelivr**. La alternativa es GitHub Pages (ver más abajo).
 - **Bilingüe**: textos en español e inglés (`es_ES` / `en_US`).
 
-📚 **[Catálogo completo de las 246 apps](APPS.md)** — una tabla por categoría con puertos, número de contenedores y descripción.
+📚 **[Catálogo completo de las 309 apps](APPS.md)** — una tabla por categoría con puertos, número de contenedores y descripción.
 
 ### Apps destacadas (definidas a medida)
 
@@ -83,9 +83,22 @@ Tienda propia para ZimaOS en el **protocolo oficial v2** (`store.json` + `index.
 | **DiscoPanel** | 8098, 25565 (Minecraft) | Servidores de Minecraft, modpacks y proxy integrado en un clic |
 | **Servidor de Minecraft** | 25566 | Servidor de Java Edition listo para jugar (Paper, Fabric, Forge...) |
 
+### Novedades del último lote (63 apps)
+
+Definidas desde los repositorios y compose oficiales de cada proyecto (imágenes oficiales verificadas en registro), con puertos nuevos en `273xx`:
+
+- **Buscadores, notas y productividad:** SearXNG, LinkStack, Flatnotes, SilverBullet, Shiori, Readeck, Papra, linkding, Kanboard, Grist, Donetick, Super Productivity, Wakapi, Spoolman, Artalk, Apache Answer, Homarr, Dashy, Glance.
+- **Archivos, compartición y finanzas:** FileBrowser Quantum, RustFS (S3), Gokapi, Plik, Dufs, miniserve, YOURLS, BookOrbit, I Hate Money, LubeLogger.
+- **Desarrollo y monitorización:** CyberChef, DrawDB, ChartDB, Forgejo, LibreTranslate, SQLPage, Prometheus, Zipkin, GoatCounter, Umami, Zabbix, Mailpit.
+- **Redes y acceso remoto:** Zoraxy, Traefik, Caddy, MeshCentral, Termix, Sshwifty, Traccar, Homelable, Web Check, MyIP, Apache Guacamole.
+- **Multimedia y ocio:** Gameyfin, Gonic, Maloja, Maintainerr, Suwayomi Server, TorrServer, Wizarr.
+- **Hogar, diseño y colaboración:** TasmoAdmin, Penpot, Baserow.
+
+> Muchas de estas apps tienen credenciales iniciales conocidas (por ejemplo `admin / cambia-esta-clave` en linkding, Flatnotes, SilverBullet, FileBrowser Quantum, RustFS, YOURLS, Suwayomi, Maloja, Sshwifty y Homelable; `admin / admin` en Kanboard, Gonic y Traccar; `guacadmin / guacadmin` en Guacamole; `admin / umami` en Umami; `Admin / zabbix` en Zabbix). Cámbialas tras el primer acceso o antes de exponerlas fuera de la LAN.
+
 > Los puertos son los del host. Todos los datos persistentes van a `/DATA/AppData/<app>/...` y los medios compartidos a `/DATA/Media`. Cada app indica en su descripción y en sus *tips* lo que conviene revisar antes de instalar (contraseñas de ejemplo, HTTPS, firewall, etc.).
 >
-> El resto de apps (hasta 246) están en [`APPS.md`](APPS.md). Las apps importadas del catálogo oficial usan sus mismas definiciones e iconos; se les ha cambiado el ID (`es.alvin.zima.*`), las rutas `$AppID` por `/DATA/AppData/<app>`, las variables `$TZ`/`$PUID`/`$PGID` por valores fijos (Europe/Madrid, 1000) y los puertos en conflicto.
+> El resto de apps (hasta 309) están en [`APPS.md`](APPS.md). Las apps importadas del catálogo oficial usan sus mismas definiciones e iconos; se les ha cambiado el ID (`es.alvin.zima.*`), las rutas `$AppID` por `/DATA/AppData/<app>`, las variables `$TZ`/`$PUID`/`$PGID` por valores fijos (Europe/Madrid, 1000) y los puertos en conflicto.
 >
 > **Notas de convivencia:** AdGuard Home y Pi-hole no pueden usar el puerto 53 a la vez (elige una). Las variantes `[GPU]` y apps como Virtual Machine Manager, Frigate, Zigbee2MQTT o las que montan dispositivos necesitan el hardware correspondiente (NVIDIA, `/dev/kvm`, cámaras, adaptador USB...); si no existe, el contenedor no arrancará hasta editar sus dispositivos en *Avanzado*. Algunas apps importadas traen credenciales de ejemplo del catálogo oficial (Docmost, Dify, LibreChat, etc.): cámbialas si las expones fuera de tu LAN.
 
@@ -156,7 +169,7 @@ recommend-list.json             apps destacadas
 .github/workflows/publish.yml   compila con la acción oficial y despliega en Pages
 scripts/construir-local.sh      misma compilación en local
 scripts/conectar-zimaos.sh      registra la tienda en un ZimaOS por API
-APPS.md                         catálogo completo de las 246 apps con puertos
+APPS.md                         catálogo completo de las 309 apps con puertos
 ```
 
 - El resultado (`dist/`) usa el formato plano v2: `store.json`, `store.es_ES.json`, `index.json`, `index.es_ES.json`, `apps/<id>/docker-compose.yml`, `docker-compose.<arch>.yml` (imágenes fijadas por digest), `meta.json`, `meta.es_ES.json` y `assets/`. ZimaOS 1.8 pide los archivos `.es_ES.json`; por eso todas las apps tienen textos en ambos idiomas.
@@ -175,6 +188,7 @@ APPS.md                         catálogo completo de las 246 apps con puertos
 - Cada app pertenece a su proyecto original; las definiciones se basan en sus repositorios y documentación oficiales.
 - Las 161 apps importadas proceden del catálogo oficial [IceWhaleTech/CasaOS-AppStore](https://github.com/IceWhaleTech/CasaOS-AppStore) (Apache-2.0), adaptadas como se describe arriba.
 - Las 35 apps del segundo lote se definieron a partir de los repositorios y documentación oficiales de cada proyecto (imagen `latest`, volúmenes, puertos y variables recomendados por upstream), con textos propios en español e inglés.
+- Las 63 apps del cuarto lote se definieron a partir de los repositorios y compose oficiales de cada proyecto, localizadas con el catálogo OCI de ProxMenux como referencia; se verificó que cada imagen existe en su registro y se escribieron compose, iconos y textos propios en español e inglés.
 - Las 20 apps del tercer lote se localizaron revisando el catálogo OCI de [ProxMenux](https://github.com/MacRimi/ProxMenux) (`oci/catalog`) como referencia; se comprobó que cada imagen existe en Docker y que el proyecto tiene repositorio oficial, y se escribieron sus compose y textos propios.
 - Iconos: [homarr-labs/dashboard-icons](https://github.com/homarr-labs/dashboard-icons) y [selfhst/icons](https://github.com/selfhst/icons); las marcas y logotipos pertenecen a sus respectivos proyectos.
 - El contenido propio de este repositorio se publica bajo licencia MIT (ver `LICENSE`).

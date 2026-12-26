@@ -1,0 +1,61 @@
+name: ihatemoney
+services:
+  ihatemoney:
+    image: docker.io/ihatemoney/ihatemoney:latest
+    ports:
+    - target: 8000
+      published: '27355'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/ihatemoney/database
+      target: /database
+    environment:
+      SECRET_KEY: f27620a84e678cbb25d8dd8d5390378fdfb81bffeb9396f3d0d4841ed11558ca
+      SQLALCHEMY_DATABASE_URI: sqlite:////database/ihatemoney.db
+      SESSION_COOKIE_SECURE: 'False'
+      ACTIVATE_DEMO_PROJECT: 'True'
+      ACTIVATE_ADMIN_DASHBOARD: 'False'
+      ALLOW_PUBLIC_PROJECT_CREATION: 'True'
+      PORT: '8000'
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8000'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /database
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.ihatemoney
+  main: ihatemoney
+  scheme: http
+  index: /
+  port_map: '27355'
+  version: 2026.12.26
+  author: Alvin
+  developer: I Hate Money
+  category: Finance
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.png
+  title:
+    en_US: I Hate Money
+    es_ES: I Hate Money
+  tagline:
+    en_US: Shared expense tracking for groups and trips
+    es_ES: Control de gastos compartidos para grupos y viajes
+  description:
+    en_US: 'I Hate Money is a web app to split bills in groups: create a project for a trip, house or event, add members and record expenses paid by each person, and see automatically who owes what to whom with balances and settlement suggestions.'
+    es_ES: 'I Hate Money es una app web para dividir gastos en grupo: crea un proyecto para un viaje, casa o evento, añade miembros y registra gastos pagados por cada uno, y consulta automáticamente quién debe qué a quién con balances y sugerencias de liquidación.'
+  website: https://ihatemoney.org/
+  repo: https://github.com/spiral-project/ihatemoney
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27355 and create your first project; there is no global admin login. The SQLite database is in /DATA/AppData/ihatemoney/database.
+      es_ES: Abre http://192.168.1.4:27355 y crea tu primer proyecto; no hay login global de administrador. La base SQLite está en /DATA/AppData/ihatemoney/database.

@@ -1,0 +1,44 @@
+name: web-check
+services:
+  web-check:
+    image: ghcr.io/lissy93/web-check:latest
+    ports:
+    - target: 3000
+      published: '27333'
+      protocol: tcp
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '3000'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+x-casaos:
+  id: es.alvin.zima.web-check
+  main: web-check
+  scheme: http
+  index: /
+  port_map: '27333'
+  version: 2026.12.26
+  author: Alvin
+  developer: Web Check
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Web Check
+    es_ES: Web Check
+  tagline:
+    en_US: All-in-one website analysis and network diagnostics tool
+    es_ES: Análisis de sitios web y diagnóstico de red todo en uno
+  description:
+    en_US: 'Web Check inspects any website and shows a detailed report: DNS records, SSL/TLS certificate, headers, cookies, robots.txt, sitemap, server location, redirects, carbon footprint, HTTP security, open ports and technologies used.'
+    es_ES: 'Web Check analiza cualquier sitio web y muestra un informe detallado: registros DNS, certificado SSL/TLS, cabeceras, cookies, robots.txt, sitemap, ubicación del servidor, redirecciones, huella de carbono, seguridad HTTP, puertos abiertos y tecnologías usadas.'
+  website: https://web-check.xyz/
+  repo: https://github.com/Lissy93/web-check
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27333 and enter a domain to analyze. Some checks use external APIs and need outbound internet.
+      es_ES: Abre http://192.168.1.4:27333 e introduce un dominio para analizar. Algunas comprobaciones usan APIs externas y necesitan salida a internet.

@@ -1,0 +1,44 @@
+name: zipkin
+services:
+  zipkin:
+    image: openzipkin/zipkin:latest
+    ports:
+    - target: 9411
+      published: '27360'
+      protocol: tcp
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '9411'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+x-casaos:
+  id: es.alvin.zima.zipkin
+  main: zipkin
+  scheme: http
+  index: /
+  port_map: '27360'
+  version: 2026.12.26
+  author: Alvin
+  developer: Zipkin
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.png
+  title:
+    en_US: Zipkin
+    es_ES: Zipkin
+  tagline:
+    en_US: Distributed tracing system for microservices
+    es_ES: Sistema de trazado distribuido para microservicios
+  description:
+    en_US: 'Zipkin collects and displays distributed traces: instrument your applications to report spans, search traces by service, operation, tags and duration, inspect call timelines and dependencies and troubleshoot latency across microservices.'
+    es_ES: 'Zipkin recoge y muestra trazas distribuidas: instrumenta tus aplicaciones para enviar spans, busca trazas por servicio, operación, etiquetas y duración, inspecciona líneas de tiempo de llamadas y dependencias y diagnostica latencias entre microservicios.'
+  website: https://github.com/openzipkin/zipkin
+  repo: https://github.com/openzipkin/zipkin
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27360 to view traces; send spans to http://192.168.1.4:27360 from your instrumented services.
+      es_ES: Abre http://192.168.1.4:27360 para ver las trazas; envía los spans a http://192.168.1.4:27360 desde tus servicios instrumentados.

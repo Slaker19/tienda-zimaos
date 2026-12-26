@@ -1,0 +1,56 @@
+name: plik
+services:
+  plik:
+    image: docker.io/rootgg/plik:latest
+    ports:
+    - target: 8080
+      published: '27325'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/plik/data
+      target: /data
+    environment:
+      PLIKD_DATA_BACKEND_CONFIG: '{"Directory":"/data/files"}'
+      PLIKD_METADATA_BACKEND_CONFIG: '{"Driver":"sqlite3","ConnectionString":"/data/plik.db"}'
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.plik
+  main: plik
+  scheme: http
+  index: /
+  port_map: '27325'
+  version: 2026.12.26
+  author: Alvin
+  developer: Plik
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.png
+  title:
+    en_US: Plik
+    es_ES: Plik
+  tagline:
+    en_US: Temporary file upload and sharing service
+    es_ES: Servicio temporal de subida y compartición de archivos
+  description:
+    en_US: 'Plik is a scalable file sharing service: upload files with a simple UI, CLI or API, set expiration dates and download limits, protect uploads with passwords, use one-shot downloads and store data on disk or S3.'
+    es_ES: 'Plik es un servicio escalable de compartición de archivos: sube archivos con una interfaz sencilla, CLI o API, fija caducidad y límites de descargas, protege subidas con contraseña, usa descargas de un solo uso y guarda datos en disco o S3.'
+  website: https://github.com/root-gg/plik
+  repo: https://github.com/root-gg/plik
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27325; anonymous uploads are enabled by default. Files are stored in /DATA/AppData/plik/data.
+      es_ES: Abre http://192.168.1.4:27325; las subidas anónimas están activas por defecto. Los archivos están en /DATA/AppData/plik/data.

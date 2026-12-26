@@ -1,0 +1,93 @@
+name: homelable
+services:
+  backend:
+    image: ghcr.io/pouzor/homelable-backend:latest
+    ports:
+    - target: 8000
+      published: '27374'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/homelable/backend_data
+      target: /app/data
+    environment:
+      SQLITE_PATH: /app/data/homelab.db
+      SECRET_KEY: 2ce5684eecabe96b05791dca042593befb0e0516dce4b83418ff632c92a76e49
+      AUTH_MODE: local
+      AUTH_USERNAME: admin
+      PROXMENUX_ADMIN_PASSWORD: cambia-esta-clave
+      STATUS_CHECKER_INTERVAL: '60'
+    entrypoint:
+    - /bin/sh
+    - -c
+    - AUTH_PASSWORD_HASH=$(python -c 'import bcrypt, os, sys; print(bcrypt.hashpw(os.environ[sys.argv[1]].encode(), bcrypt.gensalt()).decode())' PROXMENUX_ADMIN_PASSWORD) && export AUTH_PASSWORD_HASH && unset PROXMENUX_ADMIN_PASSWORD && exec uvicorn app.main:app --host 0.0.0.0 --port 8000
+    healthcheck:
+      interval: 5s
+      retries: 20
+      start_period: 10s
+      test:
+      - CMD
+      - curl
+      - -fsS
+      - http://127.0.0.1:8000/api/v1/health
+      timeout: 5s
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8000'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /app/data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+  frontend:
+    image: ghcr.io/pouzor/homelable-frontend:latest
+    ports:
+    - target: 80
+      published: '27375'
+      protocol: tcp
+    environment:
+      BACKEND_UPSTREAM: backend:8000
+      PROXMENUX_ADMIN_PASSWORD: cambia-esta-clave
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '80'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+x-casaos:
+  id: es.alvin.zima.homelable
+  main: frontend
+  scheme: http
+  index: /
+  port_map: '27375'
+  version: 2026.12.26
+  author: Alvin
+  developer: Homelable
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.svg
+  title:
+    en_US: Homelable
+    es_ES: Homelable
+  tagline:
+    en_US: Visual mapper and monitor for your homelab network
+    es_ES: Mapa visual y monitor de la red de tu homelab
+  description:
+    en_US: 'Homelable maps, documents and monitors your homelab: scan your LAN to discover devices, import Proxmox, Zigbee and Z-Wave entities, draw interactive topology canvases and floor plans, document connections and monitor device availability from one dashboard.'
+    es_ES: 'Homelable mapea, documenta y monitoriza tu homelab: escanea tu LAN para descubrir dispositivos, importa entidades de Proxmox, Zigbee y Z-Wave, dibuja topologías interactivas y planos, documenta conexiones y vigila la disponibilidad desde un panel.'
+  website: https://github.com/Pouzor/homelable
+  repo: https://github.com/Pouzor/homelable
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27375 and log in as admin / cambia-esta-clave. Review the scan configuration before starting a network scan; the backend runs separately.
+      es_ES: Abre http://192.168.1.4:27375 e inicia sesión como admin / cambia-esta-clave. Revisa la configuración de escaneo antes de lanzarlo; el backend se ejecuta en otro servicio.

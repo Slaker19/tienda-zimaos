@@ -1,0 +1,57 @@
+name: glance
+services:
+  glance:
+    image: glanceapp/glance:latest
+    ports:
+    - target: 8080
+      published: '27308'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/glance/config
+      target: /app/config
+    restart: unless-stopped
+    entrypoint:
+    - /bin/sh
+    - -c
+    - '[ -f /app/config/glance.yml ] || printf ''pages:\n  - name: Home\n    columns:\n      - size: small\n        widgets:\n          - type: calendar\n          - type: clock\n      - size: full\n        widgets:\n          - type: bookmarks\n            groups:\n              - title: Enlaces\n                links:\n                  - title: Proxmox\n                    url: https://www.proxmox.com\n'' > /app/config/glance.yml; exec /app/glance --config /app/config/glance.yml'
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /app/config
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.glance
+  main: glance
+  scheme: http
+  index: /
+  port_map: '27308'
+  version: 2026.12.26
+  author: Alvin
+  developer: Glance
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: Glance
+    es_ES: Glance
+  tagline:
+    en_US: Fast, configurable start page with widgets and service feeds
+    es_ES: Página de inicio rápida y configurable con widgets y feeds de servicios
+  description:
+    en_US: 'Glance is a lightweight homepage: configure pages and widgets in YAML to show bookmarks, custom apps, RSS feeds, Reddit, Hacker News, Docker or service status, weather, clock, stocks, search and integration feeds from your homelab.'
+    es_ES: 'Glance es una página de inicio ligera: configura páginas y widgets en YAML para mostrar marcadores, apps, feeds RSS, Reddit, Hacker News, estado de Docker o servicios, clima, reloj, bolsa, búsqueda y feeds de tu homelab.'
+  website: https://glanceapp.org/
+  repo: https://github.com/glanceapp/glance
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27308; a minimal default page is created at /DATA/AppData/glance/config/glance.yml. Edit it to add your widgets and bookmarks.
+      es_ES: Abre http://192.168.1.4:27308; se crea una página mínima por defecto en /DATA/AppData/glance/config/glance.yml. Edítala para añadir tus widgets y marcadores.

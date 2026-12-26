@@ -1,0 +1,58 @@
+name: wizarr
+services:
+  wizarr:
+    image: ghcr.io/wizarrrr/wizarr:latest
+    ports:
+    - target: 5690
+      published: '27353'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/wizarr/data
+      target: /data
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      DISABLE_BUILTIN_AUTH: 'false'
+      TZ: Europe/Madrid
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '5690'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.wizarr
+  main: wizarr
+  scheme: http
+  index: /
+  port_map: '27353'
+  version: 2026.12.26
+  author: Alvin
+  developer: Wizarr
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: Wizarr
+    es_ES: Wizarr
+  tagline:
+    en_US: Invitation and onboarding system for Plex, Jellyfin and Emby
+    es_ES: Sistema de invitaciones y bienvenida para Plex, Jellyfin y Emby
+  description:
+    en_US: 'Wizarr automates media server invitations: generate invite links and invitation codes, create user accounts, send welcome emails, guide new users through setup steps, manage expiry and invitations for Plex, Jellyfin and Emby.'
+    es_ES: 'Wizarr automatiza las invitaciones a tu servidor multimedia: genera enlaces y códigos de invitación, crea cuentas de usuario, envía correos de bienvenida, guía a los nuevos usuarios y gestiona caducidad e invitaciones para Plex, Jellyfin y Emby.'
+  website: https://github.com/wizarrrr/wizarr
+  repo: https://github.com/wizarrrr/wizarr
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27353 and create the first administrator account in the setup wizard; data is in /DATA/AppData/wizarr/data.
+      es_ES: Abre http://192.168.1.4:27353 y crea la primera cuenta de administrador en el asistente; los datos están en /DATA/AppData/wizarr/data.

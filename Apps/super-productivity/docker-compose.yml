@@ -1,0 +1,44 @@
+name: super-productivity
+services:
+  super-productivity:
+    image: johannesjo/super-productivity:latest
+    ports:
+    - target: 80
+      published: '27342'
+      protocol: tcp
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '80'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+x-casaos:
+  id: es.alvin.zima.super-productivity
+  main: super-productivity
+  scheme: http
+  index: /
+  port_map: '27342'
+  version: 2026.12.26
+  author: Alvin
+  developer: Super Productivity
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: Super Productivity
+    es_ES: Super Productivity
+  tagline:
+    en_US: To-do list, time tracker and productivity app
+    es_ES: Lista de tareas, cronómetro y app de productividad
+  description:
+    en_US: 'Super Productivity is a to-do and time-tracking app for organizing work: projects, tasks, subtasks, priorities, time estimates and tracking, Pomodoro timer, idle detection, daily and weekly summaries, bookmarks and integrations like Jira, GitLab, GitHub and Trello.'
+    es_ES: 'Super Productivity es una app de tareas y seguimiento de tiempo para organizar el trabajo: proyectos, tareas, subtareas, prioridades, estimaciones y registro de tiempo, Pomodoro, detección de inactividad, resúmenes diarios y semanales, marcadores e integraciones con Jira, GitLab, GitHub y Trello.'
+  website: https://super-productivity.com/
+  repo: https://github.com/super-productivity/super-productivity
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27342; the app stores data in your browser by default. Use its sync/export options to move data between devices.
+      es_ES: Abre http://192.168.1.4:27342; la app guarda los datos en tu navegador por defecto. Usa sus opciones de exportación/sincronización para mover datos entre dispositivos.

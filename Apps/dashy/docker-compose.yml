@@ -1,0 +1,53 @@
+name: dashy
+services:
+  dashy:
+    image: lissy93/dashy:latest
+    ports:
+    - target: 8080
+      published: '27307'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/dashy/user-data
+      target: /app/user-data
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /app/user-data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.dashy
+  main: dashy
+  scheme: http
+  index: /
+  port_map: '27307'
+  version: 2026.12.26
+  author: Alvin
+  developer: Dashy
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: Dashy
+    es_ES: Dashy
+  tagline:
+    en_US: Highly customizable personal startpage for self-hosted apps
+    es_ES: Página de inicio personal muy personalizable para apps autoalojadas
+  description:
+    en_US: 'Dashy is a configurable start page: group bookmarks into sections, add icons, widgets, status checks, search and themes, and edit configuration from a YAML file or its built-in config editor with many ready-made widgets and layouts.'
+    es_ES: 'Dashy es una página de inicio configurable: agrupa marcadores en secciones, añade iconos, widgets, comprobaciones de estado, búsqueda y temas, y edita la configuración desde YAML o su editor integrado con muchos widgets y diseños.'
+  website: https://dashy.to
+  repo: https://github.com/Lissy93/dashy
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27307; edit /DATA/AppData/dashy/user-data/conf.yml (or use the config editor) to add your links.
+      es_ES: Abre http://192.168.1.4:27307; edita /DATA/AppData/dashy/user-data/conf.yml (o usa el editor integrado) para añadir tus enlaces.

@@ -1,0 +1,67 @@
+name: kanboard
+services:
+  kanboard:
+    image: kanboard/kanboard:latest
+    ports:
+    - target: 80
+      published: '27339'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/kanboard/data
+      target: /var/www/app/data
+    - type: bind
+      source: /DATA/AppData/kanboard/plugins
+      target: /var/www/app/plugins
+    - type: bind
+      source: /DATA/AppData/kanboard/ssl
+      target: /etc/nginx/ssl
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '80'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /var/www/app/data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /var/www/app/plugins
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /etc/nginx/ssl
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.kanboard
+  main: kanboard
+  scheme: http
+  index: /
+  port_map: '27339'
+  version: 2026.12.26
+  author: Alvin
+  developer: Kanboard
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: Kanboard
+    es_ES: Kanboard
+  tagline:
+    en_US: Simple Kanban project management with SQLite
+    es_ES: Gestión de proyectos Kanban sencilla con SQLite
+  description:
+    en_US: 'Kanboard is a lightweight project management tool based on Kanban: boards, columns, swimlanes, tasks and subtasks, drag and drop, due dates, categories, time tracking, comments, attachments and plugins, using SQLite by default.'
+    es_ES: 'Kanboard es una herramienta ligera de gestión de proyectos basada en Kanban: tableros, columnas, swimlanes, tareas y subtareas, arrastrar y soltar, fechas, categorías, control de tiempo, comentarios, adjuntos y plugins, con SQLite por defecto.'
+  website: https://kanboard.org/
+  repo: https://github.com/kanboard/kanboard
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27339; the default login is admin / admin. Change the password immediately.
+      es_ES: Abre http://192.168.1.4:27339; el acceso por defecto es admin / admin. Cambia la contraseña de inmediato.

@@ -1,0 +1,44 @@
+name: myip
+services:
+  myip:
+    image: jason5ng32/myip:latest
+    ports:
+    - target: 18966
+      published: '27334'
+      protocol: tcp
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '18966'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+x-casaos:
+  id: es.alvin.zima.myip
+  main: myip
+  scheme: http
+  index: /
+  port_map: '27334'
+  version: 2026.12.26
+  author: Alvin
+  developer: MyIP
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: MyIP
+    es_ES: MyIP
+  tagline:
+    en_US: 'What is my IP: public IP, geolocation and network tools'
+    es_ES: 'Cuál es mi IP: IP pública, geolocalización y herramientas de red'
+  description:
+    en_US: 'MyIP is an all-in-one network toolbox: shows your public IPv4/IPv6 with geolocation, ISP and ASN, runs ping, port and DNS leak tests, looks up whois, checks website availability, resolves DNS, tests speed and provides many other network utilities.'
+    es_ES: 'MyIP es una caja de herramientas de red todo en uno: muestra tu IPv4/IPv6 pública con geolocalización, ISP y ASN, hace ping, pruebas de fugas DNS y puertos, whois, comprobación de webs, resolución DNS, test de velocidad y otras utilidades.'
+  website: https://ipcheck.ing/
+  repo: https://github.com/jason5ng32/MyIP
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27334; some tools call external services to discover your public IP and run lookups.
+      es_ES: Abre http://192.168.1.4:27334; algunas herramientas consultan servicios externos para obtener tu IP pública y hacer búsquedas.

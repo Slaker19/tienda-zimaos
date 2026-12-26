@@ -1,0 +1,55 @@
+name: dufs
+services:
+  dufs:
+    image: sigoden/dufs:latest
+    ports:
+    - target: 5000
+      published: '27326'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/dufs/dufs-data
+      target: /data
+    command:
+    - /data
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '5000'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.dufs
+  main: dufs
+  scheme: http
+  index: /
+  port_map: '27326'
+  version: 2026.12.26
+  author: Alvin
+  developer: Dufs
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: Dufs
+    es_ES: Dufs
+  tagline:
+    en_US: Static file server with WebDAV, upload and search
+    es_ES: Servidor de archivos estático con WebDAV, subida y búsqueda
+  description:
+    en_US: 'Dufs is a single-binary file server: serve a directory over HTTP and WebDAV, browse with a clean UI, upload, delete, edit and search files, authenticate users, set read-only or read-write permissions and expose a REST API.'
+    es_ES: 'Dufs es un servidor de archivos de un solo binario: sirve una carpeta por HTTP y WebDAV, navega con una interfaz limpia, sube, borra, edita y busca archivos, autentica usuarios, define permisos de solo lectura o escritura y ofrece API REST.'
+  website: https://github.com/sigoden/dufs
+  repo: https://github.com/sigoden/dufs
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27326; it exposes /DATA/AppData/dufs/dufs-data. Review access before exposing it outside your LAN.
+      es_ES: Abre http://192.168.1.4:27326; expone /DATA/AppData/dufs/dufs-data. Revisa el acceso antes de exponerlo fuera de tu LAN.

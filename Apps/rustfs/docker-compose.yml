@@ -1,0 +1,69 @@
+name: rustfs
+services:
+  rustfs:
+    image: rustfs/rustfs:latest
+    ports:
+    - target: 9000
+      published: '27328'
+      protocol: tcp
+    - target: 9001
+      published: '27329'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/rustfs/rustfs-data
+      target: /data
+    environment:
+      RUSTFS_ACCESS_KEY: rustfsadmin
+      RUSTFS_ADDRESS: :9000
+      RUSTFS_CONSOLE_ADDRESS: :9001
+      RUSTFS_CONSOLE_ENABLE: 'true'
+      RUSTFS_OBS_LOGGER_LEVEL: error
+      RUSTFS_OBS_LOG_DIRECTORY: /data/.rustfs/logs
+      RUSTFS_SECRET_KEY: cambia-esta-clave
+    command: /data
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '9000'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      - container: '9001'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.rustfs
+  main: rustfs
+  scheme: http
+  index: /
+  port_map: '27329'
+  version: 2026.12.26
+  author: Alvin
+  developer: RustFS
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: RustFS
+    es_ES: RustFS
+  tagline:
+    en_US: High-performance S3-compatible object storage
+    es_ES: Almacenamiento de objetos compatible con S3 de alto rendimiento
+  description:
+    en_US: 'RustFS is an open-source S3-compatible object storage server written in Rust, designed for data lakes, backups, media and cloud-native apps: buckets, S3 API, web console, access keys, erasure coding and high throughput.'
+    es_ES: 'RustFS es un almacenamiento de objetos compatible con S3 escrito en Rust, pensado para lagos de datos, copias, medios y apps cloud-native: buckets, API S3, consola web, claves de acceso, codificación y alto rendimiento.'
+  website: https://rustfs.com/
+  repo: https://github.com/rustfs/rustfs
+  tips:
+    before_install:
+      en_US: 'Console: http://192.168.1.4:9001 (login rustfsadmin / cambia-esta-clave). S3 API on port 27328.'
+      es_ES: 'Consola: http://192.168.1.4:9001 (acceso rustfsadmin / cambia-esta-clave). API S3 en el puerto 27328.'

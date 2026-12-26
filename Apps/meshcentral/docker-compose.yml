@@ -1,0 +1,84 @@
+name: meshcentral
+services:
+  meshcentral:
+    image: ghcr.io/ylianst/meshcentral:latest-slim
+    ports:
+    - target: 80
+      published: '27335'
+      protocol: tcp
+    - target: 443
+      published: '27336'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/meshcentral/meshcentral-data-0
+      target: /opt/meshcentral/meshcentral-data
+    - type: bind
+      source: /DATA/AppData/meshcentral/meshcentral-data-1
+      target: /opt/meshcentral/meshcentral-files
+    - type: bind
+      source: /DATA/AppData/meshcentral/meshcentral-data-2
+      target: /opt/meshcentral/meshcentral-web
+    - type: bind
+      source: /DATA/AppData/meshcentral/meshcentral-data-3
+      target: /opt/meshcentral/meshcentral-backups
+    environment:
+      DYNAMIC_CONFIG: 'false'
+    hostname: meshcentral
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '80'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      - container: '443'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /opt/meshcentral/meshcentral-data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /opt/meshcentral/meshcentral-files
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /opt/meshcentral/meshcentral-web
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /opt/meshcentral/meshcentral-backups
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.meshcentral
+  main: meshcentral
+  scheme: http
+  index: /
+  port_map: '27335'
+  version: 2026.12.26
+  author: Alvin
+  developer: MeshCentral
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: MeshCentral
+    es_ES: MeshCentral
+  tagline:
+    en_US: Remote device management and monitoring platform
+    es_ES: Plataforma de gestión y monitorización remota de dispositivos
+  description:
+    en_US: 'MeshCentral is a complete remote computer management tool: install lightweight agents on Windows, Linux and macOS to control desktops via browser, run terminal commands, transfer files, monitor hardware, manage power and organize devices in groups.'
+    es_ES: 'MeshCentral es una herramienta completa de gestión remota de equipos: instala agentes ligeros en Windows, Linux y macOS para controlar escritorios desde el navegador, ejecutar terminal, transferir archivos, monitorizar hardware, gestionar energía y organizar dispositivos en grupos.'
+  website: https://meshcentral.com/
+  repo: https://github.com/Ylianst/MeshCentral
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27335 (HTTPS is on port 27336) and create the first administrator account. Agents can be downloaded from the web UI.
+      es_ES: Abre http://192.168.1.4:27335 (HTTPS en el puerto 27336) y crea la primera cuenta de administrador. Los agentes se descargan desde la propia web.

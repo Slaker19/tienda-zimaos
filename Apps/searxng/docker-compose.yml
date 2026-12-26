@@ -1,0 +1,62 @@
+name: searxng
+services:
+  searxng:
+    image: searxng/searxng:latest
+    ports:
+    - target: 8080
+      published: '27301'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/searxng/cache
+      target: /var/cache/searxng
+    - type: bind
+      source: /DATA/AppData/searxng/config
+      target: /etc/searxng
+    environment:
+      SEARXNG_SECRET: 7c694c9843a0b63e85122afdcb801c4767b018bc03cc7102046be3aeda5a6b02
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /var/cache/searxng
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /etc/searxng
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.searxng
+  main: searxng
+  scheme: http
+  index: /
+  port_map: '27301'
+  version: 2026.12.26
+  author: Alvin
+  developer: SearXNG
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: SearXNG
+    es_ES: SearXNG
+  tagline:
+    en_US: Privacy-respecting metasearch engine
+    es_ES: Metabuscador que respeta tu privacidad
+  description:
+    en_US: SearXNG queries dozens of search engines and databases at once without tracking you or building a profile, and aggregates the results in a clean web interface with categories, safe search, language filters and bang shortcuts.
+    es_ES: SearXNG consulta decenas de buscadores y bases de datos a la vez sin rastrearte ni crear un perfil, y reúne los resultados en una interfaz web limpia con categorías, búsqueda segura, filtros de idioma y atajos con exclamación.
+  website: https://searxng.org/
+  repo: https://github.com/searxng/searxng
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27301; results come from external engines, so availability depends on your network. Keep the instance on your LAN or protect it behind a reverse proxy.
+      es_ES: Abre http://192.168.1.4:27301; los resultados vienen de motores externos, así que la disponibilidad depende de tu red. Mantenla en tu LAN o protégela con un proxy inverso.

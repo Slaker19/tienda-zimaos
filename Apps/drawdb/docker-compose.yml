@@ -1,0 +1,44 @@
+name: drawdb
+services:
+  drawdb:
+    image: ghcr.io/drawdb-io/drawdb:latest
+    ports:
+    - target: 80
+      published: '27304'
+      protocol: tcp
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '80'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+x-casaos:
+  id: es.alvin.zima.drawdb
+  main: drawdb
+  scheme: http
+  index: /
+  port_map: '27304'
+  version: 2026.12.26
+  author: Alvin
+  developer: DrawDB
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: DrawDB
+    es_ES: DrawDB
+  tagline:
+    en_US: Free online database diagram and SQL editor
+    es_ES: Editor online gratuito de diagramas de bases de datos y SQL
+  description:
+    en_US: 'DrawDB lets you design database schemas visually: add tables and columns, draw relationships, export SQL, import existing DDL, undo/redo changes and work with several databases or projects, all from the browser without creating an account.'
+    es_ES: 'DrawDB permite diseñar esquemas de base de datos visualmente: añadir tablas y columnas, dibujar relaciones, exportar SQL, importar DDL existente, deshacer y rehacer cambios y trabajar con varios proyectos desde el navegador sin crear cuenta.'
+  website: https://drawdb.app/
+  repo: https://github.com/drawdb-io/drawdb
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27304; diagrams are stored in your browser, no server database is needed.
+      es_ES: Abre http://192.168.1.4:27304; los diagramas se guardan en tu navegador, no necesita base de datos en el servidor.

@@ -1,0 +1,53 @@
+name: readeck
+services:
+  readeck:
+    image: codeberg.org/readeck/readeck:latest
+    ports:
+    - target: 8000
+      published: '27322'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/readeck/data
+      target: /readeck
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8000'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /readeck
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.readeck
+  main: readeck
+  scheme: http
+  index: /
+  port_map: '27322'
+  version: 2026.12.26
+  author: Alvin
+  developer: Readeck
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: Readeck
+    es_ES: Readeck
+  tagline:
+    en_US: Read-it-later app that saves clean articles and videos
+    es_ES: App de leer más tarde que guarda artículos y vídeos limpios
+  description:
+    en_US: 'Readeck saves web pages, articles and videos to read later: extracts the main content in a clean reader view, stores archives and images, supports labels, collections, highlights and annotations, full-text search and an API/browser extension.'
+    es_ES: 'Readeck guarda páginas, artículos y vídeos para leer más tarde: extrae el contenido principal en una vista de lectura limpia, guarda archivos e imágenes, admite etiquetas, colecciones, subrayados y anotaciones, búsqueda completa y API/extensión.'
+  website: https://readeck.org/
+  repo: https://codeberg.org/readeck/readeck
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27322 and create the first account; data is stored in /DATA/AppData/readeck/data.
+      es_ES: Abre http://192.168.1.4:27322 y crea la primera cuenta; los datos están en /DATA/AppData/readeck/data.

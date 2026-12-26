@@ -1,0 +1,57 @@
+name: suwayomi-server
+services:
+  suwayomi-server:
+    image: ghcr.io/suwayomi/suwayomi-server:stable
+    ports:
+    - target: 4567
+      published: '27351'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/suwayomi-server/data
+      target: /home/suwayomi/.local/share/Tachidesk
+    environment:
+      AUTH_MODE: ui_login
+      AUTH_USERNAME: admin
+      AUTH_PASSWORD: cambia-esta-clave
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '4567'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /home/suwayomi/.local/share/Tachidesk
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.suwayomi-server
+  main: suwayomi-server
+  scheme: http
+  index: /
+  port_map: '27351'
+  version: 2026.12.26
+  author: Alvin
+  developer: Suwayomi Server
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: Suwayomi Server
+    es_ES: Suwayomi Server
+  tagline:
+    en_US: Manga reader server compatible with Tachiyomi/Mihon clients
+    es_ES: Servidor de lectura de manga compatible con clientes Tachiyomi/Mihon
+  description:
+    en_US: 'Suwayomi Server is a self-hosted manga reader backend and web UI compatible with Tachiyomi/Mihon: add extensions and sources, browse and read manga in the browser, sync with the mobile app, schedule library updates and download chapters.'
+    es_ES: 'Suwayomi Server es un backend y web de lectura de manga compatible con Tachiyomi/Mihon: añade extensiones y fuentes, explora y lee manga en el navegador, sincroniza con la app móvil, programa actualizaciones de biblioteca y descarga capítulos.'
+  website: https://github.com/Suwayomi/Suwayomi-Server
+  repo: https://github.com/Suwayomi/Suwayomi-Server-docker
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27351 and log in as admin / cambia-esta-clave. Add manga sources from the Extensions section.
+      es_ES: Abre http://192.168.1.4:27351 e inicia sesión como admin / cambia-esta-clave. Añade fuentes de manga desde la sección Extensiones.

@@ -1,0 +1,56 @@
+name: linkstack
+services:
+  linkstack:
+    image: linkstackorg/linkstack:latest
+    ports:
+    - target: 80
+      published: '27302'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/linkstack/linkstack-data
+      target: /htdocs
+    environment:
+      TZ: Europe/Madrid
+      SERVER_ADMIN: admin@example.com
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '80'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /htdocs
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.linkstack
+  main: linkstack
+  scheme: http
+  index: /
+  port_map: '27302'
+  version: 2026.12.26
+  author: Alvin
+  developer: LinkStack
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: LinkStack
+    es_ES: LinkStack
+  tagline:
+    en_US: Self-hosted link-in-bio page and social links manager
+    es_ES: Página de enlaces en bio y gestor de enlaces sociales autoalojado
+  description:
+    en_US: 'LinkStack gives you a single page for all your links: choose a theme or design your own, add buttons to social networks, websites, videos or payments, track clicks and manage several users from a simple admin panel.'
+    es_ES: 'LinkStack te da una sola página con todos tus enlaces: elige un tema o diseña el tuyo, añade botones a redes sociales, webs, vídeos o pagos, mide clics y gestiona varios usuarios desde un panel sencillo.'
+  website: https://linkstack.org/
+  repo: https://github.com/LinkStackOrg/linkstack-docker
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27302 and complete the setup wizard; data is stored in /DATA/AppData/linkstack.
+      es_ES: Abre http://192.168.1.4:27302 y completa el asistente de instalación; los datos están en /DATA/AppData/linkstack.

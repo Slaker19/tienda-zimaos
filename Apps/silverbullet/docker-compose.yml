@@ -1,0 +1,55 @@
+name: silverbullet
+services:
+  silverbullet:
+    image: ghcr.io/silverbulletmd/silverbullet:latest
+    ports:
+    - target: 3000
+      published: '27320'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/silverbullet/silverbullet-data
+      target: /data
+    environment:
+      SB_USER: admin:cambia-esta-clave
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '3000'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.silverbullet
+  main: silverbullet
+  scheme: http
+  index: /
+  port_map: '27320'
+  version: 2026.12.26
+  author: Alvin
+  developer: SilverBullet
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: SilverBullet
+    es_ES: SilverBullet
+  tagline:
+    en_US: Markdown-based personal knowledge platform
+    es_ES: Plataforma de conocimiento personal basada en Markdown
+  description:
+    en_US: 'SilverBullet is a personal knowledge management app that runs in the browser and stores everything as Markdown notes: wiki links, queries, templates, slides, tasks, databases and an extendable plug system, with offline support and keyboard-driven editing.'
+    es_ES: 'SilverBullet es una app de gestión del conocimiento personal que se ejecuta en el navegador y guarda todo como notas Markdown: enlaces wiki, consultas, plantillas, diapositivas, tareas, bases de datos y un sistema de plugins extensible, con soporte sin conexión y edición por teclado.'
+  website: https://silverbullet.md/
+  repo: https://github.com/silverbulletmd/silverbullet
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27320 and log in as admin / cambia-esta-clave. Space data lives in /DATA/AppData/silverbullet/silverbullet-data.
+      es_ES: Abre http://192.168.1.4:27320 e inicia sesión como admin / cambia-esta-clave. El espacio de notas está en /DATA/AppData/silverbullet/silverbullet-data.

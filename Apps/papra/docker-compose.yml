@@ -1,0 +1,55 @@
+name: papra
+services:
+  papra:
+    image: ghcr.io/papra-hq/papra:latest
+    ports:
+    - target: 1221
+      published: '27323'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/papra/papra-data
+      target: /app/app-data
+    environment:
+      AUTH_SECRET: 06a6670862aeca62302d9e87932bbcb8d0131401798947f44f1983acd113cebf
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '1221'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /app/app-data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.papra
+  main: papra
+  scheme: http
+  index: /
+  port_map: '27323'
+  version: 2026.12.26
+  author: Alvin
+  developer: Papra
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: Papra
+    es_ES: Papra
+  tagline:
+    en_US: Document management with full-text search and OCR
+    es_ES: Gestión de documentos con búsqueda completa y OCR
+  description:
+    en_US: 'Papra is a self-hosted document management app: upload PDFs, scans and office files, organize them with tags and folders, extract text for full-text search and use OCR on images and scans, with a modern web interface and REST API.'
+    es_ES: 'Papra es una app de gestión documental autoalojada: sube PDFs, escaneos y archivos de oficina, organízalos con etiquetas y carpetas, extrae texto para búsqueda completa y usa OCR en imágenes y escaneos, con interfaz web moderna y API REST.'
+  website: https://papra.app/
+  repo: https://github.com/papra-hq/papra
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27323; the database and documents are stored in /DATA/AppData/papra/papra-data.
+      es_ES: Abre http://192.168.1.4:27323; la base de datos y los documentos están en /DATA/AppData/papra/papra-data.

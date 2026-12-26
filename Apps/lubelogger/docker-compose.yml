@@ -1,0 +1,60 @@
+name: lubelogger
+services:
+  lubelogger:
+    image: ghcr.io/hargata/lubelogger:latest
+    ports:
+    - target: 8080
+      published: '27354'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/lubelogger/data
+      target: /App/data
+    - type: bind
+      source: /DATA/AppData/lubelogger/keys
+      target: /root/.aspnet/DataProtection-Keys
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /App/data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /root/.aspnet/DataProtection-Keys
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.lubelogger
+  main: lubelogger
+  scheme: http
+  index: /
+  port_map: '27354'
+  version: 2026.12.26
+  author: Alvin
+  developer: LubeLogger
+  category: Finance
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: LubeLogger
+    es_ES: LubeLogger
+  tagline:
+    en_US: Vehicle maintenance, fuel and service history tracker
+    es_ES: Registro de mantenimiento, combustible y servicio de vehículos
+  description:
+    en_US: 'LubeLogger tracks maintenance and running costs of your vehicles: fuel fill-ups, repairs, service schedules, parts, reminders, trip and odometer history, with multi-vehicle support, reports and charts in a self-contained web app.'
+    es_ES: 'LubeLogger registra el mantenimiento y costes de tus vehículos: repostajes, reparaciones, planes de servicio, piezas, recordatorios, viajes e historial de kilometraje, con soporte para varios vehículos, informes y gráficas en una app web autocontenida.'
+  website: https://lubelogger.com/
+  repo: https://github.com/hargata/lubelog
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27354 and create your first account; data is in /DATA/AppData/lubelogger/data.
+      es_ES: Abre http://192.168.1.4:27354 y crea tu primera cuenta; los datos están en /DATA/AppData/lubelogger/data.

@@ -1,0 +1,46 @@
+name: sshwifty
+services:
+  sshwifty:
+    image: niruix/sshwifty:latest
+    ports:
+    - target: 8182
+      published: '27338'
+      protocol: tcp
+    environment:
+      SSHWIFTY_SHAREDKEY: cambia-esta-clave
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8182'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+x-casaos:
+  id: es.alvin.zima.sshwifty
+  main: sshwifty
+  scheme: http
+  index: /
+  port_map: '27338'
+  version: 2026.12.26
+  author: Alvin
+  developer: Sshwifty
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: Sshwifty
+    es_ES: Sshwifty
+  tagline:
+    en_US: Web client for SSH, Telnet and VNC connections
+    es_ES: Cliente web para conexiones SSH, Telnet y VNC
+  description:
+    en_US: 'Sshwifty lets you connect to SSH and Telnet servers directly from a web browser: manage presets and credentials, open multiple terminal tabs, use keys, and provide a shared key to protect access to the interface.'
+    es_ES: 'Sshwifty permite conectar a servidores SSH y Telnet desde el navegador: gestiona conexiones y credenciales, abre varias pestañas de terminal, usa claves y protege el acceso a la interfaz con una clave compartida.'
+  website: https://github.com/nirui/sshwifty
+  repo: https://github.com/nirui/sshwifty
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27338 and enter the shared key cambia-esta-clave to use the web client. Keep it on your LAN or behind HTTPS.
+      es_ES: Abre http://192.168.1.4:27338 e introduce la clave compartida cambia-esta-clave para usar el cliente web. Mantenlo en tu LAN o detrás de HTTPS.

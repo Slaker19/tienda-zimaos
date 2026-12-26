@@ -1,0 +1,53 @@
+name: prometheus
+services:
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+    - target: 9090
+      published: '27359'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/prometheus/data
+      target: /prometheus
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '9090'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /prometheus
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.prometheus
+  main: prometheus
+  scheme: http
+  index: /
+  port_map: '27359'
+  version: 2026.12.26
+  author: Alvin
+  developer: Prometheus
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: Prometheus
+    es_ES: Prometheus
+  tagline:
+    en_US: Monitoring system and time-series database with PromQL
+    es_ES: Sistema de monitorización y base de datos de series temporales con PromQL
+  description:
+    en_US: 'Prometheus is an open-source monitoring system: scrape metrics from exporters and services, store time-series data locally, query with PromQL, define alerting rules and integrate with Grafana, Alertmanager and many dashboards.'
+    es_ES: 'Prometheus es un sistema de monitorización open source: recoge métricas de exporters y servicios, almacena series temporales localmente, consulta con PromQL, define reglas de alerta y se integra con Grafana, Alertmanager y multitud de paneles.'
+  website: https://prometheus.io/
+  repo: https://github.com/prometheus/prometheus
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27359; it starts with the built-in default configuration and stores metrics in /DATA/AppData/prometheus/data. Add your own prometheus.yml mount to define scrape targets.
+      es_ES: Abre http://192.168.1.4:27359; arranca con la configuración por defecto integrada y guarda métricas en /DATA/AppData/prometheus/data. Añade un montaje propio de prometheus.yml para definir objetivos de scrape.

@@ -1,0 +1,60 @@
+name: gokapi
+services:
+  gokapi:
+    image: f0rc3/gokapi:latest
+    ports:
+    - target: 53842
+      published: '27324'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/gokapi/data
+      target: /app/data
+    - type: bind
+      source: /DATA/AppData/gokapi/config
+      target: /app/config
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '53842'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /app/data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /app/config
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.gokapi
+  main: gokapi
+  scheme: http
+  index: /
+  port_map: '27324'
+  version: 2026.12.26
+  author: Alvin
+  developer: Gokapi
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: Gokapi
+    es_ES: Gokapi
+  tagline:
+    en_US: Lightweight file sharing server with expiring download links
+    es_ES: Servidor ligero de compartición de archivos con enlaces caducables
+  description:
+    en_US: 'Gokapi lets you share files easily: upload files and create download links with expiration, download limits and passwords, manage users and API keys, and rely on local storage or S3-compatible backends with a small Go binary.'
+    es_ES: 'Gokapi permite compartir archivos fácilmente: sube archivos y crea enlaces de descarga con caducidad, límites de descargas y contraseñas, gestiona usuarios y claves API y usa almacenamiento local o S3 con un pequeño binario Go.'
+  website: https://github.com/Forceu/Gokapi
+  repo: https://github.com/Forceu/Gokapi
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27324/setup to create the admin account; files are in /DATA/AppData/gokapi/data and config in /DATA/AppData/gokapi/config.
+      es_ES: Abre http://192.168.1.4:27324/setup para crear la cuenta de administrador; los archivos están en /DATA/AppData/gokapi/data y la configuración en /DATA/AppData/gokapi/config.

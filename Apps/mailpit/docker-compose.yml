@@ -1,0 +1,62 @@
+name: mailpit
+services:
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+    - target: 8025
+      published: '27345'
+      protocol: tcp
+    - target: 1025
+      published: '27346'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/mailpit/data
+      target: /data
+    environment:
+      MP_DATABASE: /data/mailpit.db
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8025'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      - container: '1025'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.mailpit
+  main: mailpit
+  scheme: http
+  index: /
+  port_map: '27345'
+  version: 2026.12.26
+  author: Alvin
+  developer: Mailpit
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: Mailpit
+    es_ES: Mailpit
+  tagline:
+    en_US: Email and SMTP testing tool with a modern web UI
+    es_ES: Herramienta de prueba de correo y SMTP con interfaz web moderna
+  description:
+    en_US: 'Mailpit captures emails sent by your apps in development or testing: run a local SMTP server, inspect HTML and text messages in a fast web UI, check spam scores, relay to a real SMTP server, test webhooks and APIs.'
+    es_ES: 'Mailpit captura los correos que envían tus apps en desarrollo o pruebas: ejecuta un servidor SMTP local, revisa mensajes HTML y texto en una interfaz web rápida, comprueba puntuación de spam, retransmite a un SMTP real y prueba webhooks y APIs.'
+  website: https://mailpit.axllent.org/
+  repo: https://github.com/axllent/mailpit
+  tips:
+    before_install:
+      en_US: 'Web UI: http://192.168.1.4:27345. Configure your apps to send SMTP to 192.168.1.4 on port 27346 (no authentication). Keep it on a trusted network.'
+      es_ES: 'Interfaz web: http://192.168.1.4:27345. Configura tus apps para enviar SMTP a 192.168.1.4 en el puerto 27346 (sin autenticación). Mantenlo en una red de confianza.'

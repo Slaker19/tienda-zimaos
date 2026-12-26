@@ -1,0 +1,56 @@
+name: goatcounter
+services:
+  goatcounter:
+    image: arp242/goatcounter:latest
+    ports:
+    - target: 8080
+      published: '27358'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/goatcounter/goatcounter-data
+      target: /home/goatcounter/goatcounter-data
+    command:
+    - serve
+    - -automigrate
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /home/goatcounter/goatcounter-data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.goatcounter
+  main: goatcounter
+  scheme: http
+  index: /
+  port_map: '27358'
+  version: 2026.12.26
+  author: Alvin
+  developer: GoatCounter
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: GoatCounter
+    es_ES: GoatCounter
+  tagline:
+    en_US: Privacy-friendly web analytics without cookies
+    es_ES: Analítica web respetuosa con la privacidad y sin cookies
+  description:
+    en_US: 'GoatCounter is a lightweight web analytics tool: count page views without tracking personal data or using cookies, view dashboards for referrers, locations, browsers and campaigns, set goals and funnels, and use a simple JavaScript snippet or API.'
+    es_ES: 'GoatCounter es una herramienta ligera de analítica web: cuenta visitas sin rastrear datos personales ni usar cookies, muestra paneles de referentes, ubicaciones, navegadores y campañas, define objetivos y embudos y usa un sencillo snippet JavaScript o su API.'
+  website: https://www.goatcounter.com/
+  repo: https://github.com/arp242/goatcounter
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27358 and complete the web setup to create the first site and administrator. Data is in /DATA/AppData/goatcounter/goatcounter-data.
+      es_ES: Abre http://192.168.1.4:27358 y completa la configuración web para crear el primer sitio y administrador. Los datos están en /DATA/AppData/goatcounter/goatcounter-data.

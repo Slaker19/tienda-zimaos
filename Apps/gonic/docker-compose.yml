@@ -1,0 +1,88 @@
+name: gonic
+services:
+  gonic:
+    image: ghcr.io/sentriz/gonic:latest
+    ports:
+    - target: 80
+      published: '27348'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/gonic/data
+      target: /data
+    - type: bind
+      source: /DATA/Media/Music
+      target: /music
+      read_only: true
+    - type: bind
+      source: /DATA/AppData/gonic/cache
+      target: /cache
+    - type: bind
+      source: /DATA/AppData/gonic/podcasts
+      target: /podcasts
+    - type: bind
+      source: /DATA/AppData/gonic/playlists
+      target: /playlists
+    environment:
+      GONIC_MUSIC_PATH: /music
+      GONIC_DB_PATH: /data/gonic.db
+      GONIC_CACHE_PATH: /cache
+      GONIC_PODCAST_PATH: /podcasts
+      GONIC_PLAYLISTS_PATH: /playlists
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '80'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /music
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /cache
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /podcasts
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /playlists
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.gonic
+  main: gonic
+  scheme: http
+  index: /
+  port_map: '27348'
+  version: 2026.12.26
+  author: Alvin
+  developer: Gonic
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: Gonic
+    es_ES: Gonic
+  tagline:
+    en_US: Music streaming server compatible with Subsonic clients
+    es_ES: Servidor de streaming de música compatible con clientes Subsonic
+  description:
+    en_US: 'Gonic is a music streaming server written in Go and compatible with the Subsonic API: it scans your music library, transcode on the fly with ffmpeg, serves lossless and lossy audio, supports playlists, search, podcasts and many Subsonic clients (DSub, Ultrasonic, Symfonium, Feishin).'
+    es_ES: 'Gonic es un servidor de música escrito en Go compatible con la API Subsonic: escanea tu biblioteca, transcodifica al vuelo con ffmpeg, sirve audio sin pérdida y con pérdida, admite listas, búsqueda, pódcasts y clientes Subsonic como DSub, Ultrasonic, Symfonium o Feishin.'
+  website: https://github.com/sentriz/gonic
+  repo: https://github.com/sentriz/gonic
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27348; the default login is admin / admin. Music is read from /DATA/Media/Music and the database lives in /DATA/AppData/gonic/data.
+      es_ES: Abre http://192.168.1.4:27348; el acceso por defecto es admin / admin. La música se lee de /DATA/Media/Music y la base de datos está en /DATA/AppData/gonic/data.

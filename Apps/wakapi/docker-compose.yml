@@ -1,0 +1,55 @@
+name: wakapi
+services:
+  wakapi:
+    image: ghcr.io/muety/wakapi:latest
+    ports:
+    - target: 3000
+      published: '27343'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/wakapi/data
+      target: /data
+    environment:
+      WAKAPI_PASSWORD_SALT: e680e399efb0adc905c5562cc01ee3043f390591fca0435a8305a207a7627e54
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '3000'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.wakapi
+  main: wakapi
+  scheme: http
+  index: /
+  port_map: '27343'
+  version: 2026.12.26
+  author: Alvin
+  developer: Wakapi
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: Wakapi
+    es_ES: Wakapi
+  tagline:
+    en_US: Self-hosted coding activity tracker compatible with WakaTime
+    es_ES: Seguimiento de actividad de programación compatible con WakaTime
+  description:
+    en_US: 'Wakapi tracks the time you spend coding per project, language and editor: it is compatible with WakaTime plugins, stores data in SQLite, shows statistics, goals and leaderboards, supports badges and provides a REST API.'
+    es_ES: 'Wakapi registra el tiempo que dedicas a programar por proyecto, lenguaje y editor: es compatible con plugins de WakaTime, guarda en SQLite, muestra estadísticas, objetivos y rankings, soporta insignias y ofrece API REST.'
+  website: https://wakapi.dev/
+  repo: https://github.com/muety/wakapi
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27343 and create your first user; configure your editor plugin with http://192.168.1.4:27343 and the API key from your profile.
+      es_ES: Abre http://192.168.1.4:27343 y crea el primer usuario; configura el plugin de tu editor con http://192.168.1.4:27343 y la clave API de tu perfil.

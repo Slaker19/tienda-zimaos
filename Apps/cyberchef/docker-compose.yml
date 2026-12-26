@@ -1,0 +1,44 @@
+name: cyberchef
+services:
+  cyberchef:
+    image: ghcr.io/gchq/cyberchef:latest
+    ports:
+    - target: 8080
+      published: '27303'
+      protocol: tcp
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+x-casaos:
+  id: es.alvin.zima.cyberchef
+  main: cyberchef
+  scheme: http
+  index: /
+  port_map: '27303'
+  version: 2026.12.26
+  author: Alvin
+  developer: CyberChef
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: CyberChef
+    es_ES: CyberChef
+  tagline:
+    en_US: Web tool for encoding, encryption, parsing and transforming data
+    es_ES: Herramienta web para codificar, cifrar, analizar y transformar datos
+  description:
+    en_US: 'CyberChef is a browser-based toolbox for data operations: Base64, hex, URL and text encodings, hashes and encryption, compression, parsers, regular expressions, image and network operations. Operations can be chained into reusable recipes that run locally.'
+    es_ES: 'CyberChef es una caja de herramientas en el navegador para operar con datos: codificaciones Base64, hex, URL y texto, hashes y cifrado, compresión, analizadores, expresiones regulares, imágenes y redes. Las operaciones se encadenan en recetas reutilizables que se ejecutan localmente.'
+  website: https://gchq.github.io/CyberChef/
+  repo: https://github.com/gchq/CyberChef
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27303; everything is processed in your browser, no data is sent to the server except the static app files.
+      es_ES: Abre http://192.168.1.4:27303; todo se procesa en tu navegador, no se envían datos al servidor salvo los archivos estáticos de la app.

@@ -1,0 +1,53 @@
+name: termix
+services:
+  termix:
+    image: ghcr.io/termix-ssh/termix:latest
+    ports:
+    - target: 8080
+      published: '27337'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/termix/data
+      target: /app/data
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /app/data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.termix
+  main: termix
+  scheme: http
+  index: /
+  port_map: '27337'
+  version: 2026.12.26
+  author: Alvin
+  developer: Termix
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: Termix
+    es_ES: Termix
+  tagline:
+    en_US: Web-based SSH, terminal and server management
+    es_ES: SSH, terminal y gestión de servidores desde el navegador
+  description:
+    en_US: 'Termix is a modern web-based SSH client and server manager: keep host connections in a dashboard, open interactive terminals in the browser, organize hosts in folders, manage SSH keys and snippets, transfer files via SFTP and monitor remote servers.'
+    es_ES: 'Termix es un cliente SSH y gestor de servidores moderno en el navegador: guarda conexiones en un panel, abre terminales interactivos, organiza hosts en carpetas, gestiona claves SSH y snippets, transfiere archivos por SFTP y monitoriza servidores remotos.'
+  website: https://termix.site/
+  repo: https://github.com/Termix-SSH/Termix
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27337 and create the initial administrator account. Data is stored in /DATA/AppData/termix/data.
+      es_ES: Abre http://192.168.1.4:27337 y crea la cuenta de administrador inicial. Los datos están en /DATA/AppData/termix/data.

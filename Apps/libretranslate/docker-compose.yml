@@ -1,0 +1,59 @@
+name: libretranslate
+services:
+  libretranslate:
+    image: libretranslate/libretranslate:latest
+    ports:
+    - target: 5000
+      published: '27331'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/libretranslate/models
+      target: /home/libretranslate/.local
+    environment:
+      LT_THREADS: '2'
+      LT_HOST: 0.0.0.0
+    command:
+    - --load-only
+    - en,es
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '5000'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /home/libretranslate/.local
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.libretranslate
+  main: libretranslate
+  scheme: http
+  index: /
+  port_map: '27331'
+  version: 2026.12.26
+  author: Alvin
+  developer: LibreTranslate
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: LibreTranslate
+    es_ES: LibreTranslate
+  tagline:
+    en_US: Self-hosted open-source machine translation API and web UI
+    es_ES: API e interfaz web de traducción automática open source autoalojada
+  description:
+    en_US: 'LibreTranslate offers offline-capable machine translation via a web page and REST API: translate text between languages, detect language automatically, use HTML translation, and plug it into apps like Nextcloud, Firefox or translation tools.'
+    es_ES: 'LibreTranslate ofrece traducción automática sin depender de servicios externos mediante web y API REST: traduce texto entre idiomas, detecta el idioma automáticamente, traduce HTML y conéctalo a apps como Nextcloud, Firefox o herramientas de traducción.'
+  website: https://libretranslate.com/
+  repo: https://github.com/LibreTranslate/LibreTranslate
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27331; English and Spanish models are loaded by default. Additional languages can be added by editing the command in the compose.
+      es_ES: Abre http://192.168.1.4:27331; los modelos de inglés y español se cargan por defecto. Puedes añadir más idiomas editando el comando del compose.

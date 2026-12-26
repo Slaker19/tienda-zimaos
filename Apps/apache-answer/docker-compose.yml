@@ -1,0 +1,53 @@
+name: apache-answer
+services:
+  answer:
+    image: apache/answer:latest
+    ports:
+    - target: 80
+      published: '27363'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/apache-answer/data
+      target: /data
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '80'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.apache-answer
+  main: answer
+  scheme: http
+  index: /
+  port_map: '27363'
+  version: 2026.12.26
+  author: Alvin
+  developer: Apache Answer
+  category: Social
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: Apache Answer
+    es_ES: Apache Answer
+  tagline:
+    en_US: Community Q&A platform for teams and products
+    es_ES: Plataforma de preguntas y respuestas para equipos y productos
+  description:
+    en_US: 'Apache Answer is a Q&A platform: ask and answer questions, vote, accept solutions, organize content with tags and categories, award badges and reputation, and run a knowledge community for your team or product with a modern interface.'
+    es_ES: 'Apache Answer es una plataforma de preguntas y respuestas: pregunta y responde, vota, acepta soluciones, organiza el contenido con etiquetas y categorías, otorga insignias y reputación y crea una comunidad de conocimiento para tu equipo o producto con una interfaz moderna.'
+  website: https://answer.apache.org/
+  repo: https://github.com/apache/answer
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27363/install to complete the installation wizard; data is stored in /DATA/AppData/apache-answer/data.
+      es_ES: Abre http://192.168.1.4:27363/install para completar el asistente de instalación; los datos están en /DATA/AppData/apache-answer/data.

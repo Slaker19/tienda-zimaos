@@ -1,0 +1,72 @@
+name: donetick
+services:
+  donetick:
+    image: donetick/donetick:latest
+    ports:
+    - target: 2021
+      published: '27341'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/donetick/data
+      target: /donetick-data
+    - type: bind
+      source: /DATA/AppData/donetick/config
+      target: /config
+    environment:
+      DT_ENV: selfhosted
+      DT_SQLITE_PATH: /donetick-data/donetick.db
+      TZ: Europe/Madrid
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget --no-verbose --tries=1 --spider http://localhost:2021/api/v1/health || exit 1
+      start_period: 1m
+      timeout: 5s
+      interval: 1m
+      retries: 3
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '2021'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /donetick-data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+      - container: /config
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.donetick
+  main: donetick
+  scheme: http
+  index: /
+  port_map: '27341'
+  version: 2026.12.26
+  author: Alvin
+  developer: Donetick
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: Donetick
+    es_ES: Donetick
+  tagline:
+    en_US: Chore and task tracker for individuals, families and groups
+    es_ES: Organizador de tareas y quehaceres para personas, familias y grupos
+  description:
+    en_US: 'Donetick helps you manage household chores and recurring tasks: assign tasks to people, set schedules and due dates, track points and rewards, organize circles/groups, use labels and filters and receive reminders, with a clean mobile-friendly UI and API.'
+    es_ES: 'Donetick ayuda a gestionar tareas del hogar y recurrentes: asigna tareas a personas, programa fechas y vencimientos, acumula puntos y recompensas, organiza círculos/grupos, usa etiquetas y filtros y recibe recordatorios con una interfaz cómoda y API.'
+  website: https://donetick.com/
+  repo: https://github.com/donetick/donetick
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27341 and create the administrator account. Data is in /DATA/AppData/donetick/data and config in /DATA/AppData/donetick/config.
+      es_ES: Abre http://192.168.1.4:27341 y crea la cuenta de administrador. Los datos están en /DATA/AppData/donetick/data y la configuración en /DATA/AppData/donetick/config.

@@ -1,0 +1,53 @@
+name: tasmoadmin
+services:
+  tasmoadmin:
+    image: ghcr.io/tasmoadmin/tasmoadmin:latest
+    ports:
+    - target: 80
+      published: '27361'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/tasmoadmin/tasmoadmin_data
+      target: /data
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '80'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.tasmoadmin
+  main: tasmoadmin
+  scheme: http
+  index: /
+  port_map: '27361'
+  version: 2026.12.26
+  author: Alvin
+  developer: TasmoAdmin
+  category: Home
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: TasmoAdmin
+    es_ES: TasmoAdmin
+  tagline:
+    en_US: Centralized web admin for Tasmota smart devices
+    es_ES: Administración web centralizada para dispositivos Tasmota
+  description:
+    en_US: 'TasmoAdmin manages Tasmota-based smart home devices from one interface: discover devices in your network, update firmware, configure modules and GPIO, back up and restore settings, send commands and monitor device status in bulk.'
+    es_ES: 'TasmoAdmin gestiona dispositivos domóticos con Tasmota desde una sola interfaz: descubre dispositivos en tu red, actualiza firmware, configura módulos y GPIO, hace copias y restaura ajustes, envía comandos y supervisa el estado en lote.'
+  website: https://github.com/TasmoAdmin/TasmoAdmin
+  repo: https://github.com/TasmoAdmin/TasmoAdmin
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27361; it scans your LAN for Tasmota devices. Configure your network/subnet in the settings if auto-discovery does not find them.
+      es_ES: Abre http://192.168.1.4:27361; escanea tu LAN buscando dispositivos Tasmota. Ajusta tu red/subred en ajustes si la autodetección no los encuentra.

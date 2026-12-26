@@ -1,0 +1,56 @@
+name: linkding
+services:
+  linkding:
+    image: sissbruecker/linkding:latest
+    ports:
+    - target: 9090
+      published: '27318'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/linkding/linkding-data
+      target: /etc/linkding/data
+    environment:
+      LD_SUPERUSER_NAME: admin
+      LD_SUPERUSER_PASSWORD: cambia-esta-clave
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '9090'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /etc/linkding/data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.linkding
+  main: linkding
+  scheme: http
+  index: /
+  port_map: '27318'
+  version: 2026.12.26
+  author: Alvin
+  developer: linkding
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: linkding
+    es_ES: linkding
+  tagline:
+    en_US: Minimal bookmark manager with tags, search and archiving
+    es_ES: Gestor de marcadores minimalista con etiquetas, búsqueda y archivado
+  description:
+    en_US: 'linkding is a clean bookmark service: save URLs from the browser, tag and search them, import bookmarks from browsers, automatically create snapshots/archives via a proxy or with a browser extension, and share bookmarks selectively.'
+    es_ES: 'linkding es un servicio de marcadores limpio: guarda URLs desde el navegador, etiquétalas y búscalas, importa marcadores de navegadores, crea capturas/archivados automáticos y comparte marcadores de forma selectiva.'
+  website: https://linkding.link/
+  repo: https://github.com/sissbruecker/linkding
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27318 and sign in as admin / cambia-esta-clave; change the password in settings. Data is in /DATA/AppData/linkding/linkding-data.
+      es_ES: Abre http://192.168.1.4:27318 e inicia sesión como admin / cambia-esta-clave; cambia la contraseña en ajustes. Los datos están en /DATA/AppData/linkding/linkding-data.

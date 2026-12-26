@@ -1,0 +1,60 @@
+name: flatnotes
+services:
+  flatnotes:
+    image: dullage/flatnotes:latest
+    ports:
+    - target: 8080
+      published: '27319'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/flatnotes/data
+      target: /data
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      FLATNOTES_AUTH_TYPE: password
+      FLATNOTES_USERNAME: admin
+      FLATNOTES_PASSWORD: cambia-esta-clave
+      FLATNOTES_SECRET_KEY: 9e12b0e5a440f3b96fe94294692f850122a74ebf828ab189169078809fcef866
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.flatnotes
+  main: flatnotes
+  scheme: http
+  index: /
+  port_map: '27319'
+  version: 2026.12.26
+  author: Alvin
+  developer: Flatnotes
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: Flatnotes
+    es_ES: Flatnotes
+  tagline:
+    en_US: Database-less Markdown notes app with full-text search
+    es_ES: App de notas Markdown sin base de datos con búsqueda completa
+  description:
+    en_US: 'Flatnotes is a self-hosted note-taking app that stores plain Markdown files in a folder: create, edit and preview notes with WYSIWYG or raw editor, attach images, search across all notes, use tags in filenames and benefit from a simple layout.'
+    es_ES: 'Flatnotes es una app de notas autoalojada que guarda archivos Markdown planos en una carpeta: crea, edita y previsualiza notas con editor visual o de código, adjunta imágenes, busca en todas las notas, usa etiquetas en el nombre y disfruta de un diseño simple.'
+  website: https://flatnotes.io/
+  repo: https://github.com/dullage/flatnotes
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27319 and log in as admin / cambia-esta-clave; notes are stored in /DATA/AppData/flatnotes/data.
+      es_ES: Abre http://192.168.1.4:27319 e inicia sesión como admin / cambia-esta-clave; las notas se guardan en /DATA/AppData/flatnotes/data.

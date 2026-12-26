@@ -1,0 +1,63 @@
+name: forgejo
+services:
+  forgejo:
+    image: codeberg.org/forgejo/forgejo:17
+    ports:
+    - target: 3000
+      published: '27356'
+      protocol: tcp
+    - target: 22
+      published: '27357'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/forgejo/forgejo-data
+      target: /data
+    environment:
+      USER_UID: '1000'
+      USER_GID: '1000'
+    restart: unless-stopped
+    x-casaos:
+      ports:
+      - container: '3000'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      - container: '22'
+        description:
+          en_US: Service port
+          es_ES: Puerto del servicio
+      volumes:
+      - container: /data
+        description:
+          en_US: Persistent data
+          es_ES: Datos persistentes
+x-casaos:
+  id: es.alvin.zima.forgejo
+  main: forgejo
+  scheme: http
+  index: /
+  port_map: '27356'
+  version: 2026.12.26
+  author: Alvin
+  developer: Forgejo
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  icon: icon.webp
+  title:
+    en_US: Forgejo
+    es_ES: Forgejo
+  tagline:
+    en_US: Self-hosted lightweight Git forge with issues, packages and CI
+    es_ES: Forja Git ligera autoalojada con incidencias, paquetes y CI
+  description:
+    en_US: 'Forgejo is a community-run lightweight Git forge: host Git repositories, browse code and review pull requests, track issues and projects, publish packages, run CI actions with Forgejo Actions and manage organizations and users.'
+    es_ES: 'Forgejo es una forja Git ligera gestionada por la comunidad: aloja repositorios Git, revisa código y pull requests, gestiona incidencias y proyectos, publica paquetes, ejecuta CI con Forgejo Actions y administra organizaciones y usuarios.'
+  website: https://forgejo.org/
+  repo: https://codeberg.org/forgejo/forgejo
+  tips:
+    before_install:
+      en_US: Open http://192.168.1.4:27356 and complete the installation wizard. SSH cloning uses port 27357. Data is stored in /DATA/AppData/forgejo/forgejo-data.
+      es_ES: Abre http://192.168.1.4:27356 y completa el asistente de instalación. El clonado SSH usa el puerto 27357. Los datos están en /DATA/AppData/forgejo/forgejo-data.
