@@ -11,10 +11,10 @@ services:
         published: "8181"
         protocol: tcp
       - target: 443
-        published: "8443"
+        published: "27376"
         protocol: tcp
       - target: 443
-        published: "8443"
+        published: "27376"
         protocol: udp
     environment:
       - TZ=Europe/Madrid
@@ -38,8 +38,8 @@ services:
             es_ES: Tráfico HTTP de los sitios proxificados (puerto host 8088)
         - container: "443"
           description:
-            en_US: HTTPS traffic for proxied sites (host ports 8443 TCP/UDP)
-            es_ES: Tráfico HTTPS de los sitios proxificados (puertos host 8443 TCP/UDP)
+            en_US: HTTPS traffic for proxied sites (host ports 27376 TCP/UDP)
+            es_ES: Tráfico HTTPS de los sitios proxificados (puertos host 27376 TCP/UDP)
       volumes:
         - container: /data
           description:
@@ -77,7 +77,7 @@ x-casaos:
 
       Admin UI: http://<your-ZimaOS-IP>:8181 (default admin@example.com /
       changeme; change it immediately). ZimaOS already owns ports 80/443, so the
-      proxy listens on 8088 (HTTP) and 8443 (HTTPS). For Let's Encrypt HTTP
+      proxy listens on 8088 (HTTP) and 27376 (HTTPS). For Let's Encrypt HTTP
       challenges forward port 80 of your router to 8088, or use a DNS challenge.
     es_ES: |
       Nginx Proxy Manager añade una interfaz web sencilla sobre Nginx: redirige
@@ -87,11 +87,11 @@ x-casaos:
 
       Interfaz: http://<IP-de-tu-ZimaOS>:8181 (inicial admin@example.com /
       changeme; cámbialo ya). ZimaOS ya usa los puertos 80/443, así que el proxy
-      escucha en 8088 (HTTP) y 8443 (HTTPS). Para el desafío HTTP de Let's Encrypt
+      escucha en 8088 (HTTP) y 27376 (HTTPS). Para el desafío HTTP de Let's Encrypt
       redirige el puerto 80 del router a 8088, o usa un desafío DNS.
   website: https://nginxproxymanager.com
   repo: https://github.com/NginxProxyManager/nginx-proxy-manager
   tips:
     before_install:
-      en_US: Default admin@example.com / changeme. Host ports are 8088 (HTTP), 8181 (admin) and 8443 (HTTPS) because ZimaOS uses 80/443.
-      es_ES: Acceso inicial admin@example.com / changeme. Los puertos son 8088 (HTTP), 8181 (administración) y 8443 (HTTPS) porque ZimaOS usa 80/443.
+      en_US: Default admin@example.com / changeme. Host ports are 8088 (HTTP), 8181 (admin) and 27376 (HTTPS) because ZimaOS uses 80/443.
+      es_ES: Acceso inicial admin@example.com / changeme. Los puertos son 8088 (HTTP), 8181 (administración) y 27376 (HTTPS) porque ZimaOS usa 80/443.

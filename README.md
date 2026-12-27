@@ -2,14 +2,14 @@
 
 Tienda propia para ZimaOS en el **protocolo oficial v2** (`store.json` + `index.json`), pensada para desplegar muchas apps autoalojadas en un clic desde el App Store de ZimaOS.
 
-- **309 apps** de multimedia, productividad, domótica, redes, IA, finanzas, desarrollo, juegos y acceso remoto: 148 definidas a medida desde repositorios oficiales (30 iniciales + 35 + 20 localizadas revisando el catálogo de ProxMenux + 63 del lote actual) y 161 importadas del catálogo oficial de IceWhale (CasaOS-AppStore) y adaptadas a esta tienda.
+- **311 apps** de multimedia, productividad, domótica, redes, IA, finanzas, desarrollo, juegos y acceso remoto: 150 definidas a medida desde repositorios oficiales (30 iniciales + 35 + 20 localizadas revisando el catálogo de ProxMenux + 63 del lote anterior + 2 de WebKVM, proyecto propio) y 161 importadas del catálogo oficial de IceWhale (CasaOS-AppStore) y adaptadas a esta tienda.
 - **Siempre en la última versión**: las imágenes principales usan `latest` (o la etiqueta móvil oficial del proyecto: `stable`, `release`, `main`, `server`) siempre que el proyecto la publique. No hay versiones de apps que mantener a mano.
 - **Definiciones basadas en los repositorios oficiales** de cada aplicación (compose, volúmenes, variables y puertos recomendados por el proyecto). En stacks de varios contenedores (bases de datos, motores de búsqueda, etc.) solo la imagen principal va en `latest`; las dependencias conservan la etiqueta oficial que exige la app para no romper compatibilidades.
-- **Sin choques de puertos**: cuando dos apps usaban el mismo puerto, las importadas se han reasignado automáticamente a puertos `26xxx` (el mosaico de ZimaOS abre el puerto correcto). Única excepción intencional: AdGuard Home y Pi-hole comparten el puerto 53; elige una de las dos.
+- **Sin choques de puertos**: cuando dos apps usaban el mismo puerto, las importadas se han reasignado automáticamente a puertos `26xxx`/`27xxx` (el mosaico de ZimaOS abre el puerto correcto). Única excepción intencional: AdGuard Home y Pi-hole comparten el puerto 53; elige una de las dos. Las dos variantes de WebKVM (WebKVM y WebKVM + Incus) son excluyentes y comparten 8443; el HTTPS de Nginx Proxy Manager se movió a 27376 para dejar libre 8443.
 - **Compilada con la acción oficial** [`IceWhaleTech/build-appstore-action`](https://github.com/IceWhaleTech/build-appstore-action), publicada en la rama `gh-pages` y servida por **jsDelivr**. La alternativa es GitHub Pages (ver más abajo).
 - **Bilingüe**: textos en español e inglés (`es_ES` / `en_US`).
 
-📚 **[Catálogo completo de las 309 apps](APPS.md)** — una tabla por categoría con puertos, número de contenedores y descripción.
+📚 **[Catálogo completo de las 311 apps](APPS.md)** — una tabla por categoría con puertos, número de contenedores y descripción.
 
 ### Apps destacadas (definidas a medida)
 
@@ -52,7 +52,7 @@ Tienda propia para ZimaOS en el **protocolo oficial v2** (`store.json` + `index.
 
 | App | Puerto(s) | Qué hace |
 | --- | --- | --- |
-| **Nginx Proxy Manager** | 8088, 8181, 8443 | Proxy inverso sencillo con certificados SSL gratuitos |
+| **Nginx Proxy Manager** | 8088, 8181, 27376 | Proxy inverso sencillo con certificados SSL gratuitos |
 | **RustDesk Server** | 21115-21119 | Tu propio servidor de escritorio remoto y retransmisión |
 | **Uptime Kuma** | 3001 | Monitor de disponibilidad autoalojado con páginas de estado |
 
@@ -75,6 +75,8 @@ Tienda propia para ZimaOS en el **protocolo oficial v2** (`store.json` + `index.
 | **Dozzle** | 8084 | Visor de logs en tiempo real para todos tus contenedores |
 | **Gitea** | 3000, 2222 (SSH) | Git autoalojado y ligero con issues, paquetes y CI |
 | **IT-Tools** | 8083 | Más de 70 utilidades para desarrolladores y sysadmin en una página |
+| **WebKVM** | 8443 (HTTPS) | Gestiona VMs KVM en ZimaOS sin tocar el sistema base (sin Incus) |
+| **WebKVM + Incus** | 8443 (HTTPS) | WebKVM con contenedores LXC vía Incus (requiere extensión sysext) |
 
 ### Juegos y otros
 
@@ -96,9 +98,18 @@ Definidas desde los repositorios y compose oficiales de cada proyecto (imágenes
 
 > Muchas de estas apps tienen credenciales iniciales conocidas (por ejemplo `admin / cambia-esta-clave` en linkding, Flatnotes, SilverBullet, FileBrowser Quantum, RustFS, YOURLS, Suwayomi, Maloja, Sshwifty y Homelable; `admin / admin` en Kanboard, Gonic y Traccar; `guacadmin / guacadmin` en Guacamole; `admin / umami` en Umami; `Admin / zabbix` en Zabbix). Cámbialas tras el primer acceso o antes de exponerlas fuera de la LAN.
 
+### WebKVM (proyecto propio)
+
+Dos variantes excluyentes del mismo proyecto [Slaker19/webkvm](https://github.com/Slaker19/webkvm), desde el perfil ZimaOS de su release `v0.1.24` (`packaging/zimaos`):
+
+- **WebKVM** (`es.alvin.zima.webkvm`): solo KVM. Imagen fijada por digest a `0.1.24`, `network_mode: host`, `PORT=8443`, volúmenes `/DATA/.webkvm`, `/DATA/WebKVM`, `/usr/share/qemu:ro`, `/var/lib/libvirt/qemu/nvram` y `/run/libvirt:ro`. Abre `https://<IP>:8443` (certificado autofirmado); la contraseña inicial de `admin` está en `/DATA/.webkvm/admin-password.initial`.
+- **WebKVM + Incus** (`es.alvin.zima.webkvm-incus`): misma app con `WEBKVM_INCUS_ENABLED=true`, `INCUS_SOCKET=/DATA/.incus/unix.socket` y montaje `/DATA/.incus`. Requiere instalar una vez la extensión `systemd-sysext` `webkvm_incus.raw` de la release `v0.1.24` en ZimaOS 1.8.1 (`sudo bash webkvm-install-incus-sysext.sh`) y usar una red Incus propia (p. ej. `incusbr0` 10.188.0.1/24).
+
+Solo `amd64`. Ambas variantes comparten el puerto 8443 y `/DATA/.webkvm`, así que instala solo una; la actualización se hace publicando una nueva imagen/commit en la tienda, no con el actualizador interno de Docker. Por eso el HTTPS de Nginx Proxy Manager pasa de 8443 a **27376**.
+
 > Los puertos son los del host. Todos los datos persistentes van a `/DATA/AppData/<app>/...` y los medios compartidos a `/DATA/Media`. Cada app indica en su descripción y en sus *tips* lo que conviene revisar antes de instalar (contraseñas de ejemplo, HTTPS, firewall, etc.).
 >
-> El resto de apps (hasta 309) están en [`APPS.md`](APPS.md). Las apps importadas del catálogo oficial usan sus mismas definiciones e iconos; se les ha cambiado el ID (`es.alvin.zima.*`), las rutas `$AppID` por `/DATA/AppData/<app>`, las variables `$TZ`/`$PUID`/`$PGID` por valores fijos (Europe/Madrid, 1000) y los puertos en conflicto.
+> El resto de apps (hasta 311) están en [`APPS.md`](APPS.md). Las apps importadas del catálogo oficial usan sus mismas definiciones e iconos; se les ha cambiado el ID (`es.alvin.zima.*`), las rutas `$AppID` por `/DATA/AppData/<app>`, las variables `$TZ`/`$PUID`/`$PGID` por valores fijos (Europe/Madrid, 1000) y los puertos en conflicto.
 >
 > **Notas de convivencia:** AdGuard Home y Pi-hole no pueden usar el puerto 53 a la vez (elige una). Las variantes `[GPU]` y apps como Virtual Machine Manager, Frigate, Zigbee2MQTT o las que montan dispositivos necesitan el hardware correspondiente (NVIDIA, `/dev/kvm`, cámaras, adaptador USB...); si no existe, el contenedor no arrancará hasta editar sus dispositivos en *Avanzado*. Algunas apps importadas traen credenciales de ejemplo del catálogo oficial (Docmost, Dify, LibreChat, etc.): cámbialas si las expones fuera de tu LAN.
 
@@ -169,7 +180,7 @@ recommend-list.json             apps destacadas
 .github/workflows/publish.yml   compila con la acción oficial y despliega en Pages
 scripts/construir-local.sh      misma compilación en local
 scripts/conectar-zimaos.sh      registra la tienda en un ZimaOS por API
-APPS.md                         catálogo completo de las 309 apps con puertos
+APPS.md                         catálogo completo de las 311 apps con puertos
 ```
 
 - El resultado (`dist/`) usa el formato plano v2: `store.json`, `store.es_ES.json`, `index.json`, `index.es_ES.json`, `apps/<id>/docker-compose.yml`, `docker-compose.<arch>.yml` (imágenes fijadas por digest), `meta.json`, `meta.es_ES.json` y `assets/`. ZimaOS 1.8 pide los archivos `.es_ES.json`; por eso todas las apps tienen textos en ambos idiomas.
@@ -180,6 +191,7 @@ APPS.md                         catálogo completo de las 309 apps con puertos
 
 - La tienda está pensada para una **LAN de confianza** o detrás de VPN / proxy con autenticación. No expongas directamente a Internet apps como Dozzle, Syncthing, Uptime Kuma, Mosquitto, RustDesk o las apps de descarga.
 - Algunos compose incluyen credenciales de ejemplo visibles en este repositorio público (Immich, Paperless-ngx, Gitea). Cámbialas antes de instalar; las descripciones de cada app lo recuerdan.
+- **WebKVM** usa `network_mode: host`, accede al KVM/libvirt de ZimaOS y publica HTTPS autofirmado en 8443; instala solo una de sus dos variantes y no lo expongas directamente a Internet sin proxy/HTTPS de confianza.
 - Revisa las descripciones y *tips* de cada app: Zigbee2MQTT necesita ajustar el dispositivo USB, RustDesk y Minecraft necesitan abrir puertos en el cortafuegos, Vaultwarden necesita HTTPS para la bóveda web, etc.
 
 ## Créditos y licencias
@@ -189,6 +201,7 @@ APPS.md                         catálogo completo de las 309 apps con puertos
 - Las 161 apps importadas proceden del catálogo oficial [IceWhaleTech/CasaOS-AppStore](https://github.com/IceWhaleTech/CasaOS-AppStore) (Apache-2.0), adaptadas como se describe arriba.
 - Las 35 apps del segundo lote se definieron a partir de los repositorios y documentación oficiales de cada proyecto (imagen `latest`, volúmenes, puertos y variables recomendados por upstream), con textos propios en español e inglés.
 - Las 63 apps del cuarto lote se definieron a partir de los repositorios y compose oficiales de cada proyecto, localizadas con el catálogo OCI de ProxMenux como referencia; se verificó que cada imagen existe en su registro y se escribieron compose, iconos y textos propios en español e inglés.
+- **WebKVM** y **WebKVM + Incus** son el proyecto propio [Slaker19/webkvm](https://github.com/Slaker19/webkvm) (AGPL-3.0), añadido a partir de su perfil ZimaOS `packaging/zimaos` y la imagen oficial `slaker1908/webkvm` fijada por digest a `v0.1.24`.
 - Las 20 apps del tercer lote se localizaron revisando el catálogo OCI de [ProxMenux](https://github.com/MacRimi/ProxMenux) (`oci/catalog`) como referencia; se comprobó que cada imagen existe en Docker y que el proyecto tiene repositorio oficial, y se escribieron sus compose y textos propios.
 - Iconos: [homarr-labs/dashboard-icons](https://github.com/homarr-labs/dashboard-icons) y [selfhst/icons](https://github.com/selfhst/icons); las marcas y logotipos pertenecen a sus respectivos proyectos.
 - El contenido propio de este repositorio se publica bajo licencia MIT (ver `LICENSE`).

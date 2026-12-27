@@ -1,6 +1,6 @@
 # Catálogo completo de Alvin Store
 
-Total: **309 apps**. La columna «Puertos» muestra el puerto principal (el que abre el mosaico de ZimaOS) y los demás puertos publicados; los puertos `26xxx`, `27xxx` son asignaciones para evitar choques entre apps.
+Total: **311 apps**. La columna «Puertos» muestra el puerto principal (el que abre el mosaico de ZimaOS) y los demás puertos publicados; los puertos `26xxx`, `27xxx` son asignaciones para evitar choques entre apps.
 
 ## 🎬 Media (78)
 
@@ -224,7 +224,7 @@ Total: **309 apps**. La columna «Puertos» muestra el puerto principal (el que 
 | **NetBird** | — | 1 | Connect your devices into a secure WireGuard®-based overlay network with SSO, MFA and granular access controls. |
 | **netboot.xyz** | 27223, 27224, 69 | 1 | Servidor de arranque en red para instalar sistemas y herramientas de rescate por PXE |
 | **Netronome** | 7575 | 1 | Monitor, analyze, and alert on network performance. |
-| **Nginx Proxy Manager** | 8181, 8088, 8443 | 1 | Proxy inverso sencillo con certificados SSL gratuitos |
+| **Nginx Proxy Manager** | 8181, 8088, 27376 | 1 | Proxy inverso sencillo con certificados SSL gratuitos |
 | **ntfy** | 27119 | 1 | Envía notificaciones push a tu móvil o escritorio con HTTP sencillo |
 | **OpenSpeedTest** | 3004 | 1 | Servidor de prueba de velocidad de red HTML5. |
 | **Pi-hole** | 8800, 53, 26136 | 1 | Network-wide Ad Blocking |
@@ -304,7 +304,7 @@ Total: **309 apps**. La columna «Puertos» muestra el puerto principal (el que 
 | **Monica** | 18930 | 2 | A Personal Relationship Management tool to help you document your social life. |
 | **VoceChat** | 3009 | 1 | Have a Private Social Space Hosted on Your Site |
 
-## 🛠️ Developer (39)
+## 🛠️ Developer (41)
 
 | App | Puerto(s) host | Cont. | Qué hace |
 | --- | --- | ---: | --- |
@@ -345,6 +345,8 @@ Total: **309 apps**. La columna «Puertos» muestra el puerto principal (el que 
 | **Umami** | 27370 | 2 | Analítica web sencilla, rápida y respetuosa con la privacidad |
 | **Virtual Machine Manager** | 8185 | 1 | Una interfaz web GTK Broadway para libvirt y virt-manager. |
 | **Wakapi** | 27343 | 1 | Seguimiento de actividad de programación compatible con WakaTime |
+| **WebKVM** | 8443 | 1 | Gestiona máquinas virtuales KVM en ZimaOS |
+| **WebKVM + Incus** | 8443 | 1 | Máquinas virtuales KVM y contenedores LXC con Incus en ZimaOS |
 | **Zabbix** | 27372, 27371 | 3 | Monitorización de redes y servidores de nivel empresarial |
 | **Zipkin** | 27360 | 1 | Sistema de trazado distribuido para microservicios |
 

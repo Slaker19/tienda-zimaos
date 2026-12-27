@@ -1,0 +1,83 @@
+name: webkvm
+services:
+  webkvm:
+    image: slaker1908/webkvm@sha256:44e83d6cee7a402d488acab42ed2a3942a05521d8b43ef6f04d5bd52e29c99c8
+    restart: unless-stopped
+    network_mode: host
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - curl -kfsS --max-time 4 https://127.0.0.1:$${PORT:-8443}/api/health || curl -fsS --max-time 4 http://127.0.0.1:$${PORT:-8443}/api/health || exit 1
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+    environment:
+      WEBKVM_ZIMAOS: '1'
+      DATA_DIR: /DATA/.webkvm
+      WEBKVM_POOLS_DIR: /DATA/WebKVM/pools
+      WEBKVM_INCUS_ENABLED: 'false'
+      WEBKVM_DISABLE_APPARMOR: 'false'
+      LIBVIRT_URI: qemu:///system?mode=direct
+      PORT: '8443'
+      BIND_ADDR: 0.0.0.0
+    volumes:
+    - /DATA/.webkvm:/DATA/.webkvm
+    - /DATA/WebKVM:/DATA/WebKVM
+    - /usr/share/qemu:/usr/share/qemu:ro
+    - /var/lib/libvirt/qemu/nvram:/var/lib/libvirt/qemu/nvram
+    - /run/libvirt:/run/libvirt:ro
+    security_opt:
+    - no-new-privileges:true
+    cap_drop:
+    - NET_RAW
+    x-casaos:
+      volumes:
+      - container: /DATA/.webkvm
+        description:
+          en_US: WebKVM persistent state and certificates
+          es_ES: Estado persistente y certificados de WebKVM
+      - container: /DATA/WebKVM
+        description:
+          en_US: Storage pools and virtual disk images
+          es_ES: Pools de almacenamiento e imágenes de discos virtuales
+      - container: /usr/share/qemu
+        description:
+          en_US: ZimaOS QEMU firmware (read-only)
+          es_ES: Firmware QEMU de ZimaOS (solo lectura)
+      - container: /var/lib/libvirt/qemu/nvram
+        description:
+          en_US: Persistent UEFI/OVMF NVRAM variables
+          es_ES: Variables NVRAM persistentes de UEFI/OVMF
+      - container: /run/libvirt
+        description:
+          en_US: Host libvirt runtime sockets (read-only)
+          es_ES: Sockets de ejecución de libvirt del host (solo lectura)
+x-casaos:
+  id: es.alvin.zima.webkvm
+  main: webkvm
+  scheme: https
+  index: /
+  port_map: '8443'
+  version: 2026.12.27
+  author: Slaker19
+  developer: Slaker19
+  category: Developer
+  architectures:
+  - amd64
+  icon: icon.png
+  title:
+    en_US: WebKVM
+    es_ES: WebKVM
+  tagline:
+    en_US: Manage KVM virtual machines on ZimaOS
+    es_ES: Gestiona máquinas virtuales KVM en ZimaOS
+  description:
+    en_US: WebKVM manages QEMU/KVM virtual machines, UEFI/OVMF guests, VNC consoles, snapshots, encrypted backups, and storage pools alongside ZimaOS native ZVM without modifying the read-only host OS. Runs in KVM-only mode (Incus/LXC and host firewall management are disabled on ZimaOS). For Incus/LXC containers use the separate WebKVM + Incus variant.
+    es_ES: WebKVM gestiona máquinas virtuales QEMU/KVM, invitados UEFI/OVMF, consolas VNC, instantáneas, copias cifradas y almacenes junto al ZVM nativo de ZimaOS sin modificar el sistema base de solo lectura. Funciona solo con KVM (Incus/LXC y el cortafuegos del anfitrión están desactivados en ZimaOS). Para contenedores Incus/LXC usa la variante separada WebKVM + Incus.
+  website: https://github.com/Slaker19/webkvm
+  repo: https://github.com/Slaker19/webkvm
+  tips:
+    before_install:
+      en_US: 'Open https://192.168.1.4:8443 and accept the self-signed certificate warning. Initial admin password: /DATA/.webkvm/admin-password.initial (also in container logs); change it on first login. Install only ONE WebKVM variant (both share port 8443 and /DATA/.webkvm). amd64 only; uses ZimaOS KVM/libvirt and runs on host network. Image is pinned to v0.1.24 by digest.'
+      es_ES: 'Abre https://192.168.1.4:8443 y acepta el aviso del certificado autofirmado. Contraseña inicial de admin: /DATA/.webkvm/admin-password.initial (también en los logs del contenedor); cámbiala al entrar. Instala solo UNA variante de WebKVM (ambas comparten el puerto 8443 y /DATA/.webkvm). Solo amd64; usa KVM/libvirt de ZimaOS y corre en la red del host. Imagen fijada a v0.1.24 por digest.'

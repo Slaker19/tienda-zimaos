@@ -1,0 +1,89 @@
+name: webkvm-incus
+services:
+  webkvm:
+    image: slaker1908/webkvm@sha256:44e83d6cee7a402d488acab42ed2a3942a05521d8b43ef6f04d5bd52e29c99c8
+    restart: unless-stopped
+    network_mode: host
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - curl -kfsS --max-time 4 https://127.0.0.1:$${PORT:-8443}/api/health || curl -fsS --max-time 4 http://127.0.0.1:$${PORT:-8443}/api/health || exit 1
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+    environment:
+      WEBKVM_ZIMAOS: '1'
+      DATA_DIR: /DATA/.webkvm
+      WEBKVM_POOLS_DIR: /DATA/WebKVM/pools
+      WEBKVM_INCUS_ENABLED: 'true'
+      INCUS_SOCKET: /DATA/.incus/unix.socket
+      WEBKVM_DISABLE_APPARMOR: 'false'
+      LIBVIRT_URI: qemu:///system?mode=direct
+      PORT: '8443'
+      BIND_ADDR: 0.0.0.0
+    volumes:
+    - /DATA/.webkvm:/DATA/.webkvm
+    - /DATA/WebKVM:/DATA/WebKVM
+    - /DATA/.incus:/DATA/.incus
+    - /usr/share/qemu:/usr/share/qemu:ro
+    - /var/lib/libvirt/qemu/nvram:/var/lib/libvirt/qemu/nvram
+    - /run/libvirt:/run/libvirt:ro
+    security_opt:
+    - no-new-privileges:true
+    cap_drop:
+    - NET_RAW
+    x-casaos:
+      volumes:
+      - container: /DATA/.webkvm
+        description:
+          en_US: WebKVM persistent state and certificates
+          es_ES: Estado persistente y certificados de WebKVM
+      - container: /DATA/.incus
+        description:
+          en_US: Incus daemon state shared with the host
+          es_ES: Estado del demonio Incus compartido con el host
+      - container: /DATA/WebKVM
+        description:
+          en_US: Storage pools and virtual disk images
+          es_ES: Pools de almacenamiento e imágenes de discos virtuales
+      - container: /usr/share/qemu
+        description:
+          en_US: ZimaOS QEMU firmware (read-only)
+          es_ES: Firmware QEMU de ZimaOS (solo lectura)
+      - container: /var/lib/libvirt/qemu/nvram
+        description:
+          en_US: Persistent UEFI/OVMF NVRAM variables
+          es_ES: Variables NVRAM persistentes de UEFI/OVMF
+      - container: /run/libvirt
+        description:
+          en_US: Host libvirt runtime sockets (read-only)
+          es_ES: Sockets de ejecución de libvirt del host (solo lectura)
+x-casaos:
+  id: es.alvin.zima.webkvm-incus
+  main: webkvm
+  scheme: https
+  index: /
+  port_map: '8443'
+  version: 2026.12.27
+  author: Slaker19
+  developer: Slaker19
+  category: Developer
+  architectures:
+  - amd64
+  icon: icon.png
+  title:
+    en_US: WebKVM + Incus
+    es_ES: WebKVM + Incus
+  tagline:
+    en_US: KVM virtual machines and LXC containers with Incus on ZimaOS
+    es_ES: Máquinas virtuales KVM y contenedores LXC con Incus en ZimaOS
+  description:
+    en_US: WebKVM manages QEMU/KVM virtual machines, UEFI/OVMF guests, VNC consoles, snapshots, encrypted backups, and storage pools alongside ZimaOS native ZVM without modifying the read-only host OS. Runs in KVM-only mode (Incus/LXC and host firewall management are disabled on ZimaOS). This variant enables the optional Incus/LXC container backend. On ZimaOS 1.8.1, install the webkvm_incus.raw systemd-sysext extension from the v0.1.24 release once before using containers.
+    es_ES: WebKVM gestiona máquinas virtuales QEMU/KVM, invitados UEFI/OVMF, consolas VNC, instantáneas, copias cifradas y almacenes junto al ZVM nativo de ZimaOS sin modificar el sistema base de solo lectura. Funciona solo con KVM (Incus/LXC y el cortafuegos del anfitrión están desactivados en ZimaOS). Esta variante activa el backend opcional de contenedores Incus/LXC. En ZimaOS 1.8.1, instala una vez la extensión systemd-sysext webkvm_incus.raw de la release v0.1.24 antes de usar contenedores.
+  website: https://github.com/Slaker19/webkvm
+  repo: https://github.com/Slaker19/webkvm
+  tips:
+    before_install:
+      en_US: 'Open https://192.168.1.4:8443 and accept the self-signed certificate warning. Initial admin password: /DATA/.webkvm/admin-password.initial (also in container logs); change it on first login. Install only ONE WebKVM variant (both share port 8443 and /DATA/.webkvm). BEFORE using containers, on ZimaOS 1.8.1 download webkvm_incus.raw, webkvm-install-incus-sysext.sh and SHA256SUMS from release v0.1.24, verify with sha256sum --check --ignore-missing SHA256SUMS and run: sudo bash webkvm-install-incus-sysext.sh. Use a dedicated Incus bridge such as incusbr0 10.188.0.1/24 (do not use 192.168.122.0/24). If WebKVM was already configured without Incus, set server.incus_enabled to true in /DATA/.webkvm/config.json (or Settings) and restart. Image is pinned to v0.1.24 by digest (amd64 only).'
+      es_ES: 'Abre https://192.168.1.4:8443 y acepta el aviso del certificado autofirmado. Contraseña inicial de admin: /DATA/.webkvm/admin-password.initial (también en los logs del contenedor); cámbiala al entrar. Instala solo UNA variante de WebKVM (ambas comparten el puerto 8443 y /DATA/.webkvm). ANTES de usar contenedores, en ZimaOS 1.8.1 descarga de la release v0.1.24 webkvm_incus.raw, webkvm-install-incus-sysext.sh y SHA256SUMS, verifica con sha256sum --check --ignore-missing SHA256SUMS y ejecuta: sudo bash webkvm-install-incus-sysext.sh. Usa un puente Incus propio como incusbr0 10.188.0.1/24 (no uses 192.168.122.0/24). Si WebKVM ya estaba configurado sin Incus, pon server.incus_enabled a true en /DATA/.webkvm/config.json (o en Ajustes) y reinicia. Imagen fijada a v0.1.24 por digest (solo amd64).'
