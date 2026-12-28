@@ -1,7 +1,7 @@
 name: webkvm-incus
 services:
   webkvm:
-    image: slaker1908/webkvm:latest
+    image: slaker1908/webkvm@sha256:aedbf18dcb4aae21ee0804f4e9c1e45d11cf7e191d5f70a590905fa9075eb189
     restart: unless-stopped
     network_mode: host
     healthcheck:
@@ -60,7 +60,7 @@ services:
           en_US: Host libvirt runtime sockets (read-only)
           es_ES: Sockets de ejecución de libvirt del host (solo lectura)
   incus-bootstrap:
-    image: slaker1908/webkvm:latest
+    image: slaker1908/webkvm@sha256:aedbf18dcb4aae21ee0804f4e9c1e45d11cf7e191d5f70a590905fa9075eb189
     restart: unless-stopped
     network_mode: host
     pid: host

@@ -100,7 +100,7 @@ Definidas desde los repositorios y compose oficiales de cada proyecto (imágenes
 
 ### WebKVM (proyecto propio)
 
-Dos variantes excluyentes del mismo proyecto [Slaker19/webkvm](https://github.com/Slaker19/webkvm), con la imagen oficial `slaker1908/webkvm:latest` (la tienda fija el digest actual al compilar):
+Dos variantes excluyentes del mismo proyecto [Slaker19/webkvm](https://github.com/Slaker19/webkvm), con la imagen oficial `slaker1908/webkvm` fijada al digest de la última versión publicada (`0.1.25`):
 
 - **WebKVM** (`es.alvin.zima.webkvm`): solo KVM. La opción de un clic.
 - **WebKVM + Incus** (`es.alvin.zima.webkvm-incus`): misma app con contenedores LXC. También de un clic: un contenedor auxiliar instala y actualiza solo la extensión `systemd-sysext` de Incus en el host al arrancar la app (sin comandos ni SSH).
@@ -119,7 +119,7 @@ Dos variantes excluyentes del mismo proyecto [Slaker19/webkvm](https://github.co
 5. Entra como `admin`, cambia la contraseña cuando te lo pida y crea tu primera VM eligiendo el puente `virbr0` (ya existe en ZimaOS). Los pools `webkvm-disks` y `webkvm-isos` se crean solos en `/DATA/WebKVM/pools`. WebKVM en ZimaOS no toca el cortafuegos del anfitrión ni crea redes propias.
 6. En **WebKVM + Incus**, usa la red `incusbr0` (o la red Incus que tengas) al crear contenedores LXC; `virbr0` sigue siendo para las VMs KVM.
 
-**Actualizaciones:** cuando se publica una versión nueva en la tienda, abre **App Store → Mis apps → WebKVM (o WebKVM + Incus) → Actualizar/Recrear**. La tienda fija la imagen `slaker1908/webkvm:latest` actual por digest y, en la variante `+ Incus`, el contenedor auxiliar actualiza también el sysext de Incus automáticamente al arrancar. No uses el botón de actualizar dentro de WebKVM cuando corre en Docker. Los datos persistentes se conservan en `/DATA/.webkvm` y `/DATA/WebKVM` (y `/DATA/.incus` en `+ Incus`); no los borres al actualizar.
+**Actualizaciones:** cuando se publica una versión nueva en la tienda, abre **App Store → Mis apps → WebKVM (o WebKVM + Incus) → Actualizar/Recrear**. La tienda fija la imagen `slaker1908/webkvm` al digest de la última versión publicada y, en la variante `+ Incus`, el contenedor auxiliar actualiza también el sysext de Incus automáticamente al arrancar. No uses el botón de actualizar dentro de WebKVM cuando corre en Docker. Los datos persistentes se conservan en `/DATA/.webkvm` y `/DATA/WebKVM` (y `/DATA/.incus` en `+ Incus`); no los borres al actualizar.
 
 > Los puertos son los del host. Todos los datos persistentes van a `/DATA/AppData/<app>/...` y los medios compartidos a `/DATA/Media`. Cada app indica en su descripción y en sus *tips* lo que conviene revisar antes de instalar (contraseñas de ejemplo, HTTPS, firewall, etc.).
 >
@@ -215,7 +215,7 @@ APPS.md                         catálogo completo de las 311 apps con puertos
 - Las 161 apps importadas proceden del catálogo oficial [IceWhaleTech/CasaOS-AppStore](https://github.com/IceWhaleTech/CasaOS-AppStore) (Apache-2.0), adaptadas como se describe arriba.
 - Las 35 apps del segundo lote se definieron a partir de los repositorios y documentación oficiales de cada proyecto (imagen `latest`, volúmenes, puertos y variables recomendados por upstream), con textos propios en español e inglés.
 - Las 63 apps del cuarto lote se definieron a partir de los repositorios y compose oficiales de cada proyecto, localizadas con el catálogo OCI de ProxMenux como referencia; se verificó que cada imagen existe en su registro y se escribieron compose, iconos y textos propios en español e inglés.
-- **WebKVM** y **WebKVM + Incus** son el proyecto propio [Slaker19/webkvm](https://github.com/Slaker19/webkvm) (AGPL-3.0), añadido a partir de su perfil ZimaOS `packaging/zimaos` y la imagen oficial `slaker1908/webkvm:latest` (fijada por digest al compilar la tienda).
+- **WebKVM** y **WebKVM + Incus** son el proyecto propio [Slaker19/webkvm](https://github.com/Slaker19/webkvm) (AGPL-3.0), añadido a partir de su perfil ZimaOS `packaging/zimaos` y la imagen oficial `slaker1908/webkvm` fijada por digest.
 - Las 20 apps del tercer lote se localizaron revisando el catálogo OCI de [ProxMenux](https://github.com/MacRimi/ProxMenux) (`oci/catalog`) como referencia; se comprobó que cada imagen existe en Docker y que el proyecto tiene repositorio oficial, y se escribieron sus compose y textos propios.
 - Iconos: [homarr-labs/dashboard-icons](https://github.com/homarr-labs/dashboard-icons) y [selfhst/icons](https://github.com/selfhst/icons); las marcas y logotipos pertenecen a sus respectivos proyectos.
 - El contenido propio de este repositorio se publica bajo licencia MIT (ver `LICENSE`).
