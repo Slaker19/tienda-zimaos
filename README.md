@@ -100,47 +100,26 @@ Definidas desde los repositorios y compose oficiales de cada proyecto (imágenes
 
 ### WebKVM (proyecto propio)
 
-Dos variantes excluyentes del mismo proyecto [Slaker19/webkvm](https://github.com/Slaker19/webkvm), desde el perfil ZimaOS de su release `v0.1.24` (`packaging/zimaos`):
+Dos variantes excluyentes del mismo proyecto [Slaker19/webkvm](https://github.com/Slaker19/webkvm), con la imagen oficial `slaker1908/webkvm:latest` (la tienda fija el digest actual al compilar):
 
-- **WebKVM** (`es.alvin.zima.webkvm`): solo KVM. **Es la opción de un clic.**
-- **WebKVM + Incus** (`es.alvin.zima.webkvm-incus`): misma app con contenedores LXC. Requiere una preparación manual en terminal **una sola vez** (abajo).
+- **WebKVM** (`es.alvin.zima.webkvm`): solo KVM. La opción de un clic.
+- **WebKVM + Incus** (`es.alvin.zima.webkvm-incus`): misma app con contenedores LXC. También de un clic: un contenedor auxiliar instala y actualiza solo la extensión `systemd-sysext` de Incus en el host al arrancar la app (sin comandos ni SSH).
 
-#### WebKVM solo KVM (instalación de un clic)
+#### Instalación y uso (ambas variantes)
 
-1. En ZimaOS 1.8.1 x86_64 abre el App Store → tu tienda (**Alvin Store**) → **WebKVM** → **Instalar**. No instales también la variante `+ Incus`: comparten el puerto `8443` y `/DATA/.webkvm`.
-2. Abre `https://<IP-de-tu-ZimaOS>:8443` y acepta el aviso del certificado autofirmado.
-3. La contraseña inicial de `admin` está **solo** en `/DATA/.webkvm/admin-password.initial`; **no se imprime en los logs del contenedor**. Para leerla:
+1. En ZimaOS x86_64 abre el App Store → tu tienda (**Alvin Store**) → instala **WebKVM** o **WebKVM + Incus**. Instala solo una variante: comparten el puerto `8443` y `/DATA/.webkvm`.
+2. Si eliges **WebKVM + Incus**, el primer arranque tarda aproximadamente un minuto: la app descarga y verifica la extensión de Incus y la activa en el host automáticamente. Si no existe ninguna red de Incus, crea `incusbr0` (`10.188.0.1/24`); si ya tienes redes, no toca ninguna.
+3. Abre `https://<IP-de-tu-ZimaOS>:8443` y acepta el aviso del certificado autofirmado.
+4. La contraseña inicial de `admin` está **solo** en `/DATA/.webkvm/admin-password.initial`; **no se imprime en los logs del contenedor**. Para leerla:
    - **Sin SSH:** en Archivos de ZimaOS activa *Mostrar archivos ocultos*, entra en `/DATA/.webkvm/` y abre `admin-password.initial`.
    - **Con terminal/SSH:** `cat /DATA/.webkvm/admin-password.initial`
    - **Con Docker:** `sudo docker exec "$(sudo docker ps -qf label=com.docker.compose.service=webkvm)" cat /DATA/.webkvm/admin-password.initial`
 
    Ese archivo se borra al cambiar la contraseña; guárdala en tu gestor de contraseñas.
-4. Entra como `admin`, cambia la contraseña cuando te lo pida y crea tu primera VM eligiendo el puente `virbr0` (ya existe en ZimaOS). Los pools `webkvm-disks` y `webkvm-isos` se crean solos en `/DATA/WebKVM/pools`. WebKVM en ZimaOS no toca el cortafuegos del anfitrión ni crea redes propias.
+5. Entra como `admin`, cambia la contraseña cuando te lo pida y crea tu primera VM eligiendo el puente `virbr0` (ya existe en ZimaOS). Los pools `webkvm-disks` y `webkvm-isos` se crean solos en `/DATA/WebKVM/pools`. WebKVM en ZimaOS no toca el cortafuegos del anfitrión ni crea redes propias.
+6. En **WebKVM + Incus**, usa la red `incusbr0` (o la red Incus que tengas) al crear contenedores LXC; `virbr0` sigue siendo para las VMs KVM.
 
-**Imagen y actualizaciones:** la tienda fija la imagen por digest a `0.1.24` (`slaker1908/webkvm@sha256:44e83d6cee7a402d488acab42ed2a3942a05521d8b43ef6f04d5bd52e29c99c8`). Si ya tenías una imagen o un contenedor antiguo (por ejemplo `0.1.23`), actualiza o recrea la app desde la tienda en vez de reutilizarlo y comprueba que la interfaz muestra `0.1.24`. No uses el actualizador interno dentro de Docker. Datos persistentes: `/DATA/.webkvm` y `/DATA/WebKVM`; no los borres al actualizar.
-
-#### WebKVM + Incus (preparación manual una sola vez)
-
-La variante con Incus **no puede ser de un clic** porque ZimaOS no trae Incus: hay que instalar la extensión `systemd-sysext` y crear la red una vez. Pega esto en la terminal de ZimaOS (o por SSH):
-
-```bash
-mkdir -p /DATA/webkvm-incus && cd /DATA/webkvm-incus
-for f in webkvm_incus.raw webkvm-install-incus-sysext.sh SHA256SUMS; do
-  curl -fLO "https://github.com/Slaker19/webkvm/releases/download/v0.1.24/$f"
-done
-# Opcional: avisos de licencias de los paquetes incluidos en la extensión.
-curl -fLO "https://github.com/Slaker19/webkvm/releases/download/v0.1.24/webkvm-incus-notices.tar.gz"
-sha256sum --check --ignore-missing SHA256SUMS
-WEBKVM_INCUS_VERIFY_ONLY=1 bash webkvm-install-incus-sysext.sh
-sudo bash webkvm-install-incus-sysext.sh
-sudo /usr/lib/webkvm-incus/bin/incus network create incusbr0 --type=bridge ipv4.address=10.188.0.1/24 ipv4.nat=true ipv6.address=none
-```
-
-- El script publicado se llama **`webkvm-install-incus-sysext.sh`** (en el repo fuente es `install-incus-sysext.sh`; el empaquetado lo publica con el prefijo `webkvm-`).
-- Si `incusbr0` ya existe, no ejecutes el último comando; comprueba su subred con `sudo /usr/lib/webkvm-incus/bin/incus network list`. No uses `192.168.122.0/24`: es la `virbr0` de ZimaOS.
-- **Después** instala **WebKVM + Incus** desde la tienda. Si ya tenías WebKVM sin Incus, cambia a la variante `+ Incus` conservando `/DATA/.webkvm` y `/DATA/WebKVM`; añade `/DATA/.incus:/DATA/.incus`, `WEBKVM_INCUS_ENABLED=true` e `INCUS_SOCKET=/DATA/.incus/unix.socket`. Si en `/DATA/.webkvm/config.json` sigue `"server.incus_enabled": false`, ponlo en `true` (o cámbialo en Ajustes) y reinicia la app.
-- Tras reiniciar el ZimaOS, comprueba que el daemon sigue activo con `systemctl status webkvm-incus --no-pager` y que `/usr/lib/webkvm-incus/bin/incus list` responde.
-- La red `incusbr0` se usa al crear contenedores LXC en WebKVM; `virbr0` sigue siendo para las VMs KVM.
+**Actualizaciones:** cuando se publica una versión nueva en la tienda, abre **App Store → Mis apps → WebKVM (o WebKVM + Incus) → Actualizar/Recrear**. La tienda fija la imagen `slaker1908/webkvm:latest` actual por digest y, en la variante `+ Incus`, el contenedor auxiliar actualiza también el sysext de Incus automáticamente al arrancar. No uses el botón de actualizar dentro de WebKVM cuando corre en Docker. Los datos persistentes se conservan en `/DATA/.webkvm` y `/DATA/WebKVM` (y `/DATA/.incus` en `+ Incus`); no los borres al actualizar.
 
 > Los puertos son los del host. Todos los datos persistentes van a `/DATA/AppData/<app>/...` y los medios compartidos a `/DATA/Media`. Cada app indica en su descripción y en sus *tips* lo que conviene revisar antes de instalar (contraseñas de ejemplo, HTTPS, firewall, etc.).
 >
@@ -236,7 +215,7 @@ APPS.md                         catálogo completo de las 311 apps con puertos
 - Las 161 apps importadas proceden del catálogo oficial [IceWhaleTech/CasaOS-AppStore](https://github.com/IceWhaleTech/CasaOS-AppStore) (Apache-2.0), adaptadas como se describe arriba.
 - Las 35 apps del segundo lote se definieron a partir de los repositorios y documentación oficiales de cada proyecto (imagen `latest`, volúmenes, puertos y variables recomendados por upstream), con textos propios en español e inglés.
 - Las 63 apps del cuarto lote se definieron a partir de los repositorios y compose oficiales de cada proyecto, localizadas con el catálogo OCI de ProxMenux como referencia; se verificó que cada imagen existe en su registro y se escribieron compose, iconos y textos propios en español e inglés.
-- **WebKVM** y **WebKVM + Incus** son el proyecto propio [Slaker19/webkvm](https://github.com/Slaker19/webkvm) (AGPL-3.0), añadido a partir de su perfil ZimaOS `packaging/zimaos` y la imagen oficial `slaker1908/webkvm` fijada por digest a `v0.1.24`.
+- **WebKVM** y **WebKVM + Incus** son el proyecto propio [Slaker19/webkvm](https://github.com/Slaker19/webkvm) (AGPL-3.0), añadido a partir de su perfil ZimaOS `packaging/zimaos` y la imagen oficial `slaker1908/webkvm:latest` (fijada por digest al compilar la tienda).
 - Las 20 apps del tercer lote se localizaron revisando el catálogo OCI de [ProxMenux](https://github.com/MacRimi/ProxMenux) (`oci/catalog`) como referencia; se comprobó que cada imagen existe en Docker y que el proyecto tiene repositorio oficial, y se escribieron sus compose y textos propios.
 - Iconos: [homarr-labs/dashboard-icons](https://github.com/homarr-labs/dashboard-icons) y [selfhst/icons](https://github.com/selfhst/icons); las marcas y logotipos pertenecen a sus respectivos proyectos.
 - El contenido propio de este repositorio se publica bajo licencia MIT (ver `LICENSE`).

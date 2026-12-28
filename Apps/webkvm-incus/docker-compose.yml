@@ -1,7 +1,7 @@
 name: webkvm-incus
 services:
   webkvm:
-    image: slaker1908/webkvm@sha256:44e83d6cee7a402d488acab42ed2a3942a05521d8b43ef6f04d5bd52e29c99c8
+    image: slaker1908/webkvm:latest
     restart: unless-stopped
     network_mode: host
     healthcheck:
@@ -59,6 +59,68 @@ services:
         description:
           en_US: Host libvirt runtime sockets (read-only)
           es_ES: Sockets de ejecución de libvirt del host (solo lectura)
+  incus-bootstrap:
+    image: slaker1908/webkvm:latest
+    restart: unless-stopped
+    network_mode: host
+    pid: host
+    privileged: true
+    read_only: true
+    tmpfs:
+    - /tmp
+    volumes:
+    - /DATA:/DATA
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - test -f /DATA/.webkvm/incus-bootstrap/ready
+      interval: 5s
+      timeout: 3s
+      start_period: 2s
+      retries: 120
+    entrypoint:
+    - /bin/bash
+    - -c
+    - |
+      set -euo pipefail
+      REL="$${WEBKVM_RELEASE_URL:-https://github.com/Slaker19/webkvm/releases/latest/download}"
+      BOOT=/DATA/.webkvm/incus-bootstrap
+      mkdir -p "$$BOOT"
+      rm -f "$$BOOT/ready"
+      log() { printf '[incus-bootstrap] %s\n' "$$*"; }
+      curl -fsSL --retry 3 --connect-timeout 10 -m 120 "$$REL/SHA256SUMS" -o "$$BOOT/SHA256SUMS.tmp"
+      mv "$$BOOT/SHA256SUMS.tmp" "$$BOOT/SHA256SUMS"
+      EXPECTED="$$(awk '$$2=="webkvm_incus.raw"{print $$1}' "$$BOOT/SHA256SUMS")"
+      if [ -z "$$EXPECTED" ]; then log "SHA256SUMS has no webkvm_incus.raw entry"; exit 1; fi
+      CURRENT=""
+      if [ -f /DATA/.extensions/webkvm_incus.raw ]; then CURRENT="$$(sha256sum /DATA/.extensions/webkvm_incus.raw | awk '{print $$1}')"; fi
+      ACTIVE=0
+      if nsenter -t 1 -m -u -i -n -p -- /bin/bash -c 'systemctl is-active --quiet webkvm-incus-lxcfs.service && systemctl is-active --quiet webkvm-incus.service' >/dev/null 2>&1; then ACTIVE=1; fi
+      if [ "$$EXPECTED" = "$$CURRENT" ] && [ "$$ACTIVE" = 1 ]; then
+        log "Incus sysext already up to date ($${EXPECTED:0:12})"
+      else
+        log "Installing/updating Incus sysext ($${EXPECTED:0:12})..."
+        for f in webkvm_incus.raw webkvm-install-incus-sysext.sh; do
+          curl -fsSL --retry 3 --connect-timeout 10 -m 600 "$$REL/$$f" -o "$$BOOT/$$f.tmp"
+          mv "$$BOOT/$$f.tmp" "$$BOOT/$$f"
+        done
+        chmod 0755 "$$BOOT/webkvm-install-incus-sysext.sh"
+        (cd "$$BOOT" && sha256sum --check --ignore-missing SHA256SUMS)
+        nsenter -t 1 -m -u -i -n -p -- /bin/bash "$$BOOT/webkvm-install-incus-sysext.sh" "$$BOOT/webkvm_incus.raw"
+        nsenter -t 1 -m -u -i -n -p -- /bin/bash -c 'systemctl restart webkvm-incus-lxcfs.service webkvm-incus.service'
+        log "Incus sysext active"
+      fi
+      nsenter -t 1 -m -u -i -n -p -- /bin/bash -c '
+        export HOME=/DATA PATH=/usr/lib/webkvm-incus/bin:$$PATH
+        /usr/lib/webkvm-incus/bin/incusd waitready --timeout=120 >/dev/null 2>&1 || exit 1
+        nets="$$(/usr/lib/webkvm-incus/bin/incus network list -f csv -c n 2>/dev/null || true)"
+        if [ -z "$$nets" ]; then
+          /usr/lib/webkvm-incus/bin/incus network create incusbr0 --type=bridge ipv4.address=10.188.0.1/24 ipv4.nat=true ipv6.address=none >/dev/null
+        fi
+      ' || log "warning: Incus daemon not ready yet; WebKVM will retry"
+      date -u +%Y-%m-%dT%H:%M:%SZ > "$$BOOT/ready"
+      log "Ready"
+      exec sleep infinity
 x-casaos:
   id: es.alvin.zima.webkvm-incus
   main: webkvm
@@ -79,11 +141,11 @@ x-casaos:
     en_US: KVM virtual machines and LXC containers with Incus on ZimaOS
     es_ES: Máquinas virtuales KVM y contenedores LXC con Incus en ZimaOS
   description:
-    en_US: WebKVM manages QEMU/KVM virtual machines, UEFI/OVMF guests, VNC consoles, snapshots, encrypted backups, and storage pools alongside ZimaOS native ZVM without modifying the read-only host OS. Runs in KVM-only mode (Incus/LXC and host firewall management are disabled on ZimaOS). This variant enables the optional Incus/LXC container backend. On ZimaOS 1.8.1, install the webkvm_incus.raw systemd-sysext extension from the v0.1.24 release once before using containers.
-    es_ES: WebKVM gestiona máquinas virtuales QEMU/KVM, invitados UEFI/OVMF, consolas VNC, instantáneas, copias cifradas y almacenes junto al ZVM nativo de ZimaOS sin modificar el sistema base de solo lectura. Funciona solo con KVM (Incus/LXC y el cortafuegos del anfitrión están desactivados en ZimaOS). Esta variante activa el backend opcional de contenedores Incus/LXC. En ZimaOS 1.8.1, instala una vez la extensión systemd-sysext webkvm_incus.raw de la release v0.1.24 antes de usar contenedores.
+    en_US: WebKVM manages QEMU/KVM virtual machines, UEFI/OVMF guests, VNC consoles, snapshots, encrypted backups, and storage pools alongside ZimaOS native ZVM without modifying the read-only host OS. Runs in KVM-only mode (Incus/LXC and host firewall management are disabled on ZimaOS). This variant enables the optional Incus/LXC container backend. It installs and updates its systemd-sysext extension automatically on start; no terminal setup is needed.
+    es_ES: WebKVM gestiona máquinas virtuales QEMU/KVM, invitados UEFI/OVMF, consolas VNC, instantáneas, copias cifradas y almacenes junto al ZVM nativo de ZimaOS sin modificar el sistema base de solo lectura. Funciona solo con KVM (Incus/LXC y el cortafuegos del anfitrión están desactivados en ZimaOS). Esta variante activa el backend opcional de contenedores Incus/LXC. Instala y actualiza sola su extensión systemd-sysext al arrancar; no hace falta preparar nada por terminal.
   website: https://github.com/Slaker19/webkvm
   repo: https://github.com/Slaker19/webkvm
   tips:
     before_install:
-      en_US: 'Open https://<IP-de-tu-ZimaOS>:8443 and accept the self-signed certificate. Initial admin password is ONLY in /DATA/.webkvm/admin-password.initial (not printed in container logs) and the file is deleted after you change it. Without SSH: enable hidden files in the ZimaOS Files app and open /DATA/.webkvm/admin-password.initial; or run: sudo docker exec "$(sudo docker ps -qf label=com.docker.compose.service=webkvm)" cat /DATA/.webkvm/admin-password.initial. Install only ONE WebKVM variant (both share port 8443 and /DATA/.webkvm). BEFORE using containers on ZimaOS 1.8.1, run this once: mkdir -p /DATA/webkvm-incus && cd /DATA/webkvm-incus && for f in webkvm_incus.raw webkvm-install-incus-sysext.sh SHA256SUMS; do curl -fLO "https://github.com/Slaker19/webkvm/releases/download/v0.1.24/$f"; done && sha256sum --check --ignore-missing SHA256SUMS && sudo bash webkvm-install-incus-sysext.sh && sudo /usr/lib/webkvm-incus/bin/incus network create incusbr0 --type=bridge ipv4.address=10.188.0.1/24 ipv4.nat=true ipv6.address=none (skip the last command if incusbr0 already exists; do not use 192.168.122.0/24). Then install or switch to WebKVM + Incus keeping /DATA/.webkvm; if needed set server.incus_enabled to true in /DATA/.webkvm/config.json and restart. Image is pinned to v0.1.24 by digest (amd64 only); if an older image or container existed, recreate the app and confirm the UI shows 0.1.24.'
-      es_ES: 'Abre https://<IP-de-tu-ZimaOS>:8443 y acepta el aviso del certificado autofirmado. La contraseña inicial de admin está SOLO en /DATA/.webkvm/admin-password.initial (no se imprime en los logs del contenedor) y el archivo se borra al cambiarla. Sin SSH: activa «Mostrar archivos ocultos» en Archivos de ZimaOS y abre /DATA/.webkvm/admin-password.initial; o ejecuta: sudo docker exec "$(sudo docker ps -qf label=com.docker.compose.service=webkvm)" cat /DATA/.webkvm/admin-password.initial. Instala solo UNA variante de WebKVM (ambas comparten el puerto 8443 y /DATA/.webkvm). ANTES de usar contenedores en ZimaOS 1.8.1, ejecuta esto una vez: mkdir -p /DATA/webkvm-incus && cd /DATA/webkvm-incus && for f in webkvm_incus.raw webkvm-install-incus-sysext.sh SHA256SUMS; do curl -fLO "https://github.com/Slaker19/webkvm/releases/download/v0.1.24/$f"; done && sha256sum --check --ignore-missing SHA256SUMS && sudo bash webkvm-install-incus-sysext.sh && sudo /usr/lib/webkvm-incus/bin/incus network create incusbr0 --type=bridge ipv4.address=10.188.0.1/24 ipv4.nat=true ipv6.address=none (omite el último comando si incusbr0 ya existe; no uses 192.168.122.0/24). Después instala o cambia a WebKVM + Incus conservando /DATA/.webkvm; si hace falta pon server.incus_enabled a true en /DATA/.webkvm/config.json y reinicia. Imagen fijada a v0.1.24 por digest (solo amd64); si tenías una imagen o contenedor anterior, recrea la app y confirma que la UI muestra 0.1.24.'
+      en_US: 'Open https://<IP-de-tu-ZimaOS>:8443 and accept the self-signed certificate. Initial admin password is ONLY in /DATA/.webkvm/admin-password.initial (not printed in container logs) and the file is deleted after you change it. Without SSH: enable hidden files in the ZimaOS Files app and open /DATA/.webkvm/admin-password.initial; or run: sudo docker exec "$(sudo docker ps -qf label=com.docker.compose.service=webkvm)" cat /DATA/.webkvm/admin-password.initial. Install only ONE WebKVM variant (both share port 8443 and /DATA/.webkvm). On first start this variant prepares Incus automatically in the background (no terminal commands needed; first preparation can take about a minute). When an update is published in the App Store, update or recreate the app from the store; persistent data stays in /DATA/.webkvm, /DATA/WebKVM and /DATA/.incus. amd64 only.'
+      es_ES: 'Abre https://<IP-de-tu-ZimaOS>:8443 y acepta el aviso del certificado autofirmado. La contraseña inicial de admin está SOLO en /DATA/.webkvm/admin-password.initial (no se imprime en los logs del contenedor) y el archivo se borra al cambiarla. Sin SSH: activa «Mostrar archivos ocultos» en Archivos de ZimaOS y abre /DATA/.webkvm/admin-password.initial; o ejecuta: sudo docker exec "$(sudo docker ps -qf label=com.docker.compose.service=webkvm)" cat /DATA/.webkvm/admin-password.initial. Instala solo UNA variante de WebKVM (ambas comparten el puerto 8443 y /DATA/.webkvm). En el primer arranque esta variante prepara Incus automáticamente en segundo plano (sin comandos de terminal; la primera preparación puede tardar aproximadamente un minuto). Cuando haya una actualización publicada en la App Store, actualiza o recrea la app desde la tienda; los datos persistentes se conservan en /DATA/.webkvm, /DATA/WebKVM y /DATA/.incus. Solo amd64.'
