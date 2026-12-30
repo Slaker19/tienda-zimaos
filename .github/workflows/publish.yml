@@ -11,6 +11,9 @@ on:
   push:
     branches:
       - main
+  schedule:
+    # Sincroniza a diario el digest de la imagen oficial slaker1908/webkvm:latest.
+    - cron: "23 4 * * *"
   workflow_dispatch:
 
 permissions:
@@ -27,6 +30,36 @@ jobs:
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v7
+
+      - name: Sincronizar digest de WebKVM con Docker Hub
+        # Mantiene Apps/webkvm y Apps/webkvm-incus en el digest publicado de
+        # slaker1908/webkvm:latest. Si cambia, lo confirma en main antes de
+        # construir la tienda; el commit usa GITHUB_TOKEN (no relanza workflows).
+        run: |
+          set -euo pipefail
+          DIGEST="$(curl -fsS --retry 3 --connect-timeout 10 \
+            https://hub.docker.com/v2/repositories/slaker1908/webkvm/tags/latest \
+            | jq -r '.digest // empty')"
+          case "$DIGEST" in
+            sha256:[0-9a-f]*) ;;
+            *) echo "No se pudo obtener el digest de slaker1908/webkvm:latest" >&2; exit 1 ;;
+          esac
+          echo "Digest webkvm:latest: $DIGEST"
+          CHANGED=0
+          for f in Apps/webkvm/docker-compose.yml Apps/webkvm-incus/docker-compose.yml; do
+            NEW="$(sed -E "s#^(    image: )slaker1908/webkvm(@sha256:[0-9a-f]+|:[^[:space:]]+)?\$#\1slaker1908/webkvm@${DIGEST}#" "$f")"
+            if [ "$NEW" != "$(cat "$f")" ]; then
+              printf '%s\n' "$NEW" > "$f"
+              CHANGED=1
+            fi
+          done
+          if [ "$CHANGED" = 1 ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add Apps/webkvm/docker-compose.yml Apps/webkvm-incus/docker-compose.yml
+            git commit -m "chore(webkvm): sync image digest ${DIGEST}"
+            git push origin HEAD:main
+          fi
 
       - name: Estampar versión de la tienda (fecha UTC)
         # Las imágenes principales van en :latest; la versión que muestra

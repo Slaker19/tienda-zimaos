@@ -100,15 +100,15 @@ Definidas desde los repositorios y compose oficiales de cada proyecto (imágenes
 
 ### WebKVM (proyecto propio)
 
-Dos variantes excluyentes del mismo proyecto [Slaker19/webkvm](https://github.com/Slaker19/webkvm), con la imagen oficial `slaker1908/webkvm` fijada al digest de la última versión publicada (`0.1.25`):
+Dos variantes excluyentes del mismo proyecto [Slaker19/webkvm](https://github.com/Slaker19/webkvm), con la imagen oficial `slaker1908/webkvm` fijada al digest de la última versión publicada:
 
 - **WebKVM** (`es.alvin.zima.webkvm`): solo KVM. La opción de un clic.
-- **WebKVM + Incus** (`es.alvin.zima.webkvm-incus`): misma app con contenedores LXC. También de un clic: un contenedor auxiliar instala y actualiza solo la extensión `systemd-sysext` de Incus en el host al arrancar la app (sin comandos ni SSH).
+- **WebKVM + Incus** (`es.alvin.zima.webkvm-incus`): misma app con contenedores LXC. También de un clic: la extensión `systemd-sysext` de Incus va incluida en la imagen y un contenedor auxiliar la verifica, instala o actualiza sola al arrancar (sin descargas, comandos ni SSH); el progreso se ve en la página **Estado** de WebKVM.
 
 #### Instalación y uso (ambas variantes)
 
 1. En ZimaOS x86_64 abre el App Store → tu tienda (**Alvin Store**) → instala **WebKVM** o **WebKVM + Incus**. Instala solo una variante: comparten el puerto `8443` y `/DATA/.webkvm`.
-2. Si eliges **WebKVM + Incus**, el primer arranque tarda aproximadamente un minuto: la app descarga y verifica la extensión de Incus y la activa en el host automáticamente. Si no existe ninguna red de Incus, crea `incusbr0` (`10.188.0.1/24`); si ya tienes redes, no toca ninguna.
+2. Si eliges **WebKVM + Incus**, el primer arranque tarda aproximadamente un minuto: el contenedor auxiliar verifica la extensión de Incus incluida en la imagen, la activa en el host y crea `incusbr0` si no hay redes; el estado aparece en **Estado → Preparación de Incus** (Preparando/Listo/Error). Si no existe ninguna red de Incus, crea `incusbr0` (`10.188.0.1/24`); si ya tienes redes, no toca ninguna.
 3. Abre `https://<IP-de-tu-ZimaOS>:8443` y acepta el aviso del certificado autofirmado.
 4. La contraseña inicial de `admin` está **solo** en `/DATA/.webkvm/admin-password.initial`; **no se imprime en los logs del contenedor**. Para leerla:
    - **Sin SSH:** en Archivos de ZimaOS activa *Mostrar archivos ocultos*, entra en `/DATA/.webkvm/` y abre `admin-password.initial`.
@@ -119,7 +119,7 @@ Dos variantes excluyentes del mismo proyecto [Slaker19/webkvm](https://github.co
 5. Entra como `admin`, cambia la contraseña cuando te lo pida y crea tu primera VM eligiendo el puente `virbr0` (ya existe en ZimaOS). Los pools `webkvm-disks` y `webkvm-isos` se crean solos en `/DATA/WebKVM/pools`. WebKVM en ZimaOS no toca el cortafuegos del anfitrión ni crea redes propias.
 6. En **WebKVM + Incus**, usa la red `incusbr0` (o la red Incus que tengas) al crear contenedores LXC; `virbr0` sigue siendo para las VMs KVM.
 
-**Actualizaciones:** cuando se publica una versión nueva en la tienda, abre **App Store → Mis apps → WebKVM (o WebKVM + Incus) → Actualizar/Recrear**. La tienda fija la imagen `slaker1908/webkvm` al digest de la última versión publicada y, en la variante `+ Incus`, el contenedor auxiliar actualiza también el sysext de Incus automáticamente al arrancar. No uses el botón de actualizar dentro de WebKVM cuando corre en Docker. Los datos persistentes se conservan en `/DATA/.webkvm` y `/DATA/WebKVM` (y `/DATA/.incus` en `+ Incus`); no los borres al actualizar.
+**Actualizaciones:** el workflow de la tienda sincroniza a diario (y al publicar) el digest de `slaker1908/webkvm:latest` en ambas variantes. Cuando haya una versión nueva, abre **App Store → Mis apps → WebKVM (o WebKVM + Incus) → Actualizar/Recrear**. En `+ Incus`, el contenedor auxiliar ejecuta el bootstrap incluido en la imagen (`/usr/share/webkvm-incus/incus-bootstrap.sh`) y actualiza el sysext de Incus al arrancar. No uses el botón de actualizar dentro de WebKVM cuando corre en Docker. Los datos persistentes se conservan en `/DATA/.webkvm` y `/DATA/WebKVM` (y `/DATA/.incus` en `+ Incus`); no los borres al actualizar.
 
 > Los puertos son los del host. Todos los datos persistentes van a `/DATA/AppData/<app>/...` y los medios compartidos a `/DATA/Media`. Cada app indica en su descripción y en sus *tips* lo que conviene revisar antes de instalar (contraseñas de ejemplo, HTTPS, firewall, etc.).
 >

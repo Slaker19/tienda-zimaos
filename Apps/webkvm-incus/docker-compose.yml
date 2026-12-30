@@ -79,48 +79,7 @@ services:
       start_period: 2s
       retries: 120
     entrypoint:
-    - /bin/bash
-    - -c
-    - |
-      set -euo pipefail
-      REL="$${WEBKVM_RELEASE_URL:-https://github.com/Slaker19/webkvm/releases/latest/download}"
-      BOOT=/DATA/.webkvm/incus-bootstrap
-      mkdir -p "$$BOOT"
-      rm -f "$$BOOT/ready"
-      log() { printf '[incus-bootstrap] %s\n' "$$*"; }
-      curl -fsSL --retry 3 --connect-timeout 10 -m 120 "$$REL/SHA256SUMS" -o "$$BOOT/SHA256SUMS.tmp"
-      mv "$$BOOT/SHA256SUMS.tmp" "$$BOOT/SHA256SUMS"
-      EXPECTED="$$(awk '$$2=="webkvm_incus.raw"{print $$1}' "$$BOOT/SHA256SUMS")"
-      if [ -z "$$EXPECTED" ]; then log "SHA256SUMS has no webkvm_incus.raw entry"; exit 1; fi
-      CURRENT=""
-      if [ -f /DATA/.extensions/webkvm_incus.raw ]; then CURRENT="$$(sha256sum /DATA/.extensions/webkvm_incus.raw | awk '{print $$1}')"; fi
-      ACTIVE=0
-      if nsenter -t 1 -m -u -i -n -p -- /bin/bash -c 'systemctl is-active --quiet webkvm-incus-lxcfs.service && systemctl is-active --quiet webkvm-incus.service' >/dev/null 2>&1; then ACTIVE=1; fi
-      if [ "$$EXPECTED" = "$$CURRENT" ] && [ "$$ACTIVE" = 1 ]; then
-        log "Incus sysext already up to date ($${EXPECTED:0:12})"
-      else
-        log "Installing/updating Incus sysext ($${EXPECTED:0:12})..."
-        for f in webkvm_incus.raw webkvm-install-incus-sysext.sh; do
-          curl -fsSL --retry 3 --connect-timeout 10 -m 600 "$$REL/$$f" -o "$$BOOT/$$f.tmp"
-          mv "$$BOOT/$$f.tmp" "$$BOOT/$$f"
-        done
-        chmod 0755 "$$BOOT/webkvm-install-incus-sysext.sh"
-        (cd "$$BOOT" && sha256sum --check --ignore-missing SHA256SUMS)
-        nsenter -t 1 -m -u -i -n -p -- /bin/bash "$$BOOT/webkvm-install-incus-sysext.sh" "$$BOOT/webkvm_incus.raw"
-        nsenter -t 1 -m -u -i -n -p -- /bin/bash -c 'systemctl restart webkvm-incus-lxcfs.service webkvm-incus.service'
-        log "Incus sysext active"
-      fi
-      nsenter -t 1 -m -u -i -n -p -- /bin/bash -c '
-        export HOME=/DATA PATH=/usr/lib/webkvm-incus/bin:$$PATH
-        /usr/lib/webkvm-incus/bin/incusd waitready --timeout=120 >/dev/null 2>&1 || exit 1
-        nets="$$(/usr/lib/webkvm-incus/bin/incus network list -f csv -c n 2>/dev/null || true)"
-        if [ -z "$$nets" ]; then
-          /usr/lib/webkvm-incus/bin/incus network create incusbr0 --type=bridge ipv4.address=10.188.0.1/24 ipv4.nat=true ipv6.address=none >/dev/null
-        fi
-      ' || log "warning: Incus daemon not ready yet; WebKVM will retry"
-      date -u +%Y-%m-%dT%H:%M:%SZ > "$$BOOT/ready"
-      log "Ready"
-      exec sleep infinity
+    - /usr/share/webkvm-incus/incus-bootstrap.sh
 x-casaos:
   id: es.alvin.zima.webkvm-incus
   main: webkvm
@@ -141,8 +100,8 @@ x-casaos:
     en_US: KVM virtual machines and LXC containers with Incus on ZimaOS
     es_ES: Máquinas virtuales KVM y contenedores LXC con Incus en ZimaOS
   description:
-    en_US: WebKVM manages QEMU/KVM virtual machines, UEFI/OVMF guests, VNC consoles, snapshots, encrypted backups, and storage pools alongside ZimaOS native ZVM without modifying the read-only host OS. Runs in KVM-only mode (Incus/LXC and host firewall management are disabled on ZimaOS). This variant enables the optional Incus/LXC container backend. It installs and updates its systemd-sysext extension automatically on start; no terminal setup is needed.
-    es_ES: WebKVM gestiona máquinas virtuales QEMU/KVM, invitados UEFI/OVMF, consolas VNC, instantáneas, copias cifradas y almacenes junto al ZVM nativo de ZimaOS sin modificar el sistema base de solo lectura. Funciona solo con KVM (Incus/LXC y el cortafuegos del anfitrión están desactivados en ZimaOS). Esta variante activa el backend opcional de contenedores Incus/LXC. Instala y actualiza sola su extensión systemd-sysext al arrancar; no hace falta preparar nada por terminal.
+    en_US: WebKVM manages QEMU/KVM virtual machines, UEFI/OVMF guests, VNC consoles, snapshots, encrypted backups, and storage pools alongside ZimaOS native ZVM without modifying the read-only host OS. Runs in KVM-only mode (Incus/LXC and host firewall management are disabled on ZimaOS). This variant enables the optional Incus/LXC container backend. It installs and updates its systemd-sysext extension automatically on start from the image (no downloads or terminal setup needed) and reports progress on the WebKVM Status page.
+    es_ES: WebKVM gestiona máquinas virtuales QEMU/KVM, invitados UEFI/OVMF, consolas VNC, instantáneas, copias cifradas y almacenes junto al ZVM nativo de ZimaOS sin modificar el sistema base de solo lectura. Funciona solo con KVM (Incus/LXC y el cortafuegos del anfitrión están desactivados en ZimaOS). Esta variante activa el backend opcional de contenedores Incus/LXC. Instala y actualiza sola su extensión systemd-sysext al arrancar desde la propia imagen (sin descargas ni terminal) y muestra el progreso en la página Estado de WebKVM.
   website: https://github.com/Slaker19/webkvm
   repo: https://github.com/Slaker19/webkvm
   tips:
