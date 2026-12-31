@@ -1,7 +1,7 @@
 name: webkvm
 services:
   webkvm:
-    image: slaker1908/webkvm@sha256:aedbf18dcb4aae21ee0804f4e9c1e45d11cf7e191d5f70a590905fa9075eb189
+    image: slaker1908/webkvm@sha256:65e91531f935d05b6ab19df248b75c6b5114e8421f43b357b69aa4348122ca7a
     restart: unless-stopped
     network_mode: host
     healthcheck:
