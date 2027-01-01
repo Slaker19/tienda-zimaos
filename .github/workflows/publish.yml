@@ -12,7 +12,7 @@ on:
     branches:
       - main
   schedule:
-    # Sincroniza a diario el digest de la imagen oficial slaker1908/webkvm:latest.
+    # Sincroniza a diario la imagen oficial slaker1908/webkvm con su última versión.
     - cron: "23 4 * * *"
   workflow_dispatch:
 
@@ -31,25 +31,28 @@ jobs:
       - name: Descargar repositorio
         uses: actions/checkout@v7
 
-      - name: Sincronizar digest de WebKVM con Docker Hub
-        # Mantiene Apps/webkvm y Apps/webkvm-incus en el digest publicado de
-        # slaker1908/webkvm:latest. Si cambia, lo confirma en main antes de
-        # construir la tienda; el commit usa GITHUB_TOKEN (no relanza workflows).
+      - name: Sincronizar versión de WebKVM con Docker Hub
+        # Mantiene Apps/webkvm y Apps/webkvm-incus en la etiqueta de versión
+        # publicada (slaker1908/webkvm:X.Y.Z). ZimaOS 1.8.1 reutiliza la imagen
+        # local cuando la referencia es un digest, aunque cambie; con una
+        # etiqueta de versión nueva sí descarga la actualización. Si cambia,
+        # lo confirma en main antes de construir la tienda; el commit usa
+        # GITHUB_TOKEN (no relanza workflows).
         run: |
           set -euo pipefail
-          DIGEST="$(curl -fsS --retry 3 --connect-timeout 10 \
-            https://hub.docker.com/v2/repositories/slaker1908/webkvm/tags/latest \
-            | jq -r '.digest // empty')"
-          case "$DIGEST" in
-            sha256:[0-9a-f]*) ;;
-            *) echo "No se pudo obtener el digest de slaker1908/webkvm:latest" >&2; exit 1 ;;
+          TAG="$(curl -fsS --retry 3 --connect-timeout 10 \
+            'https://hub.docker.com/v2/repositories/slaker1908/webkvm/tags?page_size=100' \
+            | jq -r '.results[].name' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1)"
+          case "$TAG" in
+            [0-9]*.[0-9]*.[0-9]*) ;;
+            *) echo "No se pudo obtener la última versión de slaker1908/webkvm" >&2; exit 1 ;;
           esac
-          echo "Digest webkvm:latest: $DIGEST"
+          echo "Versión webkvm: $TAG"
           # ZimaOS omite del índice las versiones con ceros iniciales.
           WEBKVM_VERSION="$(date -u +%Y).$((10#$(date -u +%m%d))).${{ github.run_number }}"
           CHANGED=0
           for f in Apps/webkvm/docker-compose.yml Apps/webkvm-incus/docker-compose.yml; do
-            NEW="$(sed -E "s#^(    image: )slaker1908/webkvm(@sha256:[0-9a-f]+|:[^[:space:]]+)?\$#\1slaker1908/webkvm@${DIGEST}#" "$f")"
+            NEW="$(sed -E "s#^(    image: )slaker1908/webkvm(@sha256:[0-9a-f]+|:[^[:space:]]+)?\$#\1slaker1908/webkvm:${TAG}#" "$f")"
             if [ "$NEW" != "$(cat "$f")" ]; then
               printf '%s\n' "$NEW" > "$f"
               sed -i -E "s/^  version: .*/  version: \"$WEBKVM_VERSION\"/" "$f"
@@ -60,7 +63,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add Apps/webkvm/docker-compose.yml Apps/webkvm-incus/docker-compose.yml
-            git commit -m "chore(webkvm): sync image digest ${DIGEST}"
+            git commit -m "chore(webkvm): sync image tag ${TAG}"
             git push origin HEAD:main
           fi
 
