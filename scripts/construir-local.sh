@@ -52,6 +52,8 @@ import pathlib, re, sys
 source = pathlib.Path(sys.argv[1])
 stamp = sys.argv[2]
 for compose in sorted(source.glob("Apps/*/docker-compose.yml")):
+    if compose.parent.name in {"webkvm", "webkvm-incus"}:
+        continue
     text = compose.read_text(encoding="utf-8")
     new_text, count = re.subn(r'(?m)^  version: .*$', f'  version: "{stamp}"', text)
     if count != 1:

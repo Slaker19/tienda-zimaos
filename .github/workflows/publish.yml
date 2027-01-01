@@ -45,11 +45,14 @@ jobs:
             *) echo "No se pudo obtener el digest de slaker1908/webkvm:latest" >&2; exit 1 ;;
           esac
           echo "Digest webkvm:latest: $DIGEST"
+          # ZimaOS omite del índice las versiones con ceros iniciales.
+          WEBKVM_VERSION="$(date -u +%Y).$((10#$(date -u +%m%d))).${{ github.run_number }}"
           CHANGED=0
           for f in Apps/webkvm/docker-compose.yml Apps/webkvm-incus/docker-compose.yml; do
             NEW="$(sed -E "s#^(    image: )slaker1908/webkvm(@sha256:[0-9a-f]+|:[^[:space:]]+)?\$#\1slaker1908/webkvm@${DIGEST}#" "$f")"
             if [ "$NEW" != "$(cat "$f")" ]; then
               printf '%s\n' "$NEW" > "$f"
+              sed -i -E "s/^  version: .*/  version: \"$WEBKVM_VERSION\"/" "$f"
               CHANGED=1
             fi
           done
@@ -70,6 +73,8 @@ jobs:
           import pathlib, re, sys
           stamp = sys.argv[1]
           for compose in sorted(pathlib.Path("Apps").glob("*/docker-compose.yml")):
+              if compose.parent.name in {"webkvm", "webkvm-incus"}:
+                  continue
               text = compose.read_text(encoding="utf-8")
               new_text, count = re.subn(r'(?m)^  version: .*$', f'  version: "{stamp}"', text)
               if count != 1:
@@ -86,6 +91,12 @@ jobs:
           base-url: https://cdn.jsdelivr.net/gh/${{ github.repository }}@gh-pages
           cache-file: .cache/build_appstore/image-size-cache.json
           digest-cache-file: .cache/build_appstore/image-digest-cache.json
+
+      - name: Verificar las versiones de WebKVM en el índice
+        run: |
+          for app in webkvm webkvm-incus; do
+            jq -e --arg id "es.alvin.zima.$app" '.apps[] | select(.id == $id) | .version | strings | length > 0' dist/index.json
+          done
 
       - name: Copiar catálogos de la tienda
         run: cp category-list.json recommend-list.json dist/

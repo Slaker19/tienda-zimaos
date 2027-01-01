@@ -119,6 +119,8 @@ Dos variantes excluyentes del mismo proyecto [Slaker19/webkvm](https://github.co
 5. Entra como `admin`, cambia la contraseña cuando te lo pida y crea tu primera VM eligiendo el puente `virbr0` (ya existe en ZimaOS). Los pools `webkvm-disks` y `webkvm-isos` se crean solos en `/DATA/WebKVM/pools`. WebKVM en ZimaOS no toca el cortafuegos del anfitrión ni crea redes propias.
 6. En **WebKVM + Incus**, usa la red `incusbr0` (o la red Incus que tengas) al crear contenedores LXC; `virbr0` sigue siendo para las VMs KVM.
 
+WebKVM usa `año.mesdía.revisión` sin ceros iniciales en el índice de ZimaOS. Por ejemplo, `2027.101.12` corresponde al 1 de enero de 2027, revisión 12. La versión de la tienda se conserva entre compilaciones y cambia al sincronizar una imagen nueva.
+
 **Actualizaciones:** el workflow de la tienda sincroniza a diario (y al publicar) el digest de `slaker1908/webkvm:latest` en ambas variantes. Cuando haya una versión nueva, abre **App Store → Mis apps → WebKVM (o WebKVM + Incus) → Actualizar/Recrear**. En `+ Incus`, el contenedor auxiliar ejecuta el bootstrap incluido en la imagen (`/usr/share/webkvm-incus/incus-bootstrap.sh`) y actualiza el sysext de Incus al arrancar. No uses el botón de actualizar dentro de WebKVM cuando corre en Docker. Los datos persistentes se conservan en `/DATA/.webkvm` y `/DATA/WebKVM` (y `/DATA/.incus` en `+ Incus`); no los borres al actualizar.
 
 > Los puertos son los del host. Todos los datos persistentes van a `/DATA/AppData/<app>/...` y los medios compartidos a `/DATA/Media`. Cada app indica en su descripción y en sus *tips* lo que conviene revisar antes de instalar (contraseñas de ejemplo, HTTPS, firewall, etc.).
