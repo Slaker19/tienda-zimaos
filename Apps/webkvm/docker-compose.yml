@@ -1,17 +1,10 @@
 name: webkvm
 services:
   webkvm:
-    image: slaker1908/webkvm@sha256:65e91531f935d05b6ab19df248b75c6b5114e8421f43b357b69aa4348122ca7a
+    image: slaker1908/webkvm@sha256:a347f40048b44afae0ec517ed97a74f9918d004ab428a17778bf5870edf35baf
     restart: unless-stopped
     network_mode: host
-    healthcheck:
-      test:
-      - CMD-SHELL
-      - curl -kfsS --max-time 4 https://127.0.0.1:$${PORT:-8443}/api/health || curl -fsS --max-time 4 http://127.0.0.1:$${PORT:-8443}/api/health || exit 1
-      interval: 30s
-      timeout: 5s
-      start_period: 20s
-      retries: 3
+    # Use the image healthcheck so PORT is read inside the running container.
     environment:
       WEBKVM_ZIMAOS: '1'
       DATA_DIR: /DATA/.webkvm
