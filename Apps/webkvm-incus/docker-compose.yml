@@ -1,6 +1,9 @@
 name: webkvm-incus
 services:
   webkvm:
+    depends_on:
+      incus-bootstrap:
+        condition: service_healthy
     image: slaker1908/webkvm@sha256:a347f40048b44afae0ec517ed97a74f9918d004ab428a17778bf5870edf35baf
     restart: unless-stopped
     network_mode: host
@@ -26,6 +29,10 @@ services:
     - no-new-privileges:true
     cap_drop:
     - NET_RAW
+    - MKNOD
+    - AUDIT_WRITE
+    - SETFCAP
+    - SYS_CHROOT
     x-casaos:
       volumes:
       - container: /DATA/.webkvm
