@@ -42,7 +42,7 @@ jobs:
           set -euo pipefail
           TAG="$(curl -fsS --retry 3 --connect-timeout 10 \
             'https://hub.docker.com/v2/repositories/slaker1908/webkvm/tags?page_size=100' \
-            | jq -r '.results[].name' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1)"
+            | jq -r '.results[].name' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+(-fix[0-9]+)?$' | sort -V | tail -n 1)"
           case "$TAG" in
             [0-9]*.[0-9]*.[0-9]*) ;;
             *) echo "No se pudo obtener la última versión de slaker1908/webkvm" >&2; exit 1 ;;
