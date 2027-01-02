@@ -1,7 +1,7 @@
 name: webkvm
 services:
   webkvm:
-    image: slaker1908/webkvm:0.1.28
+    image: slaker1908/webkvm:0.1.28-fix01
     restart: unless-stopped
     network_mode: host
     # Use the image healthcheck so PORT is read inside the running container.
@@ -56,7 +56,7 @@ x-casaos:
   scheme: https
   index: /
   port_map: '8443'
-  version: "2027.101.14"
+  version: "2027.102.15"
   author: Slaker19
   developer: Slaker19
   category: Developer
