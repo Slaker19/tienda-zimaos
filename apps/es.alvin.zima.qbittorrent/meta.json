@@ -1,0 +1,28 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "Alvin",
+  "developer": "LinuxServer.io / qBittorrent",
+  "category": "Media",
+  "tagline": "Friendly BitTorrent client with a modern web UI",
+  "description": "qBittorrent is a lightweight BitTorrent client with a clean web interface,\nsearch plugins, RSS automation, bandwidth scheduling and sequential\ndownloading. Official LinuxServer.io image, pinned to UID/GID 1000.\n\nThe first time you open http://<your-ZimaOS-IP>:8085, log in with\nadmin / admin and change the password. WEBUI_PORT must match the published\nport (8085). Downloads are visible to Sonarr, Radarr and Jellyfin under\n/DATA/Media.\n",
+  "website": "https://www.qbittorrent.org",
+  "repo": "https://github.com/linuxserver/docker-qbittorrent",
+  "tips": {
+    "before_install": "Default login admin / admin (change it). Keep WEBUI_PORT equal to the published port or the login page will fail."
+  },
+  "title": "qBittorrent",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.qbittorrent",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 103748094,
+    "arm64": 102236656
+  }
+}

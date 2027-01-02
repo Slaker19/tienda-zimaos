@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.torrserver",
+  "title": "TorrServer",
+  "description": "TorrServer emite contenido de vídeo por torrent: añade enlaces magnet o archivos .torrent, explora los archivos internos, reproduce en el reproductor web integrado o externo antes de terminar la descarga y guarda fragmentos en caché.",
+  "tagline": "Reproductor de torrents que permite ver sin descargar completo",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27352; la autenticación HTTP está desactivada por defecto, así que mantenlo en tu LAN o VPN. Los datos están en /DATA/AppData/torrserver/config y /DATA/AppData/torrserver/torrents."
+  }
+}

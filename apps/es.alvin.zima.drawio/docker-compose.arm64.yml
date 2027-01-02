@@ -1,0 +1,26 @@
+name: drawio
+services:
+  drawio:
+    image: jgraph/drawio:latest@sha256:2c23280c417c52f324a833da0b3eeb9ea9d22e3538a4017fe0c2cc20fce78b3a
+    ports:
+      - target: 8080
+        published: '27115'
+        protocol: tcp
+      - target: 8443
+        published: '27116'
+        protocol: tcp
+    environment:
+      TZ: Europe/Madrid
+      DRAWIO_SERVER_URL: http://192.168.1.4:27115
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.drawio
+  main: drawio
+  scheme: http
+  index: /
+  port_map: '27115'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.drawio/assets/icon.svg
+  title:
+    en_US: draw.io
+    es_ES: draw.io

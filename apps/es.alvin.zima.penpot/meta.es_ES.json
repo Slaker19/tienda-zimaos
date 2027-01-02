@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.penpot",
+  "title": "Penpot",
+  "description": "Penpot es una plataforma de diseño colaborativo: crea diseños, wireframes, prototipos interactivos y sistemas de diseño en el navegador, trabaja en tiempo real con tu equipo, inspecciona código y entrega recursos, con formatos abiertos y almacenamiento propio.",
+  "tagline": "Plataforma de diseño y prototipado open source para equipos",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27365 y crea la primera cuenta; será administradora. El stack usa 5 servicios (PostgreSQL, Valkey, backend, exporter, frontend); reserva 2-4 GB de RAM."
+  }
+}

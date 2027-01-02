@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.mosquitto",
+  "title": "Eclipse Mosquitto",
+  "description": "Eclipse Mosquitto es el broker MQTT open source de referencia. Es la base\nde mensajería de Zigbee2MQTT, ESPHome, Node-RED y Home Assistant: los\ndispositivos publican su estado en topics y las automatizaciones se suscriben.\n\nEn el primer arranque crea un mosquitto.conf mínimo en\n/DATA/AppData/mosquitto/config con escucha en 1883, persistencia y acceso\nanónimo, aceptable en una red local de confianza. Para exigir contraseña,\nedita ese archivo (allow_anonymous false, password_file ...) y crea el\nusuario con `mosquitto_passwd`. Esta app no tiene interfaz web; es un\nservicio para las demás apps.\n",
+  "tagline": "Broker MQTT ligero para tu hogar conectado",
+  "tips": {
+    "before_install": "Escucha en 1883 sin autenticación en el primer arranque. Úsalo solo en tu LAN o añade un archivo de contraseñas antes de exponerlo."
+  }
+}

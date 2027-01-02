@@ -1,0 +1,30 @@
+{
+  "author": "Nous Research",
+  "developer": "Nous Research",
+  "category": "AI",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "A self-improving AI agent with memory, skills, messaging, and a web dashboard.",
+  "description": "Hermes Agent is a self-improving AI agent from Nous Research, designed to be a long-running collaborator rather than a one-off chatbot.\nIts built-in learning loop combines persistent memory, cross-session recall, and reusable skills so it can keep context and improve recurring workflows over time.\nWith a unified gateway, rich toolsets, and a browser-based dashboard, Hermes fits research, automation, cross-platform communication, and ongoing operational work.\n\n**Main Features:**\n- Built-in learning loop with persistent memory, session search, and reusable skills\n- One gateway for CLI, Telegram, Discord, Slack, WhatsApp, Signal, and more\n- Tool-driven workflows with terminal access, web search, browser automation, file editing, and MCP integration\n- Automation and coordination with cron jobs, subagents, the web dashboard, and an OpenAI-compatible API\n\n**Learn More:**\n- [Hermes Agent Official Website](https://hermes-agent.nousresearch.com/)\n- [Hermes Agent GitHub](https://github.com/NousResearch/hermes-agent)\n- [Hermes Agent Documentation](https://hermes-agent.nousresearch.com/docs/)",
+  "website": "https://hermes-agent.nousresearch.com/",
+  "repo": "https://github.com/NousResearch/hermes-agent",
+  "support": "https://github.com/NousResearch/hermes-agent/issues",
+  "docs": "https://hermes-agent.nousresearch.com/docs/",
+  "tips": {
+    "before_install": "In most cases, you can configure models and messaging directly from the Hermes WebUI.\nIf you cannot find the relevant option, see [this guide](https://www.zimaspace.com/docs/zimaos/hermes-agent-setup) and complete the configuration in the container terminal."
+  },
+  "title": "Hermes",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.hermes",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "ai"
+  ],
+  "min_memory": 1073741824,
+  "min_image_size": {
+    "amd64": 1306764067,
+    "arm64": 0
+  }
+}

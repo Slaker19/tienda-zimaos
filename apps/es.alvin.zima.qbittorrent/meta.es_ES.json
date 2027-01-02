@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.qbittorrent",
+  "title": "qBittorrent",
+  "description": "qBittorrent es un cliente BitTorrent ligero con una interfaz web limpia,\nbúsqueda de plugins, RSS, límites de velocidad y descarga secuencial. Imagen\noficial de LinuxServer.io, fijada a UID/GID 1000.\n\nLa primera vez que abras http://<IP-de-tu-ZimaOS>:8085 entra con\nadmin / admin y cambia la contraseña. WEBUI_PORT debe coincidir con el puerto\npublicado (8085). Las descargas son visibles para Sonarr, Radarr y Jellyfin\nbajo /DATA/Media.\n",
+  "tagline": "Cliente BitTorrent sencillo con interfaz web moderna",
+  "tips": {
+    "before_install": "Acceso inicial admin / admin (cámbialo). Mantén WEBUI_PORT igual al puerto publicado o la página de acceso fallará."
+  }
+}

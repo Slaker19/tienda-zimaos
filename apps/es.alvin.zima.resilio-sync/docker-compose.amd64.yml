@@ -1,0 +1,39 @@
+name: resilio-sync
+services:
+  resilio-sync:
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Madrid
+    image: linuxserver/resilio-sync:latest
+    network_mode: bridge
+    ports:
+      - target: 55555
+        published: '55555'
+        protocol: tcp
+      - target: 8888
+        published: '26148'
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/resilio-sync/data
+        target: /sync
+      - type: bind
+        source: /DATA/AppData/resilio-sync/config
+        target: /config
+      - type: bind
+        source: /DATA/Downloads
+        target: /downloads
+    privileged: false
+x-casaos:
+  id: es.alvin.zima.resilio-sync
+  main: resilio-sync
+  scheme: http
+  index: /
+  port_map: '26148'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.resilio-sync/assets/icon.svg
+  title:
+    en_US: resilio-sync
+    es_ES: resilio-sync

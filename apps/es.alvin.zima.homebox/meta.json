@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "HomeBox",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Home inventory: locations, labels, warranties and assets",
+  "description": "HomeBox is an inventory system for your home: organise items by location, add photos, purchase and warranty details, custom fields, labels with QR codes and search everything.",
+  "website": "https://homebox.software",
+  "repo": "https://github.com/sysadminsmedia/homebox",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27109 and register the first account. The API key pepper is generated; keep /DATA/AppData/homebox/data to preserve sessions and items."
+  },
+  "title": "HomeBox",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.homebox",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 55551620,
+    "arm64": 52020508
+  }
+}

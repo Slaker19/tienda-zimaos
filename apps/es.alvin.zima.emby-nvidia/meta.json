@@ -1,0 +1,27 @@
+{
+  "author": "ZimaOS Team",
+  "developer": "Emby Team",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "TAKE YOUR MEDIA ANYWHERE WITH EMBY",
+  "description": "Bringing all of your home videos, music, and photos together into one place has never been easier. Your personal Emby Server automatically converts and streams your media on-the-fly to play on any device.",
+  "website": "https://emby.media/",
+  "repo": "https://hub.docker.com/r/emby/embyserver",
+  "support": "https://support.emby.media/support",
+  "docs": "https://www.zimaspace.com/docs/zimaos/app-store/setup-emby-server",
+  "title": "Emby(Nvidia GPU)",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.emby-nvidia",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 536870912,
+  "min_image_size": {
+    "amd64": 380515003,
+    "arm64": 150780004
+  }
+}

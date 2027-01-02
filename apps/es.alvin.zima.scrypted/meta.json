@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Scrypted",
+  "category": "Home",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "High-performance home camera hub with HomeKit, Google and Alexa",
+  "description": "Scrypted is a high-performance smart home camera platform: bring RTSP/ONVIF, Ring, Nest, Reolink, Amcrest and other cameras into HomeKit Secure Video, Google Home and Alexa, with motion detection, recording, talkback and plugins.",
+  "website": "https://scrypted.app",
+  "repo": "https://github.com/koush/scrypted",
+  "tips": {
+    "before_install": "Open https://192.168.1.4:27135 (self-signed certificate) and create the admin account. Clients and cameras are added as plugins. Data lives in /DATA/AppData/scrypted/volume."
+  },
+  "title": "Scrypted",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.scrypted",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "home"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

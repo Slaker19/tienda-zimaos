@@ -1,0 +1,24 @@
+name: retroarch
+services:
+  retroarch:
+    image: inglebard/retroarch-web:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    restart: unless-stopped
+    environment:
+      - ROOT_WWW_PATH="/var/www/html"
+    ports:
+      - 8183:80
+x-casaos:
+  id: es.alvin.zima.retroarch
+  main: retroarch
+  scheme: http
+  index: /
+  port_map: '8183'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.retroarch/assets/icon.svg
+  title:
+    en_US: RetroArch
+    es_ES: RetroArch

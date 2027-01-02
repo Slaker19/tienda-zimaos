@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.lubelogger",
+  "title": "LubeLogger",
+  "description": "LubeLogger registra el mantenimiento y costes de tus vehículos: repostajes, reparaciones, planes de servicio, piezas, recordatorios, viajes e historial de kilometraje, con soporte para varios vehículos, informes y gráficas en una app web autocontenida.",
+  "tagline": "Registro de mantenimiento, combustible y servicio de vehículos",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27354 y crea tu primera cuenta; los datos están en /DATA/AppData/lubelogger/data."
+  }
+}

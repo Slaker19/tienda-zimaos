@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.gonic",
+  "title": "Gonic",
+  "description": "Gonic es un servidor de música escrito en Go compatible con la API Subsonic: escanea tu biblioteca, transcodifica al vuelo con ffmpeg, sirve audio sin pérdida y con pérdida, admite listas, búsqueda, pódcasts y clientes Subsonic como DSub, Ultrasonic, Symfonium o Feishin.",
+  "tagline": "Servidor de streaming de música compatible con clientes Subsonic",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27348; el acceso por defecto es admin / admin. La música se lee de /DATA/Media/Music y la base de datos está en /DATA/AppData/gonic/data."
+  }
+}

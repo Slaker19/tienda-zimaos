@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Mailpit",
+  "category": "Developer",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Email and SMTP testing tool with a modern web UI",
+  "description": "Mailpit captures emails sent by your apps in development or testing: run a local SMTP server, inspect HTML and text messages in a fast web UI, check spam scores, relay to a real SMTP server, test webhooks and APIs.",
+  "website": "https://mailpit.axllent.org/",
+  "repo": "https://github.com/axllent/mailpit",
+  "tips": {
+    "before_install": "Web UI: http://192.168.1.4:27345. Configure your apps to send SMTP to 192.168.1.4 on port 27346 (no authentication). Keep it on a trusted network."
+  },
+  "title": "Mailpit",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.mailpit",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

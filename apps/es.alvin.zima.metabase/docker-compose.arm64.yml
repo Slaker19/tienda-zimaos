@@ -1,0 +1,32 @@
+name: metabase
+services:
+  metabase:
+    image: metabase/metabase:latest
+    ports:
+      - target: 3000
+        published: '27125'
+        protocol: tcp
+    environment:
+      MB_DB_TYPE: h2
+      MB_DB_FILE: /metabase-data/metabase.db
+      TZ: Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/metabase/data
+        target: /metabase-data
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.metabase
+  main: metabase
+  scheme: http
+  index: /
+  port_map: '27125'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.metabase/assets/icon.svg
+  title:
+    en_US: Metabase
+    es_ES: Metabase

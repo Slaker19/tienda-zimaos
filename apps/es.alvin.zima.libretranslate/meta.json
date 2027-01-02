@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "LibreTranslate",
+  "category": "AI",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Self-hosted open-source machine translation API and web UI",
+  "description": "LibreTranslate offers offline-capable machine translation via a web page and REST API: translate text between languages, detect language automatically, use HTML translation, and plug it into apps like Nextcloud, Firefox or translation tools.",
+  "website": "https://libretranslate.com/",
+  "repo": "https://github.com/LibreTranslate/LibreTranslate",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27331; English and Spanish models are loaded by default. Additional languages can be added by editing the command in the compose."
+  },
+  "title": "LibreTranslate",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.libretranslate",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "ai"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

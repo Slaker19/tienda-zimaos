@@ -1,0 +1,27 @@
+{
+  "author": "self",
+  "developer": "self",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "emulatorjs",
+  "description": "EmulatorJS is a Docker-based emulator application that can simulate various operating systems and device environments within containers for development, testing, and learning purposes.",
+  "website": "https://emulatorjs.org/",
+  "repo": "https://github.com/linuxserver/emulatorjs",
+  "support": "https://github.com/linuxserver/emulatorjs/issues",
+  "docs": "https://docs.linuxserver.io/deprecated_images/docker-emulatorjs/",
+  "title": "emulatorjs",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.emulatorjs",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

@@ -1,0 +1,26 @@
+name: dufs
+services:
+  dufs:
+    image: sigoden/dufs:latest@sha256:0caf82c2e2fc54ffa502708d6ba248a45780d2c4dd54006a69021f6ae95328e1
+    ports:
+      - target: 5000
+        published: '27326'
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/dufs/dufs-data
+        target: /data
+    command:
+      - /data
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.dufs
+  main: dufs
+  scheme: http
+  index: /
+  port_map: '27326'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.dufs/assets/icon.webp
+  title:
+    en_US: Dufs
+    es_ES: Dufs

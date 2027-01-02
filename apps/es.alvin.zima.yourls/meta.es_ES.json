@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.yourls",
+  "title": "YOURLS",
+  "description": "YOURLS es un acortador de URLs autoalojado: crea enlaces cortos con tu dominio, elige palabras clave, mide clics con estadísticas detalladas, usa bookmarklet y API REST, conéctalo con herramientas sociales mediante plugins y controla el acceso con usuarios y roles.",
+  "tagline": "Tu propio acortador de URLs con estadísticas y API",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27369/admin/ e inicia sesión como admin / cambia-esta-clave. El stack usa MariaDB + YOURLS."
+  }
+}

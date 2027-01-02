@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Gonic",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Music streaming server compatible with Subsonic clients",
+  "description": "Gonic is a music streaming server written in Go and compatible with the Subsonic API: it scans your music library, transcode on the fly with ffmpeg, serves lossless and lossy audio, supports playlists, search, podcasts and many Subsonic clients (DSub, Ultrasonic, Symfonium, Feishin).",
+  "website": "https://github.com/sentriz/gonic",
+  "repo": "https://github.com/sentriz/gonic",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27348; the default login is admin / admin. Music is read from /DATA/Media/Music and the database lives in /DATA/AppData/gonic/data."
+  },
+  "title": "Gonic",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.gonic",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 179262808,
+    "arm64": 171460628
+  }
+}

@@ -1,0 +1,28 @@
+name: lucky
+services:
+  lucky:
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    image: gdy666/lucky:latest
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/lucky
+        target: /goodluck
+    environment:
+      TZ: Europe/Madrid
+    network_mode: host
+    privileged: false
+x-casaos:
+  id: es.alvin.zima.lucky
+  main: lucky
+  scheme: http
+  index: /
+  port_map: '16601'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.lucky/assets/icon.svg
+  title:
+    en_US: Lucky
+    es_ES: Lucky

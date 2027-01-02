@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Caddy",
+  "category": "Networking",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Automatic HTTPS web server and reverse proxy",
+  "description": "Caddy is a fast web server and reverse proxy that obtains and renews TLS certificates automatically, supports HTTP/2 and HTTP/3, serves static sites and reverse-proxies apps with a simple Caddyfile.",
+  "website": "https://caddyserver.com/",
+  "repo": "https://github.com/caddyserver/caddy",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27315; edit /DATA/AppData/caddy/caddy-config/Caddyfile to serve your sites. HTTPS is published on port 27316 (TCP/UDP)."
+  },
+  "title": "Caddy",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.caddy",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "networking"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 24800534,
+    "arm64": 23513580
+  }
+}

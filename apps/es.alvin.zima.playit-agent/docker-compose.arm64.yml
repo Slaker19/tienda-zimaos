@@ -1,0 +1,16 @@
+name: playit-agent
+services:
+  playit-agent:
+    restart: unless-stopped
+    image: ghcr.io/mafen/playit-docker:latest@sha256:74bbbf9da7bfeaae3322464e371335c4abfb17a6d806c08c83613072b5fc3e41
+    network_mode: bridge
+x-casaos:
+  id: es.alvin.zima.playit-agent
+  main: playit-agent
+  scheme: http
+  index: /
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.playit-agent/assets/icon.svg
+  title:
+    en_US: Playit Agent
+    es_ES: Playit Agent

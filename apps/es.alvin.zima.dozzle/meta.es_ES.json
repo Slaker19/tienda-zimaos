@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.dozzle",
+  "title": "Dozzle",
+  "description": "Dozzle es un visor web pequeño y rápido de los logs de contenedores Docker.\nMira todos los contenedores de este ZimaOS, busca y filtra logs en vivo,\ndivide la pantalla entre varios contenedores y detecta caídas sin abrir\nuna terminal ni Portainer.\n\nAbre http://<IP-de-tu-ZimaOS>:8084. El socket de Docker se monta en solo\nlectura; Dozzle no tiene acceso por defecto y los logs pueden contener\nsecretos o tokens, así que mantenlo en tu LAN o tras un proxy con autenticación.\n",
+  "tagline": "Visor de logs en tiempo real para todos tus contenedores",
+  "tips": {
+    "before_install": "Sin acceso por defecto. Cualquiera que abra el puerto puede leer los logs de todos los contenedores; mantenlo en la LAN."
+  }
+}

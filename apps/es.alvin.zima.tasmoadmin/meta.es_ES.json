@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.tasmoadmin",
+  "title": "TasmoAdmin",
+  "description": "TasmoAdmin gestiona dispositivos domóticos con Tasmota desde una sola interfaz: descubre dispositivos en tu red, actualiza firmware, configura módulos y GPIO, hace copias y restaura ajustes, envía comandos y supervisa el estado en lote.",
+  "tagline": "Administración web centralizada para dispositivos Tasmota",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27361; escanea tu LAN buscando dispositivos Tasmota. Ajusta tu red/subred en ajustes si la autodetección no los encuentra."
+  }
+}

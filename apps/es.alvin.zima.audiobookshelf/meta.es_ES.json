@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.audiobookshelf",
+  "title": "Audiobookshelf",
+  "description": "Audiobookshelf reproduce tus audiolibros y pódcasts en navegadores y apps\nAndroid/iOS, sincroniza el progreso de escucha y admite varios usuarios,\ncolecciones, marcadores y Chromecast.\n\nColoca los audiolibros en /DATA/Media/Audiobooks y los pódcasts en\n/DATA/Media/Podcasts. Crea la cuenta de administrador al abrir el puerto 13378.\n",
+  "tagline": "Audiolibros y pódcasts autoalojados con apps móviles",
+  "tips": {
+    "before_install": "Las bibliotecas son /DATA/Media/Audiobooks y /DATA/Media/Podcasts; la primera cuenta es la de administrador."
+  }
+}

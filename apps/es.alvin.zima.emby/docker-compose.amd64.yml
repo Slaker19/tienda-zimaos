@@ -1,0 +1,42 @@
+name: emby
+services:
+  emby:
+    environment:
+      UID: '1000'
+      GID: '100'
+      GIDLIST: '100'
+      TZ: Europe/Madrid
+    image: emby/embyserver:latest@sha256:6d444fe2b6f65abaea164d2f2c703f6a114801d37be00e852a8cde81a1fdf94f
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+    ports:
+      - target: 8096
+        published: '28096'
+        protocol: tcp
+      - target: 8920
+        published: '28920'
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/emby/config
+        target: /config
+      - type: bind
+        source: /DATA/Media/TV Shows
+        target: /data/tvshows
+      - type: bind
+        source: /DATA/Media/Movies
+        target: /data/movies
+x-casaos:
+  id: es.alvin.zima.emby
+  main: emby
+  scheme: http
+  index: /
+  port_map: '28096'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.emby/assets/icon.svg
+  title:
+    en_US: Emby
+    es_ES: Emby

@@ -1,0 +1,28 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "Alvin",
+  "developer": "Stirling-Tools",
+  "category": "Productivity",
+  "tagline": "The Swiss army knife of PDF tools, fully self-hosted",
+  "description": "Stirling PDF bundles dozens of PDF operations in one web app: merge, split,\ncompress, convert to and from Office and images, OCR, rotate, watermark,\nsign, redact, compare, repair and automation pipelines. Files never leave\nyour server or browser.\n\nOpen http://<your-ZimaOS-IP>:8081 and complete the first-run setup wizard\nto create the administrator account. It uses around 4 GB of RAM with all\nfeatures (OCR, LibreOffice, Ghostscript and QPDF included).\n",
+  "website": "https://www.stirlingpdf.com",
+  "repo": "https://github.com/Stirling-Tools/Stirling-PDF",
+  "tips": {
+    "before_install": "Needs about 4 GB of RAM. The first-run wizard creates the administrator account."
+  },
+  "title": "Stirling PDF",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.stirling-pdf",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 536870912,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

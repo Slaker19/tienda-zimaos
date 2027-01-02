@@ -1,0 +1,27 @@
+{
+  "author": "ZimaOS Team",
+  "developer": "Bubka",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "A web app to manage your Two-Factor Authentication (2FA) accounts and generate their security codes",
+  "description": "2FAuth is a web based self-hosted alternative to One Time Passcode (OTP) generators like Google Authenticator, designed for both mobile and desktop.",
+  "website": "https://2fauth.app",
+  "repo": "https://github.com/Bubka/2FAuth",
+  "support": "https://github.com/Bubka/2FAuth/issues",
+  "docs": "https://docs.2fauth.app",
+  "title": "2FAuth",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.2fauth",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 67108864,
+  "min_image_size": {
+    "amd64": 46011493,
+    "arm64": 44961819
+  }
+}

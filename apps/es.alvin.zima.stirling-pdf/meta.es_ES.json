@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.stirling-pdf",
+  "title": "Stirling PDF",
+  "description": "Stirling PDF reúne decenas de operaciones con PDF en una sola aplicación\nweb: unir, dividir, comprimir, convertir a y desde Office e imágenes, OCR,\nrotar, marcas de agua, firmar, censurar, comparar, reparar y pipelines de\nautomatización. Los archivos no salen de tu servidor ni de tu navegador.\n\nAbre http://<IP-de-tu-ZimaOS>:8081 y completa el asistente inicial para crear\nla cuenta de administrador. Usa unos 4 GB de RAM con todas las funciones\n(incluye OCR, LibreOffice, Ghostscript y QPDF).\n",
+  "tagline": "La navaja suiza de las herramientas PDF, 100 % autoalojada",
+  "tips": {
+    "before_install": "Necesita unos 4 GB de RAM. El asistente inicial crea la cuenta de administrador."
+  }
+}

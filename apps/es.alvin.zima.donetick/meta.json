@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Donetick",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Chore and task tracker for individuals, families and groups",
+  "description": "Donetick helps you manage household chores and recurring tasks: assign tasks to people, set schedules and due dates, track points and rewards, organize circles/groups, use labels and filters and receive reminders, with a clean mobile-friendly UI and API.",
+  "website": "https://donetick.com/",
+  "repo": "https://github.com/donetick/donetick",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27341 and create the administrator account. Data is in /DATA/AppData/donetick/data and config in /DATA/AppData/donetick/config."
+  },
+  "title": "Donetick",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.donetick",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 37389136,
+    "arm64": 35119128
+  }
+}

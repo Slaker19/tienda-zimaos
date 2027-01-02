@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.uploadassistant",
+  "title": "Upload Assistant",
+  "description": "Upload Assistant prepares and uploads releases to private trackers.\nIt reads MediaInfo or BDInfo, takes screenshots, builds descriptions,\ncreates the torrent and sends it to your torrent client.",
+  "tagline": "Prepare and upload releases to private trackers",
+  "tips": {
+    "before_install": "On the first start, open the app log and copy the one-time setup code,\nthen open the WebUI and create your account.\n/DATA/Downloads is mapped to /data/torrents. If your torrent client sees\nyour downloads under another path, set local_path and remote_path for\nthat client in the configuration."
+  }
+}

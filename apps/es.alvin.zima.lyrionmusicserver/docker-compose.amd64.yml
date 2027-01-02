@@ -1,0 +1,55 @@
+name: lyrionmusicserver
+services:
+  lyrionmusicserver:
+    image: lmscommunity/lyrionmusicserver:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    network_mode: bridge
+    restart: unless-stopped
+    ports:
+      - target: 9000
+        published: '9000'
+        protocol: tcp
+      - target: 9090
+        published: '9090'
+        protocol: tcp
+      - target: 3483
+        published: '3483'
+        protocol: tcp
+      - target: 3483
+        published: '3483'
+        protocol: udp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/lyrionmusicserver/config
+        target: /config
+      - type: bind
+        source: /DATA/Media/Music
+        target: /music
+        read_only: true
+      - type: bind
+        source: /DATA/AppData/lyrionmusicserver/playlists
+        target: /playlist
+      - type: bind
+        source: /etc/localtime
+        target: /etc/localtime
+        read_only: true
+      - type: bind
+        source: /etc/timezone
+        target: /etc/timezone
+        read_only: true
+    environment:
+      HTTP_PORT: '9000'
+x-casaos:
+  id: es.alvin.zima.lyrionmusicserver
+  main: lyrionmusicserver
+  scheme: http
+  index: /
+  port_map: '9000'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.lyrionmusicserver/assets/icon.svg
+  title:
+    en_US: LyrionMusicServer
+    es_ES: LyrionMusicServer

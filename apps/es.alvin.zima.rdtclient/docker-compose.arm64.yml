@@ -1,0 +1,40 @@
+name: rdtclient
+services:
+  rdtclient:
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: Europe/Madrid
+      UMASK: '002'
+    cpu_shares: 50
+    command: []
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    image: rogerfar/rdtclient:latest
+    ports:
+      - target: 6500
+        published: '6500'
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/Downloads
+        target: /data/downloads
+      - type: bind
+        source: /DATA/AppData/rdtclient/db
+        target: /data/db
+    network_mode: bridge
+    privileged: false
+x-casaos:
+  id: es.alvin.zima.rdtclient
+  main: rdtclient
+  scheme: http
+  index: /
+  port_map: '6500'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.rdtclient/assets/icon.svg
+  title:
+    en_US: Real-Debrid Torrent Client
+    es_ES: Real-Debrid Torrent Client

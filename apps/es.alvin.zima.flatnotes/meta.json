@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Flatnotes",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Database-less Markdown notes app with full-text search",
+  "description": "Flatnotes is a self-hosted note-taking app that stores plain Markdown files in a folder: create, edit and preview notes with WYSIWYG or raw editor, attach images, search across all notes, use tags in filenames and benefit from a simple layout.",
+  "website": "https://flatnotes.io/",
+  "repo": "https://github.com/dullage/flatnotes",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27319 and log in as admin / cambia-esta-clave; notes are stored in /DATA/AppData/flatnotes/data."
+  },
+  "title": "Flatnotes",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.flatnotes",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 95186577,
+    "arm64": 94285332
+  }
+}

@@ -1,0 +1,33 @@
+name: dockge
+services:
+  dockge:
+    image: louislam/dockge:latest@sha256:6c50c1c501c074cf264c5c83b5a570e2b966cb43eff6d5d76c43b4a8c0855a3c
+    ports:
+      - target: 5001
+        published: '27122'
+        protocol: tcp
+    environment:
+      DOCKGE_STACKS_DIR: /opt/stacks
+      TZ: Europe/Madrid
+    volumes:
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+      - type: bind
+        source: /DATA/AppData/dockge/data
+        target: /app/data
+      - type: bind
+        source: /DATA/AppData/dockge/stacks
+        target: /opt/stacks
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.dockge
+  main: dockge
+  scheme: http
+  index: /
+  port_map: '27122'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.dockge/assets/icon.svg
+  title:
+    en_US: Dockge
+    es_ES: Dockge

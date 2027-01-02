@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.domoticz",
+  "title": "Domoticz",
+  "description": "Domoticz es un sistema ligero de domótica: controla luces, interruptores, sensores, termostatos, cámaras y escenas, con soporte para Z-Wave, Zigbee, RFXtrx, MQTT, contadores P1 y cientos de dispositivos.",
+  "tagline": "Sistema ligero de domótica con una interfaz web sencilla",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27137/domoticz. Antes de usar radios USB añade el dispositivo en Avanzado (por ejemplo /dev/ttyACM0). No se monta hardware por defecto."
+  }
+}

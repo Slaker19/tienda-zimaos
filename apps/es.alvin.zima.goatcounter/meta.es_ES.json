@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.goatcounter",
+  "title": "GoatCounter",
+  "description": "GoatCounter es una herramienta ligera de analítica web: cuenta visitas sin rastrear datos personales ni usar cookies, muestra paneles de referentes, ubicaciones, navegadores y campañas, define objetivos y embudos y usa un sencillo snippet JavaScript o su API.",
+  "tagline": "Analítica web respetuosa con la privacidad y sin cookies",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27358 y completa la configuración web para crear el primer sitio y administrador. Los datos están en /DATA/AppData/goatcounter/goatcounter-data."
+  }
+}

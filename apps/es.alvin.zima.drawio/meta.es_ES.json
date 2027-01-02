@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.drawio",
+  "title": "draw.io",
+  "description": "draw.io (diagrams.net) es un editor completo de diagramas: flujogramas, UML, redes y arquitecturas cloud, organigramas, pizarras y cientos de librerías de formas, con guardado automático, exportación a PDF/SVG/PNG y almacenamiento opcional en la nube.",
+  "tagline": "Editor profesional de diagramas y pizarras, autoalojado",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27115. Los diagramas se guardan en tu navegador salvo que configures integración con GitLab/GitHub/Nextcloud/OneDrive."
+  }
+}

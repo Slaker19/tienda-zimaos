@@ -1,0 +1,44 @@
+name: pihole
+services:
+  pihole:
+    environment:
+      TZ: Europe/Madrid
+      FTLCONF_webserver_api_password: casaos
+      FTLCONF_dns_listeningMode: all
+    image: pihole/pihole:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    network_mode: bridge
+    ports:
+      - target: 80
+        published: '8800'
+        protocol: tcp
+      - target: 53
+        published: '53'
+        protocol: tcp
+      - target: 53
+        published: '53'
+        protocol: udp
+      - target: 443
+        published: '26136'
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/pihole/etc/pihole/
+        target: /etc/pihole
+    cap_add:
+      - NET_ADMIN
+x-casaos:
+  id: es.alvin.zima.pihole
+  main: pihole
+  scheme: http
+  index: /admin
+  port_map: '8800'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.pihole/assets/icon.svg
+  title:
+    en_US: Pi-hole
+    es_ES: Pi-hole

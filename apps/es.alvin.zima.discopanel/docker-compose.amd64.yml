@@ -1,0 +1,37 @@
+name: discopanel
+services:
+  discopanel:
+    image: nickheyer/discopanel:latest@sha256:755dfd27b9e949c21671c9898fabf5fb1f908e78d812e93893949e74f86c9225
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+      - type: bind
+        source: /DATA/AppData/discopanel/data
+        target: /app/data
+      - type: bind
+        source: /DATA/AppData/discopanel/backups
+        target: /app/backups
+      - type: bind
+        source: /DATA/AppData/discopanel/tmp
+        target: /app/tmp
+    environment:
+      - DISCOPANEL_DATA_DIR=/app/data
+      - DISCOPANEL_HOST_DATA_PATH=/DATA/AppData/discopanel/data
+      - DISCOPANEL_SERVER_PORT=8098
+      - TZ=Europe/Madrid
+    extra_hosts:
+      - host.docker.internal:host-gateway
+x-casaos:
+  id: es.alvin.zima.discopanel
+  main: discopanel
+  scheme: http
+  index: /
+  port_map: "8098"
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.discopanel/assets/icon.svg
+  title:
+    en_US: DiscoPanel
+    es_ES: DiscoPanel

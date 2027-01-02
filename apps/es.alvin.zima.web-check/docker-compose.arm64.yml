@@ -1,0 +1,20 @@
+name: web-check
+services:
+  web-check:
+    image: ghcr.io/lissy93/web-check:latest@sha256:ecf8de2d95b0d6d1bad5503cb6bee7ba89d7107581fdf4a9201138806c55a538
+    ports:
+      - target: 3000
+        published: '27333'
+        protocol: tcp
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.web-check
+  main: web-check
+  scheme: http
+  index: /
+  port_map: '27333'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.web-check/assets/icon.svg
+  title:
+    en_US: Web Check
+    es_ES: Web Check

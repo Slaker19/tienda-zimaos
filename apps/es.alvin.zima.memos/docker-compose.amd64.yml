@@ -1,0 +1,26 @@
+name: memos
+services:
+  memos:
+    image: neosmemo/memos:stable
+    restart: unless-stopped
+    ports:
+      - target: 5230
+        published: "5230"
+        protocol: tcp
+    environment:
+      - TZ=Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/memos
+        target: /var/opt/memos
+x-casaos:
+  id: es.alvin.zima.memos
+  main: memos
+  scheme: http
+  index: /
+  port_map: "5230"
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.memos/assets/icon.svg
+  title:
+    en_US: Memos
+    es_ES: Memos

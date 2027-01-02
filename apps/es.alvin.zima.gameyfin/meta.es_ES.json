@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.gameyfin",
+  "title": "Gameyfin",
+  "description": "Gameyfin es una biblioteca de juegos autoalojada: escanea carpetas para catalogar juegos de PC, navega y busca por metadatos, portadas y géneros, descarga y lanza juegos desde el navegador con Gameyfin Agent y registra el tiempo de juego.",
+  "tagline": "Biblioteca y lanzador de videojuegos autoalojado",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27347 y completa la configuración inicial. Coloca tus juegos en /DATA/Media/Games (o cambia la ruta de biblioteca en Gameyfin)."
+  }
+}

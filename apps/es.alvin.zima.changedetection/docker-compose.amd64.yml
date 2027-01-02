@@ -1,0 +1,26 @@
+name: changedetection
+services:
+  changedetection:
+    image: ghcr.io/dgtlmoon/changedetection.io:latest@sha256:87bd00dd0f53a7ae4d6b333f1ead976fd8ee7f091f46ed42f9302b76b4928015
+    ports:
+      - target: 5000
+        published: '27117'
+        protocol: tcp
+    environment:
+      TZ: Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/changedetection/datastore
+        target: /datastore
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.changedetection
+  main: changedetection
+  scheme: http
+  index: /
+  port_map: '27117'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.changedetection/assets/icon.svg
+  title:
+    en_US: ChangeDetection.io
+    es_ES: ChangeDetection.io

@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Artalk",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Self-hosted comment system for websites and blogs",
+  "description": "Artalk is a self-hosted comment system: embed comments in static sites, blogs or documentation, manage comments from a central dashboard with moderation, receive notifications via email, Telegram, DingTalk, Slack and other channels, and protect forms with captcha and spam checks.",
+  "website": "https://artalk.js.org/",
+  "repo": "https://github.com/ArtalkJS/Artalk",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27364 to verify the service. Create an administrator or configure the dashboard through the Artalk CLI inside the container; data is stored in /DATA/AppData/artalk/data."
+  },
+  "title": "Artalk",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.artalk",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 25580335,
+    "arm64": 24276955
+  }
+}

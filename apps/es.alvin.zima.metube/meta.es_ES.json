@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.metube",
+  "title": "MeTube",
+  "description": "MeTube es una interfaz web autoalojada para yt-dlp. Pega la URL de un vídeo o lista, elige formato, calidad y subtítulos, y descárgalo en tu ZimaOS; admite colas, descargas simultáneas y cookies del navegador para contenido privado.",
+  "tagline": "Interfaz web para yt-dlp: descarga vídeo y audio de YouTube y +1000 sitios",
+  "tips": {
+    "before_install": "Los archivos se guardan en /DATA/AppData/metube/downloads. Abre http://192.168.1.4:27101. Úsalo solo con contenido que puedas descargar legalmente."
+  }
+}

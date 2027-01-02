@@ -1,0 +1,36 @@
+name: lemonade
+services:
+  lemonade:
+    image: ghcr.io/lemonade-sdk/lemonade-server:latest@sha256:e20b0750ab81b7e3cefa50e422767d7204e1bc2fbb8af6d1304ed64be151e61f
+    ports:
+      - target: 13305
+        published: '27217'
+        protocol: tcp
+    environment:
+      LEMONADE_API_KEY: nsOrbfuLQrWeubxUAPngmQ_6zqQvN7pk
+      TZ: Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/lemonade/huggingface
+        target: /opt/lemonade/.cache/huggingface
+      - type: bind
+        source: /DATA/AppData/lemonade/llama
+        target: /opt/lemonade/llama
+      - type: bind
+        source: /DATA/AppData/lemonade/runtime-cache
+        target: /opt/lemonade/.cache/lemonade
+      - type: bind
+        source: /DATA/AppData/lemonade/config
+        target: /opt/lemonade/.config/lemonade
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.lemonade
+  main: lemonade
+  scheme: http
+  index: /
+  port_map: '27217'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.lemonade/assets/icon.png
+  title:
+    en_US: Lemonade Server
+    es_ES: Lemonade Server

@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.forgejo",
+  "title": "Forgejo",
+  "description": "Forgejo es una forja Git ligera gestionada por la comunidad: aloja repositorios Git, revisa código y pull requests, gestiona incidencias y proyectos, publica paquetes, ejecuta CI con Forgejo Actions y administra organizaciones y usuarios.",
+  "tagline": "Forja Git ligera autoalojada con incidencias, paquetes y CI",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27356 y completa el asistente de instalación. El clonado SSH usa el puerto 27357. Los datos están en /DATA/AppData/forgejo/forgejo-data."
+  }
+}

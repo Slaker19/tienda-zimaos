@@ -1,0 +1,27 @@
+{
+  "author": "FreshRSS",
+  "developer": "FreshRSS",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "A free, self-hostable news aggregator…",
+  "description": "FreshRSS is a self-hosted RSS and Atom feed aggregator. It is lightweight, easy to work with, powerful, and customizable.",
+  "website": "https://freshrss.org/",
+  "repo": "https://github.com/FreshRSS/FreshRSS",
+  "support": "https://github.com/FreshRSS/FreshRSS/issues",
+  "docs": "https://freshrss.github.io/FreshRSS/en/",
+  "title": "FreshRSS",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.freshrss",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 88167312,
+    "arm64": 87928383
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Termix",
+  "category": "Networking",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Web-based SSH, terminal and server management",
+  "description": "Termix is a modern web-based SSH client and server manager: keep host connections in a dashboard, open interactive terminals in the browser, organize hosts in folders, manage SSH keys and snippets, transfer files via SFTP and monitor remote servers.",
+  "website": "https://termix.site/",
+  "repo": "https://github.com/Termix-SSH/Termix",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27337 and create the initial administrator account. Data is stored in /DATA/AppData/termix/data."
+  },
+  "title": "Termix",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.termix",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "networking"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 224411955,
+    "arm64": 223622400
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.spoolman",
+  "title": "Spoolman",
+  "description": "Spoolman gestiona tus bobinas de filamento de impresión 3D: registra tipos de filamento, colores, fabricantes, pesos de bobina, costes y ubicaciones, anota uso y peso restante, enlaza bobinas con impresoras mediante plugins de OctoPrint o Klipper y consulta todo por API.",
+  "tagline": "Gestor de inventario de bobinas de filamento para impresión 3D",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27344 y empieza a añadir bobinas; los datos están en /DATA/AppData/spoolman/data."
+  }
+}

@@ -1,0 +1,30 @@
+name: myspeed
+services:
+  myspeed:
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+    image: germannewsmaker/myspeed:latest
+    ports:
+      - target: 5216
+        published: '5216'
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/myspeed/data
+        target: /myspeed/data
+    network_mode: bridge
+    privileged: false
+x-casaos:
+  id: es.alvin.zima.myspeed
+  main: myspeed
+  scheme: http
+  index: /
+  port_map: '5216'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.myspeed/assets/icon.svg
+  title:
+    en_US: MySpeed
+    es_ES: MySpeed

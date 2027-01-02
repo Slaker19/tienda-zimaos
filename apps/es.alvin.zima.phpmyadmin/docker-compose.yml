@@ -1,0 +1,29 @@
+name: phpmyadmin
+services:
+  phpmyadmin:
+    image: lscr.io/linuxserver/phpmyadmin:latest
+    ports:
+      - target: 80
+        published: '27124'
+        protocol: tcp
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      TZ: Europe/Madrid
+      PMA_ARBITRARY: '1'
+    volumes:
+      - type: bind
+        source: /DATA/AppData/phpmyadmin/config
+        target: /config
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.phpmyadmin
+  main: phpmyadmin
+  scheme: http
+  index: /
+  port_map: '27124'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.phpmyadmin/assets/icon.svg
+  title:
+    en_US: phpMyAdmin
+    es_ES: phpMyAdmin

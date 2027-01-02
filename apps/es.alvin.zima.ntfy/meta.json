@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "ntfy",
+  "category": "Networking",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Send push notifications to your phone or desktop via simple HTTP",
+  "description": "ntfy is a simple HTTP-based pub-sub notification service: publish a message with curl or any script to a topic and subscribers receive it instantly on Android, iOS or web, with priority, tags, attachments, actions and scheduled delivery.",
+  "website": "https://ntfy.sh",
+  "repo": "https://github.com/binwiederhier/ntfy",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27119 for the docs, or publish directly: curl -d \"Hello\" http://192.168.1.4:27119/mytopic. There is no login by default on the LAN; add users/config before exposing it."
+  },
+  "title": "ntfy",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.ntfy",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "networking"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

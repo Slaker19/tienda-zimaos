@@ -1,0 +1,28 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "Alvin",
+  "developer": "Syncthing",
+  "category": "Productivity",
+  "tagline": "Continuous, private file sync between your devices",
+  "description": "Syncthing synchronises folders between your computers, phones and this\nZimaOS box directly, end-to-end encrypted, with no cloud account. It runs\nin host network mode as upstream recommends so local discovery works.\n\nOpen http://<your-ZimaOS-IP>:8384, set a GUI password in Actions → Settings\n→ GUI, then add /media as a folder and pair your devices by ID.\n",
+  "website": "https://syncthing.net",
+  "repo": "https://github.com/syncthing/syncthing",
+  "tips": {
+    "before_install": "Runs on the host network (GUI 8384, sync 22000). Set a GUI password right away; the web UI has no login by default."
+  },
+  "title": "Syncthing",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.syncthing",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

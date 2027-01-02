@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "GoatCounter",
+  "category": "Developer",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Privacy-friendly web analytics without cookies",
+  "description": "GoatCounter is a lightweight web analytics tool: count page views without tracking personal data or using cookies, view dashboards for referrers, locations, browsers and campaigns, set goals and funnels, and use a simple JavaScript snippet or API.",
+  "website": "https://www.goatcounter.com/",
+  "repo": "https://github.com/arp242/goatcounter",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27358 and complete the web setup to create the first site and administrator. Data is in /DATA/AppData/goatcounter/goatcounter-data."
+  },
+  "title": "GoatCounter",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.goatcounter",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 17918336,
+    "arm64": 17514289
+  }
+}

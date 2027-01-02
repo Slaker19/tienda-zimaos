@@ -1,0 +1,39 @@
+name: readarr
+services:
+  readarr:
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: Europe/Madrid
+    image: linuxserver/readarr:0.3.10-develop
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    network_mode: bridge
+    ports:
+      - target: 8787
+        published: '8787'
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/readarr/config
+        target: /config
+      - type: bind
+        source: /DATA/Media/Books
+        target: /books
+      - type: bind
+        source: /DATA/Downloads
+        target: /downloads
+x-casaos:
+  id: es.alvin.zima.readarr
+  main: readarr
+  scheme: http
+  index: /
+  port_map: '8787'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.readarr/assets/icon.svg
+  title:
+    en_US: Readarr
+    es_ES: Readarr

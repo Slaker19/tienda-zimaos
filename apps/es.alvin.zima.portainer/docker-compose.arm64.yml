@@ -1,0 +1,38 @@
+name: portainer
+services:
+  portainer:
+    image: portainer/portainer-ce:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 32M
+    network_mode: bridge
+    ports:
+      - target: 8000
+        published: '26139'
+        protocol: tcp
+      - target: 9000
+        published: '26140'
+        protocol: tcp
+      - target: 9443
+        published: '9443'
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/portainer
+        target: /data
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+x-casaos:
+  id: es.alvin.zima.portainer
+  main: portainer
+  scheme: http
+  index: /
+  port_map: '26140'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.portainer/assets/icon.svg
+  title:
+    en_US: Portainer
+    es_ES: Portainer

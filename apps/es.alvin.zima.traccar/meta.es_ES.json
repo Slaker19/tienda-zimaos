@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.traccar",
+  "title": "Traccar",
+  "description": "Traccar es una plataforma de rastreo GPS: recibe posiciones de cientos de localizadores y apps móviles mediante protocolos compatibles, muestra mapas y viajes en vivo, define geocercas, alertas de velocidad y movimiento y genera informes y notificaciones.",
+  "tagline": "Servidor de rastreo GPS para vehículos, móviles y dispositivos IoT",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27362; el acceso por defecto es admin / admin. Cambia la contraseña y configura tus dispositivos para enviar posiciones a este servidor."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.jellystat",
+  "title": "Jellystat",
+  "description": "Jellystat lee tu biblioteca e historial de Jellyfin para mostrar paneles de lo que ven los usuarios, películas y series más reproducidas, métodos de reproducción, actividad por días y estadísticas del servidor.",
+  "tagline": "Analíticas y estadísticas de visualización para tu servidor Jellyfin",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27211; el asistente inicial pide la URL de Jellyfin (http://192.168.1.4:8096) y su clave API. Los datos de PostgreSQL están en /DATA/AppData/jellystat/db."
+  }
+}

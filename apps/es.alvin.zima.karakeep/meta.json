@@ -1,0 +1,30 @@
+{
+  "author": "karakeep",
+  "developer": "karakeep-app",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "The Bookmark Everything App",
+  "description": "Karakeep is an open-source, self-hosted bookmark manager for links, notes, images, PDFs, and highlights, built to keep everything you want to save in one place.\nIt automatically fetches titles, descriptions, and previews, then helps you organize your library with AI tagging, full-text search, lists, and rule-based automation.\nWith browser extensions, mobile apps, RSS ingestion, and page archiving, Karakeep works well as both a read-later tool and a durable personal content archive.\n\n**Main Features:**\n- Save links, notes, images, PDFs, and text highlights in one library\n- Auto-fetch titles, descriptions, images, and archived pages for later reading\n- Use AI tagging, summarization, OCR, and full-text search to rediscover content quickly\n- Organize content with tags, collaborative lists, RSS feeds, and rule-based workflows\n- Access your collection through the web app, mobile apps, browser extensions, REST API, and CLI\n\n**Learn More:**\n- [Karakeep Official Website](https://karakeep.app/)\n- [Karakeep GitHub](https://github.com/karakeep-app/karakeep)\n- [Karakeep Documentation](https://docs.karakeep.app/)",
+  "website": "https://karakeep.app/",
+  "repo": "https://github.com/karakeep-app/karakeep",
+  "support": "https://github.com/karakeep-app/karakeep/issues",
+  "docs": "https://docs.karakeep.app/",
+  "tips": {
+    "before_install": "Set `NEXTAUTH_URL` to the address you will use to access Karakeep.\nUse long random strings for `NEXTAUTH_SECRET` and `MEILI_MASTER_KEY`, and keep the `MEILI_MASTER_KEY` identical in both `karakeep` and `meilisearch`.\nThe first user to sign up on your instance becomes the admin."
+  },
+  "title": "Karakeep",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.karakeep",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 1342177280,
+  "min_image_size": {
+    "amd64": 953533527,
+    "arm64": 907091759
+  }
+}

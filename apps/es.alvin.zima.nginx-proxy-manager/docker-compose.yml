@@ -1,0 +1,39 @@
+name: nginx-proxy-manager
+services:
+  nginx-proxy-manager:
+    image: jc21/nginx-proxy-manager:latest
+    restart: unless-stopped
+    ports:
+      - target: 80
+        published: "8088"
+        protocol: tcp
+      - target: 81
+        published: "8181"
+        protocol: tcp
+      - target: 443
+        published: "27376"
+        protocol: tcp
+      - target: 443
+        published: "27376"
+        protocol: udp
+    environment:
+      - TZ=Europe/Madrid
+      - DISABLE_IPV6=true
+    volumes:
+      - type: bind
+        source: /DATA/AppData/nginx-proxy-manager/data
+        target: /data
+      - type: bind
+        source: /DATA/AppData/nginx-proxy-manager/letsencrypt
+        target: /etc/letsencrypt
+x-casaos:
+  id: es.alvin.zima.nginx-proxy-manager
+  main: nginx-proxy-manager
+  scheme: http
+  index: /
+  port_map: "8181"
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.nginx-proxy-manager/assets/icon.svg
+  title:
+    en_US: Nginx Proxy Manager
+    es_ES: Nginx Proxy Manager

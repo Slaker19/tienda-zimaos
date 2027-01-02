@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Kanboard",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Simple Kanban project management with SQLite",
+  "description": "Kanboard is a lightweight project management tool based on Kanban: boards, columns, swimlanes, tasks and subtasks, drag and drop, due dates, categories, time tracking, comments, attachments and plugins, using SQLite by default.",
+  "website": "https://kanboard.org/",
+  "repo": "https://github.com/kanboard/kanboard",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27339; the default login is admin / admin. Change the password immediately."
+  },
+  "title": "Kanboard",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.kanboard",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

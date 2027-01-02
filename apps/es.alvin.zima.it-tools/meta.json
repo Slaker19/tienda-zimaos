@@ -1,0 +1,28 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "Alvin",
+  "developer": "Corentin Thomasset",
+  "category": "Developer",
+  "tagline": "70+ handy developer and sysadmin utilities in one page",
+  "description": "IT-Tools collects the little tools you always search for: hashes and\ntokens, UUIDs, base64 and URL encoding, JWT parser, regex tester, cron\ngenerator, converters (colors, dates, units, bases), network calculators,\ntext diff, QR codes and many more, all running client-side.\n\nOpen http://<your-ZimaOS-IP>:8083. No database, no configuration and no\ndata leaves your browser, so it is a perfect browser start page companion.\n",
+  "website": "https://it-tools.tech",
+  "repo": "https://github.com/CorentinTh/it-tools",
+  "tips": {
+    "before_install": "Stateless utility page. The upstream image has not changed since 2024; that is normal."
+  },
+  "title": "IT-Tools",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.it-tools",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

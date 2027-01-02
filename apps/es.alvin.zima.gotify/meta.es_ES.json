@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.gotify",
+  "title": "Gotify",
+  "description": "Gotify es un servidor sencillo para enviar y recibir mensajes push en tiempo real: crea aplicaciones con tokens, envía por API REST o curl y recibe notificaciones al instante en Android, escritorio y web.",
+  "tagline": "Servidor autoalojado sencillo para enviar y recibir notificaciones push",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27118 e inicia sesión como admin con la contraseña de GOTIFY_DEFAULTUSER_PASS; cámbiala en Ajustes. Crea apps/tokens para cada servicio."
+  }
+}

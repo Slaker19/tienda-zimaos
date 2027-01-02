@@ -1,0 +1,32 @@
+name: plex
+services:
+  plex:
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      VERSION: docker
+    image: lscr.io/linuxserver/plex:latest@sha256:cc2a96077da28791b79c665191f9214fb72347fbefcfa43371afabd4a79b5b70
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/plex/config
+        target: /config
+      - type: bind
+        source: /DATA/Media
+        target: /Media
+x-casaos:
+  id: es.alvin.zima.plex
+  main: plex
+  scheme: http
+  index: /web/index.html
+  port_map: '32400'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.plex/assets/icon.svg
+  title:
+    en_US: Plex
+    es_ES: Plex

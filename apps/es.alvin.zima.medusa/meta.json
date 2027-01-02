@@ -1,0 +1,26 @@
+{
+  "author": "Jason McFeetors",
+  "developer": "pyMedusa (https://github.com/pymedusa)",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Medusa",
+  "description": "Automatic Video Library Manager for TV Shows. It watches for new episodes of your favorite shows, and when they are posted it does its magic.",
+  "repo": "https://github.com/pymedusa/Medusa",
+  "support": "https://github.com/pymedusa/Medusa/issues",
+  "docs": "https://github.com/pymedusa/Medusa/wiki",
+  "title": "Medusa",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.medusa",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

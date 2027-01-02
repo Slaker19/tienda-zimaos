@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "linkding",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Minimal bookmark manager with tags, search and archiving",
+  "description": "linkding is a clean bookmark service: save URLs from the browser, tag and search them, import bookmarks from browsers, automatically create snapshots/archives via a proxy or with a browser extension, and share bookmarks selectively.",
+  "website": "https://linkding.link/",
+  "repo": "https://github.com/sissbruecker/linkding",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27318 and sign in as admin / cambia-esta-clave; change the password in settings. Data is in /DATA/AppData/linkding/linkding-data."
+  },
+  "title": "linkding",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.linkding",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

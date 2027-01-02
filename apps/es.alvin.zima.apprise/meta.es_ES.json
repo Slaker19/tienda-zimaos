@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.apprise",
+  "title": "Apprise API",
+  "description": "Apprise API es un pequeño servidor web sobre la librería Apprise: envía una notificación a Telegram, Discord, Slack, correo, Gotify, ntfy, webhooks y más de 100 servicios con una petición HTTP y gestiona configuraciones reutilizables desde su interfaz web.",
+  "tagline": "Envía notificaciones a más de 100 servicios con una sola API",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27120 y usa /notify/<clave> o añade URLs en la interfaz web. Las configuraciones se guardan en /DATA/AppData/apprise/config."
+  }
+}

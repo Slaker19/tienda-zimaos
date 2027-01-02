@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.netbootxyz",
+  "title": "netboot.xyz",
+  "description": "netboot.xyz permite arrancar equipos por red y elegir en un menú distribuciones Linux, instaladores y herramientas de rescate y diagnóstico, servidas por TFTP, HTTP y una interfaz web, sin grabar USBs.",
+  "tagline": "Servidor de arranque en red para instalar sistemas y herramientas de rescate por PXE",
+  "tips": {
+    "before_install": "Interfaz web: http://192.168.1.4:27223, recursos HTTP en 27224 y TFTP en UDP 69. Arranca un equipo con la imagen PXE/iPXE de netboot.xyz y usa http://192.168.1.4:27224 como URL de recursos."
+  }
+}

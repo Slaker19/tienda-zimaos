@@ -1,0 +1,27 @@
+{
+  "author": "CorrectRoadH",
+  "developer": "Yidadaa",
+  "category": "AI",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Label Studio is an open source data labeling tool. It lets you label data types like audio, text, images, videos, and time series with a simple and straightforward UI and export to various model formats. It can be used to prepare raw data or improve existing training data to get more accurate ML models.",
+  "description": "Label Studio is an open source data labeling tool. It lets you label data types like audio, text, images, videos, and time series with a simple and straightforward UI and export to various model formats. It can be used to prepare raw data or improve existing training data to get more accurate ML models.",
+  "website": "https://labelstud.io/",
+  "repo": "https://github.com/HumanSignal/label-studio",
+  "support": "https://github.com/HumanSignal/label-studio/issues",
+  "docs": "https://labelstud.io/guide/",
+  "title": "Label Studio",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.labelstudio",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "ai"
+  ],
+  "min_memory": 268435456,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

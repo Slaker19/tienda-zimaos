@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Restreamer",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Stream and restream video to multiple platforms from your server",
+  "description": "Restreamer is a complete streaming server with a web UI: ingest RTMP/SRT, transcode with FFmpeg, restream to YouTube, Twitch and other platforms, record, and play HLS streams in the browser.",
+  "website": "https://datarhei.com",
+  "repo": "https://github.com/datarhei/restreamer",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27205; RTMP ingest is on host port 27207 (container 1935), SRT on 27209/UDP. Configure your source and destination in the web UI."
+  },
+  "title": "Restreamer",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.restreamer",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

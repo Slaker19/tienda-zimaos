@@ -1,0 +1,32 @@
+name: cloudreve
+services:
+  cloudreve:
+    image: cloudreve/cloudreve:latest
+    ports:
+      - target: 5212
+        published: '27213'
+        protocol: tcp
+      - target: 6888
+        published: '27214'
+        protocol: tcp
+      - target: 6888
+        published: '27214'
+        protocol: udp
+    environment:
+      TZ: Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/cloudreve/data
+        target: /cloudreve/data
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.cloudreve
+  main: cloudreve
+  scheme: http
+  index: /
+  port_map: '27213'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.cloudreve/assets/icon.webp
+  title:
+    en_US: Cloudreve
+    es_ES: Cloudreve

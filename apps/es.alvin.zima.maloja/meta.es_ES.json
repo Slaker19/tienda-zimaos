@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.maloja",
+  "title": "Maloja",
+  "description": "Maloja es un servidor de scrobbling musical: registra las pistas que escuchas desde navegadores, reproductores y servicios, muestra gráficas e historial, combina scrobbles de varias fuentes y explora tus gustos con una interfaz web rápida y API.",
+  "tagline": "Scrobbling y historial de escucha de música autoalojado",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27349; el acceso de administración usa la contraseña cambia-esta-clave. Configura tus clientes de scrobbling en http://192.168.1.4:27349."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "SQLPage",
+  "category": "Developer",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Build web apps from SQL queries with SQLPage",
+  "description": "SQLPage is a web application server that builds pages from SQL files: write SQL queries and simple .sql files to create dashboards, forms, tables, charts and CRUD apps backed by SQLite, DuckDB or PostgreSQL, without a frontend framework.",
+  "website": "https://sql-page.com/",
+  "repo": "https://github.com/sqlpage/SQLPage",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27332; put your .sql files in /DATA/AppData/sqlpage/website. The default DuckDB database is in /DATA/AppData/sqlpage/data."
+  },
+  "title": "SQLPage",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.sqlpage",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

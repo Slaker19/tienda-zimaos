@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "HedgeDoc",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Collaborative Markdown notes and diagrams in real time",
+  "description": "HedgeDoc (formerly CodiMD) is a collaborative Markdown editor: multiple people write and preview notes together in real time, with code highlighting, mermaid diagrams, tables, images, presentations and revision history.",
+  "website": "https://hedgedoc.org",
+  "repo": "https://github.com/hedgedoc/hedgedoc",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27203 and start writing notes; hedi is the default login? No: create a note and set a password if you need private access. Data is in /DATA/AppData/hedgedoc."
+  },
+  "title": "HedgeDoc",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.hedgedoc",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 318074670,
+    "arm64": 316046222
+  }
+}

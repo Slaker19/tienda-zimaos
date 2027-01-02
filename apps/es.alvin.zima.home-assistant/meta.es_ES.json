@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.home-assistant",
+  "title": "Home Assistant",
+  "description": "Home Assistant es una plataforma de domótica libre que funciona en local:\npaneles, automatizaciones, scripts, monitorización de energía e\nintegraciones para miles de dispositivos y servicios.\n\nContenedor oficial en modo de red host con acceso privilegiado para USB,\nBluetooth y descubrimiento. Abre http://<IP-de-tu-ZimaOS>:8123 para crear la\ncuenta de propietario. La configuración está en\n/DATA/AppData/home-assistant/config. La tienda de add-ons no existe en la\ninstalación por contenedor; ejecuta cada complemento como app de ZimaOS\n(Zigbee2MQTT, Mosquitto, ESPHome y Node-RED están en esta tienda).\n",
+  "tagline": "Domótica local que reúne todos tus dispositivos en un solo lugar",
+  "tips": {
+    "before_install": "Usa red host (puerto 8123) y modo privilegiado. Haz copias de /DATA/AppData/home-assistant/config con regularidad."
+  }
+}

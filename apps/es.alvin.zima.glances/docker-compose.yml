@@ -1,0 +1,39 @@
+name: glances
+services:
+  glances:
+    image: nicolargo/glances:latest
+    pid: host
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    environment:
+      GLANCES_OPT: -w
+    restart: unless-stopped
+    network_mode: bridge
+    privileged: false
+    volumes:
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+      - type: bind
+        source: /mnt
+        target: /mnt
+    ports:
+      - target: 61208
+        published: '61208'
+        protocol: tcp
+      - target: 61209
+        published: '61209'
+        protocol: tcp
+x-casaos:
+  id: es.alvin.zima.glances
+  main: glances
+  scheme: http
+  index: /
+  port_map: '61208'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.glances/assets/icon.svg
+  title:
+    en_US: Glances
+    es_ES: Glances

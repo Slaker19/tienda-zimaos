@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.metabase",
+  "title": "Metabase",
+  "description": "Metabase es una herramienta de business intelligence de código abierto fácil de usar: conecta bases de datos, permite explorar datos con consultas visuales, crea gráficos y paneles, fija preguntas, programa alertas e integra analítica.",
+  "tagline": "BI de código abierto: haz preguntas y crea paneles sin SQL",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27125 y completa el asistente. La base H2 integrada se guarda en /DATA/AppData/metabase/data; necesita unos 2 GB de RAM."
+  }
+}

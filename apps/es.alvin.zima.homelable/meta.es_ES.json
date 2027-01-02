@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.homelable",
+  "title": "Homelable",
+  "description": "Homelable mapea, documenta y monitoriza tu homelab: escanea tu LAN para descubrir dispositivos, importa entidades de Proxmox, Zigbee y Z-Wave, dibuja topologías interactivas y planos, documenta conexiones y vigila la disponibilidad desde un panel.",
+  "tagline": "Mapa visual y monitor de la red de tu homelab",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27375 e inicia sesión como admin / cambia-esta-clave. Revisa la configuración de escaneo antes de lanzarlo; el backend se ejecuta en otro servicio."
+  }
+}

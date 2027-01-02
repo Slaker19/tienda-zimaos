@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.silverbullet",
+  "title": "SilverBullet",
+  "description": "SilverBullet es una app de gestión del conocimiento personal que se ejecuta en el navegador y guarda todo como notas Markdown: enlaces wiki, consultas, plantillas, diapositivas, tareas, bases de datos y un sistema de plugins extensible, con soporte sin conexión y edición por teclado.",
+  "tagline": "Plataforma de conocimiento personal basada en Markdown",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27320 e inicia sesión como admin / cambia-esta-clave. El espacio de notas está en /DATA/AppData/silverbullet/silverbullet-data."
+  }
+}

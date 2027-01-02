@@ -1,0 +1,24 @@
+name: artalk
+services:
+  artalk:
+    image: docker.io/artalk/artalk-go:latest@sha256:943c0042942a2c93c868f11a8255b3f91678079b14ccb30c65ab653e30d1c3be
+    ports:
+      - target: 23366
+        published: '27364'
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/artalk/data
+        target: /data
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.artalk
+  main: artalk
+  scheme: http
+  index: /
+  port_map: '27364'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.artalk/assets/icon.png
+  title:
+    en_US: Artalk
+    es_ES: Artalk

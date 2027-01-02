@@ -1,0 +1,60 @@
+name: deepseek-ocr-nvidia
+services:
+  deepseek-ocr-backend:
+    image: icewhaletech/deepseek-ocr-backend:v2.2.0@sha256:37f3d2d92ddb05e2936ed0757bd5b27628ff2327f8f77b2ce95e32a52a2f339d
+    environment:
+      API_HOST: 0.0.0.0
+      API_PORT: '8000'
+      FRONTEND_PORT: '3000'
+      MODEL_NAME: deepseek-ai/DeepSeek-OCR
+      HF_HOME: /models
+      MAX_UPLOAD_SIZE_MB: '100'
+      BASE_SIZE: '1024'
+      IMAGE_SIZE: '640'
+      CROP_MODE: 'true'
+    volumes:
+      - /DATA/AppData/deepseek-ocr-nvidia/models:/models
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities:
+                - gpu
+          memory: 8G
+    shm_size: 4g
+    ports:
+      - target: 8000
+        published: '22523'
+        protocol: tcp
+    networks:
+      - deepseek-ocr-network
+  deepseek-ocr-frontend:
+    image: icewhaletech/deepseek-ocr-frontend:v2.2.0@sha256:ec3450367b2bc77146c669c61f38d3e29832d6b4012501720371a530f3c83b5d
+    ports:
+      - target: 80
+        published: '23000'
+        protocol: tcp
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+    depends_on:
+      - deepseek-ocr-backend
+    networks:
+      - deepseek-ocr-network
+networks:
+  deepseek-ocr-network:
+    driver: bridge
+x-casaos:
+  id: es.alvin.zima.deepseek-ocr-nvidia
+  main: deepseek-ocr-frontend
+  scheme: http
+  index: /
+  port_map: '23000'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.deepseek-ocr-nvidia/assets/icon.svg
+  title:
+    en_US: DeepSeek OCR(Nvidia GPU)
+    es_ES: DeepSeek OCR(Nvidia GPU)

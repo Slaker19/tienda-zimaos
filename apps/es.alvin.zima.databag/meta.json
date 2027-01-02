@@ -1,0 +1,26 @@
+{
+  "author": "Pierre Balzack",
+  "developer": "balzack",
+  "category": "Social",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Messenger for the Decentralized Web",
+  "description": "Databag is a federated chat app for self-hosting that focuses on user privacy and security; the service includes clients for iOS, Android, and browser.",
+  "repo": "https://github.com/balzack/databag",
+  "support": "https://github.com/balzack/databag/discussions",
+  "docs": "https://github.com/balzack/databag/tree/main/doc",
+  "title": "Databag",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.databag",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "social"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 285315303,
+    "arm64": 267135456
+  }
+}

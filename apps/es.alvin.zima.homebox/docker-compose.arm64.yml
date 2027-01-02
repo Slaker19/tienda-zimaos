@@ -1,0 +1,27 @@
+name: homebox
+services:
+  homebox:
+    image: ghcr.io/sysadminsmedia/homebox:latest@sha256:f150f596eb3e1d1895f4ac17ac9575db60465b6a1e51f8889780c1d323f5a856
+    ports:
+      - target: 7745
+        published: '27109'
+        protocol: tcp
+    environment:
+      TZ: Europe/Madrid
+      HBOX_AUTH_API_KEY_PEPPER: J_eLDokIBLRzRhTCYyV8W_IOilahvz-q13PBYMvil1F5RDVzCn3XV5ooRJ8SIEXz
+    volumes:
+      - type: bind
+        source: /DATA/AppData/homebox/data
+        target: /data
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.homebox
+  main: homebox
+  scheme: http
+  index: /
+  port_map: '27109'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.homebox/assets/icon.svg
+  title:
+    en_US: HomeBox
+    es_ES: HomeBox

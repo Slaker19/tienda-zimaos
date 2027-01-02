@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.rsshub",
+  "title": "RSSHub",
+  "description": "RSSHub genera feeds RSS para webs y servicios que no los ofrecen: YouTube, Telegram, Twitter/X, Reddit, GitHub, Bilibili, medios y miles de rutas, con una API sencilla /ruta/parámetro.",
+  "tagline": "Convierte casi cualquier web en un feed RSS",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27112 para ver las rutas. Algunas necesitan cookies o claves por entorno; esta configuración usa caché en memoria y sin navegador headless."
+  }
+}

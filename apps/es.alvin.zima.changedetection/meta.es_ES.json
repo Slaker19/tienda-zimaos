@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.changedetection",
+  "title": "ChangeDetection.io",
+  "description": "ChangeDetection.io vigila páginas web, bajadas de precio, reposiciones, RSS y APIs JSON, y te avisa por correo, Apprise, ntfy, Gotify o webhook cuando algo cambia. Admite selectores visuales, condiciones y pasos de navegador.",
+  "tagline": "Vigila páginas web en busca de cambios y recibe avisos",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27117. La vigilancia básica de páginas/JSON/CSS funciona directamente; para páginas con mucho JavaScript añade un servicio browserless/playwright en Avanzado."
+  }
+}

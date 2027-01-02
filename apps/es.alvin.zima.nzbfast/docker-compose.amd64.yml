@@ -1,0 +1,40 @@
+name: nzbfast
+services:
+  nzbfast:
+    image: nzbfast/nzbfast:latest
+    network_mode: bridge
+    restart: unless-stopped
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      TZ: Europe/Madrid
+      NZBFAST_APIKEY: ''
+    ports:
+      - target: 6789
+        published: '6790'
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/nzbfast/config
+        target: /config
+      - type: bind
+        source: /DATA/AppData/nzbfast/watch
+        target: /watch
+      - type: bind
+        source: /DATA/Downloads
+        target: /downloads
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+x-casaos:
+  id: es.alvin.zima.nzbfast
+  main: nzbfast
+  scheme: http
+  index: /
+  port_map: '6790'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.nzbfast/assets/icon.svg
+  title:
+    en_US: nzbfast
+    es_ES: nzbfast

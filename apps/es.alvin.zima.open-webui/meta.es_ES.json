@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.open-webui",
+  "title": "Open WebUI + Ollama",
+  "description": "Open WebUI es una interfaz de chat cuidada y funcional sin conexión para\nmodelos de IA locales, aquí junto a Ollama, la forma más fácil de ejecutar\nLLM abiertos en tu propio hardware. Chatea con modelos, usa documentos\n(RAG), búsqueda web, imágenes, varios usuarios y gestión de modelos, sin\nenviar datos a la nube.\n\nAbre http://<IP-de-tu-ZimaOS>:3008 y crea la cuenta: el primer usuario será\nadministrador. Descarga un modelo desde el selector (por ejemplo llama3.2,\nqwen2.5 o uno de programación) y empieza a chatear. Solo con CPU funciona\npero es lento; los modelos se guardan en /DATA/AppData/open-webui/ollama.\nEl compose oficial usa la rama main de Open WebUI, que se actualiza a\nmenudo y puede necesitar algún pull puntual.\n",
+  "tagline": "Chat de IA privado estilo ChatGPT con modelos locales",
+  "tips": {
+    "before_install": "La primera cuenta será administrador. Reserva varios GB de disco para modelos; se recomienda GPU para ir rápido."
+  }
+}

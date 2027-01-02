@@ -1,0 +1,68 @@
+name: snipe-it
+services:
+  db:
+    image: mariadb:11.4.7
+    volumes:
+      - type: bind
+        source: /DATA/AppData/snipe-it/db_data
+        target: /var/lib/mysql
+    environment:
+      MYSQL_DATABASE: snipeit
+      MYSQL_USER: snipeit
+      MYSQL_PASSWORD: 1bc16e4e17f75e80f439145af17c8e4123434b738946c0ab2472596fe05fec63
+      MYSQL_ROOT_PASSWORD: afd95cbe48170a6b0932c527a2c4849450e2d128a25a277840ad4c9c4c9c98fc
+    healthcheck:
+      test:
+        - CMD
+        - healthcheck.sh
+        - --connect
+        - --innodb_initialized
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+  app:
+    image: snipe/snipe-it:v8-latest
+    ports:
+      - target: 80
+        published: '27368'
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/snipe-it/storage
+        target: /var/lib/snipeit
+    environment:
+      APP_ENV: production
+      APP_DEBUG: 'false'
+      APP_KEY: base64:t5MC4hc5H3q5yh/Nf0C/5T3bJlx9WgbMzYeFXeWPRpQ=
+      APP_URL: http://192.168.1.4:27368
+      APP_TIMEZONE: Europe/Madrid
+      TZ: Europe/Madrid
+      APP_LOCALE: en-US
+      DB_CONNECTION: mariadb
+      DB_HOST: db
+      DB_PORT: '3306'
+      DB_DATABASE: snipeit
+      DB_USERNAME: snipeit
+      DB_PASSWORD: 1bc16e4e17f75e80f439145af17c8e4123434b738946c0ab2472596fe05fec63
+      DB_DUMP_PATH: /usr/bin
+      DB_DUMP_SKIP_SSL: 'false'
+      DB_DUMP_SINGLE_TRANSACTION: 'false'
+      MAIL_MAILER: log
+      MAIL_FROM_ADDR: snipe-it@example.invalid
+      MAIL_FROM_NAME: Snipe-IT
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.snipe-it
+  main: app
+  scheme: http
+  index: /
+  port_map: '27368'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.snipe-it/assets/icon.webp
+  title:
+    en_US: Snipe-IT
+    es_ES: Snipe-IT

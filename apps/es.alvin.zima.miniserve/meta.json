@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "miniserve",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Simple web file server and directory browser",
+  "description": "miniserve serves a directory over HTTP with a simple file browser: upload, download, search, sort, password protection, QR codes, zip downloads, WebDAV and custom landing pages, in a single fast Rust binary.",
+  "website": "https://github.com/svenstaro/miniserve",
+  "repo": "https://github.com/svenstaro/miniserve",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27327; files are served from /DATA/Media/Files. There is no password by default."
+  },
+  "title": "miniserve",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.miniserve",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

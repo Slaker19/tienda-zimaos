@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.nocodb",
+  "title": "NocoDB",
+  "description": "NocoDB es una alternativa de código abierto a Airtable: conecta bases SQL o usa su base integrada y crea vistas de tabla, galería, kanban y formularios, colaboración, webhooks, APIs y automatizaciones sin código.",
+  "tagline": "Alternativa a Airtable: convierte cualquier base de datos en una hoja inteligente",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27126 y crea la primera cuenta de administrador. Los datos SQLite están en /DATA/AppData/nocodb/data."
+  }
+}

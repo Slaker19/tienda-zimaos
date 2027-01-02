@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.suwayomi-server",
+  "title": "Suwayomi Server",
+  "description": "Suwayomi Server es un backend y web de lectura de manga compatible con Tachiyomi/Mihon: añade extensiones y fuentes, explora y lee manga en el navegador, sincroniza con la app móvil, programa actualizaciones de biblioteca y descarga capítulos.",
+  "tagline": "Servidor de lectura de manga compatible con clientes Tachiyomi/Mihon",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27351 e inicia sesión como admin / cambia-esta-clave. Añade fuentes de manga desde la sección Extensiones."
+  }
+}

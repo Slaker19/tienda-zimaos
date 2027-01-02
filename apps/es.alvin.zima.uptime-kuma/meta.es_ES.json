@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.uptime-kuma",
+  "title": "Uptime Kuma",
+  "description": "Uptime Kuma vigila HTTP(S), TCP, ping, DNS y más cada 20-60 segundos y te\navisa por Telegram, correo, Discord, ntfy, webhook y más de 90 servicios\ncuando algo se cae. También comprueba la caducidad de certificados y crea\npáginas de estado públicas.\n\nAbre http://<IP-de-tu-ZimaOS>:3001, crea la cuenta de administrador y añade\ntu primer monitor. Añade Prowlarr, Home Assistant y el resto por IP:puerto.\n",
+  "tagline": "Monitor de disponibilidad autoalojado con páginas de estado",
+  "tips": {
+    "before_install": "Crea la cuenta de administrador en el primer acceso. Mínimo 128 MB de RAM; normalmente usa 150-300 MB."
+  }
+}

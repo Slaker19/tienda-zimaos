@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Traefik",
+  "category": "Networking",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Cloud-native reverse proxy and load balancer",
+  "description": "Traefik is a modern HTTP reverse proxy and load balancer that integrates with containers and services: entrypoints for web and websecure, routers, services, middlewares, TLS/ACME and a dashboard. This deployment includes default entrypoints on {port80}/{port443} ready for your configuration.",
+  "website": "https://traefik.io/traefik/",
+  "repo": "https://github.com/traefik/traefik",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27313 (ping endpoint) or the dashboard if enabled. Add your dynamic configuration in /DATA/AppData/traefik/config."
+  },
+  "title": "Traefik",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.traefik",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "networking"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

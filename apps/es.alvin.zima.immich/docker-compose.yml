@@ -1,0 +1,70 @@
+name: immich
+services:
+  immich-server:
+    image: ghcr.io/immich-app/immich-server:release
+    restart: always
+    ports:
+      - target: 2283
+        published: "2283"
+        protocol: tcp
+    environment:
+      - TZ=Europe/Madrid
+      - DB_HOSTNAME=database
+      - DB_USERNAME=postgres
+      - DB_PASSWORD=Immich9f3K7q2Lx8Vb4Nc6
+      - DB_DATABASE_NAME=immich
+    volumes:
+      - type: bind
+        source: /DATA/AppData/immich/library
+        target: /data
+      - type: bind
+        source: /DATA/AppData/immich/cache
+        target: /cache
+      - type: bind
+        source: /etc/localtime
+        target: /etc/localtime
+        read_only: true
+    depends_on:
+      - redis
+      - database
+  immich-machine-learning:
+    image: ghcr.io/immich-app/immich-machine-learning:release
+    restart: always
+    environment:
+      - TZ=Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/immich/model-cache
+        target: /cache
+  redis:
+    image: docker.io/valkey/valkey:9
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  database:
+    image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0
+    restart: always
+    environment:
+      - POSTGRES_PASSWORD=Immich9f3K7q2Lx8Vb4Nc6
+      - POSTGRES_USER=postgres
+      - POSTGRES_DB=immich
+      - POSTGRES_INITDB_ARGS=--data-checksums
+    volumes:
+      - type: bind
+        source: /DATA/AppData/immich/postgres
+        target: /var/lib/postgresql/data
+    shm_size: 128mb
+x-casaos:
+  id: es.alvin.zima.immich
+  main: immich-server
+  scheme: http
+  index: /
+  port_map: "2283"
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.immich/assets/icon.svg
+  title:
+    en_US: Immich
+    es_ES: Immich

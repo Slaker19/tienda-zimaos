@@ -1,0 +1,28 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "Alvin",
+  "developer": "RustDesk",
+  "category": "Networking",
+  "tagline": "Your own remote desktop relay and ID server",
+  "description": "RustDesk Server (hbbs + hbbr, the open-source edition) is the self-hosted\nrendezvous and relay server for RustDesk clients. Point your PCs, mobiles\nand the people who connect to them at this server and remote desktop\nsessions no longer depend on third-party relays.\n\nThis app has no web interface. Both containers use host networking, so the\nserver listens on 21115, 21116 (TCP+UDP), 21117 and, for web clients,\n21118/21119. In the RustDesk client set the ID server to\n<your-ZimaOS-IP> and the relay to <your-ZimaOS-IP>. The public key is in\n/DATA/AppData/rustdesk/data/id_ed25519.pub (and printed in the hbbs logs).\nKeep this service on your LAN or behind a VPN, and open the ports in the\nZimaOS firewall.\n",
+  "website": "https://rustdesk.com",
+  "repo": "https://github.com/rustdesk/rustdesk-server",
+  "tips": {
+    "before_install": "Uses host networking with no web UI. Open TCP 21115-21119 and UDP 21116 in the ZimaOS firewall; without 21116/UDP clients cannot register."
+  },
+  "title": "RustDesk Server",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.rustdesk-server",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "networking"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

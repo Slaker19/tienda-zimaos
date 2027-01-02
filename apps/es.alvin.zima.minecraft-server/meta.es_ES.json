@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.minecraft-server",
+  "title": "Servidor de Minecraft",
+  "description": "Servidor de Minecraft Java Edition listo para jugar con la imagen oficial de\nitzg. Acepta el EULA de Minecraft, descarga el servidor Vanilla más reciente\ny lo arranca; cambia TYPE a PAPER, FABRIC, FORGE, NEOFORGE y más y añade\nplugins o mods en la carpeta de datos cuando quieras.\n\nNo tiene interfaz web: añade el servidor en Minecraft con dirección\n<IP-de-tu-ZimaOS> y puerto 25566. El mundo y la configuración están en\n/DATA/AppData/minecraft-server/data. Para varios servidores o modpacks,\ninstala DiscoPanel de esta tienda. Abre TCP 25566 en el cortafuegos de ZimaOS.\n",
+  "tagline": "Servidor de Java Edition listo para jugar (Paper, Fabric, Forge...)",
+  "tips": {
+    "before_install": "EULA=TRUE acepta el EULA de Mojang. Conéctate con el cliente Java de Minecraft al puerto 25566; no hay interfaz web."
+  }
+}

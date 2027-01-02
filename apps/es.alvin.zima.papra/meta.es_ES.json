@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.papra",
+  "title": "Papra",
+  "description": "Papra es una app de gestión documental autoalojada: sube PDFs, escaneos y archivos de oficina, organízalos con etiquetas y carpetas, extrae texto para búsqueda completa y usa OCR en imágenes y escaneos, con interfaz web moderna y API REST.",
+  "tagline": "Gestión de documentos con búsqueda completa y OCR",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27323; la base de datos y los documentos están en /DATA/AppData/papra/papra-data."
+  }
+}

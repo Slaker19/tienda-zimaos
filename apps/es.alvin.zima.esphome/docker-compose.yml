@@ -1,0 +1,28 @@
+name: esphome
+services:
+  esphome:
+    image: ghcr.io/esphome/esphome:latest
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - TZ=Europe/Madrid
+      - ESPHOME_DASHBOARD_USE_PING=true
+    volumes:
+      - type: bind
+        source: /DATA/AppData/esphome/config
+        target: /config
+      - type: bind
+        source: /etc/localtime
+        target: /etc/localtime
+        read_only: true
+x-casaos:
+  id: es.alvin.zima.esphome
+  main: esphome
+  scheme: http
+  index: /
+  port_map: "6052"
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.esphome/assets/icon.svg
+  title:
+    en_US: ESPHome
+    es_ES: ESPHome

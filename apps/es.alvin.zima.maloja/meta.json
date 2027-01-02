@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Maloja",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Self-hosted music scrobbling and listening history",
+  "description": "Maloja is a music scrobbling server: record the tracks you listen to from browsers, media players and services, show charts and listening history, merge scrobbles across sources and explore your music taste with a fast web interface and API.",
+  "website": "https://maloja.krateng.ch/",
+  "repo": "https://github.com/krateng/maloja",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27349; admin access uses the password cambia-esta-clave. Configure your scrobbler clients against http://192.168.1.4:27349."
+  },
+  "title": "Maloja",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.maloja",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

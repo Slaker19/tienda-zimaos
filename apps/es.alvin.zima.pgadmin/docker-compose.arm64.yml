@@ -1,0 +1,28 @@
+name: pgadmin
+services:
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    ports:
+      - target: 80
+        published: '27123'
+        protocol: tcp
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: cambia-esta-clave
+      TZ: Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/pgadmin/data
+        target: /var/lib/pgadmin
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.pgadmin
+  main: pgadmin
+  scheme: http
+  index: /
+  port_map: '27123'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.pgadmin/assets/icon.svg
+  title:
+    en_US: pgAdmin 4
+    es_ES: pgAdmin 4

@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.artalk",
+  "title": "Artalk",
+  "description": "Artalk es un sistema de comentarios autoalojado: incrusta comentarios en webs estáticas, blogs o documentación, modera desde un panel central, recibe avisos por correo, Telegram, DingTalk, Slack y otros canales y protege los formularios con captcha y antispam.",
+  "tagline": "Sistema de comentarios autoalojado para webs y blogs",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27364 para comprobar el servicio. Crea un administrador o configura el panel con la CLI de Artalk dentro del contenedor; los datos están en /DATA/AppData/artalk/data."
+  }
+}

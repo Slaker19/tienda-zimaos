@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.scrypted",
+  "title": "Scrypted",
+  "description": "Scrypted es una plataforma de cámaras para el hogar de alto rendimiento: integra cámaras RTSP/ONVIF, Ring, Nest, Reolink, Amcrest y otras en HomeKit Secure Video, Google Home y Alexa, con detección de movimiento, grabación, audio bidireccional y plugins.",
+  "tagline": "Central de cámaras de alto rendimiento con HomeKit, Google y Alexa",
+  "tips": {
+    "before_install": "Abre https://192.168.1.4:27135 (certificado autofirmado) y crea la cuenta de administrador. Los clientes y cámaras se añaden como plugins. Los datos están en /DATA/AppData/scrypted/volume."
+  }
+}

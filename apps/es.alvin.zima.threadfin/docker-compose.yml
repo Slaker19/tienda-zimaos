@@ -1,0 +1,30 @@
+name: threadfin
+services:
+  threadfin:
+    image: fyb3roptik/threadfin:latest
+    restart: unless-stopped
+    environment:
+      - THREADFIN_BRANCH=main
+      - THREADFIN_DEBUG=0
+    ports:
+      - target: 34400
+        published: '34400'
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/threadfin/config
+        target: /home/threadfin/conf/data
+      - type: bind
+        source: /DATA/AppData/threadfin/backup
+        target: /home/threadfin/conf/backup
+x-casaos:
+  id: es.alvin.zima.threadfin
+  main: threadfin
+  scheme: http
+  index: /web/
+  port_map: '34400'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.threadfin/assets/icon.svg
+  title:
+    en_US: Threadfin
+    es_ES: Threadfin

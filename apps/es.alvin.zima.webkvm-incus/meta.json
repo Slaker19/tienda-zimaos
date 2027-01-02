@@ -1,0 +1,26 @@
+{
+  "author": "Slaker19",
+  "developer": "Slaker19",
+  "category": "Developer",
+  "architectures": [
+    "amd64"
+  ],
+  "tagline": "KVM virtual machines and LXC containers with Incus on ZimaOS",
+  "description": "WebKVM manages QEMU/KVM virtual machines, UEFI/OVMF guests, VNC consoles, snapshots, encrypted backups, and storage pools alongside ZimaOS native ZVM without modifying the read-only host OS. Runs in KVM-only mode (Incus/LXC and host firewall management are disabled on ZimaOS). This variant enables the optional Incus/LXC container backend. It installs and updates its systemd-sysext extension automatically on start from the image (no downloads or terminal setup needed) and reports progress on the WebKVM Status page.",
+  "website": "https://github.com/Slaker19/webkvm",
+  "repo": "https://github.com/Slaker19/webkvm",
+  "tips": {
+    "before_install": "Open https://<IP-de-tu-ZimaOS>:8443 and accept the self-signed certificate. Initial admin password is ONLY in /DATA/.webkvm/admin-password.initial (not printed in container logs) and the file is deleted after you change it. Without SSH: enable hidden files in the ZimaOS Files app and open /DATA/.webkvm/admin-password.initial; or run: sudo docker exec \"$(sudo docker ps -qf label=com.docker.compose.service=webkvm)\" cat /DATA/.webkvm/admin-password.initial. Install only ONE WebKVM variant (both share port 8443 and /DATA/.webkvm). On first start this variant prepares Incus automatically in the background (no terminal commands needed; first preparation can take about a minute). When an update is published in the App Store, update or recreate the app from the store; persistent data stays in /DATA/.webkvm, /DATA/WebKVM and /DATA/.incus. amd64 only."
+  },
+  "title": "WebKVM + Incus",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.webkvm-incus",
+  "version": "2027.102.15",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0
+  }
+}

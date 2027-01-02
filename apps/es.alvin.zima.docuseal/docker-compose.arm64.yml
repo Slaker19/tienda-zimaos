@@ -1,0 +1,26 @@
+name: docuseal
+services:
+  docuseal:
+    image: docuseal/docuseal:latest@sha256:32959dffbf86949d979ba0c166f55ae685966ba87f97bd053da285f25c7cc8b5
+    ports:
+      - target: 3000
+        published: '27105'
+        protocol: tcp
+    environment:
+      TZ: Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/docuseal/data
+        target: /data
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.docuseal
+  main: docuseal
+  scheme: http
+  index: /
+  port_map: '27105'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.docuseal/assets/icon.svg
+  title:
+    en_US: DocuSeal
+    es_ES: DocuSeal

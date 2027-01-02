@@ -1,0 +1,26 @@
+name: vaultwarden
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    restart: unless-stopped
+    ports:
+      - target: 80
+        published: "8080"
+        protocol: tcp
+    environment:
+      - TZ=Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/vaultwarden/data
+        target: /data
+x-casaos:
+  id: es.alvin.zima.vaultwarden
+  main: vaultwarden
+  scheme: http
+  index: /
+  port_map: "8080"
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.vaultwarden/assets/icon.svg
+  title:
+    en_US: Vaultwarden
+    es_ES: Vaultwarden

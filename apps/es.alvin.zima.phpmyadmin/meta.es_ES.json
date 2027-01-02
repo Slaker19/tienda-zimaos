@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.phpmyadmin",
+  "title": "phpMyAdmin",
+  "description": "phpMyAdmin es la clásica herramienta web de administración para MySQL y MariaDB: explora y edita tablas, ejecuta SQL, importa y exporta volcados, gestiona usuarios y permisos y diseña bases con Designer.",
+  "tagline": "Interfaz web para administrar bases de datos MySQL y MariaDB",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27124; PMA_ARBITRARY permite escribir cualquier host de base de datos. Usa host.docker.internal para llegar a las apps MySQL/MariaDB de esta tienda."
+  }
+}

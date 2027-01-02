@@ -1,0 +1,35 @@
+name: hugo
+services:
+  hugo:
+    image: ghcr.io/gohugoio/hugo:latest@sha256:1fc4ed8bcea9bded61894cfa1438c7b726bdcf03fa9202596b2e677a28d7df75
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    restart: unless-stopped
+    user: 0:0
+    ports:
+      - target: 1313
+        published: '1313'
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/hugo/project
+        target: /project
+      - type: bind
+        source: /DATA/AppData/hugo/cache
+        target: /cache
+    command:
+      - server
+      - --bind=0.0.0.0
+x-casaos:
+  id: es.alvin.zima.hugo
+  main: hugo
+  scheme: http
+  index: /
+  port_map: '1313'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.hugo/assets/icon.svg
+  title:
+    en_US: Hugo
+    es_ES: Hugo

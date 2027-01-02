@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Louis Lam",
+  "category": "Developer",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "A fancy, easy-to-use self-hosted Docker Compose stack manager",
+  "description": "Dockge is a web UI for managing Docker Compose stacks: create, edit, start, stop and delete stacks with a live YAML editor, view logs and container status, and keep compose files as plain files in your stacks folder.",
+  "website": "https://github.com/louislam/dockge",
+  "repo": "https://github.com/louislam/dockge",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27122 and create the admin account. Stacks live in /DATA/AppData/dockge/stacks; Docker socket access gives full control of containers on this host."
+  },
+  "title": "Dockge",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.dockge",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 263544193,
+    "arm64": 257965124
+  }
+}

@@ -1,0 +1,36 @@
+name: photoprism
+services:
+  photoprism:
+    environment:
+      PHOTOPRISM_ADMIN_PASSWORD: casaos
+      PHOTOPRISM_UPLOAD_NSFW: 'true'
+      TZ: Europe/Madrid
+    image: photoprism/photoprism:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+    network_mode: bridge
+    ports:
+      - target: 2342
+        published: '2342'
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/photoprism/photoprism/storage
+        target: /photoprism/storage
+      - type: bind
+        source: /DATA/Gallery
+        target: /photoprism/originals
+x-casaos:
+  id: es.alvin.zima.photoprism
+  main: photoprism
+  scheme: http
+  index: /
+  port_map: '2342'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.photoprism/assets/icon.svg
+  title:
+    en_US: PhotoPrism
+    es_ES: PhotoPrism

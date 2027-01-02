@@ -1,0 +1,41 @@
+name: webkvm
+services:
+  webkvm:
+    image: slaker1908/webkvm:0.1.28-fix01
+    restart: unless-stopped
+    network_mode: host
+    # Use the image healthcheck so PORT is read inside the running container.
+    environment:
+      WEBKVM_ZIMAOS: '1'
+      DATA_DIR: /DATA/.webkvm
+      WEBKVM_POOLS_DIR: /DATA/WebKVM/pools
+      WEBKVM_INCUS_ENABLED: 'false'
+      WEBKVM_DISABLE_APPARMOR: 'false'
+      LIBVIRT_URI: qemu:///system?mode=direct
+      PORT: '8443'
+      BIND_ADDR: 0.0.0.0
+    volumes:
+      - /DATA/.webkvm:/DATA/.webkvm
+      - /DATA/WebKVM:/DATA/WebKVM
+      - /usr/share/qemu:/usr/share/qemu:ro
+      - /var/lib/libvirt/qemu/nvram:/var/lib/libvirt/qemu/nvram
+      - /run/libvirt:/run/libvirt:ro
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - NET_RAW
+      - MKNOD
+      - AUDIT_WRITE
+      - SETFCAP
+      - SYS_CHROOT
+x-casaos:
+  id: es.alvin.zima.webkvm
+  main: webkvm
+  scheme: https
+  index: /
+  port_map: '8443'
+  version: "2027.102.15"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.webkvm/assets/icon.png
+  title:
+    en_US: WebKVM
+    es_ES: WebKVM

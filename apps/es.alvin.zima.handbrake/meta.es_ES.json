@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.handbrake",
+  "title": "handbrake",
+  "description": "Handbrake es una aplicación basada en Docker para transcodificar y comprimir videos, ofreciendo un potente y flexible procesamiento multimedia en múltiples plataformas.",
+  "tagline": "Libera tus videos y desata infinitas posibilidades.",
+  "tips": {
+    "before_install": "## Handbrake\n#### Professional video transcoding."
+  }
+}

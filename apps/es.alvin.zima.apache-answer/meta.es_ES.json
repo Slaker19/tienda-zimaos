@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.apache-answer",
+  "title": "Apache Answer",
+  "description": "Apache Answer es una plataforma de preguntas y respuestas: pregunta y responde, vota, acepta soluciones, organiza el contenido con etiquetas y categorías, otorga insignias y reputación y crea una comunidad de conocimiento para tu equipo o producto con una interfaz moderna.",
+  "tagline": "Plataforma de preguntas y respuestas para equipos y productos",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27363/install para completar el asistente de instalación; los datos están en /DATA/AppData/apache-answer/data."
+  }
+}

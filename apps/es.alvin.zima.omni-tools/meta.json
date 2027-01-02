@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "OmniTools",
+  "category": "Developer",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Self-hosted collection of everyday developer, text and media tools",
+  "description": "OmniTools puts dozens of everyday utilities in one web page: encode/decode, hashes, JWT, cron, converters, text formatting, image and PDF tools, network calculators and more, all processed locally in your browser.",
+  "website": "https://omnitools.app",
+  "repo": "https://github.com/iib0011/omni-tools",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27222. Stateless page: no database or configuration needed."
+  },
+  "title": "OmniTools",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.omni-tools",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

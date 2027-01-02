@@ -1,0 +1,36 @@
+name: tunarr
+services:
+  tunarr:
+    image: ghcr.io/chrisbenincasa/tunarr:latest
+    ports:
+      - target: 8000
+        published: '27210'
+        protocol: tcp
+    environment:
+      TZ: Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/tunarr
+        target: /config/tunarr
+    entrypoint:
+      - /usr/local/bin/dotenvx
+      - run
+      - --quiet
+      - --
+      - /tunarr/tunarr
+    command:
+      - server
+      - --database
+      - /config/tunarr
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.tunarr
+  main: tunarr
+  scheme: http
+  index: /
+  port_map: '27210'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.tunarr/assets/icon.png
+  title:
+    en_US: Tunarr
+    es_ES: Tunarr

@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.tunarr",
+  "title": "Tunarr",
+  "description": "Tunarr crea canales de TV en directo con tus películas, series y vídeos musicales y los sirve como stream IPTV/HLS, con programación, franjas, listas aleatorias o secuenciales e integración con Jellyfin, Emby o Plex.",
+  "tagline": "Crea tus propios canales de TV en directo con tu biblioteca multimedia",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27210, conecta Jellyfin en http://host.docker.internal:8096 (o tu servidor) y crea canales. Los datos están en /DATA/AppData/tunarr."
+  }
+}

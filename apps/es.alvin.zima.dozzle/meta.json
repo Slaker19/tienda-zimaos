@@ -1,0 +1,28 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "Alvin",
+  "developer": "Amir Raminfar",
+  "category": "Developer",
+  "tagline": "Real-time log viewer for all your containers",
+  "description": "Dozzle is a small, fast web viewer for Docker container logs. See every\ncontainer on this ZimaOS machine, search and filter logs live, split the\nscreen between several containers and notice crashes without opening a\nterminal or Portainer.\n\nOpen http://<your-ZimaOS-IP>:8084. The Docker socket is mounted read-only;\nDozzle has no login by default, and logs can contain secrets or tokens,\nso keep it on your LAN or put it behind an authenticated proxy.\n",
+  "website": "https://dozzle.dev",
+  "repo": "https://github.com/amir20/dozzle",
+  "tips": {
+    "before_install": "No login by default. Anyone who can open the port can read every container log; keep it on the LAN."
+  },
+  "title": "Dozzle",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.dozzle",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 27831915,
+    "arm64": 25667124
+  }
+}

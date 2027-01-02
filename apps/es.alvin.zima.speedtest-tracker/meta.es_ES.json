@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.speedtest-tracker",
+  "title": "Speedtest Tracker",
+  "description": "Speedtest Tracker ejecuta Ookla Speedtest de forma programada y guarda el historial de ping, bajada y subida: gráficas, medias, umbrales, avisos de fallo y un panel claro para comprobar la velocidad de tu operador.",
+  "tagline": "Pruebas periódicas de velocidad de Internet con historial y gráficas",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27140 e inicia sesión con admin@example.com / password; cambia la contraseña y el correo. La programación y servidores se ajustan en la interfaz; APP_URL está fijada a http://192.168.1.4:27140."
+  }
+}

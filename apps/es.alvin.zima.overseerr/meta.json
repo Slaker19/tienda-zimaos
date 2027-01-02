@@ -1,0 +1,27 @@
+{
+  "author": "WisdomSky",
+  "developer": "LinuxServer.io",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Overseerr is a request management and media discovery tool built to work with your existing Plex ecosystem.",
+  "description": "Overseerr is a free and open source software application for managing requests for your media library. It integrates with your existing services, such as Sonarr, Radarr, and Plex!",
+  "website": "https://overseerr.dev",
+  "repo": "https://github.com/sct/overseerr",
+  "support": "https://github.com/sct/overseerr/issues",
+  "docs": "https://docs.overseerr.dev",
+  "title": "Overseerr",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.overseerr",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

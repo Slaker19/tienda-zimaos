@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.sonarr",
+  "title": "Sonarr",
+  "description": "Sonarr vigila las series que quieres, busca en los indexadores a través de\nProwlarr, envía las descargas a qBittorrent y organiza y renombra los archivos\nterminados en tu biblioteca.\n\nAbre http://<IP-de-tu-ZimaOS>:8989. Monta la misma ruta /DATA/Media en Sonarr,\nqBittorrent y Jellyfin para que la importación sea instantánea. Usa\nhost.docker.internal para llegar a Prowlarr o qBittorrent.\n",
+  "tagline": "Gestión y descarga automática de series",
+  "tips": {
+    "before_install": "Configura el cliente de descargas en host.docker.internal:8085 (qBittorrent) y la carpeta de series en /DATA/Media/Series."
+  }
+}

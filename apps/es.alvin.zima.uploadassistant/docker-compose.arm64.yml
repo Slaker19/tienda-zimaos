@@ -1,0 +1,40 @@
+name: uploadassistant
+services:
+  upload-assistant:
+    image: ghcr.io/wastaken7/upload-assistant:latest@sha256:3dfcc8efa749cfea896bf2815f07722878c1f7f945e0bf308022a4854d52c4d7
+    command:
+      - --webui
+      - 0.0.0.0:5000
+    restart: unless-stopped
+    network_mode: bridge
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      TZ: Europe/Madrid
+      UA_BROWSE_ROOTS: /data/torrents,/state/tmp
+      XDG_CONFIG_HOME: /state/config
+    ports:
+      - target: 5000
+        published: '5000'
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/upload-assistant
+        target: /state
+        bind:
+          create_host_path: true
+      - type: bind
+        source: /DATA/Downloads
+        target: /data/torrents
+    stop_grace_period: 15s
+x-casaos:
+  id: es.alvin.zima.uploadassistant
+  main: upload-assistant
+  scheme: http
+  index: /
+  port_map: '5000'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.uploadassistant/assets/icon.png
+  title:
+    en_US: Upload Assistant
+    es_ES: Upload Assistant

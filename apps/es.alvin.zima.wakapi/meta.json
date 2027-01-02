@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Wakapi",
+  "category": "Developer",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Self-hosted coding activity tracker compatible with WakaTime",
+  "description": "Wakapi tracks the time you spend coding per project, language and editor: it is compatible with WakaTime plugins, stores data in SQLite, shows statistics, goals and leaderboards, supports badges and provides a REST API.",
+  "website": "https://wakapi.dev/",
+  "repo": "https://github.com/muety/wakapi",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27343 and create your first user; configure your editor plugin with http://192.168.1.4:27343 and the API key from your profile."
+  },
+  "title": "Wakapi",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.wakapi",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 20305793,
+    "arm64": 18875403
+  }
+}

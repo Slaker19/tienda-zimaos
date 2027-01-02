@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.privatebin",
+  "title": "PrivateBin",
+  "description": "PrivateBin es un pastebin que cifra y descifra texto y archivos en el navegador con AES-256: el servidor solo guarda texto cifrado, admite contraseña, autodestrucción tras lectura, caducidad y subida de archivos.",
+  "tagline": "Pastebin minimalista donde el servidor nunca ve tus datos",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27110. Las notas se cifran en tu navegador; la clave de descifrado nunca llega al servidor."
+  }
+}

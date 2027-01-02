@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "YOURLS",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Your Own URL Shortener with stats and API",
+  "description": "YOURLS is a self-hosted URL shortener: create branded short links, choose custom keywords, track clicks with detailed statistics, use a bookmarklet and REST API, connect social tools via plugins and control access with users and roles.",
+  "website": "https://yourls.org/",
+  "repo": "https://github.com/YOURLS/containers",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27369/admin/ and log in as admin / cambia-esta-clave. The stack runs MariaDB + YOURLS."
+  },
+  "title": "YOURLS",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.yourls",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

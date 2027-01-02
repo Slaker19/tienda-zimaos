@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.snipe-it",
+  "title": "Snipe-IT",
+  "description": "Snipe-IT es un sistema de gestión de activos informáticos: controla hardware, licencias de software y accesorios, asigna activos a usuarios y ubicaciones, registra préstamos y devoluciones, gestiona mantenimiento, amortización y garantías y genera informes y auditorías.",
+  "tagline": "Gestión de activos informáticos e inventario",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27368 y completa el asistente para crear el administrador. El stack usa MariaDB + Snipe-IT; los datos están en /DATA/AppData/snipe-it."
+  }
+}

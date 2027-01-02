@@ -1,0 +1,28 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "Alvin",
+  "developer": "Jellyfin",
+  "category": "Media",
+  "tagline": "Free media server for films, series, music and photos",
+  "description": "Jellyfin is a free and open-source media server. It organises your films,\nseries, music and photos and streams them to browsers, smart TVs, mobiles\nand clients such as Kodi or Infuse, with no premium account required.\n\nPut your media in /DATA/Media (the /media folder inside the container) and\ncomplete the setup wizard at http://<your-ZimaOS-IP>:8096.\n",
+  "website": "https://jellyfin.org",
+  "repo": "https://github.com/jellyfin/jellyfin",
+  "tips": {
+    "before_install": "Put your media inside /DATA/Media. Hardware transcoding needs /dev/dri added manually in Advanced."
+  },
+  "title": "Jellyfin",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.jellyfin",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

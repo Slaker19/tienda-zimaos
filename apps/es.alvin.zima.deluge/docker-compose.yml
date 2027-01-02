@@ -1,0 +1,43 @@
+name: deluge
+services:
+  deluge:
+    environment:
+      DELUGE_LOGLEVEL: error
+      PGID: '1000'
+      PUID: '1000'
+      TZ: Europe/Madrid
+    image: linuxserver/deluge:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    network_mode: bridge
+    ports:
+      - target: 8112
+        published: '26116'
+        protocol: tcp
+      - target: 6881
+        published: '26115'
+        protocol: tcp
+      - target: 6881
+        published: '26115'
+        protocol: udp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/deluge/config
+        target: /config
+      - type: bind
+        source: /DATA
+        target: /DATA
+x-casaos:
+  id: es.alvin.zima.deluge
+  main: deluge
+  scheme: http
+  index: /
+  port_map: '26116'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.deluge/assets/icon.svg
+  title:
+    en_US: Deluge
+    es_ES: Deluge

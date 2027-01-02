@@ -1,0 +1,58 @@
+name: unifi-controller
+services:
+  unifi-controller:
+    environment:
+      MEM_LIMIT: '1024'
+      MEM_STARTUP: '1024'
+      PGID: '1000'
+      PUID: '1000'
+    image: linuxserver/unifi-controller:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    network_mode: bridge
+    ports:
+      - target: 3478
+        published: '3478'
+        protocol: udp
+      - target: 10001
+        published: '10001'
+        protocol: udp
+      - target: 8080
+        published: '8383'
+        protocol: tcp
+      - target: 8443
+        published: '26155'
+        protocol: tcp
+      - target: 1900
+        published: '1900'
+        protocol: udp
+      - target: 8843
+        published: '8843'
+        protocol: tcp
+      - target: 8880
+        published: '8880'
+        protocol: tcp
+      - target: 6789
+        published: '26154'
+        protocol: tcp
+      - target: 5514
+        published: '5514'
+        protocol: udp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/unifi-controller/config
+        target: /config
+x-casaos:
+  id: es.alvin.zima.unifi-controller
+  main: unifi-controller
+  scheme: http
+  index: /
+  port_map: '8383'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.unifi-controller/assets/icon.svg
+  title:
+    en_US: Unifi-controller [legacy]
+    es_ES: Unifi-controller [legacy]

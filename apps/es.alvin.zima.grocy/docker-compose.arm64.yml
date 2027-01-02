@@ -1,0 +1,28 @@
+name: grocy
+services:
+  grocy:
+    image: lscr.io/linuxserver/grocy:latest@sha256:d8ca0e8c99bd63889e0353580fb230d8b6675e8725fe1f9f304a72cfaa50c15e
+    ports:
+      - target: 80
+        published: '27107'
+        protocol: tcp
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      TZ: Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/grocy/config
+        target: /config
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.grocy
+  main: grocy
+  scheme: http
+  index: /
+  port_map: '27107'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.grocy/assets/icon.svg
+  title:
+    en_US: Grocy
+    es_ES: Grocy

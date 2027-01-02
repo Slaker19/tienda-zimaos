@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.navidrome",
+  "title": "Navidrome",
+  "description": "Navidrome es un servidor y reproductor de música libre que te permite escuchar\ntu colección desde cualquier navegador o app móvil (compatible con Subsonic),\ncon listas inteligentes, carátulas, letras y transcodificación.\n\nEscanea /music en solo lectura; coloca tu música en /DATA/Media. Crea la\nprimera cuenta de administrador al abrir http://<IP-de-tu-ZimaOS>:4533.\n",
+  "tagline": "Tu servidor personal de música en streaming",
+  "tips": {
+    "before_install": "La música se lee de /DATA/Media. La primera cuenta que crees será la de administrador."
+  }
+}

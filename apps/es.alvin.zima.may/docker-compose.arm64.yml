@@ -1,0 +1,32 @@
+name: may
+services:
+  may:
+    image: ghcr.io/dannymcc/may:latest@sha256:4ba538c09e11ef04b2aed3f239d52224cabc1db44084cc0f7a1d8de43b085df0
+    ports:
+      - target: 5050
+        published: '27219'
+        protocol: tcp
+    environment:
+      SECRET_KEY: e9cf94cb20008ffa56ac6c8f951cedecd5c55270fd485600e09bcde9174637fb
+      ADMIN_PASSWORD: cambia-esta-clave
+      DATABASE_URL: sqlite:////app/data/may.db
+      UPLOAD_FOLDER: /app/data/uploads
+      PUID: '1000'
+      PGID: '1000'
+      TZ: Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/may/data
+        target: /app/data
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.may
+  main: may
+  scheme: http
+  index: /
+  port_map: '27219'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.may/assets/icon.png
+  title:
+    en_US: May
+    es_ES: May

@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "TasmoAdmin",
+  "category": "Home",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Centralized web admin for Tasmota smart devices",
+  "description": "TasmoAdmin manages Tasmota-based smart home devices from one interface: discover devices in your network, update firmware, configure modules and GPIO, back up and restore settings, send commands and monitor device status in bulk.",
+  "website": "https://github.com/TasmoAdmin/TasmoAdmin",
+  "repo": "https://github.com/TasmoAdmin/TasmoAdmin",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27361; it scans your LAN for Tasmota devices. Configure your network/subnet in the settings if auto-discovery does not find them."
+  },
+  "title": "TasmoAdmin",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.tasmoadmin",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "home"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 91662365,
+    "arm64": 92226766
+  }
+}

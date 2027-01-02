@@ -1,0 +1,31 @@
+name: minecraft-server
+services:
+  minecraft:
+    image: itzg/minecraft-server:latest
+    restart: unless-stopped
+    ports:
+      - target: 25565
+        published: "25566"
+        protocol: tcp
+    environment:
+      - EULA=TRUE
+      - TYPE=VANILLA
+      - VERSION=LATEST
+      - TZ=Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/minecraft-server/data
+        target: /data
+    stdin_open: true
+    tty: true
+x-casaos:
+  id: es.alvin.zima.minecraft-server
+  main: minecraft
+  scheme: http
+  index: /
+  port_map: "25566"
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.minecraft-server/assets/icon.svg
+  title:
+    en_US: Minecraft Server
+    es_ES: Servidor de Minecraft

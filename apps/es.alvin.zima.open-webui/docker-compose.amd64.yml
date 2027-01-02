@@ -1,0 +1,39 @@
+name: open-webui
+services:
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    tty: true
+    volumes:
+      - type: bind
+        source: /DATA/AppData/open-webui/ollama
+        target: /root/.ollama
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main@sha256:5b3466d1311a7f456c480bdaaec03bdd3e9983280f93bf226c68104ea21d2c02
+    restart: unless-stopped
+    ports:
+      - target: 8080
+        published: "3008"
+        protocol: tcp
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - TZ=Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/open-webui/data
+        target: /app/backend/data
+    depends_on:
+      - ollama
+    extra_hosts:
+      - host.docker.internal:host-gateway
+x-casaos:
+  id: es.alvin.zima.open-webui
+  main: open-webui
+  scheme: http
+  index: /
+  port_map: "3008"
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.open-webui/assets/icon.svg
+  title:
+    en_US: Open WebUI + Ollama
+    es_ES: Open WebUI + Ollama

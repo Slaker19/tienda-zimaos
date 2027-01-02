@@ -1,0 +1,38 @@
+name: webdav
+services:
+  webdav:
+    cpu_shares: 90
+    command: []
+    deploy:
+      resources:
+        limits:
+          memory: 15806M
+    environment:
+      - GID=1000
+      - PASSWORD=casaos
+      - TZ=Europe/Madrid
+      - UDI=1000
+      - USERNAME=casaos
+    image: ugeek/webdav:amd64
+    ports:
+      - target: 80
+        published: '5005'
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /media/ZimaOS-HD/Media
+        target: /media
+    network_mode: bridge
+    privileged: false
+x-casaos:
+  id: es.alvin.zima.webdav
+  main: webdav
+  scheme: http
+  index: /
+  port_map: '5005'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.webdav/assets/icon.png
+  title:
+    en_US: WebDAV
+    es_ES: WebDAV

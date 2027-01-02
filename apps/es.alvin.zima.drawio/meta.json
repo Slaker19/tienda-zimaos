@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "jgraph",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Professional diagramming and whiteboard editor, self-hosted",
+  "description": "draw.io (diagrams.net) is a full diagramming editor: flowcharts, UML, network and cloud architecture diagrams, org charts, whiteboards and hundreds of shape libraries, with automatic save, export to PDF/SVG/PNG and optional cloud storage.",
+  "website": "https://www.drawio.com",
+  "repo": "https://github.com/jgraph/docker-drawio",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27115. Diagrams are stored in your browser unless you configure GitLab/GitHub/Nextcloud/OneDrive integration."
+  },
+  "title": "draw.io",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.drawio",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 131044138,
+    "arm64": 130807802
+  }
+}

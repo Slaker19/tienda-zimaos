@@ -1,0 +1,48 @@
+name: transmission
+services:
+  transmission:
+    environment:
+      PASS: casaos
+      PEERPORT: '51413'
+      PGID: '1000'
+      PUID: '1000'
+      TZ: Europe/London
+      USER: casaos
+    image: linuxserver/transmission:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    network_mode: bridge
+    ports:
+      - target: 9091
+        published: '9091'
+        protocol: tcp
+      - target: 51413
+        published: '51413'
+        protocol: tcp
+      - target: 51413
+        published: '51413'
+        protocol: UDP
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/transmission/config
+        target: /config
+      - type: bind
+        source: /DATA/Downloads
+        target: /downloads
+      - type: bind
+        source: /DATA/Downloads/watch
+        target: /watch
+x-casaos:
+  id: es.alvin.zima.transmission
+  main: transmission
+  scheme: http
+  index: /
+  port_map: '9091'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.transmission/assets/icon.svg
+  title:
+    en_US: Transmission
+    es_ES: Transmission

@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.may",
+  "title": "May",
+  "description": "May guarda los costes e historial de mantenimiento de tus coches y motos: repostajes y cargas eléctricas, gastos con justificantes, viajes, pagos recurrentes y mantenimiento por fecha, kilometraje u horas de motor, con recordatorios de seguro e impuesto.",
+  "tagline": "Control de costes, combustible, carga, viajes y mantenimiento de vehículos",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27219 e inicia sesión con ADMIN_PASSWORD del entorno; cámbiala. Los datos están en /DATA/AppData/may/data."
+  }
+}

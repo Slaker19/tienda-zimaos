@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.syncthing",
+  "title": "Syncthing",
+  "description": "Syncthing sincroniza carpetas entre tus ordenadores, móviles y este ZimaOS\ndirectamente, cifradas de extremo a extremo y sin cuentas en la nube. Usa\nel modo de red del host, como recomienda el proyecto, para el descubrimiento\nlocal.\n\nAbre http://<IP-de-tu-ZimaOS>:8384, pon una contraseña de interfaz en\nAcciones → Ajustes → GUI, añade /media como carpeta y empareja tus equipos.\n",
+  "tagline": "Sincronización continua y privada de archivos entre tus dispositivos",
+  "tips": {
+    "before_install": "Usa la red del host (interfaz 8384, sincronización 22000). Pon una contraseña de interfaz cuanto antes; por defecto no tiene acceso."
+  }
+}

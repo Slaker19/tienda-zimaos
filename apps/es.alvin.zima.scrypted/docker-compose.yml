@@ -1,0 +1,29 @@
+name: scrypted
+services:
+  scrypted:
+    image: koush/scrypted:latest
+    ports:
+      - target: 10443
+        published: '27135'
+        protocol: tcp
+      - target: 11080
+        published: '27136'
+        protocol: tcp
+    environment:
+      TZ: Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/scrypted/volume
+        target: /server/volume
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.scrypted
+  main: scrypted
+  scheme: https
+  index: /
+  port_map: '27135'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.scrypted/assets/icon.svg
+  title:
+    en_US: Scrypted
+    es_ES: Scrypted

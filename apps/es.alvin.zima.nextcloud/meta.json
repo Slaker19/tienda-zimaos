@@ -1,0 +1,27 @@
+{
+  "author": "ZimaOS Team",
+  "developer": "Nextcloud",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Content collaboration platform",
+  "description": "Discover the ultimate solution for remote collaboration with Nextcloud. Unlike traditional office software, Nextcloud seamlessly integrates files, communication, and productivity tools into one platform, enhancing teamwork and streamlining your workflow. Say goodbye to the limitations of conventional tools and embrace a new era of collaboration.\n\nNextcloud stands out with its robust features tailored for every need. Enjoy secure file storage, real-time communication via Talk, comprehensive groupware, and powerful office integration, all in one place. Experience these top-notch features at an affordable price, making it accessible for everyone to elevate their collaboration game.\n\nDeploying Nextcloud on a Zima private cloud device brings unparalleled convenience. Benefit from unlimited storage, secure data privacy, local network speeds, and multi-device access, ensuring you have everything you need at your fingertips.",
+  "website": "https://nextcloud.com",
+  "repo": "https://github.com/nextcloud/server",
+  "support": "https://help.nextcloud.com",
+  "docs": "https://docs.nextcloud.com/server/latest/admin_manual/",
+  "title": "Nextcloud",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.nextcloud",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 536870912,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

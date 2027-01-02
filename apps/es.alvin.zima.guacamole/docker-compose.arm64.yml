@@ -1,0 +1,91 @@
+name: guacamole
+services:
+  init:
+    image: docker.io/guacamole/guacamole:1.6.0@sha256:cedcd69117c8d64caeb940dd9bec828c36b61ef7e95c51543f51eedb3e0b13fc
+    volumes:
+      - type: bind
+        source: /DATA/AppData/guacamole/sql-initialization
+        target: /home/guacamole
+    command:
+      - /bin/sh
+      - -c
+      - set -e; chmod 0755 /home/guacamole; umask 022; if [ ! -s /home/guacamole/001-initdb.sql ]; then /opt/guacamole/bin/initdb.sh --postgresql > /home/guacamole/001-initdb.sql.tmp && mv /home/guacamole/001-initdb.sql.tmp /home/guacamole/001-initdb.sql; fi
+    restart: 'no'
+  db:
+    image: docker.io/library/postgres:17-alpine@sha256:9124959a4a853dcfc415b43f7f57ba1b40cb44358498014d61bcc5dfc44e0767
+    volumes:
+      - type: bind
+        source: /DATA/AppData/guacamole/database
+        target: /var/lib/postgresql/data
+      - type: bind
+        source: /DATA/AppData/guacamole/sql-initialization
+        target: /docker-entrypoint-initdb.d
+        read_only: true
+    environment:
+      POSTGRES_DB: guacamole
+      POSTGRES_USER: guacamole
+      POSTGRES_PASSWORD: 7ee0e5bfc166176ec2f3a6c8964d53f3b72076fd9ca09f5843c4c41b830f8910
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        - CMD
+        - pg_isready
+        - -h
+        - 127.0.0.1
+        - -U
+        - guacamole
+        - -d
+        - guacamole
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    restart: unless-stopped
+  guacd:
+    image: docker.io/guacamole/guacd:1.6.0@sha256:769987c20e99f59578305505ffa23418c24da73d579364f097cdf01d9866e5e5
+    command:
+      - -b
+      - guacd
+    healthcheck:
+      test:
+        - CMD
+        - nc
+        - -z
+        - guacd
+        - '4822'
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+  guacamole:
+    image: docker.io/guacamole/guacamole:1.6.0@sha256:cedcd69117c8d64caeb940dd9bec828c36b61ef7e95c51543f51eedb3e0b13fc
+    ports:
+      - target: 8080
+        published: '27367'
+        protocol: tcp
+    environment:
+      WEBAPP_CONTEXT: ROOT
+      GUACD_HOSTNAME: guacd
+      POSTGRESQL_HOSTNAME: db
+      POSTGRESQL_DATABASE: guacamole
+      POSTGRESQL_USERNAME: guacamole
+      POSTGRESQL_PASSWORD: 7ee0e5bfc166176ec2f3a6c8964d53f3b72076fd9ca09f5843c4c41b830f8910
+    depends_on:
+      db:
+        condition: service_healthy
+      guacd:
+        condition: service_healthy
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.guacamole
+  main: guacamole
+  scheme: http
+  index: /
+  port_map: '27367'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.guacamole/assets/icon.webp
+  title:
+    en_US: Apache Guacamole
+    es_ES: Apache Guacamole

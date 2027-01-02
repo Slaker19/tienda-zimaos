@@ -1,0 +1,27 @@
+{
+  "author": "UnderCurve",
+  "developer": "Homebridge",
+  "category": "Home",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "HomeKit support for the impatient.",
+  "description": "Homebridge is a lightweight NodeJS server you can run on your home network that emulates the iOS HomeKit API. It supports Plugins, which are community-contributed modules that provide a basic bridge from HomeKit to various 3rd-party APIs provided by manufacturers of \"smart home\" devices.",
+  "website": "https://homebridge.io/",
+  "repo": "https://github.com/homebridge/homebridge",
+  "support": "https://github.com/homebridge/homebridge/issues",
+  "docs": "https://github.com/homebridge/homebridge/wiki",
+  "title": "Homebridge",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.homebridge",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "home"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.esphome",
+  "title": "ESPHome",
+  "description": "ESPHome convierte placas ESP32, ESP8266, RP2040 y BK72xx en dispositivos\npara el hogar totalmente locales con YAML sencillo: sensores, luces,\npantallas, proxies Bluetooth y más. El panel compila el firmware y lo\nflashea por USB o por red (OTA).\n\nAbre http://<IP-de-tu-ZimaOS>:6052 y crea la cuenta del panel en el primer\narranque. Usa la red del host para que funcionen el descubrimiento mDNS y\nlas actualizaciones OTA en tu LAN. Las configuraciones están en\n/DATA/AppData/esphome/config.\n",
+  "tagline": "Crea y actualiza firmware ESP32/ESP8266 desde YAML",
+  "tips": {
+    "before_install": "Usa la red del host (panel en 6052). Crea la cuenta del panel en el primer acceso."
+  }
+}

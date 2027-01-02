@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.plik",
+  "title": "Plik",
+  "description": "Plik es un servicio escalable de compartición de archivos: sube archivos con una interfaz sencilla, CLI o API, fija caducidad y límites de descargas, protege subidas con contraseña, usa descargas de un solo uso y guarda datos en disco o S3.",
+  "tagline": "Servicio temporal de subida y compartición de archivos",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27325; las subidas anónimas están activas por defecto. Los archivos están en /DATA/AppData/plik/data."
+  }
+}

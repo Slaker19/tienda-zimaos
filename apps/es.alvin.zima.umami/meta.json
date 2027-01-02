@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Umami",
+  "category": "Developer",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Simple, fast and privacy-friendly web analytics",
+  "description": "Umami is a lightweight web analytics platform: add a small script or send events via API, track page views, referrers, devices, browsers, countries and events without cookies, compare periods and share public dashboards with your team.",
+  "website": "https://umami.is/",
+  "repo": "https://github.com/umami-software/umami",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27370 and log in as admin / umami; change the password immediately. The stack runs PostgreSQL + Umami."
+  },
+  "title": "Umami",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.umami",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 428695486,
+    "arm64": 422639146
+  }
+}

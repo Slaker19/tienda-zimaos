@@ -1,0 +1,27 @@
+{
+  "author": "self",
+  "developer": "self",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Unleash the power of seamless file synchronization.",
+  "description": "resilio-sync is a Docker-based application that enables fast and secure file synchronization and sharing.",
+  "website": "https://www.resilio.com/sync/",
+  "repo": "https://github.com/linuxserver/docker-resilio-sync",
+  "support": "https://github.com/linuxserver/docker-resilio-sync/issues",
+  "docs": "https://docs.linuxserver.io/images/docker-resilio-sync/",
+  "title": "resilio-sync",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.resilio-sync",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

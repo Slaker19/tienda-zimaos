@@ -1,0 +1,6 @@
+{
+  "id": "es.alvin.zima.homebridge",
+  "title": "Homebridge",
+  "description": "Homebridge is a lightweight NodeJS server you can run on your home network that emulates the iOS HomeKit API. It supports Plugins, which are community-contributed modules that provide a basic bridge from HomeKit to various 3rd-party APIs provided by manufacturers of \"smart home\" devices.",
+  "tagline": "HomeKit support for the impatient."
+}

@@ -1,0 +1,6 @@
+{
+  "id": "es.alvin.zima.cloudbeaver",
+  "title": "CloudBeaver",
+  "description": "CloudBeaver is a web-based database GUI tool which provides rich web interface. You can use it to manage PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, DB2, Firebird, H2, Trino.",
+  "tagline": "Cloud Database Manager."
+}

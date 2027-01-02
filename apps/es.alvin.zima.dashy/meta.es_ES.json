@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.dashy",
+  "title": "Dashy",
+  "description": "Dashy es una página de inicio configurable: agrupa marcadores en secciones, añade iconos, widgets, comprobaciones de estado, búsqueda y temas, y edita la configuración desde YAML o su editor integrado con muchos widgets y diseños.",
+  "tagline": "Página de inicio personal muy personalizable para apps autoalojadas",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27307; edita /DATA/AppData/dashy/user-data/conf.yml (o usa el editor integrado) para añadir tus enlaces."
+  }
+}

@@ -1,0 +1,29 @@
+name: jenkin
+services:
+  jenkins:
+    image: jenkins/jenkins:latest
+    privileged: false
+    user: root
+    restart: always
+    network_mode: bridge
+    cpu_shares: 50
+    ports:
+      - target: 8080
+        published: '26125'
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/jenkins/home
+        target: /var/jenkins_home
+    hostname: Jenkins
+x-casaos:
+  id: es.alvin.zima.jenkin
+  main: jenkins
+  scheme: http
+  index: /
+  port_map: '26125'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.jenkin/assets/icon.png
+  title:
+    en_US: Jenkins CI/CD
+    es_ES: Jenkins CI/CD

@@ -1,0 +1,55 @@
+name: openhab
+services:
+  openhab:
+    environment:
+      CRYPTO_POLICY: unlimited
+      PGID: '1000'
+      PUID: '1000'
+    image: openhab/openhab:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /etc/localtime
+        target: /etc/localtime
+        read_only: true
+      - type: bind
+        source: /etc/timezone
+        target: /etc/timezone
+        read_only: true
+      - type: bind
+        source: /DATA/AppData/openhab/addons
+        target: /openhab/addons
+      - type: bind
+        source: /DATA/AppData/openhab/conf
+        target: /openhab/conf
+      - type: bind
+        source: /DATA/AppData/openhab/userdata
+        target: /openhab/userdata
+    ports:
+      - target: 8080
+        published: '28080'
+        protocol: tcp
+      - target: 8443
+        published: '28443'
+        protocol: tcp
+      - target: 8101
+        published: '28101'
+        protocol: tcp
+      - target: 5007
+        published: '25007'
+        protocol: tcp
+x-casaos:
+  id: es.alvin.zima.openhab
+  main: openhab
+  scheme: http
+  index: /
+  port_map: '28080'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.openhab/assets/icon.svg
+  title:
+    en_US: OpenHAB
+    es_ES: OpenHAB

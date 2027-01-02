@@ -1,0 +1,26 @@
+{
+  "author": "ZimaOS Team",
+  "developer": "Roon Labs",
+  "category": "Media",
+  "architectures": [
+    "amd64"
+  ],
+  "tagline": "Music software that transforms your listening experience",
+  "description": "Roon music software transforms your listening experience with rich metadata, discovery features, and audiophile sound. It works with streaming services and local files.\n\nRoon brings all your music together and adds bios, reviews, photos, lyrics, tour dates, and cross-linked credits for performers, songwriters, producers, engineers, and composers. Everything about music - browsing, discovery, collecting, and listening - is more engaging with Roon.\n\nRoonServer is the central server component. It runs on a Linux amd64/x86_64 host, stores the Roon database and settings, and serves your library to Roon Remote clients and audio endpoints on your local network. It is controlled from the Roon app and does not provide a browser-based WebUI.",
+  "website": "https://roon.app",
+  "docs": "https://help.roonlabs.com/portal/en/kb/articles/installing-the-roon-server-via-docker",
+  "tips": {
+    "before_install": "RoonServer has no WebUI. After installation, use the Roon app on a device on the same LAN to discover and configure this server."
+  },
+  "title": "Roon Server",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.roonserver",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 96221415
+  }
+}

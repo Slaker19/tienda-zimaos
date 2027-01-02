@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.taskingai",
+  "title": "TaskingAI",
+  "description": "The developer-friendly cloud platform for building and running LLM agents for AI-native applications.",
+  "tagline": "The developer-friendly cloud platform for building and running LLM agents for AI-native applications.",
+  "tips": {
+    "before_install": "| Username | Password   |\n| -------- | ---------- |\n| admin    | TaskingAI321 |"
+  }
+}

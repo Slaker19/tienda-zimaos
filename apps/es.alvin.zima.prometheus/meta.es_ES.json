@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.prometheus",
+  "title": "Prometheus",
+  "description": "Prometheus es un sistema de monitorización open source: recoge métricas de exporters y servicios, almacena series temporales localmente, consulta con PromQL, define reglas de alerta y se integra con Grafana, Alertmanager y multitud de paneles.",
+  "tagline": "Sistema de monitorización y base de datos de series temporales con PromQL",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27359; arranca con la configuración por defecto integrada y guarda métricas en /DATA/AppData/prometheus/data. Añade un montaje propio de prometheus.yml para definir objetivos de scrape."
+  }
+}

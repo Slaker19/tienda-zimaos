@@ -1,0 +1,28 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "Alvin",
+  "developer": "Memos",
+  "category": "Productivity",
+  "tagline": "A lightweight, self-hosted notes and micro-blogging app",
+  "description": "Memos is a lightweight note-taking app that feels like a private social\ntimeline: write short Markdown notes, tag and search them, attach images\nand files, and keep everything under your control.\n\nOpen http://<your-ZimaOS-IP>:5230 and create the administrator account.\nSingle-user by default; more users can be enabled in Settings.\n",
+  "website": "https://usememos.com",
+  "repo": "https://github.com/usememos/memos",
+  "tips": {
+    "before_install": "Uses the stable release. Create the admin account on first open."
+  },
+  "title": "Memos",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.memos",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

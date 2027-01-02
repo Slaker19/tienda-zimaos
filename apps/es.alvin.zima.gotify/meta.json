@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Gotify",
+  "category": "Networking",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Simple self-hosted server for sending and receiving push messages",
+  "description": "Gotify is a simple server for sending and receiving real-time push messages: create applications with tokens, send via REST API or curl, and receive instant notifications on Android, desktop and web clients.",
+  "website": "https://gotify.net",
+  "repo": "https://github.com/gotify/server",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27118 and log in as admin with the password from GOTIFY_DEFAULTUSER_PASS; change it in Settings. Create apps/tokens for each service."
+  },
+  "title": "Gotify",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.gotify",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "networking"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 56609248,
+    "arm64": 54437995
+  }
+}

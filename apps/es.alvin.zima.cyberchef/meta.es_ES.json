@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.cyberchef",
+  "title": "CyberChef",
+  "description": "CyberChef es una caja de herramientas en el navegador para operar con datos: codificaciones Base64, hex, URL y texto, hashes y cifrado, compresión, analizadores, expresiones regulares, imágenes y redes. Las operaciones se encadenan en recetas reutilizables que se ejecutan localmente.",
+  "tagline": "Herramienta web para codificar, cifrar, analizar y transformar datos",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27303; todo se procesa en tu navegador, no se envían datos al servidor salvo los archivos estáticos de la app."
+  }
+}

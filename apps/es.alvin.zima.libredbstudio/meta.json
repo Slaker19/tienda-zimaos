@@ -1,0 +1,27 @@
+{
+  "author": "libredb",
+  "developer": "libredb",
+  "category": "Developer",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Open-source self-hosted SQL IDE.",
+  "description": "LibreDB Studio is an open-source (MIT), self-hosted SQL IDE. It provides a modern web-based interface to connect to forty-one database engines (PostgreSQL, MySQL, Oracle, Db2, SQL Server, MongoDB, Redis, ClickHouse, Cassandra, Elasticsearch, Prometheus, Apache Kafka, Neo4j, Qdrant, Milvus, InfluxDB, etcd and more), browse schemas, and write and run queries from any browser on your LAN. Some are read-only because their own SQL is. Druid, Elasticsearch and OpenSearch have no `UPDATE` and no `CREATE TABLE` at all. Several more are read-only by construction. Data is stored locally in a SQLite database, so everything stays under your control.",
+  "website": "https://libredb.org",
+  "repo": "https://github.com/libredb/libredb-studio",
+  "support": "https://github.com/libredb/libredb-studio/issues",
+  "docs": "https://github.com/libredb/libredb-studio/tree/main/docs",
+  "title": "LibreDB Studio",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.libredbstudio",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 268435456,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

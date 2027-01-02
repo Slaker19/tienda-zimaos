@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.vikunja",
+  "title": "Vikunja",
+  "description": "Vikunja es una aplicación flexible de tareas y proyectos: listas, tableros kanban, diagramas de Gantt, tablas, etiquetas, recordatorios, equipos, uso compartido y CalDAV, con clientes web, escritorio y móvil.",
+  "tagline": "Gestor de tareas y proyectos de código abierto, autoalojado",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27106 y crea la primera cuenta. Usa SQLite en /DATA/AppData/vikunja/db; cambia VIKUNJA_SERVICE_JWTSECRET antes de exponerlo."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.termix",
+  "title": "Termix",
+  "description": "Termix es un cliente SSH y gestor de servidores moderno en el navegador: guarda conexiones en un panel, abre terminales interactivos, organiza hosts en carpetas, gestiona claves SSH y snippets, transfiere archivos por SFTP y monitoriza servidores remotos.",
+  "tagline": "SSH, terminal y gestión de servidores desde el navegador",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27337 y crea la cuenta de administrador inicial. Los datos están en /DATA/AppData/termix/data."
+  }
+}

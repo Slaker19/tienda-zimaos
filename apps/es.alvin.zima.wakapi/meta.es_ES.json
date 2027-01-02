@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.wakapi",
+  "title": "Wakapi",
+  "description": "Wakapi registra el tiempo que dedicas a programar por proyecto, lenguaje y editor: es compatible con plugins de WakaTime, guarda en SQLite, muestra estadísticas, objetivos y rankings, soporta insignias y ofrece API REST.",
+  "tagline": "Seguimiento de actividad de programación compatible con WakaTime",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27343 y crea el primer usuario; configura el plugin de tu editor con http://192.168.1.4:27343 y la clave API de tu perfil."
+  }
+}

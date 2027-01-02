@@ -1,0 +1,27 @@
+name: linkding
+services:
+  linkding:
+    image: sissbruecker/linkding:latest
+    ports:
+      - target: 9090
+        published: '27318'
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/linkding/linkding-data
+        target: /etc/linkding/data
+    environment:
+      LD_SUPERUSER_NAME: admin
+      LD_SUPERUSER_PASSWORD: cambia-esta-clave
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.linkding
+  main: linkding
+  scheme: http
+  index: /
+  port_map: '27318'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.linkding/assets/icon.webp
+  title:
+    en_US: linkding
+    es_ES: linkding

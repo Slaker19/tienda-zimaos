@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.opentodo",
+  "title": "OpenTodo",
+  "description": "OpenTodo es un gestor de tareas autoalojado: tareas, proyectos, tableros y vista diaria, proyectos compartidos con lectores, editores y administradores, comentarios, historial de actividad, uso sin conexión en navegador y apps y sincronización al volver.",
+  "tagline": "Gestor de tareas de código abierto con proyectos, tableros y apps sin conexión",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27225 y usa OPENTODO_SETUP_TOKEN del entorno durante la configuración inicial. Los datos están en /DATA/AppData/opentodo/data."
+  }
+}

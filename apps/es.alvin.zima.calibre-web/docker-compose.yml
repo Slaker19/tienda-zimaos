@@ -1,0 +1,37 @@
+name: calibre-web
+services:
+  calibre-web:
+    environment:
+      DOCKER_MODS: ghcr.io/linuxserver/mods:universal-calibre
+      PGID: '1000'
+      PUID: '1000'
+      TZ: Europe/Madrid
+    image: linuxserver/calibre-web:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    network_mode: bridge
+    ports:
+      - target: 8083
+        published: '26111'
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/calibre-web/config
+        target: /config
+      - type: bind
+        source: /DATA/Media/Books
+        target: /books
+x-casaos:
+  id: es.alvin.zima.calibre-web
+  main: calibre-web
+  scheme: http
+  index: /
+  port_map: '26111'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.calibre-web/assets/icon.svg
+  title:
+    en_US: Calibre-web
+    es_ES: Calibre-web

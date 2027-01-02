@@ -1,0 +1,53 @@
+name: hedgedoc
+services:
+  database:
+    image: postgres:18-alpine@sha256:b9b4c4309aca6f72bd8a820ebfd61a03fe45a1362d54c79e79aa11145ecf1fd1
+    environment:
+      POSTGRES_USER: hedgedoc
+      POSTGRES_PASSWORD: f664e5b5cd9b57b09cc84209
+      POSTGRES_DB: hedgedoc
+    volumes:
+      - type: bind
+        source: /DATA/AppData/hedgedoc/db
+        target: /var/lib/postgresql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U hedgedoc -d hedgedoc
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+  app:
+    image: quay.io/hedgedoc/hedgedoc:1.12.0@sha256:fed10e1df4df1d08682ab4b1220511b1c1c6df4da4f11b8665ad661fc534b5b2
+    ports:
+      - target: 3000
+        published: '27203'
+        protocol: tcp
+    depends_on:
+      database:
+        condition: service_healthy
+    environment:
+      CMD_DB_URL: postgres://hedgedoc:f664e5b5cd9b57b09cc84209@database:5432/hedgedoc
+      CMD_DOMAIN: 192.168.1.4
+      CMD_PROTOCOL_USESSL: 'false'
+      CMD_URL_ADDPORT: 'true'
+      CMD_HSTS_ENABLE: 'false'
+      CMD_SESSION_SECRET: f4b2475b73b13f316db2a8e9240a751854ad8e553a0d9ccee58eb4f6b89b384f
+      TZ: Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/hedgedoc/uploads
+        target: /hedgedoc/public/uploads
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.hedgedoc
+  main: app
+  scheme: http
+  index: /
+  port_map: '27203'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.hedgedoc/assets/icon.webp
+  title:
+    en_US: HedgeDoc
+    es_ES: HedgeDoc

@@ -1,0 +1,27 @@
+name: nextdash
+services:
+  nextdash:
+    image: ghcr.io/jordibrouwer/nextdash:latest@sha256:31dc838753189ce0cdaf24527c66cbbcf6eee3990f8c211b1bc96719ec4162df
+    ports:
+      - target: 8080
+        published: '27226'
+        protocol: tcp
+    environment:
+      PORT: '8080'
+      TZ: Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/nextdash/data
+        target: /app/data
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.nextdash
+  main: nextdash
+  scheme: http
+  index: /
+  port_map: '27226'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.nextdash/assets/icon.png
+  title:
+    en_US: nextDash
+    es_ES: nextDash

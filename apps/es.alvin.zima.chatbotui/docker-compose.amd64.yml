@@ -1,0 +1,25 @@
+name: chatbotui
+services:
+  chatbot-ui:
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: Europe/Madrid
+    image: ghcr.io/mckaywrigley/chatbot-ui:main@sha256:2e96d7b5e96219a7db00a7d07a24bc1d71f096820f1f16d6d4dc995e9bb7875a
+    network_mode: bridge
+    ports:
+      - target: 3000
+        published: '3080'
+        protocol: tcp
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.chatbotui
+  main: chatbot-ui
+  scheme: http
+  index: /
+  port_map: '3080'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.chatbotui/assets/icon.jpg
+  title:
+    en_US: Chatbot UI
+    es_ES: Chatbot UI

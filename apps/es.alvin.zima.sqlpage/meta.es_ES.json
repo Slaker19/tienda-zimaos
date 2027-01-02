@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.sqlpage",
+  "title": "SQLPage",
+  "description": "SQLPage es un servidor de aplicaciones web que construye páginas a partir de archivos SQL: escribe consultas y archivos .sql sencillos para crear paneles, formularios, tablas, gráficas y apps CRUD con SQLite, DuckDB o PostgreSQL sin framework frontend.",
+  "tagline": "Crea aplicaciones web a partir de consultas SQL con SQLPage",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27332; coloca tus archivos .sql en /DATA/AppData/sqlpage/website. La base DuckDB por defecto está en /DATA/AppData/sqlpage/data."
+  }
+}

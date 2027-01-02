@@ -1,0 +1,36 @@
+name: seerr
+services:
+  seerr:
+    image: ghcr.io/seerr-team/seerr:latest@sha256:1d675c282584c86039a4c883f9b2bbb408da8921994a301d0e1f1c4e87d3f123
+    restart: unless-stopped
+    ports:
+      - target: 5055
+        published: "5055"
+        protocol: tcp
+    environment:
+      - TZ=Europe/Madrid
+      - LOG_LEVEL=info
+    volumes:
+      - type: bind
+        source: /DATA/AppData/seerr/config
+        target: /app/config
+    user: "1000:1000"
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5055/api/v1/settings/public || exit 1"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 20s
+x-casaos:
+  id: es.alvin.zima.seerr
+  main: seerr
+  scheme: http
+  index: /
+  port_map: "5055"
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.seerr/assets/icon.svg
+  title:
+    en_US: Seerr
+    es_ES: Seerr

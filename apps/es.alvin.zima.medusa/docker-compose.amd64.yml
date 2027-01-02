@@ -1,0 +1,38 @@
+name: medusa
+services:
+  medusa:
+    deploy:
+      resources:
+        limits:
+          memory: 7848M
+    environment:
+      - TZ= Europe/Madrid
+    image: pymedusa/medusa:latest
+    ports:
+      - target: 8081
+        published: '26130'
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/medusa
+        target: /config
+      - type: bind
+        source: /DATA/AppData/medusa/Downloads/Television
+        target: /downloads
+      - type: bind
+        source: /DATA/AppData/medusa/Media/Television
+        target: /tv
+    network_mode: bridge
+    privileged: false
+x-casaos:
+  id: es.alvin.zima.medusa
+  main: medusa
+  scheme: http
+  index: /
+  port_map: '26130'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.medusa/assets/icon.svg
+  title:
+    en_US: Medusa
+    es_ES: Medusa

@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.myip",
+  "title": "MyIP",
+  "description": "MyIP es una caja de herramientas de red todo en uno: muestra tu IPv4/IPv6 pública con geolocalización, ISP y ASN, hace ping, pruebas de fugas DNS y puertos, whois, comprobación de webs, resolución DNS, test de velocidad y otras utilidades.",
+  "tagline": "Cuál es mi IP: IP pública, geolocalización y herramientas de red",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27334; algunas herramientas consultan servicios externos para obtener tu IP pública y hacer búsquedas."
+  }
+}

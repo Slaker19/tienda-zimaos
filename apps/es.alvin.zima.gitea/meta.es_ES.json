@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.gitea",
+  "title": "Gitea",
+  "description": "Gitea es un servicio Git autoalojado ligero y rápido: repositorios, pull\nrequests, issues, registro de paquetes, Gitea Actions (compatible con\nGitHub Actions) y base de datos SQLite integrada, todo en un contenedor\npequeño.\n\nAbre http://<IP-de-tu-ZimaOS>:3000 y termina el instalador. Pon la URL base\nde Gitea en http://<IP-de-tu-ZimaOS>:3000/ y el puerto SSH en 2222 para que\nlas URLs de clonado sean correctas. Los datos están en /DATA/AppData/gitea\ny pertenecen al UID/GID 1000.\n",
+  "tagline": "Git autoalojado y ligero con issues, paquetes y CI",
+  "tips": {
+    "before_install": "Cambia los dos valores GITEA__security__ antes de instalar. En el instalador pon el puerto SSH 2222 y la URL base http://192.168.1.4:3000/."
+  }
+}

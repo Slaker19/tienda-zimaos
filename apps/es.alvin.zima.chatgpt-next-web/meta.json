@@ -1,0 +1,27 @@
+{
+  "author": "CorrectRoadH,Cp0204",
+  "developer": "Yidadaa",
+  "category": "AI",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "A well-designed cross-platform ChatGPT UI.",
+  "description": "An intelligent chat application based on ChatGPT, supports fast deployment, Markdown, beautiful UI, fluid response, privacy and security, and allows customization of preset roles for quick creation, sharing, and debugging of personalized conversations.",
+  "website": "https://nextchat.club",
+  "repo": "https://github.com/ChatGPTNextWeb/NextChat",
+  "support": "https://github.com/ChatGPTNextWeb/NextChat/issues",
+  "docs": "https://docs.nextchat.dev/introduction",
+  "title": "ChatGPT Next Web",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.chatgpt-next-web",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "ai"
+  ],
+  "min_memory": 67108864,
+  "min_image_size": {
+    "amd64": 65890117,
+    "arm64": 65509416
+  }
+}

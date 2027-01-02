@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.paperclip",
+  "title": "Paperclip",
+  "description": "Paperclip es un espacio de trabajo autoalojado para agentes de IA: proyectos y espacios persistentes, interfaz web autenticada, migraciones automáticas y base PostgreSQL integrada, listo para configurar tus proveedores de modelos.",
+  "tagline": "Espacio de trabajo de agentes de IA con proyectos persistentes e interfaz autenticada",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27216 y completa la configuración inicial; los datos están en /DATA/AppData/paperclip. Configura un proveedor de IA y su clave API en la app."
+  }
+}

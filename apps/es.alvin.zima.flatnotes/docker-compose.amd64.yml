@@ -1,0 +1,31 @@
+name: flatnotes
+services:
+  flatnotes:
+    image: dullage/flatnotes:latest@sha256:c3c883b677ecf840bb5abca2cdd8955357fdd1cb1b2d82f91d9502d0db5b2c1a
+    ports:
+      - target: 8080
+        published: '27319'
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/flatnotes/data
+        target: /data
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      FLATNOTES_AUTH_TYPE: password
+      FLATNOTES_USERNAME: admin
+      FLATNOTES_PASSWORD: cambia-esta-clave
+      FLATNOTES_SECRET_KEY: 9e12b0e5a440f3b96fe94294692f850122a74ebf828ab189169078809fcef866
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.flatnotes
+  main: flatnotes
+  scheme: http
+  index: /
+  port_map: '27319'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.flatnotes/assets/icon.webp
+  title:
+    en_US: Flatnotes
+    es_ES: Flatnotes

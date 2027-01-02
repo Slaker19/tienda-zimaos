@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.slskd",
+  "title": "slskd",
+  "description": "slskd es un cliente-servidor moderno para la red P2P Soulseek: busca y descarga música y archivos, comparte carpetas, gestiona transferencias desde una interfaz web o API y funciona sin escritorio en tu ZimaOS.",
+  "tagline": "Cliente y servidor Soulseek con interfaz web moderna y API",
+  "tips": {
+    "before_install": "Entra en http://192.168.1.4:5030 (las credenciales iniciales están en la documentación/logs de slskd), cámbialas y añade tu cuenta Soulseek en Sistema → Opciones. El puerto 50300 es el de pares entrantes."
+  }
+}

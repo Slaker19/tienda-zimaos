@@ -1,0 +1,28 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "Alvin",
+  "developer": "Disco Haus",
+  "category": "Others",
+  "tagline": "One-click Minecraft servers, modpacks and a built-in proxy",
+  "description": "DiscoPanel is a self-hosted Minecraft server manager: create Vanilla,\nPaper, Fabric, Forge, NeoForge and modpack servers in seconds, each in its\nown container, with live console, RCON, automatic Java selection, CurseForge\nand Modrinth modpacks, scheduled backups, sleep on empty and a smart proxy so\nevery server shares one port and is reached by hostname.\n\nRuns on host networking with access to the Docker socket (the panel creates\nand manages the server containers). Open http://<your-ZimaOS-IP>:8098 and\ncreate the first administrator account. The web port is 8098 and the\nMinecraft proxy uses TCP 25565. Server data lives in\n/DATA/AppData/discopanel/data. Open the ports you use in the ZimaOS firewall.\n",
+  "website": "https://discopanel.app",
+  "repo": "https://github.com/discohaus/discopanel",
+  "tips": {
+    "before_install": "Uses host networking and the Docker socket. Web UI on 8098, Minecraft proxy on TCP 25565. Requires the ZimaOS firewall to allow those ports."
+  },
+  "title": "DiscoPanel",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.discopanel",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "others"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 37380636,
+    "arm64": 35634156
+  }
+}

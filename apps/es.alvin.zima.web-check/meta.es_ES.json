@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.web-check",
+  "title": "Web Check",
+  "description": "Web Check analiza cualquier sitio web y muestra un informe detallado: registros DNS, certificado SSL/TLS, cabeceras, cookies, robots.txt, sitemap, ubicación del servidor, redirecciones, huella de carbono, seguridad HTTP, puertos abiertos y tecnologías usadas.",
+  "tagline": "Análisis de sitios web y diagnóstico de red todo en uno",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27333 e introduce un dominio para analizar. Algunas comprobaciones usan APIs externas y necesitan salida a internet."
+  }
+}

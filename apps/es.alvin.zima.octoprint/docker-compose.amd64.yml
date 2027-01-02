@@ -1,0 +1,27 @@
+name: octoprint
+services:
+  octoprint:
+    image: ghcr.io/octoprint/octoprint:latest@sha256:2a9f273d84ea0095a06d4f569beb69fd97c23b90afb1bf8d10ad3696ee496605
+    ports:
+      - target: 80
+        published: '27134'
+        protocol: tcp
+    environment:
+      ENABLE_MJPG_STREAMER: 'false'
+      TZ: Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/octoprint
+        target: /octoprint
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.octoprint
+  main: octoprint
+  scheme: http
+  index: /
+  port_map: '27134'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.octoprint/assets/icon.svg
+  title:
+    en_US: OctoPrint
+    es_ES: OctoPrint

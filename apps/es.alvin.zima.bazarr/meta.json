@@ -1,0 +1,28 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "Alvin",
+  "developer": "Bazarr",
+  "category": "Media",
+  "tagline": "Automatic subtitles for your films and series",
+  "description": "Bazarr finds and downloads subtitles in your language for everything Radarr\nand Sonarr manage, including forced subtitles and automatic upgrades when\na better match appears.\n\nOpen http://<your-ZimaOS-IP>:6767, add Radarr and Sonarr using\nhost.docker.internal as hostname, pick your languages and enable the\nproviders you want.\n",
+  "website": "https://www.bazarr.media",
+  "repo": "https://github.com/morpheus65535/bazarr",
+  "tips": {
+    "before_install": "When adding Radarr/Sonarr in Bazarr use the hostname host.docker.internal and ports 7878 / 8989."
+  },
+  "title": "Bazarr",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.bazarr",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 161127309,
+    "arm64": 156511379
+  }
+}

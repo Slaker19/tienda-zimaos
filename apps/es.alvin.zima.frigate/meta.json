@@ -1,0 +1,27 @@
+{
+  "author": "ZimaOS Team",
+  "developer": "Frigate",
+  "category": "Home",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Monitor your security cameras with locally processed AI",
+  "description": "Frigate is an open-source network video recorder (NVR) with real-time AI object detection. It provides local, private camera recording, event review, snapshots, and live viewing through a web interface.",
+  "website": "https://frigate.video/",
+  "repo": "https://github.com/blakeblackshear/frigate",
+  "support": "https://github.com/blakeblackshear/frigate/discussions",
+  "docs": "https://docs.frigate.video/",
+  "title": "Frigate",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.frigate",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "home"
+  ],
+  "min_memory": 268435456,
+  "min_image_size": {
+    "amd64": 1798610115,
+    "arm64": 1446808737
+  }
+}

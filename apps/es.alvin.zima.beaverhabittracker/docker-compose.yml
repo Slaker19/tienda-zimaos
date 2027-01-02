@@ -1,0 +1,36 @@
+name: beaverhabittracker
+services:
+  beaverhabittracker:
+    image: daya0576/beaverhabits:latest
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+        reservations:
+          memory: 128M
+    restart: unless-stopped
+    user: 1000:1000
+    ports:
+      - target: 8080
+        published: '15580'
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/beaverhabittracker/
+        target: /app/.user
+    environment:
+      HABITS_STORAGE: USER_DISK
+      TRUSTED_LOCAL_EMAIL: your@email.com
+      INDEX_HABIT_DATE_COLUMNS: 5
+      ENABLE_IOS_STANDALONE: true
+x-casaos:
+  id: es.alvin.zima.beaverhabittracker
+  main: beaverhabittracker
+  scheme: http
+  index: /
+  port_map: '15580'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.beaverhabittracker/assets/icon.svg
+  title:
+    en_US: BeaverHabitTracker
+    es_ES: BeaverHabitTracker

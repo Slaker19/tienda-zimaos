@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Apprise",
+  "category": "Networking",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Send notifications to 100+ services with one simple API",
+  "description": "Apprise API is a small web server around the Apprise library: send a notification to Telegram, Discord, Slack, email, Gotify, ntfy, webhooks and 100+ other services with one HTTP request, and manage reusable configuration keys from a web UI.",
+  "website": "https://github.com/caronc/apprise-api",
+  "repo": "https://github.com/caronc/apprise",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27120 and use /notify/<key> or add URLs in the web UI. Configurations are saved in /DATA/AppData/apprise/config."
+  },
+  "title": "Apprise API",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.apprise",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "networking"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 98861283,
+    "arm64": 98683514
+  }
+}

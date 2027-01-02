@@ -1,0 +1,36 @@
+name: virtualmachinemanager
+services:
+  virt-manager:
+    restart: always
+    devices:
+      - /dev/kvm:/dev/kvm
+    environment:
+      DARK_MODE: 'false'
+      HOSTS: '[''qemu:///system'']'
+    image: mber5/virt-manager:latest
+    network_mode: bridge
+    ports:
+      - target: 80
+        published: '8185'
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /var/run/libvirt/libvirt-sock
+        target: /var/run/libvirt/libvirt-sock
+      - type: bind
+        source: /var/lib/libvirt
+        target: /var/lib/libvirt
+      - type: bind
+        source: /DATA/Downloads
+        target: /DATA/Downloads
+x-casaos:
+  id: es.alvin.zima.virtualmachinemanager
+  main: virt-manager
+  scheme: http
+  index: /
+  port_map: '8185'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.virtualmachinemanager/assets/icon.svg
+  title:
+    en_US: Virtual Machine Manager
+    es_ES: Virtual Machine Manager

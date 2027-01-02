@@ -1,0 +1,31 @@
+name: torrserver
+services:
+  torrserver:
+    image: ghcr.io/yourok/torrserver:latest
+    ports:
+      - target: 8090
+        published: '27352'
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/torrserver/config
+        target: /opt/ts/config
+      - type: bind
+        source: /DATA/AppData/torrserver/torrents
+        target: /opt/ts/torrents
+    environment:
+      TS_CONF_PATH: /opt/ts/config
+      TS_TORR_DIR: /opt/ts/torrents
+      TS_HTTPAUTH: '0'
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.torrserver
+  main: torrserver
+  scheme: http
+  index: /
+  port_map: '27352'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.torrserver/assets/icon.png
+  title:
+    en_US: TorrServer
+    es_ES: TorrServer

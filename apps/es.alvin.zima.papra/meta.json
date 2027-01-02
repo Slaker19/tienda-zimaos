@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Papra",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Document management with full-text search and OCR",
+  "description": "Papra is a self-hosted document management app: upload PDFs, scans and office files, organize them with tags and folders, extract text for full-text search and use OCR on images and scans, with a modern web interface and REST API.",
+  "website": "https://papra.app/",
+  "repo": "https://github.com/papra-hq/papra",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27323; the database and documents are stored in /DATA/AppData/papra/papra-data."
+  },
+  "title": "Papra",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.papra",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 310025653,
+    "arm64": 302906493
+  }
+}

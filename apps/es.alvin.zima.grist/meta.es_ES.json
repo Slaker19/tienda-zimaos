@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.grist",
+  "title": "Grist",
+  "description": "Grist combina hojas de cálculo con base de datos relacional: crea tablas con columnas tipadas, fórmulas y referencias, widgets, formularios, paneles y vistas personalizadas, comparte documentos y automatiza flujos con fórmulas Python y API.",
+  "tagline": "Híbrido de hoja de cálculo y base de datos para datos y flujos",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27340; la clave de primer inicio aparece en los logs del contenedor (docker logs <container>). Los datos están en /DATA/AppData/grist/data."
+  }
+}

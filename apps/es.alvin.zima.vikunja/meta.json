@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Vikunja",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Open-source to-do and project management app, self-hosted",
+  "description": "Vikunja is a flexible to-do and project management app: lists, kanban boards, Gantt charts, table view, labels, reminders, teams, sharing and CalDAV, with web, desktop and mobile clients.",
+  "website": "https://vikunja.io",
+  "repo": "https://github.com/go-vikunja/vikunja",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27106 and create the first account. Uses SQLite in /DATA/AppData/vikunja/db; change VIKUNJA_SERVICE_JWTSECRET before exposing it."
+  },
+  "title": "Vikunja",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.vikunja",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

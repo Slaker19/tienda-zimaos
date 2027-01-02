@@ -1,0 +1,28 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "Alvin",
+  "developer": "Nginx Proxy Manager",
+  "category": "Networking",
+  "tagline": "Friendly reverse proxy with free SSL certificates",
+  "description": "Nginx Proxy Manager puts a clean web UI on top of Nginx: forward\nsubdomains to apps on this ZimaOS box or other LAN devices, add basic auth\nor access lists, and request Let's Encrypt certificates with one click.\n\nAdmin UI: http://<your-ZimaOS-IP>:8181 (default admin@example.com /\nchangeme; change it immediately). ZimaOS already owns ports 80/443, so the\nproxy listens on 8088 (HTTP) and 27376 (HTTPS). For Let's Encrypt HTTP\nchallenges forward port 80 of your router to 8088, or use a DNS challenge.\n",
+  "website": "https://nginxproxymanager.com",
+  "repo": "https://github.com/NginxProxyManager/nginx-proxy-manager",
+  "tips": {
+    "before_install": "Default admin@example.com / changeme. Host ports are 8088 (HTTP), 8181 (admin) and 27376 (HTTPS) because ZimaOS uses 80/443."
+  },
+  "title": "Nginx Proxy Manager",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.nginx-proxy-manager",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "networking"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

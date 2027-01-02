@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.rustfs",
+  "title": "RustFS",
+  "description": "RustFS es un almacenamiento de objetos compatible con S3 escrito en Rust, pensado para lagos de datos, copias, medios y apps cloud-native: buckets, API S3, consola web, claves de acceso, codificación y alto rendimiento.",
+  "tagline": "Almacenamiento de objetos compatible con S3 de alto rendimiento",
+  "tips": {
+    "before_install": "Consola: http://192.168.1.4:9001 (acceso rustfsadmin / cambia-esta-clave). API S3 en el puerto 27328."
+  }
+}

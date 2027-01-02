@@ -1,0 +1,27 @@
+{
+  "author": "ZimaOS Team",
+  "developer": "Mckay Wrigley",
+  "category": "AI",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Open source chat UI for AI models",
+  "description": "Chatbot UI is an open source chat UI for AI models.",
+  "website": "https://www.chatbotui.com",
+  "repo": "https://github.com/mckaywrigley/chatbot-ui",
+  "support": "https://github.com/mckaywrigley/chatbot-ui/issues",
+  "docs": "https://github.com/mckaywrigley/chatbot-ui#readme",
+  "title": "Chatbot UI",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.chatbotui",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "ai"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 223006665,
+    "arm64": 217396099
+  }
+}

@@ -1,0 +1,24 @@
+name: homebridge
+services:
+  homebridge:
+    image: homebridge/homebridge:latest
+    restart: always
+    network_mode: host
+    volumes:
+      - /DATA/AppData/homebridge/config:/homebridge
+    logging:
+      driver: json-file
+      options:
+        max-size: 10mb
+        max-file: '1'
+x-casaos:
+  id: es.alvin.zima.homebridge
+  main: homebridge
+  scheme: http
+  index: /
+  port_map: '8581'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.homebridge/assets/icon.svg
+  title:
+    en_US: Homebridge
+    es_ES: Homebridge

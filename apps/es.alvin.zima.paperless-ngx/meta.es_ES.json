@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.paperless-ngx",
+  "title": "Paperless-ngx",
+  "description": "Paperless-ngx convierte tu papel en un archivo online con búsqueda: consume\ndocumentos desde una carpeta, aplica OCR en español e inglés, detecta fechas,\ncorresponsales, etiquetas y tipos con aprendizaje automático y te deja buscar\npor texto o filtros.\n\nAbre http://<IP-de-tu-ZimaOS>:8000, entra con admin / admin y cambia la\ncontraseña. Deja archivos en /DATA/AppData/paperless-ngx/consume. Usa\nPostgreSQL, Valkey y la imagen oficial con Tika y Gotenberg.\n",
+  "tagline": "Escanea, aplica OCR y encuentra todos tus documentos",
+  "tips": {
+    "before_install": "Cambia PAPERLESS_SECRET_KEY y ajusta PAPERLESS_URL a tu dirección real antes de instalar. El acceso inicial es admin / admin."
+  }
+}

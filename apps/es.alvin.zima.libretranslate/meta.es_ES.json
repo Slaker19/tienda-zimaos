@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.libretranslate",
+  "title": "LibreTranslate",
+  "description": "LibreTranslate ofrece traducción automática sin depender de servicios externos mediante web y API REST: traduce texto entre idiomas, detecta el idioma automáticamente, traduce HTML y conéctalo a apps como Nextcloud, Firefox o herramientas de traducción.",
+  "tagline": "API e interfaz web de traducción automática open source autoalojada",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27331; los modelos de inglés y español se cargan por defecto. Puedes añadir más idiomas editando el comando del compose."
+  }
+}

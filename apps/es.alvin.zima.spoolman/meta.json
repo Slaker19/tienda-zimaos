@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Spoolman",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "3D printing filament spool inventory manager",
+  "description": "Spoolman tracks your 3D printer filament spools: register filament types, colors, vendors, spool weights, costs and locations, record usage and remaining weight, link spools to printers via OctoPrint or Klipper plugins and query everything through its API.",
+  "website": "https://github.com/Donkie/Spoolman",
+  "repo": "https://github.com/Donkie/Spoolman",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27344 and start adding your spools; data is stored in /DATA/AppData/spoolman/data."
+  },
+  "title": "Spoolman",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.spoolman",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 86418787,
+    "arm64": 87488736
+  }
+}

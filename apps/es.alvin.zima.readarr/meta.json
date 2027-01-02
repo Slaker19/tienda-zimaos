@@ -1,0 +1,27 @@
+{
+  "author": "ZimaOS Team",
+  "developer": "Readarr Team",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Ebook and audiobook collection manager for Usenet and BitTorrent users.",
+  "description": "Readarr is a ebook collection manager for Usenet and BitTorrent users. It can monitor multiple RSS feeds for new books from your favorite authors and will interface with clients and indexers to grab, sort, and rename them.",
+  "website": "https://readarr.com",
+  "repo": "https://github.com/Readarr/Readarr",
+  "support": "https://wiki.servarr.com/readarr",
+  "docs": "https://wiki.servarr.com/readarr",
+  "title": "Readarr",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.readarr",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 67108864,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

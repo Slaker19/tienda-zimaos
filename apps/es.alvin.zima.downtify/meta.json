@@ -1,0 +1,27 @@
+{
+  "author": "Henrique Sebastião",
+  "developer": "Henrique Sebastião",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Download Spotify music with album art and metadata",
+  "description": "With Downtify you can download Spotify musics containing album art, track names, album title and other metadata about the songs. Just copy the Spotify link, whether it's a single song, an album, etc. As soon as your downloads are complete you will be notified!",
+  "website": "https://downtify.henriquesebastiao.com",
+  "repo": "https://github.com/henriquesebastiao/downtify",
+  "support": "https://github.com/henriquesebastiao/downtify/issues",
+  "docs": "https://github.com/henriquesebastiao/downtify#readme",
+  "title": "Downtify",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.downtify",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 2147483648,
+  "min_image_size": {
+    "amd64": 226164586,
+    "arm64": 217233957
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Readeck",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Read-it-later app that saves clean articles and videos",
+  "description": "Readeck saves web pages, articles and videos to read later: extracts the main content in a clean reader view, stores archives and images, supports labels, collections, highlights and annotations, full-text search and an API/browser extension.",
+  "website": "https://readeck.org/",
+  "repo": "https://codeberg.org/readeck/readeck",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27322 and create the first account; data is stored in /DATA/AppData/readeck/data."
+  },
+  "title": "Readeck",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.readeck",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 31962708,
+    "arm64": 30000296
+  }
+}

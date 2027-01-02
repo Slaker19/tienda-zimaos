@@ -1,0 +1,38 @@
+name: pdfding
+services:
+  pdfding:
+    image: mrmn/pdfding:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    network_mode: bridge
+    ports:
+      - target: 8000
+        published: '26134'
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/pdfding/db
+        target: /home/nonroot/pdfding/db
+      - type: bind
+        source: /DATA/AppData/pdfding/media
+        target: /home/nonroot/pdfding/media
+    environment:
+      - HOST_NAME=*
+      - SECRET_KEY=your_secret_key_here
+      - CSRF_COOKIE_SECURE=FALSE
+      - SESSION_COOKIE_SECURE=FALSE
+      - DEBUG=FALSE
+x-casaos:
+  id: es.alvin.zima.pdfding
+  main: pdfding
+  scheme: http
+  index: /
+  port_map: '26134'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.pdfding/assets/icon.svg
+  title:
+    en_US: PdfDing
+    es_ES: PdfDing

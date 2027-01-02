@@ -1,0 +1,28 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "Alvin",
+  "developer": "Seerr",
+  "category": "Media",
+  "tagline": "Let family and friends request films and series",
+  "description": "Seerr is the request and discovery portal for your media library: users\nbrowse trending titles, request films or series and Seerr forwards them to\nRadarr and Sonarr, with approvals, quotas and notifications.\n\nOpen http://<your-ZimaOS-IP>:5055 and run the setup wizard. Connect\nJellyfin at http://host.docker.internal:8096, Radarr at\nhttp://host.docker.internal:7878 and Sonarr at http://host.docker.internal:8989.\n",
+  "website": "https://seerr.dev",
+  "repo": "https://github.com/seerr-team/seerr",
+  "tips": {
+    "before_install": "The container runs as UID/GID 1000. Reach Jellyfin, Radarr and Sonarr through host.docker.internal."
+  },
+  "title": "Seerr",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.seerr",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 146831099,
+    "arm64": 147101251
+  }
+}

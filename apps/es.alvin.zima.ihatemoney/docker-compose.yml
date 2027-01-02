@@ -1,0 +1,32 @@
+name: ihatemoney
+services:
+  ihatemoney:
+    image: docker.io/ihatemoney/ihatemoney:latest
+    ports:
+      - target: 8000
+        published: '27355'
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/ihatemoney/database
+        target: /database
+    environment:
+      SECRET_KEY: f27620a84e678cbb25d8dd8d5390378fdfb81bffeb9396f3d0d4841ed11558ca
+      SQLALCHEMY_DATABASE_URI: sqlite:////database/ihatemoney.db
+      SESSION_COOKIE_SECURE: 'False'
+      ACTIVATE_DEMO_PROJECT: 'True'
+      ACTIVATE_ADMIN_DASHBOARD: 'False'
+      ALLOW_PUBLIC_PROJECT_CREATION: 'True'
+      PORT: '8000'
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.ihatemoney
+  main: ihatemoney
+  scheme: http
+  index: /
+  port_map: '27355'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.ihatemoney/assets/icon.png
+  title:
+    en_US: I Hate Money
+    es_ES: I Hate Money

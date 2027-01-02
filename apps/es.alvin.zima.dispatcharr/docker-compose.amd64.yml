@@ -1,0 +1,29 @@
+name: dispatcharr
+services:
+  dispatcharr:
+    image: ghcr.io/dispatcharr/dispatcharr:latest@sha256:8aea37f24c813e74c4f9f1b6ac90d17658c465011e5ed9f906f266e5650e0c2d
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+    restart: unless-stopped
+    ports:
+      - 9191:9191
+    volumes:
+      - /DATA/AppData/dispatcharr/data:/data
+    environment:
+      DISPATCHARR_ENV: aio
+      REDIS_HOST: localhost
+      CELERY_BROKER_URL: redis://localhost:6379/0
+      DISPATCHARR_LOG_LEVEL: info
+x-casaos:
+  id: es.alvin.zima.dispatcharr
+  main: dispatcharr
+  scheme: http
+  index: /
+  port_map: '9191'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.dispatcharr/assets/icon.png
+  title:
+    en_US: Dispatcharr
+    es_ES: Dispatcharr

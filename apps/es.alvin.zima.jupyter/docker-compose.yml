@@ -1,0 +1,27 @@
+name: jupyter
+services:
+  jupyter:
+    image: quay.io/jupyter/scipy-notebook:latest
+    ports:
+      - target: 8888
+        published: '27132'
+        protocol: tcp
+    environment:
+      JUPYTER_TOKEN: cambia-este-token
+      TZ: Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/jupyter/work
+        target: /home/jovyan/work
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.jupyter
+  main: jupyter
+  scheme: http
+  index: /
+  port_map: '27132'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.jupyter/assets/icon.svg
+  title:
+    en_US: JupyterLab
+    es_ES: JupyterLab

@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Firefly III",
+  "category": "Finance",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Self-hosted personal finance manager with double-entry bookkeeping",
+  "description": "Firefly III records income, expenses, transfers, budgets, categories, tags, bills, piggy banks and recurring transactions with double-entry accounting in multiple currencies, and shows reports and charts of where your money goes.",
+  "website": "https://www.firefly-iii.org",
+  "repo": "https://github.com/firefly-iii/firefly-iii",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27201 and register the first user, then change the generated passwords in the environment if you expose it. MariaDB stores data in /DATA/AppData/firefly-iii/db."
+  },
+  "title": "Firefly III",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.firefly-iii",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "finance"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 400022811,
+    "arm64": 389713535
+  }
+}

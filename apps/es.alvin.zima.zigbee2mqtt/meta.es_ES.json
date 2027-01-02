@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.zigbee2mqtt",
+  "title": "Zigbee2MQTT",
+  "description": "Zigbee2MQTT conecta dispositivos Zigbee de muchos fabricantes con MQTT (y\npor tanto con Home Assistant) para que puedas prescindir de los puentes\npropietarios. Admite miles de dispositivos, actualizaciones OTA y una\ninterfaz web para emparejar.\n\nAntes de instalar, ajusta la ruta de tu adaptador en Avanzado (por defecto\n/dev/ttyACM0; muchos USB son /dev/ttyUSB0). Abre\nhttp://<IP-de-tu-ZimaOS>:9442, completa el asistente y usa\nmqtt://host.docker.internal:1883 (Mosquitto de esta tienda) como servidor\nMQTT; después empareja dispositivos desde la interfaz.\n",
+  "tagline": "Controla dispositivos Zigbee con cualquier coordinador, sin hubs de marca",
+  "tips": {
+    "before_install": "Ajusta la ruta real del adaptador (p. ej. /dev/ttyUSB0) antes de instalar o el contenedor no arrancará. Necesita un broker MQTT como Mosquitto de esta tienda."
+  }
+}

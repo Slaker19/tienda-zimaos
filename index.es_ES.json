@@ -1,0 +1,1559 @@
+{
+  "apps": [
+    {
+      "id": "es.alvin.zima.2fauth",
+      "tagline": "Una aplicación web para administrar sus cuentas de autenticación de dos factores (2FA) y generar sus códigos de seguridad",
+      "title": "2FAuth"
+    },
+    {
+      "id": "es.alvin.zima.actual-budget",
+      "tagline": "Presupuesto rápido, privado y local, con sincronización bancaria opcional",
+      "title": "Actual Budget"
+    },
+    {
+      "id": "es.alvin.zima.adguardhome",
+      "tagline": "Servidor DNS de bloqueo de anuncios y rastreadores a nivel de red",
+      "title": "AdGuard Home"
+    },
+    {
+      "id": "es.alvin.zima.adminer",
+      "tagline": "Database management in a single PHP file",
+      "title": "Adminer"
+    },
+    {
+      "id": "es.alvin.zima.albyhub",
+      "tagline": "Un nodo de Lightning de Bitcoin simple con una cartera, subcuentas y conexiones NWC.",
+      "title": "Alby Hub ✨"
+    },
+    {
+      "id": "es.alvin.zima.alist",
+      "tagline": "Mount your cloud drive on your home NAS",
+      "title": "Alist"
+    },
+    {
+      "id": "es.alvin.zima.alist-sync",
+      "tagline": "An Alist storage synchronization tool based on the Web interface.",
+      "title": "Alist-Sync"
+    },
+    {
+      "id": "es.alvin.zima.anaconda3",
+      "tagline": "Your machine learning Env work with Jupyter Lab",
+      "title": "Anaconda3"
+    },
+    {
+      "id": "es.alvin.zima.anythingllm",
+      "tagline": "The all-in-one AI application.",
+      "title": "AnythingLLM"
+    },
+    {
+      "id": "es.alvin.zima.apache-answer",
+      "tagline": "Plataforma de preguntas y respuestas para equipos y productos",
+      "title": "Apache Answer"
+    },
+    {
+      "id": "es.alvin.zima.apprise",
+      "tagline": "Envía notificaciones a más de 100 servicios con una sola API",
+      "title": "Apprise API"
+    },
+    {
+      "id": "es.alvin.zima.archivebox",
+      "tagline": "Self-hosted internet archiving solution",
+      "title": "ArchiveBox"
+    },
+    {
+      "id": "es.alvin.zima.artalk",
+      "tagline": "Sistema de comentarios autoalojado para webs y blogs",
+      "title": "Artalk"
+    },
+    {
+      "id": "es.alvin.zima.audiobookshelf",
+      "tagline": "Audiolibros y pódcasts autoalojados con apps móviles",
+      "title": "Audiobookshelf"
+    },
+    {
+      "id": "es.alvin.zima.autobrr",
+      "tagline": "Modern, easy to use download automation for torrents and usenet.",
+      "title": "Autobrr"
+    },
+    {
+      "id": "es.alvin.zima.backrest",
+      "tagline": "Interfaz web y planificador moderno para copias con restic",
+      "title": "Backrest"
+    },
+    {
+      "id": "es.alvin.zima.baserow",
+      "tagline": "Base de datos no-code open source y alternativa a Airtable",
+      "title": "Baserow"
+    },
+    {
+      "id": "es.alvin.zima.bazarr",
+      "tagline": "Subtítulos automáticos para tus películas y series",
+      "title": "Bazarr"
+    },
+    {
+      "id": "es.alvin.zima.beaverhabittracker",
+      "tagline": "A self-hosted, goal-free habit tracking tool.",
+      "title": "BeaverHabitTracker"
+    },
+    {
+      "id": "es.alvin.zima.bentopdf",
+      "tagline": "Privacy-first, self-hosted PDF toolkit",
+      "title": "BentoPDF"
+    },
+    {
+      "id": "es.alvin.zima.blinko",
+      "tagline": "Blinko is an AI-powered card note-taking project. Designed for individuals who want to quickly capture and organize their fleeting thoughts. Blinko allows users to seamlessly jot down ideas the moment they strike, ensuring that no spark of creativity is lost.",
+      "title": "Blinko"
+    },
+    {
+      "id": "es.alvin.zima.bookorbit",
+      "tagline": "Biblioteca autoalojada de eBooks y novelas ligeras con OPDS",
+      "title": "BookOrbit"
+    },
+    {
+      "id": "es.alvin.zima.caddy",
+      "tagline": "Servidor web y proxy inverso con HTTPS automático",
+      "title": "Caddy"
+    },
+    {
+      "id": "es.alvin.zima.calibre-web",
+      "tagline": "Aplicación web para navegar, leer y descargar libros electrónicos almacenados en una base de datos Calibre",
+      "title": "Calibre-web"
+    },
+    {
+      "id": "es.alvin.zima.calibre-web-nextgen",
+      "tagline": "Biblioteca Calibre moderna en el navegador con ingesta automática",
+      "title": "Calibre-Web NextGen"
+    },
+    {
+      "id": "es.alvin.zima.changedetection",
+      "tagline": "Vigila páginas web en busca de cambios y recibe avisos",
+      "title": "ChangeDetection.io"
+    },
+    {
+      "id": "es.alvin.zima.chartdb",
+      "tagline": "Editor visual de diagramas de bases de datos para esquemas SQL",
+      "title": "ChartDB"
+    },
+    {
+      "id": "es.alvin.zima.chatbotui",
+      "tagline": "Interfaz de chat de código abierto para modelos de IA",
+      "title": "Chatbot UI"
+    },
+    {
+      "id": "es.alvin.zima.chatgpt-next-web",
+      "tagline": "A well-designed cross-platform ChatGPT UI.",
+      "title": "ChatGPT Next Web"
+    },
+    {
+      "id": "es.alvin.zima.cloudbeaver",
+      "tagline": "Cloud Database Manager.",
+      "title": "CloudBeaver"
+    },
+    {
+      "id": "es.alvin.zima.cloudflared",
+      "tagline": "A tunneling daemon by Cloudflare that safely exposes your web servers into the internet.",
+      "title": "Cloudflared"
+    },
+    {
+      "id": "es.alvin.zima.cloudreve",
+      "tagline": "Alojamiento y compartición de archivos con WebDAV y almacenamiento en la nube",
+      "title": "Cloudreve"
+    },
+    {
+      "id": "es.alvin.zima.clumoove",
+      "tagline": "Self-hosted cloud data migration & sync manager",
+      "title": "Clumoove"
+    },
+    {
+      "id": "es.alvin.zima.code-server",
+      "tagline": "VS Code en el navegador, ejecutándose en tu ZimaOS",
+      "title": "Code Server"
+    },
+    {
+      "id": "es.alvin.zima.convertx",
+      "tagline": "A versatile file conversion tool that supports multiple formats.",
+      "title": "ConvertX"
+    },
+    {
+      "id": "es.alvin.zima.copyparty",
+      "tagline": "A simple, private file server.",
+      "title": "CopyParty"
+    },
+    {
+      "id": "es.alvin.zima.crafty",
+      "tagline": "Toma el control de tus servidores de Minecraft.",
+      "title": "Crafty"
+    },
+    {
+      "id": "es.alvin.zima.cyberchef",
+      "tagline": "Herramienta web para codificar, cifrar, analizar y transformar datos",
+      "title": "CyberChef"
+    },
+    {
+      "id": "es.alvin.zima.dashy",
+      "tagline": "Página de inicio personal muy personalizable para apps autoalojadas",
+      "title": "Dashy"
+    },
+    {
+      "id": "es.alvin.zima.databag",
+      "tagline": "Messenger for the Decentralized Web",
+      "title": "Databag"
+    },
+    {
+      "id": "es.alvin.zima.ddns-go",
+      "tagline": "Simple and easy to use DDNS",
+      "title": "ddns-go"
+    },
+    {
+      "id": "es.alvin.zima.ddns-updater",
+      "tagline": "Simple and easy to use DDNS",
+      "title": "ddns-updater"
+    },
+    {
+      "id": "es.alvin.zima.deepseek-ocr-nvidia",
+      "tagline": "Powerful OCR powered by DeepSeek AI",
+      "title": "DeepSeek OCR(Nvidia GPU)"
+    },
+    {
+      "id": "es.alvin.zima.deepseekharness",
+      "tagline": "DeepSeek Harness \"Todo es un plugin\".",
+      "title": "DeepSeekHarness"
+    },
+    {
+      "id": "es.alvin.zima.deluge",
+      "tagline": "Un cliente ligero y gratuito de BitTorrent.",
+      "title": "Deluge"
+    },
+    {
+      "id": "es.alvin.zima.dify",
+      "tagline": "LLM App Development Platform",
+      "title": "Dify"
+    },
+    {
+      "id": "es.alvin.zima.discopanel",
+      "tagline": "Servidores de Minecraft, modpacks y proxy integrado en un clic",
+      "title": "DiscoPanel"
+    },
+    {
+      "id": "es.alvin.zima.dispatcharr",
+      "tagline": "IPTV Stream Management and DVR",
+      "title": "Dispatcharr"
+    },
+    {
+      "id": "es.alvin.zima.dockge",
+      "tagline": "Gestor de stacks Docker Compose autoalojado, bonito y sencillo",
+      "title": "Dockge"
+    },
+    {
+      "id": "es.alvin.zima.docmost",
+      "tagline": "A modern wiki and knowledge base for teams",
+      "title": "Docmost"
+    },
+    {
+      "id": "es.alvin.zima.docuseal",
+      "tagline": "Firma de documentos y formularios de código abierto con auditoría",
+      "title": "DocuSeal"
+    },
+    {
+      "id": "es.alvin.zima.domoticz",
+      "tagline": "Sistema ligero de domótica con una interfaz web sencilla",
+      "title": "Domoticz"
+    },
+    {
+      "id": "es.alvin.zima.donetick",
+      "tagline": "Organizador de tareas y quehaceres para personas, familias y grupos",
+      "title": "Donetick"
+    },
+    {
+      "id": "es.alvin.zima.downtify",
+      "tagline": "Download Spotify music with album art and metadata",
+      "title": "Downtify"
+    },
+    {
+      "id": "es.alvin.zima.dozzle",
+      "tagline": "Visor de logs en tiempo real para todos tus contenedores",
+      "title": "Dozzle"
+    },
+    {
+      "id": "es.alvin.zima.drawdb",
+      "tagline": "Editor online gratuito de diagramas de bases de datos y SQL",
+      "title": "DrawDB"
+    },
+    {
+      "id": "es.alvin.zima.drawio",
+      "tagline": "Editor profesional de diagramas y pizarras, autoalojado",
+      "title": "draw.io"
+    },
+    {
+      "id": "es.alvin.zima.duckdns",
+      "tagline": "DNS dinámico para su dominio, compatible con IPv4 e IPv6",
+      "title": "duckdns"
+    },
+    {
+      "id": "es.alvin.zima.dufs",
+      "tagline": "Servidor de archivos estático con WebDAV, subida y búsqueda",
+      "title": "Dufs"
+    },
+    {
+      "id": "es.alvin.zima.duplicati",
+      "tagline": "¡Almacena copias de seguridad cifradas de forma segura en la nube!",
+      "title": "Duplicati"
+    },
+    {
+      "id": "es.alvin.zima.emby",
+      "tagline": "Emby brings together your personal videos, music, photos, and live television.",
+      "title": "Emby"
+    },
+    {
+      "id": "es.alvin.zima.emby-nvidia",
+      "tagline": "LLEVA TUS MEDIOS A CUALQUIER LUGAR CON EMBY",
+      "title": "Emby(Nvidia GPU)"
+    },
+    {
+      "id": "es.alvin.zima.embystat",
+      "tagline": "Calcule todas las estadísticas de su servidor Emby o Jellyfin (local)",
+      "title": "Embystat"
+    },
+    {
+      "id": "es.alvin.zima.emulatorjs",
+      "tagline": "emulatorjs",
+      "title": "emulatorjs"
+    },
+    {
+      "id": "es.alvin.zima.esphome",
+      "tagline": "Crea y actualiza firmware ESP32/ESP8266 desde YAML",
+      "title": "ESPHome"
+    },
+    {
+      "id": "es.alvin.zima.etherpad",
+      "tagline": "Real-time collaborative document editor",
+      "title": "Etherpad"
+    },
+    {
+      "id": "es.alvin.zima.excalidraw",
+      "tagline": "Virtual whiteboard for sketching hand-drawn like diagrams",
+      "title": "Excalidraw"
+    },
+    {
+      "id": "es.alvin.zima.filebrowser-quantum",
+      "tagline": "Gestor de archivos moderno para tu servidor con interfaz web limpia",
+      "title": "FileBrowser Quantum"
+    },
+    {
+      "id": "es.alvin.zima.filedrop",
+      "tagline": "FileDrop es un servicio gratuito de código abierto para compartir archivos.",
+      "title": "FileDrop"
+    },
+    {
+      "id": "es.alvin.zima.fileflows",
+      "tagline": "¡Procesamiento de archivos hecho fácil!",
+      "title": "FileFlows"
+    },
+    {
+      "id": "es.alvin.zima.firefly",
+      "tagline": "Firefly, the easiest using of WireGuard VPN server, plus version of wg-easy.",
+      "title": "Firefly"
+    },
+    {
+      "id": "es.alvin.zima.firefly-iii",
+      "tagline": "Gestor de finanzas personales autoalojado con contabilidad por partida doble",
+      "title": "Firefly III"
+    },
+    {
+      "id": "es.alvin.zima.flaresolverr",
+      "tagline": "FlareSolverr",
+      "title": "FlareSolverr"
+    },
+    {
+      "id": "es.alvin.zima.flatnotes",
+      "tagline": "App de notas Markdown sin base de datos con búsqueda completa",
+      "title": "Flatnotes"
+    },
+    {
+      "id": "es.alvin.zima.flowiseai",
+      "tagline": "An open source generative AI development platform for building AI Agents and LLM workflows",
+      "title": "Flowise"
+    },
+    {
+      "id": "es.alvin.zima.forgejo",
+      "tagline": "Forja Git ligera autoalojada con incidencias, paquetes y CI",
+      "title": "Forgejo"
+    },
+    {
+      "id": "es.alvin.zima.freshrss",
+      "tagline": "Un agregador de noticias gratuito y autoalojable...",
+      "title": "FreshRSS"
+    },
+    {
+      "id": "es.alvin.zima.frigate",
+      "tagline": "Supervisa tus cámaras de seguridad con IA procesada localmente",
+      "title": "Frigate"
+    },
+    {
+      "id": "es.alvin.zima.gameyfin",
+      "tagline": "Biblioteca y lanzador de videojuegos autoalojado",
+      "title": "Gameyfin"
+    },
+    {
+      "id": "es.alvin.zima.gateway-go",
+      "tagline": "A third-party client for casaos and zimaOS, remote access management interface, remote access to installed applications.",
+      "title": "gateway-go"
+    },
+    {
+      "id": "es.alvin.zima.gitea",
+      "tagline": "Git autoalojado y ligero con issues, paquetes y CI",
+      "title": "Gitea"
+    },
+    {
+      "id": "es.alvin.zima.glance",
+      "tagline": "Página de inicio rápida y configurable con widgets y feeds de servicios",
+      "title": "Glance"
+    },
+    {
+      "id": "es.alvin.zima.glances",
+      "tagline": "Cross-platform monitoring tool.",
+      "title": "Glances"
+    },
+    {
+      "id": "es.alvin.zima.goatcounter",
+      "tagline": "Analítica web respetuosa con la privacidad y sin cookies",
+      "title": "GoatCounter"
+    },
+    {
+      "id": "es.alvin.zima.gokapi",
+      "tagline": "Servidor ligero de compartición de archivos con enlaces caducables",
+      "title": "Gokapi"
+    },
+    {
+      "id": "es.alvin.zima.gonic",
+      "tagline": "Servidor de streaming de música compatible con clientes Subsonic",
+      "title": "Gonic"
+    },
+    {
+      "id": "es.alvin.zima.gopeed",
+      "tagline": "Open source, lightweight, native, supports (HTTP, BitTorrent, Magnet, etc.) for downloading.",
+      "title": "Gopeed"
+    },
+    {
+      "id": "es.alvin.zima.gotify",
+      "tagline": "Servidor autoalojado sencillo para enviar y recibir notificaciones push",
+      "title": "Gotify"
+    },
+    {
+      "id": "es.alvin.zima.grafana",
+      "tagline": "Grafana es una pila de observabilidad completa que le permite monitorear y analizar métricas, registros y rastros. Le permite consultar, visualizar, alertar y comprender sus datos, sin importar dónde se almacenen.",
+      "title": "Grafana"
+    },
+    {
+      "id": "es.alvin.zima.grist",
+      "tagline": "Híbrido de hoja de cálculo y base de datos para datos y flujos",
+      "title": "Grist"
+    },
+    {
+      "id": "es.alvin.zima.grocy",
+      "tagline": "ERP para tu hogar: inventario, compras, tareas, recetas y más",
+      "title": "Grocy"
+    },
+    {
+      "id": "es.alvin.zima.guacamole",
+      "tagline": "Pasarela de escritorio remoto sin cliente para RDP, VNC y SSH",
+      "title": "Apache Guacamole"
+    },
+    {
+      "id": "es.alvin.zima.handbrake",
+      "tagline": "Libera tus videos y desata infinitas posibilidades.",
+      "title": "handbrake"
+    },
+    {
+      "id": "es.alvin.zima.hedgedoc",
+      "tagline": "Notas Markdown y diagramas colaborativos en tiempo real",
+      "title": "HedgeDoc"
+    },
+    {
+      "id": "es.alvin.zima.hermes",
+      "tagline": "A self-improving AI agent with memory, skills, messaging, and a web dashboard.",
+      "title": "Hermes"
+    },
+    {
+      "id": "es.alvin.zima.hfs",
+      "tagline": "Share files through your browser",
+      "title": "HFS"
+    },
+    {
+      "id": "es.alvin.zima.holoplay",
+      "tagline": "A web app to listen Youtube audio source.",
+      "title": "HoloPlay"
+    },
+    {
+      "id": "es.alvin.zima.homarr",
+      "tagline": "Panel de inicio personalizable para tus servicios autoalojados",
+      "title": "Homarr"
+    },
+    {
+      "id": "es.alvin.zima.home-assistant",
+      "tagline": "Domótica local que reúne todos tus dispositivos en un solo lugar",
+      "title": "Home Assistant"
+    },
+    {
+      "id": "es.alvin.zima.homebox",
+      "tagline": "Inventario del hogar: ubicaciones, etiquetas, garantías y bienes",
+      "title": "HomeBox"
+    },
+    {
+      "id": "es.alvin.zima.homebridge",
+      "tagline": "HomeKit support for the impatient.",
+      "title": "Homebridge"
+    },
+    {
+      "id": "es.alvin.zima.homelable",
+      "tagline": "Mapa visual y monitor de la red de tu homelab",
+      "title": "Homelable"
+    },
+    {
+      "id": "es.alvin.zima.homepage",
+      "tagline": "Un panel moderno y rápido para todos tus servicios",
+      "title": "Homepage"
+    },
+    {
+      "id": "es.alvin.zima.hugo",
+      "tagline": "The world's fastest framework for building websites",
+      "title": "Hugo"
+    },
+    {
+      "id": "es.alvin.zima.ihatemoney",
+      "tagline": "Control de gastos compartidos para grupos y viajes",
+      "title": "I Hate Money"
+    },
+    {
+      "id": "es.alvin.zima.immich",
+      "tagline": "Copia de seguridad de fotos y vídeos con búsqueda por IA",
+      "title": "Immich"
+    },
+    {
+      "id": "es.alvin.zima.index-tts",
+      "tagline": "An Industrial-Level Controllable and Efficient Zero-Shot Text-To-Speech System",
+      "title": "Index-TTS"
+    },
+    {
+      "id": "es.alvin.zima.index-tts-nvidia",
+      "tagline": "An Industrial-Level Controllable and Efficient Zero-Shot Text-To-Speech System",
+      "title": "Index-TTS(Nvidia GPU)"
+    },
+    {
+      "id": "es.alvin.zima.it-tools",
+      "tagline": "Más de 70 utilidades para desarrolladores y sysadmin en una página",
+      "title": "IT-Tools"
+    },
+    {
+      "id": "es.alvin.zima.jackett",
+      "tagline": "Jackett funciona como un servidor proxy",
+      "title": "Jackett"
+    },
+    {
+      "id": "es.alvin.zima.jdownloader2",
+      "tagline": "Free & open-source download management tool",
+      "title": "JDownloader2"
+    },
+    {
+      "id": "es.alvin.zima.jellyfin",
+      "tagline": "Servidor multimedia libre para películas, series, música y fotos",
+      "title": "Jellyfin"
+    },
+    {
+      "id": "es.alvin.zima.jellyseerr",
+      "tagline": "Jellyseerr is a free and open source software application for managing requests for your media library.",
+      "title": "Jellyseerr"
+    },
+    {
+      "id": "es.alvin.zima.jellystat",
+      "tagline": "Analíticas y estadísticas de visualización para tu servidor Jellyfin",
+      "title": "Jellystat"
+    },
+    {
+      "id": "es.alvin.zima.jenkin",
+      "tagline": "Servidor de Integración Continua y Entrega de Jenkins.",
+      "title": "Jenkins CI/CD"
+    },
+    {
+      "id": "es.alvin.zima.jupyter",
+      "tagline": "Cuadernos interactivos y ciencia de datos en Python desde el navegador",
+      "title": "JupyterLab"
+    },
+    {
+      "id": "es.alvin.zima.kanboard",
+      "tagline": "Gestión de proyectos Kanban sencilla con SQLite",
+      "title": "Kanboard"
+    },
+    {
+      "id": "es.alvin.zima.karakeep",
+      "tagline": "The Bookmark Everything App",
+      "title": "Karakeep"
+    },
+    {
+      "id": "es.alvin.zima.kavita",
+      "tagline": "Kavita is a free and open source web based Comic and Book Server.",
+      "title": "Kavita"
+    },
+    {
+      "id": "es.alvin.zima.komga",
+      "tagline": "Komga is a media server for your comics, mangas, BDs, magazines and eBooks.",
+      "title": "Komga"
+    },
+    {
+      "id": "es.alvin.zima.labelstudio",
+      "tagline": "Label Studio is an open source data labeling tool. It lets you label data types like audio, text, images, videos, and time series with a simple and straightforward UI and export to various model formats. It can be used to prepare raw data or improve existing training data to get more accurate ML models.",
+      "title": "Label Studio"
+    },
+    {
+      "id": "es.alvin.zima.langflow",
+      "tagline": "Open-source UI for building and debugging multi-agent and RAG applications",
+      "title": "Langflow"
+    },
+    {
+      "id": "es.alvin.zima.lazylibrarian",
+      "tagline": "Descargador automático de libros electrónicos",
+      "title": "Lazylibrarian"
+    },
+    {
+      "id": "es.alvin.zima.lemonade",
+      "tagline": "Servidor de IA local con modelos de chat, código, voz y visión",
+      "title": "Lemonade Server"
+    },
+    {
+      "id": "es.alvin.zima.librechat",
+      "tagline": "A full-featured, open-source AI chat interface",
+      "title": "LibreChat"
+    },
+    {
+      "id": "es.alvin.zima.libredbstudio",
+      "tagline": "Open-source self-hosted SQL IDE.",
+      "title": "LibreDB Studio"
+    },
+    {
+      "id": "es.alvin.zima.libretranslate",
+      "tagline": "API e interfaz web de traducción automática open source autoalojada",
+      "title": "LibreTranslate"
+    },
+    {
+      "id": "es.alvin.zima.lidarr",
+      "tagline": "Gestor de colecciones de música para usuarios de Usenet y BitTorrent",
+      "title": "Lidarr"
+    },
+    {
+      "id": "es.alvin.zima.linkding",
+      "tagline": "Gestor de marcadores minimalista con etiquetas, búsqueda y archivado",
+      "title": "linkding"
+    },
+    {
+      "id": "es.alvin.zima.linkstack",
+      "tagline": "Página de enlaces en bio y gestor de enlaces sociales autoalojado",
+      "title": "LinkStack"
+    },
+    {
+      "id": "es.alvin.zima.linkwarden",
+      "tagline": "Self-hosted collaborative bookmark manager to collect, read, annotate, and fully preserve what matters, all in one place.",
+      "title": "Linkwarden"
+    },
+    {
+      "id": "es.alvin.zima.llama-cpp",
+      "tagline": "Ejecuta LLMs GGUF localmente con aceleración de GPU",
+      "title": "llama.cpp"
+    },
+    {
+      "id": "es.alvin.zima.llama-factory-nvidia",
+      "tagline": "Unified LLM Fine-Tuning with 100+ Models",
+      "title": "LLaMA Factory(Nvidia GPU)"
+    },
+    {
+      "id": "es.alvin.zima.logseq",
+      "tagline": "A privacy-first, open-source platform for knowledge management and collaboration.",
+      "title": "Logseq"
+    },
+    {
+      "id": "es.alvin.zima.lubelogger",
+      "tagline": "Registro de mantenimiento, combustible y servicio de vehículos",
+      "title": "LubeLogger"
+    },
+    {
+      "id": "es.alvin.zima.lucky",
+      "tagline": "Powerful networking tool",
+      "title": "Lucky"
+    },
+    {
+      "id": "es.alvin.zima.lyrionmusicserver",
+      "tagline": "Lyrion Music Server is a streaming audio server for Squeezebox audio players.",
+      "title": "LyrionMusicServer"
+    },
+    {
+      "id": "es.alvin.zima.mailpit",
+      "tagline": "Herramienta de prueba de correo y SMTP con interfaz web moderna",
+      "title": "Mailpit"
+    },
+    {
+      "id": "es.alvin.zima.maintainerr",
+      "tagline": "Limpieza automática de bibliotecas y reglas de colecciones para Plex y Jellyfin",
+      "title": "Maintainerr"
+    },
+    {
+      "id": "es.alvin.zima.maloja",
+      "tagline": "Scrobbling y historial de escucha de música autoalojado",
+      "title": "Maloja"
+    },
+    {
+      "id": "es.alvin.zima.mariadb",
+      "tagline": "MariaDB Server es uno de los servidores de bases de datos más populares del mundo. Está creado por los desarrolladores originales de MySQL y garantiza ser de código abierto.",
+      "title": "MariaDB"
+    },
+    {
+      "id": "es.alvin.zima.may",
+      "tagline": "Control de costes, combustible, carga, viajes y mantenimiento de vehículos",
+      "title": "May"
+    },
+    {
+      "id": "es.alvin.zima.maybe",
+      "tagline": "Personal finance management application",
+      "title": "Maybe"
+    },
+    {
+      "id": "es.alvin.zima.mealie",
+      "tagline": "Gestor de recetas y planificador de menús con importación web automática",
+      "title": "Mealie"
+    },
+    {
+      "id": "es.alvin.zima.medusa",
+      "tagline": "Medusa",
+      "title": "Medusa"
+    },
+    {
+      "id": "es.alvin.zima.memos",
+      "tagline": "Notas y microblog autoalojado, ligero y rápido",
+      "title": "Memos"
+    },
+    {
+      "id": "es.alvin.zima.meshcentral",
+      "tagline": "Plataforma de gestión y monitorización remota de dispositivos",
+      "title": "MeshCentral"
+    },
+    {
+      "id": "es.alvin.zima.metabase",
+      "tagline": "BI de código abierto: haz preguntas y crea paneles sin SQL",
+      "title": "Metabase"
+    },
+    {
+      "id": "es.alvin.zima.metube",
+      "tagline": "Interfaz web para yt-dlp: descarga vídeo y audio de YouTube y +1000 sitios",
+      "title": "MeTube"
+    },
+    {
+      "id": "es.alvin.zima.minecraft-server",
+      "tagline": "Servidor de Java Edition listo para jugar (Paper, Fabric, Forge...)",
+      "title": "Servidor de Minecraft"
+    },
+    {
+      "id": "es.alvin.zima.mineos",
+      "tagline": "Herramienta de administración de servidores de Minecraft gratuita y fácil de usar.",
+      "title": "MineOS"
+    },
+    {
+      "id": "es.alvin.zima.miniflux",
+      "tagline": "Lector de fuentes RSS/Atom minimalista y rápido con PostgreSQL",
+      "title": "Miniflux"
+    },
+    {
+      "id": "es.alvin.zima.minio",
+      "tagline": "Almacenamiento de objetos compatible con S3, de alto rendimiento y autoalojado",
+      "title": "MinIO"
+    },
+    {
+      "id": "es.alvin.zima.miniserve",
+      "tagline": "Servidor web de archivos y navegador de directorios sencillo",
+      "title": "miniserve"
+    },
+    {
+      "id": "es.alvin.zima.mongo",
+      "tagline": "Un programa de base de datos orientado a documentos, gratuito y de código abierto, que es multiplataforma. MongoDB se clasifica como un programa de base de datos NoSQL y utiliza documentos similares a JSON con esquemas.",
+      "title": "MongoDB"
+    },
+    {
+      "id": "es.alvin.zima.mongodb4",
+      "tagline": "Un programa de base de datos orientado a documentos, gratuito y de código abierto, que es multiplataforma. MongoDB se clasifica como un programa de base de datos NoSQL y utiliza documentos similares a JSON con esquemas.",
+      "title": "MongoDB 4"
+    },
+    {
+      "id": "es.alvin.zima.monica",
+      "tagline": "A Personal Relationship Management tool to help you document your social life.",
+      "title": "Monica"
+    },
+    {
+      "id": "es.alvin.zima.mosquitto",
+      "tagline": "Broker MQTT ligero para tu hogar conectado",
+      "title": "Eclipse Mosquitto"
+    },
+    {
+      "id": "es.alvin.zima.motioneye",
+      "tagline": "A web frontend for the motion daemon.",
+      "title": "Motioneye"
+    },
+    {
+      "id": "es.alvin.zima.musicgrabber",
+      "tagline": "Busca una vez y descarga canciones sueltas con etiquetas y portadas",
+      "title": "MusicGrabber"
+    },
+    {
+      "id": "es.alvin.zima.myip",
+      "tagline": "Cuál es mi IP: IP pública, geolocalización y herramientas de red",
+      "title": "MyIP"
+    },
+    {
+      "id": "es.alvin.zima.mylar3",
+      "tagline": "Descargador automático de cómics (cbr/cbz)",
+      "title": "Mylar3"
+    },
+    {
+      "id": "es.alvin.zima.myspeed",
+      "tagline": "Analysis software that shows your internet speed for up to 30 days.",
+      "title": "MySpeed"
+    },
+    {
+      "id": "es.alvin.zima.n8n",
+      "tagline": "Workflow automation tool",
+      "title": "n8n"
+    },
+    {
+      "id": "es.alvin.zima.nametag",
+      "tagline": "Un CRM personal para las personas de tu vida",
+      "title": "Nametag"
+    },
+    {
+      "id": "es.alvin.zima.navidrome",
+      "tagline": "Tu servidor personal de música en streaming",
+      "title": "Navidrome"
+    },
+    {
+      "id": "es.alvin.zima.netbird",
+      "tagline": "Connect your devices into a secure WireGuard®-based overlay network with SSO, MFA and granular access controls.",
+      "title": "NetBird"
+    },
+    {
+      "id": "es.alvin.zima.netbootxyz",
+      "tagline": "Servidor de arranque en red para instalar sistemas y herramientas de rescate por PXE",
+      "title": "netboot.xyz"
+    },
+    {
+      "id": "es.alvin.zima.netdata",
+      "tagline": "Real-time Performance Monitoring",
+      "title": "Netdata"
+    },
+    {
+      "id": "es.alvin.zima.netronome",
+      "tagline": "Monitor, analyze, and alert on network performance.",
+      "title": "Netronome"
+    },
+    {
+      "id": "es.alvin.zima.nextcloud",
+      "tagline": "La plataforma de productividad que te mantiene en control",
+      "title": "Nextcloud"
+    },
+    {
+      "id": "es.alvin.zima.nextdash",
+      "tagline": "Página de inicio para marcadores manejada con teclado, con widgets y comprobación de enlaces",
+      "title": "nextDash"
+    },
+    {
+      "id": "es.alvin.zima.nginx-proxy-manager",
+      "tagline": "Proxy inverso sencillo con certificados SSL gratuitos",
+      "title": "Nginx Proxy Manager"
+    },
+    {
+      "id": "es.alvin.zima.nocodb",
+      "tagline": "Alternativa a Airtable: convierte cualquier base de datos en una hoja inteligente",
+      "title": "NocoDB"
+    },
+    {
+      "id": "es.alvin.zima.node-red",
+      "tagline": "Low-code programming for event-driven applications",
+      "title": "Node-RED"
+    },
+    {
+      "id": "es.alvin.zima.ntfy",
+      "tagline": "Envía notificaciones push a tu móvil o escritorio con HTTP sencillo",
+      "title": "ntfy"
+    },
+    {
+      "id": "es.alvin.zima.nzbfast",
+      "tagline": "Fast Usenet downloader with a SABnzbd-compatible API",
+      "title": "nzbfast"
+    },
+    {
+      "id": "es.alvin.zima.nzbget",
+      "tagline": "Descargador de Usenet eficiente",
+      "title": "Nzbget"
+    },
+    {
+      "id": "es.alvin.zima.obsidian",
+      "tagline": "Obsidian is a knowledge management app for creating, linking, and visually organizing Markdown notes.",
+      "title": "Obsidian"
+    },
+    {
+      "id": "es.alvin.zima.octoprint",
+      "tagline": "La interfaz web ágil para controlar tu impresora 3D",
+      "title": "OctoPrint"
+    },
+    {
+      "id": "es.alvin.zima.ollama",
+      "tagline": "Ejecuta LLM abiertos en local con una CLI y API REST sencillas",
+      "title": "Ollama"
+    },
+    {
+      "id": "es.alvin.zima.ombi",
+      "tagline": "¡Herramienta de solicitud de medios amigable, sincroniza automáticamente con tus servidores de medios!",
+      "title": "Ombi"
+    },
+    {
+      "id": "es.alvin.zima.omni-tools",
+      "tagline": "Colección autoalojada de herramientas de uso diario para desarrollo, texto y medios",
+      "title": "OmniTools"
+    },
+    {
+      "id": "es.alvin.zima.onlyoffice",
+      "tagline": "Editores online colaborativos para documentos, hojas y presentaciones",
+      "title": "ONLYOFFICE Docs"
+    },
+    {
+      "id": "es.alvin.zima.open-webui",
+      "tagline": "Chat de IA privado estilo ChatGPT con modelos locales",
+      "title": "Open WebUI + Ollama"
+    },
+    {
+      "id": "es.alvin.zima.openclaw",
+      "tagline": "OpenClaw is a personal AI assistant you run on your own devices",
+      "title": "OpenClaw"
+    },
+    {
+      "id": "es.alvin.zima.openhab",
+      "tagline": "Empoderamiento del hogar inteligente",
+      "title": "OpenHAB"
+    },
+    {
+      "id": "es.alvin.zima.openhands",
+      "tagline": "Open-source AI-powered coding assistant",
+      "title": "OpenHands"
+    },
+    {
+      "id": "es.alvin.zima.openlist",
+      "tagline": "Mount your cloud drive on your home NAS",
+      "title": "OpenList"
+    },
+    {
+      "id": "es.alvin.zima.openproject",
+      "tagline": "Gestión de proyectos con Gantt, tableros, wiki, tiempos y costes",
+      "title": "OpenProject"
+    },
+    {
+      "id": "es.alvin.zima.openspeedtest",
+      "tagline": "Servidor de prueba de velocidad de red HTML5.",
+      "title": "OpenSpeedTest"
+    },
+    {
+      "id": "es.alvin.zima.opentodo",
+      "tagline": "Gestor de tareas de código abierto con proyectos, tableros y apps sin conexión",
+      "title": "OpenTodo"
+    },
+    {
+      "id": "es.alvin.zima.opodsync",
+      "tagline": "Podcast synchronization service",
+      "title": "oPodSync"
+    },
+    {
+      "id": "es.alvin.zima.overseerr",
+      "tagline": "Overseerr es una herramienta de gestión de solicitudes y descubrimiento de medios construida para funcionar con su ecosistema Plex existente.",
+      "title": "Overseerr"
+    },
+    {
+      "id": "es.alvin.zima.owncast",
+      "tagline": "Servidor de streaming de vídeo en directo autoalojado con chat",
+      "title": "Owncast"
+    },
+    {
+      "id": "es.alvin.zima.paperclip",
+      "tagline": "Espacio de trabajo de agentes de IA con proyectos persistentes e interfaz autenticada",
+      "title": "Paperclip"
+    },
+    {
+      "id": "es.alvin.zima.paperless-ngx",
+      "tagline": "Escanea, aplica OCR y encuentra todos tus documentos",
+      "title": "Paperless-ngx"
+    },
+    {
+      "id": "es.alvin.zima.papra",
+      "tagline": "Gestión de documentos con búsqueda completa y OCR",
+      "title": "Papra"
+    },
+    {
+      "id": "es.alvin.zima.pdfding",
+      "tagline": "Selfhosted PDF manager, viewer and editor",
+      "title": "PdfDing"
+    },
+    {
+      "id": "es.alvin.zima.peanut",
+      "tagline": "UPS monitoring and power outage notification system",
+      "title": "PeaNUT"
+    },
+    {
+      "id": "es.alvin.zima.penpot",
+      "tagline": "Plataforma de diseño y prototipado open source para equipos",
+      "title": "Penpot"
+    },
+    {
+      "id": "es.alvin.zima.petio",
+      "tagline": "Una aplicación complementaria de terceros disponible para los propietarios de servidores Plex que permite a sus usuarios solicitar, revisar y descubrir contenido.",
+      "title": "Petio"
+    },
+    {
+      "id": "es.alvin.zima.pgadmin",
+      "tagline": "Completa herramienta web de administración para PostgreSQL",
+      "title": "pgAdmin 4"
+    },
+    {
+      "id": "es.alvin.zima.photoprism",
+      "tagline": "Navegar, organizar y compartir su colección de fotos",
+      "title": "PhotoPrism"
+    },
+    {
+      "id": "es.alvin.zima.phpmyadmin",
+      "tagline": "Interfaz web para administrar bases de datos MySQL y MariaDB",
+      "title": "phpMyAdmin"
+    },
+    {
+      "id": "es.alvin.zima.pihole",
+      "tagline": "Network-wide Ad Blocking",
+      "title": "Pi-hole"
+    },
+    {
+      "id": "es.alvin.zima.pinchflat",
+      "tagline": "Your next YouTube media manager",
+      "title": "Pinchflat"
+    },
+    {
+      "id": "es.alvin.zima.pingvin-share",
+      "tagline": "Self-hosted file sharing with a modern web interface",
+      "title": "Pingvin-Share"
+    },
+    {
+      "id": "es.alvin.zima.planka",
+      "tagline": "Tableros kanban y colaboración de proyectos, código abierto y autoalojado",
+      "title": "Planka"
+    },
+    {
+      "id": "es.alvin.zima.playit-agent",
+      "tagline": "Un proxy inverso gratuito para servicios de túnel (no autoalojado).",
+      "title": "Playit Agent"
+    },
+    {
+      "id": "es.alvin.zima.plex",
+      "tagline": "Stream Movies & TV Shows",
+      "title": "Plex"
+    },
+    {
+      "id": "es.alvin.zima.plex-nvidia",
+      "tagline": "Stream Movies & TV Shows",
+      "title": "Plex(Nvidia GPU)"
+    },
+    {
+      "id": "es.alvin.zima.plik",
+      "tagline": "Servicio temporal de subida y compartición de archivos",
+      "title": "Plik"
+    },
+    {
+      "id": "es.alvin.zima.pocketbase",
+      "tagline": "Open Source realtime backend in 1 file",
+      "title": "PocketBase"
+    },
+    {
+      "id": "es.alvin.zima.podfetch",
+      "tagline": "Sleek podcast downloader with GPodder sync",
+      "title": "PodFetch"
+    },
+    {
+      "id": "es.alvin.zima.portainer",
+      "tagline": "Lightweight Docker management UI",
+      "title": "Portainer"
+    },
+    {
+      "id": "es.alvin.zima.postgresql",
+      "tagline": "PostgreSQL es un sistema de base de datos relacional avanzado, de clase empresarial y de código abierto. PostgreSQL admite consultas tanto SQL (relacional) como JSON (no relacional).",
+      "title": "PostgreSQL"
+    },
+    {
+      "id": "es.alvin.zima.privatebin",
+      "tagline": "Pastebin minimalista donde el servidor nunca ve tus datos",
+      "title": "PrivateBin"
+    },
+    {
+      "id": "es.alvin.zima.projectnomad",
+      "tagline": "Conocimiento disponible incluso sin conexión",
+      "title": "Project NOMAD"
+    },
+    {
+      "id": "es.alvin.zima.prometheus",
+      "tagline": "Sistema de monitorización y base de datos de series temporales con PromQL",
+      "title": "Prometheus"
+    },
+    {
+      "id": "es.alvin.zima.prowlarr",
+      "tagline": "Gestor de indexadores para Sonarr, Radarr y compañía",
+      "title": "Prowlarr"
+    },
+    {
+      "id": "es.alvin.zima.psitransfer",
+      "tagline": "A simple, open-source file sharing host.",
+      "title": "PsiTransfer"
+    },
+    {
+      "id": "es.alvin.zima.pyload",
+      "tagline": "Free Downloader Manager.",
+      "title": "PyLoad"
+    },
+    {
+      "id": "es.alvin.zima.qbittorrent",
+      "tagline": "Cliente BitTorrent sencillo con interfaz web moderna",
+      "title": "qBittorrent"
+    },
+    {
+      "id": "es.alvin.zima.qdrant",
+      "tagline": "Base de datos vectorial de alto rendimiento para búsqueda semántica y RAG",
+      "title": "Qdrant"
+    },
+    {
+      "id": "es.alvin.zima.qui",
+      "tagline": "Fast, modern web interface for qBittorrent",
+      "title": "Qui"
+    },
+    {
+      "id": "es.alvin.zima.radarr",
+      "tagline": "Gestor automático de tu colección de películas",
+      "title": "Radarr"
+    },
+    {
+      "id": "es.alvin.zima.ragflow",
+      "tagline": "RagFlow is an open-source RAG engine based on deep document understanding.",
+      "title": "RagFlow"
+    },
+    {
+      "id": "es.alvin.zima.rdtclient",
+      "tagline": "Real-Debrid Torrent Client",
+      "title": "Real-Debrid Torrent Client"
+    },
+    {
+      "id": "es.alvin.zima.readarr",
+      "tagline": "Administrador de colecciones de libros electrónicos y audiolibros para usuarios de Usenet y BitTorrent.",
+      "title": "Readarr"
+    },
+    {
+      "id": "es.alvin.zima.readeck",
+      "tagline": "App de leer más tarde que guarda artículos y vídeos limpios",
+      "title": "Readeck"
+    },
+    {
+      "id": "es.alvin.zima.resilio-sync",
+      "tagline": "Libera el poder de la sincronización de archivos sin problemas.",
+      "title": "resilio-sync"
+    },
+    {
+      "id": "es.alvin.zima.restreamer",
+      "tagline": "Emite y reemite vídeo a varias plataformas desde tu servidor",
+      "title": "Restreamer"
+    },
+    {
+      "id": "es.alvin.zima.retroarch",
+      "tagline": "Online retro games emulator",
+      "title": "RetroArch"
+    },
+    {
+      "id": "es.alvin.zima.romm",
+      "tagline": "RomM is a self-hosted ROM manager for managing and playing game collections.",
+      "title": "RomM"
+    },
+    {
+      "id": "es.alvin.zima.roonserver",
+      "tagline": "Software musical que transforma tu experiencia auditiva",
+      "title": "Roon Server"
+    },
+    {
+      "id": "es.alvin.zima.rsshub",
+      "tagline": "Convierte casi cualquier web en un feed RSS",
+      "title": "RSSHub"
+    },
+    {
+      "id": "es.alvin.zima.rustdesk-server",
+      "tagline": "Tu propio servidor de escritorio remoto y retransmisión",
+      "title": "RustDesk Server"
+    },
+    {
+      "id": "es.alvin.zima.rustfs",
+      "tagline": "Almacenamiento de objetos compatible con S3 de alto rendimiento",
+      "title": "RustFS"
+    },
+    {
+      "id": "es.alvin.zima.sabnzbd",
+      "tagline": "Lector de noticias binarias gratuito y fácil de usar",
+      "title": "Sabnzbd"
+    },
+    {
+      "id": "es.alvin.zima.scrypted",
+      "tagline": "Central de cámaras de alto rendimiento con HomeKit, Google y Alexa",
+      "title": "Scrypted"
+    },
+    {
+      "id": "es.alvin.zima.searxng",
+      "tagline": "Metabuscador que respeta tu privacidad",
+      "title": "SearXNG"
+    },
+    {
+      "id": "es.alvin.zima.seerr",
+      "tagline": "Deja que familia y amigos pidan películas y series",
+      "title": "Seerr"
+    },
+    {
+      "id": "es.alvin.zima.sftpgo",
+      "tagline": "Servidor SFTP, FTP y WebDAV completo con panel de administración web",
+      "title": "SFTPGo"
+    },
+    {
+      "id": "es.alvin.zima.shiori",
+      "tagline": "Gestor de marcadores sencillo con archivos offline",
+      "title": "Shiori"
+    },
+    {
+      "id": "es.alvin.zima.shlink",
+      "tagline": "Acortador de URLs autoalojado con seguimiento, etiquetas y API REST",
+      "title": "Shlink"
+    },
+    {
+      "id": "es.alvin.zima.sickchill",
+      "tagline": "Administrador automático de bibliotecas de video para programas de televisión",
+      "title": "Sickchill"
+    },
+    {
+      "id": "es.alvin.zima.silverbullet",
+      "tagline": "Plataforma de conocimiento personal basada en Markdown",
+      "title": "SilverBullet"
+    },
+    {
+      "id": "es.alvin.zima.siyuan-note",
+      "tagline": "Private personal knowledge management",
+      "title": "SiYuan Note"
+    },
+    {
+      "id": "es.alvin.zima.slskd",
+      "tagline": "Cliente y servidor Soulseek con interfaz web moderna y API",
+      "title": "slskd"
+    },
+    {
+      "id": "es.alvin.zima.smokeping",
+      "tagline": "Herramienta de monitoreo de rendimiento de red de código abierto gratuita",
+      "title": "Smokeping"
+    },
+    {
+      "id": "es.alvin.zima.snapdrop",
+      "tagline": "Compartir archivos entre plataformas nunca fue tan fácil.",
+      "title": "snapdrop"
+    },
+    {
+      "id": "es.alvin.zima.snapotter",
+      "tagline": "Self-hosted file toolkit for images, video, audio, PDFs, and files",
+      "title": "SnapOtter"
+    },
+    {
+      "id": "es.alvin.zima.snipe-it",
+      "tagline": "Gestión de activos informáticos e inventario",
+      "title": "Snipe-IT"
+    },
+    {
+      "id": "es.alvin.zima.sonarr",
+      "tagline": "Gestión y descarga automática de series",
+      "title": "Sonarr"
+    },
+    {
+      "id": "es.alvin.zima.speedtest-tracker",
+      "tagline": "Pruebas periódicas de velocidad de Internet con historial y gráficas",
+      "title": "Speedtest Tracker"
+    },
+    {
+      "id": "es.alvin.zima.spoolman",
+      "tagline": "Gestor de inventario de bobinas de filamento para impresión 3D",
+      "title": "Spoolman"
+    },
+    {
+      "id": "es.alvin.zima.sqlpage",
+      "tagline": "Crea aplicaciones web a partir de consultas SQL con SQLPage",
+      "title": "SQLPage"
+    },
+    {
+      "id": "es.alvin.zima.sshwifty",
+      "tagline": "Cliente web para conexiones SSH, Telnet y VNC",
+      "title": "Sshwifty"
+    },
+    {
+      "id": "es.alvin.zima.stablediffusionwebui",
+      "tagline": "An AI model used to generate images conditioned on text descriptions.",
+      "title": "Stable Diffusion"
+    },
+    {
+      "id": "es.alvin.zima.stirling-pdf",
+      "tagline": "La navaja suiza de las herramientas PDF, 100 % autoalojada",
+      "title": "Stirling PDF"
+    },
+    {
+      "id": "es.alvin.zima.stremio",
+      "tagline": "Stremio is a modern media center that gives you the freedom to watch everything you want.",
+      "title": "Stremio"
+    },
+    {
+      "id": "es.alvin.zima.subsyncarr",
+      "tagline": "Resincroniza automáticamente los subtítulos para que encajen con tus vídeos",
+      "title": "Subsyncarr"
+    },
+    {
+      "id": "es.alvin.zima.super-productivity",
+      "tagline": "Lista de tareas, cronómetro y app de productividad",
+      "title": "Super Productivity"
+    },
+    {
+      "id": "es.alvin.zima.sure",
+      "tagline": "Personal finance management application",
+      "title": "Sure"
+    },
+    {
+      "id": "es.alvin.zima.suwayomi-server",
+      "tagline": "Servidor de lectura de manga compatible con clientes Tachiyomi/Mihon",
+      "title": "Suwayomi Server"
+    },
+    {
+      "id": "es.alvin.zima.swingmusic",
+      "tagline": "Swing Music is a beautifully designed, self-hosted music streaming server. Like a cooler Spotify ... but bring your own music.",
+      "title": "Swing Music"
+    },
+    {
+      "id": "es.alvin.zima.syncthing",
+      "tagline": "Sincronización continua y privada de archivos entre tus dispositivos",
+      "title": "Syncthing"
+    },
+    {
+      "id": "es.alvin.zima.tailscale",
+      "tagline": "Connect your devices and users together in your own secure virtual private network.",
+      "title": "Tailscale"
+    },
+    {
+      "id": "es.alvin.zima.taskingai",
+      "tagline": "The developer-friendly cloud platform for building and running LLM agents for AI-native applications.",
+      "title": "TaskingAI"
+    },
+    {
+      "id": "es.alvin.zima.tasmoadmin",
+      "tagline": "Administración web centralizada para dispositivos Tasmota",
+      "title": "TasmoAdmin"
+    },
+    {
+      "id": "es.alvin.zima.tautulli",
+      "tagline": "Monitoree su servidor de medios Plex y mucho más.",
+      "title": "Tautulli"
+    },
+    {
+      "id": "es.alvin.zima.teable",
+      "tagline": "Teable adopts a concise spreadsheet interface, yet creates powerful database applications",
+      "title": "Teable"
+    },
+    {
+      "id": "es.alvin.zima.termix",
+      "tagline": "SSH, terminal y gestión de servidores desde el navegador",
+      "title": "Termix"
+    },
+    {
+      "id": "es.alvin.zima.threadfin",
+      "tagline": "M3U proxy server",
+      "title": "Threadfin"
+    },
+    {
+      "id": "es.alvin.zima.torrserver",
+      "tagline": "Reproductor de torrents que permite ver sin descargar completo",
+      "title": "TorrServer"
+    },
+    {
+      "id": "es.alvin.zima.traccar",
+      "tagline": "Servidor de rastreo GPS para vehículos, móviles y dispositivos IoT",
+      "title": "Traccar"
+    },
+    {
+      "id": "es.alvin.zima.traefik",
+      "tagline": "Proxy inverso y balanceador de carga para contenedores",
+      "title": "Traefik"
+    },
+    {
+      "id": "es.alvin.zima.transmission",
+      "tagline": "Transmission is a cross-platform BitTorrent client",
+      "title": "Transmission"
+    },
+    {
+      "id": "es.alvin.zima.trilium",
+      "tagline": "Build your personal knowledge base with TriliumNext Notes",
+      "title": "Trilium"
+    },
+    {
+      "id": "es.alvin.zima.tunarr",
+      "tagline": "Crea tus propios canales de TV en directo con tu biblioteca multimedia",
+      "title": "Tunarr"
+    },
+    {
+      "id": "es.alvin.zima.turbodiffusion-nvidia",
+      "tagline": "An accelerated video generation framework that speeds up end-to-end diffusion while preserving video quality",
+      "title": "TurboDiffusion(Nvidia GPU)"
+    },
+    {
+      "id": "es.alvin.zima.twingate",
+      "tagline": "Twingate Connector for CasaOS",
+      "title": "Twingate"
+    },
+    {
+      "id": "es.alvin.zima.umami",
+      "tagline": "Analítica web sencilla, rápida y respetuosa con la privacidad",
+      "title": "Umami"
+    },
+    {
+      "id": "es.alvin.zima.unifi-controller",
+      "tagline": "El software Unifi-controller es un poderoso motor de software inalámbrico empresarial ideal para implementaciones de clientes de alta densidad que requieren baja latencia y alto rendimiento de disponibilidad.",
+      "title": "Unifi-controller [legacy]"
+    },
+    {
+      "id": "es.alvin.zima.unifi-network-application",
+      "tagline": "The Unifi network application software is a powerful, enterprise wireless software engine ideal for high-density client deployments requiring low latency and high uptime performance.",
+      "title": "Unifi Network Application"
+    },
+    {
+      "id": "es.alvin.zima.uploadassistant",
+      "tagline": "Prepare and upload releases to private trackers",
+      "title": "Upload Assistant"
+    },
+    {
+      "id": "es.alvin.zima.uptime-kuma",
+      "tagline": "Monitor de disponibilidad autoalojado con páginas de estado",
+      "title": "Uptime Kuma"
+    },
+    {
+      "id": "es.alvin.zima.v2raya",
+      "tagline": "A web GUI client of Project V which supports VMess, VLESS, SS, SSR, Trojan, Tuic and Juicity protocols",
+      "title": "V2rayA"
+    },
+    {
+      "id": "es.alvin.zima.vaultwarden",
+      "tagline": "Servidor de contraseñas ligero compatible con Bitwarden",
+      "title": "Vaultwarden"
+    },
+    {
+      "id": "es.alvin.zima.vikunja",
+      "tagline": "Gestor de tareas y proyectos de código abierto, autoalojado",
+      "title": "Vikunja"
+    },
+    {
+      "id": "es.alvin.zima.virtualmachinemanager",
+      "tagline": "Una interfaz web GTK Broadway para libvirt y virt-manager.",
+      "title": "Virtual Machine Manager"
+    },
+    {
+      "id": "es.alvin.zima.vocechat",
+      "tagline": "Have a Private Social Space Hosted on Your Site",
+      "title": "VoceChat"
+    },
+    {
+      "id": "es.alvin.zima.wakapi",
+      "tagline": "Seguimiento de actividad de programación compatible con WakaTime",
+      "title": "Wakapi"
+    },
+    {
+      "id": "es.alvin.zima.wallabag",
+      "tagline": "Save and classify articles. Read them later. Freely.",
+      "title": "Wallabag"
+    },
+    {
+      "id": "es.alvin.zima.wallos",
+      "tagline": "Controla suscripciones y gastos recurrentes y descubre a dónde va tu dinero",
+      "title": "Wallos"
+    },
+    {
+      "id": "es.alvin.zima.watchtower",
+      "tagline": "Actualización automática de contenedores cuando salen imágenes nuevas",
+      "title": "Watchtower"
+    },
+    {
+      "id": "es.alvin.zima.web-check",
+      "tagline": "Análisis de sitios web y diagnóstico de red todo en uno",
+      "title": "Web Check"
+    },
+    {
+      "id": "es.alvin.zima.webdav",
+      "tagline": "Un protocolo de intercambio y gestión de archivos basado en web",
+      "title": "WebDAV"
+    },
+    {
+      "id": "es.alvin.zima.webkvm",
+      "tagline": "Gestiona máquinas virtuales KVM en ZimaOS",
+      "title": "WebKVM"
+    },
+    {
+      "id": "es.alvin.zima.webkvm-incus",
+      "tagline": "Máquinas virtuales KVM y contenedores LXC con Incus en ZimaOS",
+      "title": "WebKVM + Incus"
+    },
+    {
+      "id": "es.alvin.zima.weknora",
+      "tagline": "WeKnora is an LLM-powered framework designed for deep document understanding and semantic retrieval, especially for handling complex, heterogeneous documents.",
+      "title": "WeKnora"
+    },
+    {
+      "id": "es.alvin.zima.wireguardeasy",
+      "tagline": "WEB UI para gestionar WireGuard VPN.",
+      "title": "WireGuard Easy"
+    },
+    {
+      "id": "es.alvin.zima.wizarr",
+      "tagline": "Sistema de invitaciones y bienvenida para Plex, Jellyfin y Emby",
+      "title": "Wizarr"
+    },
+    {
+      "id": "es.alvin.zima.yamtrack",
+      "tagline": "Registra películas, series, anime, juegos, libros y manga que consumes",
+      "title": "Yamtrack"
+    },
+    {
+      "id": "es.alvin.zima.yourls",
+      "tagline": "Tu propio acortador de URLs con estadísticas y API",
+      "title": "YOURLS"
+    },
+    {
+      "id": "es.alvin.zima.zabbix",
+      "tagline": "Monitorización de redes y servidores de nivel empresarial",
+      "title": "Zabbix"
+    },
+    {
+      "id": "es.alvin.zima.zigbee2mqtt",
+      "tagline": "Controla dispositivos Zigbee con cualquier coordinador, sin hubs de marca",
+      "title": "Zigbee2MQTT"
+    },
+    {
+      "id": "es.alvin.zima.zipkin",
+      "tagline": "Sistema de trazado distribuido para microservicios",
+      "title": "Zipkin"
+    },
+    {
+      "id": "es.alvin.zima.zoraxy",
+      "tagline": "Proxy inverso y reenviador HTTP general con interfaz web",
+      "title": "Zoraxy"
+    },
+    {
+      "id": "es.alvin.zima.ztnet",
+      "tagline": "Self-hosted ZeroTier network controller with web UI for centralized management.",
+      "title": "ZTnet"
+    }
+  ]
+}

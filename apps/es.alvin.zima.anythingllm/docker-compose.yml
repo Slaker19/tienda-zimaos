@@ -1,0 +1,30 @@
+name: anythingllm
+services:
+  anythingllm:
+    image: mintplexlabs/anythingllm:latest
+    ports:
+      - target: 3001
+        published: 3051
+        protocol: tcp
+    cap_add:
+      - SYS_ADMIN
+    volumes:
+      - type: bind
+        source: /DATA/AppData/anythingllm/storage
+        target: /app/server/storage
+    environment:
+      - STORAGE_DIR=/app/server/storage
+    restart: always
+    extra_hosts:
+      - host.docker.internal:host-gateway
+x-casaos:
+  id: es.alvin.zima.anythingllm
+  main: anythingllm
+  scheme: http
+  index: /
+  port_map: '3051'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.anythingllm/assets/icon.svg
+  title:
+    en_US: AnythingLLM
+    es_ES: AnythingLLM

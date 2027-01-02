@@ -1,0 +1,26 @@
+name: uptime-kuma
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:latest
+    restart: unless-stopped
+    ports:
+      - target: 3001
+        published: "3001"
+        protocol: tcp
+    environment:
+      - TZ=Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/uptime-kuma/data
+        target: /app/data
+x-casaos:
+  id: es.alvin.zima.uptime-kuma
+  main: uptime-kuma
+  scheme: http
+  index: /
+  port_map: "3001"
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.uptime-kuma/assets/icon.svg
+  title:
+    en_US: Uptime Kuma
+    es_ES: Uptime Kuma

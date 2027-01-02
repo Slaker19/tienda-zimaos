@@ -1,0 +1,30 @@
+name: peanut
+services:
+  peanut:
+    image: brandawg93/peanut:latest
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/peanut/config
+        target: /config
+    ports:
+      - target: 8080
+        published: '26135'
+        protocol: tcp
+    environment:
+      WEB_PORT: 8080
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+x-casaos:
+  id: es.alvin.zima.peanut
+  main: peanut
+  scheme: http
+  index: /
+  port_map: '26135'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.peanut/assets/icon.svg
+  title:
+    en_US: PeaNUT
+    es_ES: PeaNUT

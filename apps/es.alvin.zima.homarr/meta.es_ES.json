@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.homarr",
+  "title": "Homarr",
+  "description": "Homarr es un panel elegante para tu homelab: organiza iconos de apps en rejillas personalizables, añade widgets de clima, recursos del sistema, calendarios y medios e integra Docker, Sonarr, Radarr, Plex, Jellyfin, Pi-hole y muchos más con integraciones integradas.",
+  "tagline": "Panel de inicio personalizable para tus servicios autoalojados",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27306 y crea la primera cuenta de administrador. La clave de cifrado se genera; guárdala con tus copias."
+  }
+}

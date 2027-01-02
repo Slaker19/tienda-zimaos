@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.mailpit",
+  "title": "Mailpit",
+  "description": "Mailpit captura los correos que envían tus apps en desarrollo o pruebas: ejecuta un servidor SMTP local, revisa mensajes HTML y texto en una interfaz web rápida, comprueba puntuación de spam, retransmite a un SMTP real y prueba webhooks y APIs.",
+  "tagline": "Herramienta de prueba de correo y SMTP con interfaz web moderna",
+  "tips": {
+    "before_install": "Interfaz web: http://192.168.1.4:27345. Configura tus apps para enviar SMTP a 192.168.1.4 en el puerto 27346 (sin autenticación). Mantenlo en una red de confianza."
+  }
+}

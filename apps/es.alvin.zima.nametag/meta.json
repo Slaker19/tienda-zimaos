@@ -1,0 +1,30 @@
+{
+  "author": "Matto Godoy",
+  "developer": "Matto Godoy",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "A personal CRM for the people in your life",
+  "description": "Nametag helps you remember the people you care about. Keep notes, birthdays and important dates, see how everyone is connected in an interactive network graph, organize people into groups, keep a journal, and get reminders to stay in touch. Two-way CardDAV sync keeps it in step with Google Contacts, iCloud, Outlook or Nextcloud.",
+  "website": "https://nametag.one",
+  "repo": "https://github.com/mattogodoy/nametag",
+  "support": "https://github.com/mattogodoy/nametag/issues",
+  "docs": "https://docs.nametag.one",
+  "tips": {
+    "before_install": "Before installing, set NEXTAUTH_URL to the address you will open Nametag at, for example http://192.168.1.10:10300 (use your ZimaOS IP or domain). The default, http://localhost:10300, only works from the ZimaOS device itself, and sign-in and email links will point to the wrong place.\n\nAfter installing, open Nametag and create your account. Anyone who can reach this port can also register, so once your account exists you can add DISABLE_REGISTRATION=true to close sign-ups.\n\nEmail is optional. To send reminder and password-reset emails, add the SMTP_* variables described at https://docs.nametag.one/self-hosting/email/"
+  },
+  "title": "Nametag",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.nametag",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 268435456,
+  "min_image_size": {
+    "amd64": 469804323,
+    "arm64": 460993011
+  }
+}

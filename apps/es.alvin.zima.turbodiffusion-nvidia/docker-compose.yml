@@ -1,0 +1,46 @@
+name: turbodiffusion-nvidia
+services:
+  turbodiffusion:
+    image: icewhaletech/turbodiffusion:20260312
+    deploy:
+      resources:
+        reservations:
+          memory: 40G
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities:
+                - gpu
+    environment:
+      MODEL_PATHS: /workspace/TurboDiffusion/checkpoints_host,/workspace/TurboDiffusion/checkpoints
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility,video
+      CUDA_HOME: /usr/local/cuda
+      PYTHONPATH: /workspace/TurboDiffusion/turbodiffusion
+    ports:
+      - target: 7860
+        published: '27860'
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/turbodiffusion-nvidia/models
+        target: /workspace/TurboDiffusion/checkpoints_host
+      - type: bind
+        source: /DATA/AppData/turbodiffusion-nvidia/outputs
+        target: /workspace/TurboDiffusion/outputs
+    working_dir: /workspace/TurboDiffusion
+    command:
+      - python
+      - turbodiffusion/app_gradio.py
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.turbodiffusion-nvidia
+  main: turbodiffusion
+  scheme: http
+  index: /
+  port_map: '27860'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.turbodiffusion-nvidia/assets/icon.png
+  title:
+    en_US: TurboDiffusion(Nvidia GPU)
+    es_ES: TurboDiffusion(Nvidia GPU)

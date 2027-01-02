@@ -1,0 +1,36 @@
+name: stremio
+services:
+  stremio:
+    deploy:
+      resources:
+        limits:
+          memory: 1024M
+    environment:
+      - NO_CORS=1
+      - AUTO_SERVER_URL=1
+    image: tsaridas/stremio-docker:latest
+    volumes:
+      - type: bind
+        source: /DATA/AppData/stremio/config
+        target: /root/.stremio-server
+    ports:
+      - target: 11470
+        published: '11470'
+        protocol: tcp
+      - target: 8080
+        published: '8100'
+        protocol: tcp
+    restart: unless-stopped
+    network_mode: bridge
+    privileged: false
+x-casaos:
+  id: es.alvin.zima.stremio
+  main: stremio
+  scheme: http
+  index: /
+  port_map: '8100'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.stremio/assets/icon.svg
+  title:
+    en_US: Stremio
+    es_ES: Stremio

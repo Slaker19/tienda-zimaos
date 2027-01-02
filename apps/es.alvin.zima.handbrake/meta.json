@@ -1,0 +1,28 @@
+{
+  "author": "self",
+  "developer": "self",
+  "category": "Media",
+  "architectures": [
+    "amd64"
+  ],
+  "tagline": "Liberate your videos and unleash infinite possibilities.",
+  "description": "Handbrake is a Docker-based application for video transcoding and compression, offering powerful and flexible multimedia processing across multiple platforms.",
+  "website": "https://handbrake.fr",
+  "repo": "https://github.com/jlesage/docker-handbrake",
+  "support": "https://github.com/jlesage/docker-handbrake/issues",
+  "docs": "https://github.com/jlesage/docker-handbrake#readme",
+  "tips": {
+    "before_install": "## Handbrake\n#### Professional video transcoding."
+  },
+  "title": "handbrake",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.handbrake",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 241008810
+  }
+}

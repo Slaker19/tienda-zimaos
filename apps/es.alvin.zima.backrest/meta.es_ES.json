@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.backrest",
+  "title": "Backrest",
+  "description": "Backrest envuelve restic en una interfaz web clara: crea planes de copia para tus carpetas, instantáneas con políticas de retención, restaura archivos, usa hooks, avisos y varios repositorios con planificador integrado.",
+  "tagline": "Interfaz web y planificador moderno para copias con restic",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27113 y añade un repositorio (por ejemplo /userdata/AppData/backrest-repo, que corresponde a /DATA). /userdata monta tu carpeta /DATA con lectura y escritura."
+  }
+}

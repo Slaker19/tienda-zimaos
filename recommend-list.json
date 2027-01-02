@@ -1,0 +1,38 @@
+[
+  {
+    "appid": "es.alvin.zima.webkvm-incus"
+  },
+  {
+    "appid": "es.alvin.zima.webkvm"
+  },
+  {
+    "appid": "es.alvin.zima.jellyfin"
+  },
+  {
+    "appid": "es.alvin.zima.immich"
+  },
+  {
+    "appid": "es.alvin.zima.vaultwarden"
+  },
+  {
+    "appid": "es.alvin.zima.paperless-ngx"
+  },
+  {
+    "appid": "es.alvin.zima.open-webui"
+  },
+  {
+    "appid": "es.alvin.zima.home-assistant"
+  },
+  {
+    "appid": "es.alvin.zima.discopanel"
+  },
+  {
+    "appid": "es.alvin.zima.rustdesk-server"
+  },
+  {
+    "appid": "es.alvin.zima.uptime-kuma"
+  },
+  {
+    "appid": "es.alvin.zima.stirling-pdf"
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "id": "es.alvin.zima.smokeping",
+  "title": "Smokeping",
+  "description": "mantiene un registro de su latencia de red.",
+  "tagline": "Herramienta de monitoreo de rendimiento de red de código abierto gratuita"
+}

@@ -1,0 +1,24 @@
+name: excalidraw
+services:
+  excalidraw:
+    image: excalidraw/excalidraw:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    restart: unless-stopped
+    ports:
+      - target: 80
+        published: '17638'
+        protocol: tcp
+x-casaos:
+  id: es.alvin.zima.excalidraw
+  main: excalidraw
+  scheme: http
+  index: /
+  port_map: '17638'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.excalidraw/assets/icon.svg
+  title:
+    en_US: Excalidraw
+    es_ES: Excalidraw

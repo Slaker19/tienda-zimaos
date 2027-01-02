@@ -1,0 +1,24 @@
+name: databag
+services:
+  databag:
+    image: balzack/databag:latest@sha256:f3fc34dcd91bd540b61616ad9c30f894e3209b48d6cb3981ec70304a39aa8f77
+    restart: unless-stopped
+    ports:
+      - target: 7000
+        published: 7000
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/databag/data
+        target: /var/lib/databag
+x-casaos:
+  id: es.alvin.zima.databag
+  main: databag
+  scheme: http
+  index: /
+  port_map: '7000'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.databag/assets/icon.svg
+  title:
+    en_US: Databag
+    es_ES: Databag

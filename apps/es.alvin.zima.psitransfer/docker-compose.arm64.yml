@@ -1,0 +1,30 @@
+name: psitransfer
+services:
+  psitransfer:
+    image: psitrax/psitransfer:latest
+    ports:
+      - target: 3000
+        published: '13001'
+        protocol: tcp
+    environment:
+      PSITRANSFER_ADMIN_PASS: secret
+    volumes:
+      - type: bind
+        source: /DATA/AppData/psitransfer/data
+        target: /data
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.psitransfer
+  main: psitransfer
+  scheme: http
+  index: /
+  port_map: '13001'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.psitransfer/assets/icon.png
+  title:
+    en_US: PsiTransfer
+    es_ES: PsiTransfer

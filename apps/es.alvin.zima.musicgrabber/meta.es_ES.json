@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.musicgrabber",
+  "title": "MusicGrabber",
+  "description": "MusicGrabber busca a la vez en YouTube, SoundCloud, JioSaavn, Zarz y otras fuentes y prioriza la grabación original. La pista elegida se identifica con AcoustID, se etiqueta desde MusicBrainz y se guarda con portada en tu carpeta de música.",
+  "tagline": "Busca una vez y descarga canciones sueltas con etiquetas y portadas",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27221; las descargas se guardan en /DATA/Media/Music. Úsalo solo con contenido que puedas descargar legalmente."
+  }
+}

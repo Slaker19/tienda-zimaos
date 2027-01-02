@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.lucky",
+  "title": "Lucky",
+  "description": "A powerful tool for port forwarding, reverse proxy, dynamic DNS, wake-on-LAN, IPv4 NAT traversal, webdav services, task scheduling, and automatic certificate management.",
+  "tagline": "Powerful networking tool",
+  "tips": {
+    "before_install": "Default login account `666`, Default login password `666`,tips:`Before each update, remember to back up the configuration`."
+  }
+}

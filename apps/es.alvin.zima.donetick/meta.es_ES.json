@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.donetick",
+  "title": "Donetick",
+  "description": "Donetick ayuda a gestionar tareas del hogar y recurrentes: asigna tareas a personas, programa fechas y vencimientos, acumula puntos y recompensas, organiza círculos/grupos, usa etiquetas y filtros y recibe recordatorios con una interfaz cómoda y API.",
+  "tagline": "Organizador de tareas y quehaceres para personas, familias y grupos",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27341 y crea la cuenta de administrador. Los datos están en /DATA/AppData/donetick/data y la configuración en /DATA/AppData/donetick/config."
+  }
+}

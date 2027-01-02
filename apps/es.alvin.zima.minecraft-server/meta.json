@@ -1,0 +1,28 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "Alvin",
+  "developer": "itzg",
+  "category": "Others",
+  "tagline": "A ready-to-play Java Edition server (Paper, Fabric, Forge...)",
+  "description": "A ready-to-play Minecraft Java Edition server powered by the official itzg\nDocker image. It accepts the Minecraft EULA, downloads the latest Vanilla\nserver and starts it; change TYPE to PAPER, FABRIC, FORGE, NEOFORGE and more\nand add plugins or mods in the data folder when you want.\n\nThere is no web interface: add this server in Minecraft with address\n<your-ZimaOS-IP> and port 25566. The world and configuration live in\n/DATA/AppData/minecraft-server/data. For many servers or modpacks, install\nDiscoPanel from this store instead. Open TCP 25566 in the ZimaOS firewall.\n",
+  "website": "https://minecraft.net",
+  "repo": "https://github.com/itzg/docker-minecraft-server",
+  "tips": {
+    "before_install": "EULA=TRUE accepts Mojang's EULA. Connect with the Minecraft Java client to port 25566; there is no web UI."
+  },
+  "title": "Minecraft Server",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.minecraft-server",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "others"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.zabbix",
+  "title": "Zabbix",
+  "description": "Zabbix monitoriza servidores, redes, contenedores, bases de datos y aplicaciones: recoge métricas con agentes y chequeos sin agente, lanza alertas con escalado, visualiza gráficas y paneles, descubre hosts automáticamente y genera informes de capacidad y disponibilidad.",
+  "tagline": "Monitorización de redes y servidores de nivel empresarial",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27372 e inicia sesión como Admin / zabbix; cambia la contraseña de inmediato. El servidor Zabbix escucha agentes en TCP 27371; el stack usa PostgreSQL + servidor + web."
+  }
+}

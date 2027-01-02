@@ -1,0 +1,33 @@
+name: bazarr
+services:
+  bazarr:
+    image: lscr.io/linuxserver/bazarr:latest@sha256:062a7f5708c3b886f63392fb3202a9b57b11d19201dbee7366b766cdf292affc
+    restart: unless-stopped
+    ports:
+      - target: 6767
+        published: "6767"
+        protocol: tcp
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/bazarr/config
+        target: /config
+      - type: bind
+        source: /DATA/Media
+        target: /DATA/Media
+    extra_hosts:
+      - host.docker.internal:host-gateway
+x-casaos:
+  id: es.alvin.zima.bazarr
+  main: bazarr
+  scheme: http
+  index: /
+  port_map: "6767"
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.bazarr/assets/icon.svg
+  title:
+    en_US: Bazarr
+    es_ES: Bazarr

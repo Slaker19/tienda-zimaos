@@ -1,0 +1,30 @@
+name: cloudbeaver
+services:
+  cloudbeaver:
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    image: dbeaver/cloudbeaver:latest@sha256:42cc401f6adecc75884b4678b07af1d190641c0b48c627f4d582f29f8e3f6859
+    ports:
+      - target: 8978
+        published: '8978'
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/cloudbeaver/workspace
+        target: /opt/cloudbeaver/workspace
+    network_mode: bridge
+    privileged: false
+x-casaos:
+  id: es.alvin.zima.cloudbeaver
+  main: cloudbeaver
+  scheme: http
+  index: /
+  port_map: '8978'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.cloudbeaver/assets/icon.svg
+  title:
+    en_US: CloudBeaver
+    es_ES: CloudBeaver

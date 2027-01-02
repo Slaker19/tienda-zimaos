@@ -1,0 +1,30 @@
+{
+  "author": "WisdomSky",
+  "developer": "MongoDB Inc.",
+  "category": "Developer",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "A free and open-source cross-platform document-oriented database program. Classified as a NoSQL database program, MongoDB uses JSON-like documents with schemata.",
+  "description": "MongoDB is a free and open-source cross-platform document-oriented database program. Classified as a NoSQL database program, MongoDB uses JSON-like documents with schemata. MongoDB is developed by MongoDB Inc., and is published under a combination of the Server Side Public License and the Apache License.",
+  "website": "https://www.mongodb.com/",
+  "repo": "https://github.com/mongodb/mongo",
+  "support": "https://www.mongodb.com/community/forums/",
+  "docs": "https://www.mongodb.com/docs/",
+  "tips": {
+    "before_install": "This version of MongoDB requires a CPU with AVX support. This version of MongoDB will not work with ZimaBoard."
+  },
+  "title": "MongoDB",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.mongo",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

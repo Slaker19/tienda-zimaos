@@ -1,0 +1,28 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "Alvin",
+  "developer": "Immich",
+  "category": "Media",
+  "tagline": "Self-hosted photo and video backup with AI search",
+  "description": "Immich is a self-hosted alternative to Google Photos: automatic backup from\nAndroid and iOS, albums, shared libraries, faces, map, memories, video\ntranscoding and natural-language search powered by local AI models.\n\nOfficial four-container stack (server, machine learning, Valkey, PostgreSQL\nwith VectorChord). Open http://<your-ZimaOS-IP>:2283 and create the admin\naccount. The database password in this public file is a placeholder: change\nit in both services before the first start. Keep the database on local disk.\n",
+  "website": "https://immich.app",
+  "repo": "https://github.com/immich-app/immich",
+  "tips": {
+    "before_install": "Change DB_PASSWORD in immich-server and database before installing. First start downloads AI models and takes a few minutes."
+  },
+  "title": "Immich",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.immich",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 1162179933,
+    "arm64": 821234593
+  }
+}

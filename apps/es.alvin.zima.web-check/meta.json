@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Web Check",
+  "category": "Networking",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "All-in-one website analysis and network diagnostics tool",
+  "description": "Web Check inspects any website and shows a detailed report: DNS records, SSL/TLS certificate, headers, cookies, robots.txt, sitemap, server location, redirects, carbon footprint, HTTP security, open ports and technologies used.",
+  "website": "https://web-check.xyz/",
+  "repo": "https://github.com/Lissy93/web-check",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27333 and enter a domain to analyze. Some checks use external APIs and need outbound internet."
+  },
+  "title": "Web Check",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.web-check",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "networking"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 534957365,
+    "arm64": 537415956
+  }
+}

@@ -1,0 +1,28 @@
+name: openhands
+services:
+  openhands:
+    image: ghcr.io/all-hands-ai/openhands:latest@sha256:f5ff4fd19711fee82bdc91b4367d1e7986c88be754b82e2a946cc0a85434562a
+    environment:
+      - SANDBOX_RUNTIME_CONTAINER_IMAGE=ghcr.io/all-hands-ai/runtime:main-nikolaik
+      - WORKSPACE_MOUNT_PATH=/DATA/AppData/openhands/workspace
+    ports:
+      - 13333:3000
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /DATA/AppData/openhands/openhands:/.openhands
+      - /DATA/AppData/openhands/workspace:/opt/workspace_base
+    stdin_open: true
+    tty: true
+x-casaos:
+  id: es.alvin.zima.openhands
+  main: openhands
+  scheme: http
+  index: /
+  port_map: '13333'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.openhands/assets/icon.svg
+  title:
+    en_US: OpenHands
+    es_ES: OpenHands

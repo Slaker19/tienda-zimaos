@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.shlink",
+  "title": "Shlink",
+  "description": "Shlink acorta URLs largas en tu propio dominio, cuenta visitas con estadísticas de dispositivo, referente y ubicación, admite slugs personalizados, etiquetas, caducidad, códigos QR y una API REST completa.",
+  "tagline": "Acortador de URLs autoalojado con seguimiento, etiquetas y API REST",
+  "tips": {
+    "before_install": "API en http://192.168.1.4:27204; usa INITIAL_API_KEY del entorno como X-Api-Key. Instala un cliente web (por ejemplo Shlink Web Client) para gestionar enlaces con interfaz."
+  }
+}

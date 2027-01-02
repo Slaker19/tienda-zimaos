@@ -1,0 +1,26 @@
+{
+  "author": "FileFlows",
+  "developer": "FileFlows",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "File processing made easy!",
+  "description": "Save storage space with efficient file processing.\n\nFileFlows lets you monitor and process any file type with custom flows. Videos, audio, images, archives, comics, eBooks—you name it!",
+  "website": "https://fileflows.com/",
+  "support": "https://fileflows.com/docs",
+  "docs": "https://fileflows.com/docs",
+  "title": "FileFlows",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.fileflows",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 664665496,
+    "arm64": 455335959
+  }
+}

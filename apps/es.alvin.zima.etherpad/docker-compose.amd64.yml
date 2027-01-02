@@ -1,0 +1,59 @@
+name: etherpad
+services:
+  etherpad:
+    image: etherpad/etherpad:latest@sha256:d2aa34a5054ba0e0851be3b6984e65ad80775944e869d985f42f1a3d54271188
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    network_mode: bridge
+    restart: unless-stopped
+    ports:
+      - target: 9001
+        published: '9001'
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/etherpad/var
+        target: /opt/etherpad-lite/var
+    environment:
+      TITLE: Etherpad
+      DEFAULT_PAD_TEXT: 'Welcome to Etherpad on CasaOS!
+
+
+        This pad text is synchronized as you type, so that everyone viewing this page sees the same text. This allows you to collaborate seamlessly on documents!
+
+
+        Get involved with Etherpad at https://etherpad.org
+
+        '
+      ADMIN_PASSWORD: admin
+      AUTHENTICATION_METHOD: apikey
+      DB_TYPE: dirty
+      DB_FILENAME: /opt/etherpad-lite/var/dirty.db
+      TRUST_PROXY: 'true'
+      SHOW_SETTINGS_IN_ADMIN_PAGE: 'true'
+      REQUIRE_AUTHENTICATION: 'false'
+      REQUIRE_AUTHORIZATION: 'false'
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -q
+        - -O-
+        - http://localhost:9001/health
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+x-casaos:
+  id: es.alvin.zima.etherpad
+  main: etherpad
+  scheme: http
+  index: /
+  port_map: '9001'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.etherpad/assets/icon.svg
+  title:
+    en_US: Etherpad
+    es_ES: Etherpad

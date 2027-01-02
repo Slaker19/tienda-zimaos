@@ -1,0 +1,6 @@
+{
+  "id": "es.alvin.zima.holoplay",
+  "title": "HoloPlay",
+  "description": "HoloPlay is a web based self-hosted using Invidious API for listening Youtube audio source.",
+  "tagline": "A web app to listen Youtube audio source."
+}

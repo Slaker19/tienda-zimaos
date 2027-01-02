@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "DocuSeal",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Open-source document signing and form filling with audit trail",
+  "description": "DocuSeal lets you create fillable PDF forms and send documents for e-signature: drag-and-drop builder, field validation, multiple signers, templates, email notifications and a complete audit log, self-hosted on your ZimaOS.",
+  "website": "https://www.docuseal.com",
+  "repo": "https://github.com/docusealco/docuseal",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27105 and complete the first-run setup. Data (SQLite) lives in /DATA/AppData/docuseal/data."
+  },
+  "title": "DocuSeal",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.docuseal",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 249283601,
+    "arm64": 246055959
+  }
+}

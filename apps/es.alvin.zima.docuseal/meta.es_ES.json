@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.docuseal",
+  "title": "DocuSeal",
+  "description": "DocuSeal permite crear formularios PDF rellenables y enviar documentos para firma electrónica: editor visual, validación de campos, varios firmantes, plantillas, avisos por correo y registro de auditoría completo, autoalojado en tu ZimaOS.",
+  "tagline": "Firma de documentos y formularios de código abierto con auditoría",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27105 y completa la configuración inicial. Los datos (SQLite) están en /DATA/AppData/docuseal/data."
+  }
+}

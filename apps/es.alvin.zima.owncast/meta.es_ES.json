@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.owncast",
+  "title": "Owncast",
+  "description": "Owncast es un servidor de streaming en directo y chat autoalojado: emite con OBS o cualquier cliente RTMP, los espectadores ven la emisión desde una página web o apps, con HLS, chat integrado y listado en directorios.",
+  "tagline": "Servidor de streaming de vídeo en directo autoalojado con chat",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27102/admin para configurar el servidor y la clave de emisión para OBS; emite a rtmp://192.168.1.4:1935/live con esa clave."
+  }
+}

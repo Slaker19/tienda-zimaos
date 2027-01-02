@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "ONLYOFFICE",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Collaborative online editors for documents, spreadsheets and presentations",
+  "description": "ONLYOFFICE Document Server is a self-hosted collaborative office suite: edit DOCX, XLSX and PPTX files in the browser with real-time co-editing, comments, review, PDF viewer and conversion, and connect it to Nextcloud or other storage.",
+  "website": "https://www.onlyoffice.com",
+  "repo": "https://github.com/ONLYOFFICE/Docker-DocumentServer",
+  "tips": {
+    "before_install": "Runs without JWT for easy LAN integration; enable JWT with a secret before exposing it. Needs ~2 GB RAM and several GB of disk. Not a standalone file manager: pair it with Nextcloud or another storage app."
+  },
+  "title": "ONLYOFFICE Docs",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.onlyoffice",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

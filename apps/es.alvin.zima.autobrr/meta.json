@@ -1,0 +1,27 @@
+{
+  "author": "Autobrr Team",
+  "developer": "Autobrr Team",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Modern, easy to use download automation for torrents and usenet.",
+  "description": "Autobrr is the modern download automation tool for torrents and usenet. With inspiration and ideas from tools like trackarr, autodl-irssi and flexget we built one tool that can do it all, and then some.",
+  "website": "https://autobrr.com",
+  "repo": "https://github.com/autobrr/autobrr",
+  "support": "https://github.com/autobrr/autobrr/issues",
+  "docs": "https://autobrr.com",
+  "title": "Autobrr",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.autobrr",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 32053696,
+    "arm64": 30451347
+  }
+}

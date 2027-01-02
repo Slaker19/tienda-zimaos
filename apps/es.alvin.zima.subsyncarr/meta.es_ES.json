@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.subsyncarr",
+  "title": "Subsyncarr",
+  "description": "Subsyncarr revisa tus carpetas de medios buscando subtítulos SRT/ASS junto a vídeos del mismo nombre y ajusta su sincronía con la pista de audio usando ffsubsync, autosubsync o alass, de forma programada o desde su interfaz web y API.",
+  "tagline": "Resincroniza automáticamente los subtítulos para que encajen con tus vídeos",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27220. Toda la carpeta /DATA/Media está disponible como /media y se escanea a diario; ajusta CRON_SCHEDULE o SCAN_PATHS en el entorno."
+  }
+}

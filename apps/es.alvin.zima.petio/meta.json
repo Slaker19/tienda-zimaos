@@ -1,0 +1,27 @@
+{
+  "author": "WisdomSky",
+  "developer": "Petio Team",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "A third party companion app available to Plex server owners to allow their users to request, review and discover content.",
+  "description": "Petio is a third party companion app available to Plex server owners to allow their users to request, review and discover content. The app is built to appear instantly familiar and intuitive to even the most tech-agnostic users. Petio will help you manage requests from your users, connect to other third party apps such as Sonarr and Radarr, notify users when content is available and track request progress. Petio also allows users to discover media both on and off your server, quickly and easily find related content and review to leave their opinion for other users.\n\nPetio is an ongoing, forever free, always evolving project currently in alpha prototype stage and now available!",
+  "website": "https://petio.tv",
+  "repo": "https://github.com/petio-team/petio",
+  "support": "https://github.com/petio-team/petio/issues",
+  "docs": "https://docs.petio.tv",
+  "title": "Petio",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.petio",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 32090665,
+    "arm64": 32090665
+  }
+}

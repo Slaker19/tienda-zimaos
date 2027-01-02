@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Zoraxy",
+  "category": "Networking",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "General-purpose HTTP reverse proxy and forwarder with web UI",
+  "description": "Zoraxy is a reverse proxy and forwarder aimed at homelabs: virtual hosts, subdomains, path rules, automatic HTTPS with Let's Encrypt or ZeroSSL, basic auth, access lists, redirects, load balancing, stream proxying and monitoring, managed from a web UI.",
+  "website": "https://zoraxy.aroz.org/",
+  "repo": "https://github.com/tobychui/zoraxy",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27312 for the management UI. HTTP/HTTPS traffic can be published on ports 27309/27310 from the environment; configure your hosts inside."
+  },
+  "title": "Zoraxy",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.zoraxy",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "networking"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

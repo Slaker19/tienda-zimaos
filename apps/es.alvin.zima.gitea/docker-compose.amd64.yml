@@ -1,0 +1,41 @@
+name: gitea
+services:
+  server:
+    image: gitea/gitea:latest@sha256:4e028af34bf46bed2f31246a4f15c9173c47e09deb928c31c654e8586f2f1290
+    restart: unless-stopped
+    ports:
+      - target: 3000
+        published: "3000"
+        protocol: tcp
+      - target: 22
+        published: "2222"
+        protocol: tcp
+    environment:
+      - USER_UID=1000
+      - USER_GID=1000
+      - GITEA__security__SECRET_KEY=9f2c7a4e8b1d6f3a0c5e9b2d7f4a1c8e3b6d9f2a5c8e1b4d7f0a3c6e9b2d5f8a
+      - GITEA__security__INTERNAL_TOKEN=Yk7Qm2Xp9Tz4Vr8Lw3Nc6Yb1Hd5Fj0SaE9uRg4Tz2Wq7Np5Kx8Bm3Vt6Zc0Ld
+      - TZ=Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/gitea
+        target: /data
+      - type: bind
+        source: /etc/timezone
+        target: /etc/timezone
+        read_only: true
+      - type: bind
+        source: /etc/localtime
+        target: /etc/localtime
+        read_only: true
+x-casaos:
+  id: es.alvin.zima.gitea
+  main: server
+  scheme: http
+  index: /
+  port_map: "3000"
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.gitea/assets/icon.svg
+  title:
+    en_US: Gitea
+    es_ES: Gitea

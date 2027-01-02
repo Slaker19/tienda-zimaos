@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "DrawDB",
+  "category": "Developer",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Free online database diagram and SQL editor",
+  "description": "DrawDB lets you design database schemas visually: add tables and columns, draw relationships, export SQL, import existing DDL, undo/redo changes and work with several databases or projects, all from the browser without creating an account.",
+  "website": "https://drawdb.app/",
+  "repo": "https://github.com/drawdb-io/drawdb",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27304; diagrams are stored in your browser, no server database is needed."
+  },
+  "title": "DrawDB",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.drawdb",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 30188609,
+    "arm64": 30069717
+  }
+}

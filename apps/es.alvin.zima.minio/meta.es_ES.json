@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.minio",
+  "title": "MinIO",
+  "description": "MinIO es un servidor de almacenamiento de objetos compatible con S3 y de alto rendimiento: guarda archivos, copias, fotos o datos de aplicaciones y accede con herramientas, SDK y clientes de AWS S3. Incluye consola web para buckets, usuarios y políticas.",
+  "tagline": "Almacenamiento de objetos compatible con S3, de alto rendimiento y autoalojado",
+  "tips": {
+    "before_install": "Consola: http://192.168.1.4:27128, API: puerto 27127. Cambia MINIO_ROOT_USER y MINIO_ROOT_PASSWORD (mínimo 8 caracteres) antes de instalar."
+  }
+}

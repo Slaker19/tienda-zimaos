@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.watchtower",
+  "title": "Watchtower",
+  "description": "Watchtower vigila los contenedores Docker en marcha y, cuando hay una imagen nueva, detiene el contenedor, descarga la imagen y lo reinicia con las mismas opciones. Aquí se ejecuta a diario, borra imágenes viejas y no tiene interfaz web.",
+  "tagline": "Actualización automática de contenedores cuando salen imágenes nuevas",
+  "tips": {
+    "before_install": "Sin interfaz web. Busca actualizaciones cada 24 horas y borra la imagen vieja tras actualizar. Actualiza contenedores cuya etiqueta sea latest/stable; no modifica la tienda."
+  }
+}

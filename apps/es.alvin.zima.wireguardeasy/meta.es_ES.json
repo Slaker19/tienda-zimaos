@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.wireguardeasy",
+  "title": "WireGuard Easy",
+  "description": "Ha encontrado la forma más sencilla de instalar y gestionar WireGuard en cualquier host Linux.",
+  "tagline": "WEB UI para gestionar WireGuard VPN.",
+  "tips": {
+    "before_install": "🔧 Settings\n\nDefault password: `casaos`\n\n⚠️ Warning!\n\nYou need to change at least change the mandatory parameter `WG_HOST` for this app to work properly.\nIt's value has to be a domain (or an IP address) that points to this server (accesible from WAN).\n\nSame applies to the `WG_PORT` parameter. Change it to the port accessible from outside your LAN if it differs from the default 51820."
+  }
+}

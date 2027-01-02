@@ -1,0 +1,29 @@
+{
+  "author": "Sawy",
+  "developer": "WeejeWel",
+  "category": "Networking",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "WEB UI to manage WireGuard VPN.",
+  "description": "You have found the easiest way to install & manage WireGuard on any Linux host!",
+  "repo": "https://github.com/wg-easy/wg-easy",
+  "support": "https://github.com/wg-easy/wg-easy/issues",
+  "docs": "https://wg-easy.github.io/wg-easy/v15.1/",
+  "tips": {
+    "before_install": "🔧 Settings\n\nDefault password: `casaos`\n\n⚠️ Warning!\n\nYou need to change at least change the mandatory parameter `WG_HOST` for this app to work properly.\nIt's value has to be a domain (or an IP address) that points to this server (accesible from WAN).\n\nSame applies to the `WG_PORT` parameter. Change it to the port accessible from outside your LAN if it differs from the default 51820."
+  },
+  "title": "WireGuard Easy",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.wireguardeasy",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "networking"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 61049656,
+    "arm64": 60950917
+  }
+}

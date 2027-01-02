@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.kanboard",
+  "title": "Kanboard",
+  "description": "Kanboard es una herramienta ligera de gestión de proyectos basada en Kanban: tableros, columnas, swimlanes, tareas y subtareas, arrastrar y soltar, fechas, categorías, control de tiempo, comentarios, adjuntos y plugins, con SQLite por defecto.",
+  "tagline": "Gestión de proyectos Kanban sencilla con SQLite",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27339; el acceso por defecto es admin / admin. Cambia la contraseña de inmediato."
+  }
+}

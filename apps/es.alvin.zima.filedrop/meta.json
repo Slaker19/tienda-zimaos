@@ -1,0 +1,23 @@
+{
+  "author": "Noé Favier",
+  "developer": "Noé Favier (noe.favier@outlook.com)",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "FileDrop is a free, open source file sharing service",
+  "description": "FileDrop is a self-hosted file sharing service that allows you to easily share files with family, friends, or colleagues. It's been designed to be easy to use and light on resources.",
+  "title": "FileDrop",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.filedrop",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 2147483648,
+  "min_image_size": {
+    "amd64": 6387454,
+    "arm64": 6080566
+  }
+}

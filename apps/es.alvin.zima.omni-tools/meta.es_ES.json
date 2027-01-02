@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.omni-tools",
+  "title": "OmniTools",
+  "description": "OmniTools reúne decenas de utilidades diarias en una página web: codificar/decodificar, hashes, JWT, cron, conversores, formato de texto, herramientas de imagen y PDF, calculadoras de red y más, todo procesado localmente en tu navegador.",
+  "tagline": "Colección autoalojada de herramientas de uso diario para desarrollo, texto y medios",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27222. Página sin estado: no necesita base de datos ni configuración."
+  }
+}

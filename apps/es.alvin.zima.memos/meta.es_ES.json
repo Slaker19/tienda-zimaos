@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.memos",
+  "title": "Memos",
+  "description": "Memos es una aplicación de notas ligera con aspecto de red social privada:\nescribe notas cortas en Markdown, etiquétalas y búscalas, adjunta imágenes\ny archivos y mantenlo todo bajo tu control.\n\nAbre http://<IP-de-tu-ZimaOS>:5230 y crea la cuenta de administrador.\nEs de un solo usuario por defecto; puedes activar más en Ajustes.\n",
+  "tagline": "Notas y microblog autoalojado, ligero y rápido",
+  "tips": {
+    "before_install": "Usa la versión estable. Crea la cuenta de administrador en el primer acceso."
+  }
+}

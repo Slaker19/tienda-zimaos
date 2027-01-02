@@ -1,0 +1,28 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "Alvin",
+  "developer": "Homepage",
+  "category": "Productivity",
+  "tagline": "A modern, fast dashboard for all your services",
+  "description": "Homepage is a highly customisable start page for your server: links to\nevery app, live status from 100+ service widgets, Docker container\nintegration, bookmarks, weather and search, all defined in YAML files.\n\nOpen http://<your-ZimaOS-IP>:3002. Edit services.yaml, settings.yaml,\nwidgets.yaml and bookmarks.yaml in /DATA/AppData/homepage/config (for\nexample with Gitea or the ZimaOS Files app) and reload the page.\nHOMEPAGE_ALLOWED_HOSTS is set to * so it works with any LAN address;\nput it behind an authenticated proxy or VPN before exposing it.\n",
+  "website": "https://gethomepage.dev",
+  "repo": "https://github.com/gethomepage/homepage",
+  "tips": {
+    "before_install": "Configure your services in /DATA/AppData/homepage/config. HOMEPAGE_ALLOWED_HOSTS=* accepts any Host header; keep it on the LAN."
+  },
+  "title": "Homepage",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.homepage",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 92791144,
+    "arm64": 92509009
+  }
+}

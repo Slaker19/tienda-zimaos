@@ -1,0 +1,27 @@
+{
+  "author": "ZimaOS Team",
+  "developer": "Lazylibrarian Team",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "eBook Auto Downloader",
+  "description": "Lazylibrarian is a program to follow authors and grab metadata for all your digital reading needs. It uses a combination of Goodreads Librarything and optionally GoogleBooks as sources for author info and book info. This container is based on the DobyTang fork.",
+  "website": "https://lazylibrarian.gitlab.io/",
+  "repo": "https://github.com/lazylibrarian/LazyLibrarian",
+  "support": "https://github.com/LazyLibrarian/LazyLibrarian/issues",
+  "docs": "https://lazylibrarian.gitlab.io/",
+  "title": "Lazylibrarian",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.lazylibrarian",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 67108864,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

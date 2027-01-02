@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.mealie",
+  "title": "Mealie",
+  "description": "Mealie es un gestor de recetas y planificador de menús: importa recetas desde una URL, organízalas en categorías y etiquetas, escala ingredientes, planifica menús semanales y genera la lista de la compra.",
+  "tagline": "Gestor de recetas y planificador de menús con importación web automática",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27108 y regístrate con la cuenta de administrador; después pon ALLOW_SIGNUP=false en el entorno."
+  }
+}

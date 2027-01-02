@@ -1,0 +1,63 @@
+name: docmost
+services:
+  docmost:
+    image: docmost/docmost:latest@sha256:76a5d7d3d380e7ac862603c42f4f51edcedfbaf6db83ffce0f9c7c51dfe40ae1
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+    restart: unless-stopped
+    ports:
+      - target: 3000
+        published: '26117'
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/docmost/storage
+        target: /app/data/storage
+    environment:
+      APP_URL: http://192.168.1.4:26117
+      APP_SECRET: gxahngf9wc9ak9ahgpjp03zp1akcr7ry
+      DATABASE_URL: postgresql://docmost:jcui51lw747yuuk4zrpm@docmost-db:5432/docmost?schema=public
+      REDIS_URL: redis://docmost-redis:6379
+    networks:
+      - docmost-network
+    depends_on:
+      - docmost-db
+      - docmost-redis
+  docmost-db:
+    image: postgres:16-alpine@sha256:0c39272ad29a6727398a3544a91ccdcc54752fd9224c56c9554638a8c02b8fac
+    environment:
+      POSTGRES_DB: docmost
+      POSTGRES_USER: docmost
+      POSTGRES_PASSWORD: jcui51lw747yuuk4zrpm
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/docmost/pgdata
+        target: /var/lib/postgresql/data
+    networks:
+      - docmost-network
+  docmost-redis:
+    image: redis:7.2-alpine@sha256:c4e9dd6da9d37486815525bd1454175070ae0fc397fbc6772378facd17cc7a6b
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/docmost/redis
+        target: /data
+    networks:
+      - docmost-network
+networks:
+  docmost-network:
+    driver: bridge
+x-casaos:
+  id: es.alvin.zima.docmost
+  main: docmost
+  scheme: http
+  index: /
+  port_map: '26117'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.docmost/assets/icon.svg
+  title:
+    en_US: Docmost
+    es_ES: Docmost

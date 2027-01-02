@@ -1,0 +1,31 @@
+name: trilium
+services:
+  trilium:
+    command: []
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    image: triliumnext/trilium:latest
+    ports:
+      - target: 8080
+        published: '26153'
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/trilium
+        target: /home/node/trilium-data
+    network_mode: bridge
+    privileged: false
+x-casaos:
+  id: es.alvin.zima.trilium
+  main: trilium
+  scheme: http
+  index: /
+  port_map: '26153'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.trilium/assets/icon.svg
+  title:
+    en_US: Trilium
+    es_ES: Trilium

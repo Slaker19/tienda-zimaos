@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.ihatemoney",
+  "title": "I Hate Money",
+  "description": "I Hate Money es una app web para dividir gastos en grupo: crea un proyecto para un viaje, casa o evento, añade miembros y registra gastos pagados por cada uno, y consulta automáticamente quién debe qué a quién con balances y sugerencias de liquidación.",
+  "tagline": "Control de gastos compartidos para grupos y viajes",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27355 y crea tu primer proyecto; no hay login global de administrador. La base SQLite está en /DATA/AppData/ihatemoney/database."
+  }
+}

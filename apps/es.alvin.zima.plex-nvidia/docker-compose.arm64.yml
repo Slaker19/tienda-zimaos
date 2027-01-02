@@ -1,0 +1,39 @@
+name: plex-nvidia
+services:
+  plex:
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      VERSION: docker
+      CPU_FALLBACK: 'true'
+      NVIDIA_VISIBLE_DEVICES: all
+    image: lscr.io/linuxserver/plex:latest@sha256:be0ebd5512c04b4aeed17c65fbacaa3aae5bdf348cc9ece84ffbbc33889e476a
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities:
+                - gpu
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/plex-nvidia/config
+        target: /config
+      - type: bind
+        source: /DATA/Media
+        target: /Media
+x-casaos:
+  id: es.alvin.zima.plex-nvidia
+  main: plex
+  scheme: http
+  index: /web/index.html
+  port_map: '32400'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.plex-nvidia/assets/icon.svg
+  title:
+    en_US: Plex(Nvidia GPU)
+    es_ES: Plex(Nvidia GPU)

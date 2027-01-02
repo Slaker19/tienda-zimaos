@@ -1,0 +1,27 @@
+name: linkstack
+services:
+  linkstack:
+    image: linkstackorg/linkstack:latest
+    ports:
+      - target: 80
+        published: '27302'
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/linkstack/linkstack-data
+        target: /htdocs
+    environment:
+      TZ: Europe/Madrid
+      SERVER_ADMIN: admin@example.com
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.linkstack
+  main: linkstack
+  scheme: http
+  index: /
+  port_map: '27302'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.linkstack/assets/icon.webp
+  title:
+    en_US: LinkStack
+    es_ES: LinkStack

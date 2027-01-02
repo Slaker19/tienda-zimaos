@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.planka",
+  "title": "Planka",
+  "description": "Planka es un tablero kanban para proyectos y equipos: listas, tarjetas, tareas, etiquetas, fechas de vencimiento, adjuntos, comentarios y actualizaciones en tiempo real, con varios proyectos, miembros y roles.",
+  "tagline": "Tableros kanban y colaboración de proyectos, código abierto y autoalojado",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27202 e inicia sesión con admin@example.com / cambia-esta-clave (cámbiala). Los datos de PostgreSQL están en /DATA/AppData/planka/postgres."
+  }
+}

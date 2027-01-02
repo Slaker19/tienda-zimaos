@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Forgejo",
+  "category": "Developer",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Self-hosted lightweight Git forge with issues, packages and CI",
+  "description": "Forgejo is a community-run lightweight Git forge: host Git repositories, browse code and review pull requests, track issues and projects, publish packages, run CI actions with Forgejo Actions and manage organizations and users.",
+  "website": "https://forgejo.org/",
+  "repo": "https://codeberg.org/forgejo/forgejo",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27356 and complete the installation wizard. SSH cloning uses port 27357. Data is stored in /DATA/AppData/forgejo/forgejo-data."
+  },
+  "title": "Forgejo",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.forgejo",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 82851029,
+    "arm64": 79112514
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "id": "es.alvin.zima.glances",
+  "title": "Glances",
+  "description": "Glances is an open-source system cross-platform monitoring tool. It allows real-time monitoring of various aspects of your system such as CPU, memory, disk, network usage etc.",
+  "tagline": "Cross-platform monitoring tool."
+}

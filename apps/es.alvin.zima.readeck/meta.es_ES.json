@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.readeck",
+  "title": "Readeck",
+  "description": "Readeck guarda páginas, artículos y vídeos para leer más tarde: extrae el contenido principal en una vista de lectura limpia, guarda archivos e imágenes, admite etiquetas, colecciones, subrayados y anotaciones, búsqueda completa y API/extensión.",
+  "tagline": "App de leer más tarde que guarda artículos y vídeos limpios",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27322 y crea la primera cuenta; los datos están en /DATA/AppData/readeck/data."
+  }
+}

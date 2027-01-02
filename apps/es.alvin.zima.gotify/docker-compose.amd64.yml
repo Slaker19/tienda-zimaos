@@ -1,0 +1,28 @@
+name: gotify
+services:
+  gotify:
+    image: gotify/server:latest@sha256:52ef667159da66e0af71b53f080ed7ebbb4690a5e828c78b3b78a9074f0ded5c
+    ports:
+      - target: 80
+        published: '27118'
+        protocol: tcp
+    environment:
+      TZ: Europe/Madrid
+      GOTIFY_DEFAULTUSER_NAME: admin
+      GOTIFY_DEFAULTUSER_PASS: cambia-esta-clave
+    volumes:
+      - type: bind
+        source: /DATA/AppData/gotify/data
+        target: /app/data
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.gotify
+  main: gotify
+  scheme: http
+  index: /
+  port_map: '27118'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.gotify/assets/icon.svg
+  title:
+    en_US: Gotify
+    es_ES: Gotify

@@ -1,0 +1,28 @@
+name: metube
+services:
+  metube:
+    image: ghcr.io/alexta69/metube:latest
+    ports:
+      - target: 8081
+        published: '27101'
+        protocol: tcp
+    environment:
+      TZ: Europe/Madrid
+      PUID: '1000'
+      PGID: '1000'
+    volumes:
+      - type: bind
+        source: /DATA/AppData/metube/downloads
+        target: /downloads
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.metube
+  main: metube
+  scheme: http
+  index: /
+  port_map: '27101'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.metube/assets/icon.svg
+  title:
+    en_US: MeTube
+    es_ES: MeTube

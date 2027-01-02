@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.umami",
+  "title": "Umami",
+  "description": "Umami es una plataforma de analítica web ligera: añade un pequeño script o envía eventos por API, mide visitas, referentes, dispositivos, navegadores, países y eventos sin cookies, compara periodos y comparte paneles públicos con tu equipo.",
+  "tagline": "Analítica web sencilla, rápida y respetuosa con la privacidad",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27370 e inicia sesión como admin / umami; cambia la contraseña de inmediato. El stack usa PostgreSQL + Umami."
+  }
+}

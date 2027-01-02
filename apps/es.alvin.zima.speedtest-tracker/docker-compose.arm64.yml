@@ -1,0 +1,32 @@
+name: speedtest-tracker
+services:
+  speedtest-tracker:
+    image: lscr.io/linuxserver/speedtest-tracker:latest@sha256:989ca1c3a534ebbc42f7348207622bb2d169c84b6606ba2d2686ebe3796eeb20
+    ports:
+      - target: 80
+        published: '27140'
+        protocol: tcp
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      TZ: Europe/Madrid
+      APP_KEY: base64:pX/zpAfBh2JSIbolmPwJVF9tOn3R+oPlKQyrkRM3dyg=
+      APP_URL: http://192.168.1.4:27140
+      DB_CONNECTION: sqlite
+      DISPLAY_TIMEZONE: Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/speedtest-tracker/config
+        target: /config
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.speedtest-tracker
+  main: speedtest-tracker
+  scheme: http
+  index: /
+  port_map: '27140'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.speedtest-tracker/assets/icon.svg
+  title:
+    en_US: Speedtest Tracker
+    es_ES: Speedtest Tracker

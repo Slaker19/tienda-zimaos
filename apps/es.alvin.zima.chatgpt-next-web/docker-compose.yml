@@ -1,0 +1,32 @@
+name: chatgpt-next-web
+services:
+  chatgpt-next-web:
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: Europe/Madrid
+      CODE: ''
+      PROXY_URL: ''
+      BASE_URL: https://api.openai.com
+    image: yidadaa/chatgpt-next-web:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    network_mode: bridge
+    ports:
+      - target: 3000
+        published: '26112'
+        protocol: tcp
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.chatgpt-next-web
+  main: chatgpt-next-web
+  scheme: http
+  index: /
+  port_map: '26112'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.chatgpt-next-web/assets/icon.svg
+  title:
+    en_US: ChatGPT Next Web
+    es_ES: ChatGPT Next Web

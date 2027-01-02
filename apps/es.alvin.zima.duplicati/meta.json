@@ -1,0 +1,27 @@
+{
+  "author": "ZimaOS Team",
+  "developer": "duplicati",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Store securely encrypted backups in the cloud!",
+  "description": "Duplicati is a free, open source, backup client that securely stores encrypted, incremental, compressed backups on cloud storage services and remote file servers.",
+  "website": "https://duplicati.com/",
+  "repo": "https://github.com/duplicati/duplicati",
+  "support": "https://forum.duplicati.com",
+  "docs": "https://docs.duplicati.com",
+  "title": "Duplicati",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.duplicati",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 67108864,
+  "min_image_size": {
+    "amd64": 187337685,
+    "arm64": 183578089
+  }
+}

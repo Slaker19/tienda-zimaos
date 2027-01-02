@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.vaultwarden",
+  "title": "Vaultwarden",
+  "description": "Vaultwarden es una implementación ligera en Rust de la API del servidor de\nBitwarden. Funciona con las extensiones oficiales de navegador y las apps de\nescritorio y móvil, con organizaciones, colecciones, adjuntos, TOTP y\npasskeys, usando una fracción de los recursos.\n\nAbre http://<IP-de-tu-ZimaOS>:8080, crea tu cuenta inmediatamente y exporta\nuna copia. La bóveda web necesita un contexto seguro: usa HTTPS mediante un\nproxy inverso como Nginx Proxy Manager. El registro está abierto por defecto;\npon SIGNUPS_ALLOWED=false cuando ya tengas tus cuentas.\n",
+  "tagline": "Servidor de contraseñas ligero compatible con Bitwarden",
+  "tips": {
+    "before_install": "La bóveda web requiere HTTPS (o localhost). Crea tu cuenta nada más instalar y después desactiva el registro en el entorno."
+  }
+}

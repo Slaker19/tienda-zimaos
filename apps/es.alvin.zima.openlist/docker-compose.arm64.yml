@@ -1,0 +1,33 @@
+name: openlist
+services:
+  openlist:
+    image: openlistteam/openlist:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    network_mode: bridge
+    restart: unless-stopped
+    user: 999:1000
+    ports:
+      - target: 5244
+        published: '26132'
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/openlist/data
+        target: /opt/openlist/data
+    environment:
+      UMASK: '022'
+      OPENLIST_ADMIN_PASSWORD: casaos
+x-casaos:
+  id: es.alvin.zima.openlist
+  main: openlist
+  scheme: http
+  index: /
+  port_map: '26132'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.openlist/assets/icon.svg
+  title:
+    en_US: OpenList
+    es_ES: OpenList

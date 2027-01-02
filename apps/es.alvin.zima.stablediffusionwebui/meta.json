@@ -1,0 +1,24 @@
+{
+  "author": "Alvin Store",
+  "developer": "stability.ai",
+  "category": "AI",
+  "architectures": [
+    "amd64"
+  ],
+  "tagline": "An AI model used to generate images conditioned on text descriptions.",
+  "description": "Stable Diffusion is a deep learning, text-to-image model released in 2022 based on diffusion techniques. It is primarily used to generate detailed images conditioned on text descriptions, though it can also be applied to other tasks such as inpainting, outpainting, and generating image-to-image translations guided by a text prompt.",
+  "repo": "https://github.com/AUTOMATIC1111/stable-diffusion-webui",
+  "support": "https://github.com/AUTOMATIC1111/stable-diffusion-webui/issues",
+  "docs": "https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki",
+  "title": "Stable Diffusion",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.stablediffusionwebui",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "ai"
+  ],
+  "min_memory": 536870912,
+  "min_image_size": {
+    "amd64": 0
+  }
+}

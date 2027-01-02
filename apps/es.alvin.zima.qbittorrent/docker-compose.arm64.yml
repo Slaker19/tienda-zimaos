@@ -1,0 +1,38 @@
+name: qbittorrent
+services:
+  qbittorrent:
+    image: lscr.io/linuxserver/qbittorrent:latest@sha256:56da621fac26f97af628f9bdbadecec61a6e0ba996c9008ddc8388132a16b726
+    restart: unless-stopped
+    ports:
+      - target: 8085
+        published: "8085"
+        protocol: tcp
+      - target: 6881
+        published: "6881"
+        protocol: tcp
+      - target: 6881
+        published: "6881"
+        protocol: udp
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Madrid
+      - WEBUI_PORT=8085
+    volumes:
+      - type: bind
+        source: /DATA/AppData/qbittorrent/config
+        target: /config
+      - type: bind
+        source: /DATA/Media
+        target: /DATA/Media
+x-casaos:
+  id: es.alvin.zima.qbittorrent
+  main: qbittorrent
+  scheme: http
+  index: /
+  port_map: "8085"
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.qbittorrent/assets/icon.svg
+  title:
+    en_US: qBittorrent
+    es_ES: qBittorrent

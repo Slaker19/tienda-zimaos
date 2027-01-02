@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "ChartDB",
+  "category": "Developer",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Visual database diagram editor for SQL schemas",
+  "description": "ChartDB turns your SQL schema into an interactive ER diagram: paste a DDL dump, inspect tables, columns, keys and relationships, switch query dialects, edit the layout and export the diagram or the schema again.",
+  "website": "https://chartdb.io/",
+  "repo": "https://github.com/chartdb/chartdb",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27305 and paste or import your schema DDL."
+  },
+  "title": "ChartDB",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.chartdb",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 84160462,
+    "arm64": 84067831
+  }
+}

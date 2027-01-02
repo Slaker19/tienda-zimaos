@@ -1,0 +1,58 @@
+name: homelable
+services:
+  backend:
+    image: ghcr.io/pouzor/homelable-backend:latest@sha256:e31bafbb9326f7c2c9a754b53db6da6b58b6cc9bcc8d4eda7e03e0fa4fa6a668
+    ports:
+      - target: 8000
+        published: '27374'
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/homelable/backend_data
+        target: /app/data
+    environment:
+      SQLITE_PATH: /app/data/homelab.db
+      SECRET_KEY: 2ce5684eecabe96b05791dca042593befb0e0516dce4b83418ff632c92a76e49
+      AUTH_MODE: local
+      AUTH_USERNAME: admin
+      PROXMENUX_ADMIN_PASSWORD: cambia-esta-clave
+      STATUS_CHECKER_INTERVAL: '60'
+    entrypoint:
+      - /bin/sh
+      - -c
+      - AUTH_PASSWORD_HASH=$(python -c 'import bcrypt, os, sys; print(bcrypt.hashpw(os.environ[sys.argv[1]].encode(), bcrypt.gensalt()).decode())' PROXMENUX_ADMIN_PASSWORD) && export AUTH_PASSWORD_HASH && unset PROXMENUX_ADMIN_PASSWORD && exec uvicorn app.main:app --host 0.0.0.0 --port 8000
+    healthcheck:
+      interval: 5s
+      retries: 20
+      start_period: 10s
+      test:
+        - CMD
+        - curl
+        - -fsS
+        - http://127.0.0.1:8000/api/v1/health
+      timeout: 5s
+    restart: unless-stopped
+  frontend:
+    image: ghcr.io/pouzor/homelable-frontend:latest@sha256:7355dbcc15a0c1335dbd0c416c80d5e32e59ceac545e3b91c4a0cae6c20c808d
+    ports:
+      - target: 80
+        published: '27375'
+        protocol: tcp
+    environment:
+      BACKEND_UPSTREAM: backend:8000
+      PROXMENUX_ADMIN_PASSWORD: cambia-esta-clave
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.homelable
+  main: frontend
+  scheme: http
+  index: /
+  port_map: '27375'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.homelable/assets/icon.svg
+  title:
+    en_US: Homelable
+    es_ES: Homelable

@@ -1,0 +1,28 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "Alvin",
+  "developer": "The Navidrome Authors",
+  "category": "Media",
+  "tagline": "Your personal music streaming server",
+  "description": "Navidrome is an open-source music server and streamer that lets you listen\nto your collection from any browser or mobile client (Subsonic-compatible),\nwith smart playlists, covers, lyrics and transcoding.\n\nIt scans /music read-only; put your music in /DATA/Media. Create the first\nadmin account when you open http://<your-ZimaOS-IP>:4533.\n",
+  "website": "https://www.navidrome.org",
+  "repo": "https://github.com/navidrome/navidrome",
+  "tips": {
+    "before_install": "Music is read from /DATA/Media. The first account you create is the administrator."
+  },
+  "title": "Navidrome",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.navidrome",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

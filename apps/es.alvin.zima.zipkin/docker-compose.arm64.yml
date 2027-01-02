@@ -1,0 +1,20 @@
+name: zipkin
+services:
+  zipkin:
+    image: openzipkin/zipkin:latest
+    ports:
+      - target: 9411
+        published: '27360'
+        protocol: tcp
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.zipkin
+  main: zipkin
+  scheme: http
+  index: /
+  port_map: '27360'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.zipkin/assets/icon.png
+  title:
+    en_US: Zipkin
+    es_ES: Zipkin

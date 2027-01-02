@@ -1,0 +1,27 @@
+{
+  "author": "joaobosconff",
+  "developer": "Andreas Tsarida / Stremio",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Stremio is a modern media center that gives you the freedom to watch everything you want.",
+  "description": "Stremio offers a secure, modern and seamless entertainment experience. With its easy-to-use interface and diverse content library, including 4K HDR support, users can enjoy their favorite movies and TV shows across all their devices. And with its commitment to security, Stremio is the ultimate choice for a worry-free, high-quality streaming experience.",
+  "website": "https://www.stremio.com",
+  "repo": "https://github.com/tsaridas/stremio-docker",
+  "support": "https://github.com/tsaridas/stremio-docker/issues",
+  "docs": "https://github.com/tsaridas/stremio-docker#readme",
+  "title": "Stremio",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.stremio",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

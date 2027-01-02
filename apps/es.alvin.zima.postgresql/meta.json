@@ -1,0 +1,30 @@
+{
+  "author": "WisdomSky",
+  "developer": "PostgreSQL Global Dev't Group",
+  "category": "Developer",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "PostgreSQL is an advanced, enterprise-class, and open-source relational database system. PostgreSQL supports both SQL (relational) and JSON (non-relational) querying.",
+  "description": "PostgreSQL is a powerful, open source object-relational database system with over 35 years of active development that has earned it a strong reputation for reliability, feature robustness, and performance.\n\nPostgreSQL is a highly stable database backed by more than 20 years of development by the open-source community.\n\nPostgreSQL is used as a primary database for many web applications as well as mobile and analytics applications.",
+  "website": "https://www.postgresql.org",
+  "repo": "https://github.com/postgres/postgres",
+  "support": "https://www.postgresql.org/support/",
+  "docs": "https://www.postgresql.org/docs/17/",
+  "tips": {
+    "before_install": "Default user: `casaos`\nDefault password: `casaos`\nDefault database: `casaos`"
+  },
+  "title": "PostgreSQL",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.postgresql",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 2147483648,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

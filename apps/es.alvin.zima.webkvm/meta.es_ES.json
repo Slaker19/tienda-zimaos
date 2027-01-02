@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.webkvm",
+  "title": "WebKVM",
+  "description": "WebKVM gestiona máquinas virtuales QEMU/KVM, invitados UEFI/OVMF, consolas VNC, instantáneas, copias cifradas y almacenes junto al ZVM nativo de ZimaOS sin modificar el sistema base de solo lectura. Funciona solo con KVM (Incus/LXC y el cortafuegos del anfitrión están desactivados en ZimaOS). Para contenedores Incus/LXC usa la variante separada WebKVM + Incus.",
+  "tagline": "Gestiona máquinas virtuales KVM en ZimaOS",
+  "tips": {
+    "before_install": "Abre https://<IP-de-tu-ZimaOS>:8443 y acepta el aviso del certificado autofirmado. La contraseña inicial de admin está SOLO en /DATA/.webkvm/admin-password.initial (no se imprime en los logs del contenedor) y el archivo se borra al cambiarla. Sin SSH: activa «Mostrar archivos ocultos» en Archivos de ZimaOS y abre /DATA/.webkvm/admin-password.initial; o ejecuta: sudo docker exec \"$(sudo docker ps -qf label=com.docker.compose.service=webkvm)\" cat /DATA/.webkvm/admin-password.initial. Instala solo UNA variante de WebKVM (ambas comparten el puerto 8443 y /DATA/.webkvm). Cuando haya una actualización publicada en la App Store, actualiza o recrea la app desde la tienda; los datos persistentes se conservan en /DATA/.webkvm y /DATA/WebKVM. Solo amd64; usa KVM/libvirt de ZimaOS y la red del host."
+  }
+}

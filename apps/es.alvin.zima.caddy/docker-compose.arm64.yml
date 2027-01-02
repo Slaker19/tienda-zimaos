@@ -1,0 +1,40 @@
+name: caddy
+services:
+  caddy:
+    image: caddy:2@sha256:9ee998103a2bc0d4392bbe9738b4069da1562d6920b3cd8088cfd098a8270120
+    ports:
+      - target: 80
+        published: '27315'
+        protocol: tcp
+      - target: 443
+        published: '27316'
+        protocol: tcp
+      - target: 443
+        published: '27317'
+        protocol: udp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/caddy/data
+        target: /data
+      - type: bind
+        source: /DATA/AppData/caddy/config
+        target: /config
+      - type: bind
+        source: /DATA/AppData/caddy/caddy-config
+        target: /etc/caddy
+    restart: unless-stopped
+    entrypoint:
+      - /bin/sh
+      - -c
+      - '[ -f /etc/caddy/Caddyfile ] || printf '':80 {\n\trespond "Caddy is running"\n}\n'' > /etc/caddy/Caddyfile; exec caddy run --config /etc/caddy/Caddyfile --adapter caddyfile'
+x-casaos:
+  id: es.alvin.zima.caddy
+  main: caddy
+  scheme: http
+  index: /
+  port_map: '27315'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.caddy/assets/icon.webp
+  title:
+    en_US: Caddy
+    es_ES: Caddy

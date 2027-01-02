@@ -1,0 +1,25 @@
+name: cloudflared
+services:
+  cloudflared:
+    image: wisdomsky/cloudflared-web:latest@sha256:ea4bf825a1e270c16d4d154e6a8914e7f13ae8e42a57f31e585a4ee8a654a08d
+    restart: unless-stopped
+    network_mode: host
+    ports:
+      - target: 14333
+        published: '14333'
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/casaos-cloudflared/config
+        target: /config
+x-casaos:
+  id: es.alvin.zima.cloudflared
+  main: cloudflared
+  scheme: http
+  index: /
+  port_map: '14333'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.cloudflared/assets/icon.svg
+  title:
+    en_US: Cloudflared
+    es_ES: Cloudflared

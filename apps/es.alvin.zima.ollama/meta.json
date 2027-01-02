@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Ollama",
+  "category": "AI",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Run open LLMs locally with a simple CLI and REST API",
+  "description": "Ollama lets you download and run open large language models (Llama, Qwen, Mistral, Gemma, DeepSeek and more) on your own hardware, with a REST API on port 11434 and a CLI inside the container. CPU works; a GPU makes it much faster.",
+  "website": "https://ollama.com",
+  "repo": "https://github.com/ollama/ollama",
+  "tips": {
+    "before_install": "API: http://192.168.1.4:27131. To download a model run: docker exec -it ollama ollama pull llama3.2 (or point Open WebUI to this API). Models are stored in /DATA/AppData/ollama/models."
+  },
+  "title": "Ollama",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.ollama",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "ai"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

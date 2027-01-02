@@ -1,0 +1,31 @@
+name: mongo
+services:
+  mongo:
+    image: library/mongo:latest
+    restart: unless-stopped
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      TZ: Europe/Madrid
+    ports:
+      - target: 27017
+        published: 27017
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/mongo/data/configdb
+        target: /data/configdb
+      - type: bind
+        source: /DATA/AppData/mongo/data/db
+        target: /data/db
+x-casaos:
+  id: es.alvin.zima.mongo
+  main: mongo
+  scheme: http
+  index: /
+  port_map: '27017'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.mongo/assets/icon.svg
+  title:
+    en_US: MongoDB
+    es_ES: MongoDB

@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Prometheus",
+  "category": "Developer",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Monitoring system and time-series database with PromQL",
+  "description": "Prometheus is an open-source monitoring system: scrape metrics from exporters and services, store time-series data locally, query with PromQL, define alerting rules and integrate with Grafana, Alertmanager and many dashboards.",
+  "website": "https://prometheus.io/",
+  "repo": "https://github.com/prometheus/prometheus",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27359; it starts with the built-in default configuration and stores metrics in /DATA/AppData/prometheus/data. Add your own prometheus.yml mount to define scrape targets."
+  },
+  "title": "Prometheus",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.prometheus",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

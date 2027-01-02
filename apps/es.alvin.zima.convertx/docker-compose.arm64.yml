@@ -1,0 +1,30 @@
+name: convertx
+services:
+  convertx:
+    image: c4illin/convertx:latest@sha256:abccb600e3b88fa2c3852a8ff308300ebf1e8293d6651960fd3b0ba2fb8fe5d1
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          memory: 500M
+    ports:
+      - 3333:3000
+    environment:
+      - JWT_SECRET=aLongAndSecretStringUsedToSignTheJSONWebToken1234
+      - HTTP_ALLOWED=true
+    volumes:
+      - type: bind
+        source: /DATA/AppData/convertx/data
+        target: /app/data
+    network_mode: bridge
+x-casaos:
+  id: es.alvin.zima.convertx
+  main: convertx
+  scheme: http
+  index: /
+  port_map: '3333'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.convertx/assets/icon.svg
+  title:
+    en_US: ConvertX
+    es_ES: ConvertX

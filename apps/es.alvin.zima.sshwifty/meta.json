@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Sshwifty",
+  "category": "Networking",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Web client for SSH, Telnet and VNC connections",
+  "description": "Sshwifty lets you connect to SSH and Telnet servers directly from a web browser: manage presets and credentials, open multiple terminal tabs, use keys, and provide a shared key to protect access to the interface.",
+  "website": "https://github.com/nirui/sshwifty",
+  "repo": "https://github.com/nirui/sshwifty",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27338 and enter the shared key cambia-esta-clave to use the web client. Keep it on your LAN or behind HTTPS."
+  },
+  "title": "Sshwifty",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.sshwifty",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "networking"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

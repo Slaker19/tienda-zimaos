@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.seerr",
+  "title": "Seerr",
+  "description": "Seerr es el portal de peticiones y descubrimiento de tu biblioteca: tus\nusuarios exploran títulos en tendencia, piden películas o series y Seerr las\nenvía a Radarr y Sonarr, con aprobaciones, cuotas y notificaciones.\n\nAbre http://<IP-de-tu-ZimaOS>:5055 y completa el asistente. Conecta Jellyfin\nen http://host.docker.internal:8096, Radarr en http://host.docker.internal:7878\ny Sonarr en http://host.docker.internal:8989.\n",
+  "tagline": "Deja que familia y amigos pidan películas y series",
+  "tips": {
+    "before_install": "El contenedor se ejecuta como UID/GID 1000. Llega a Jellyfin, Radarr y Sonarr mediante host.docker.internal."
+  }
+}

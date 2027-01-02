@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "dgtlmoon",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Monitor web pages for changes and get alerts",
+  "description": "ChangeDetection.io watches web pages, price drops, restocks, RSS and JSON APIs, and notifies you by email, Apprise, ntfy, Gotify or webhook when something changes. It supports visual selectors, conditions and browser steps.",
+  "website": "https://changedetection.io",
+  "repo": "https://github.com/dgtlmoon/changedetection.io",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27117. Basic page/JSON/CSS watching works out of the box; for JavaScript-heavy pages add a browserless/playwright service in Advanced."
+  },
+  "title": "ChangeDetection.io",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.changedetection",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 424504387,
+    "arm64": 395579127
+  }
+}

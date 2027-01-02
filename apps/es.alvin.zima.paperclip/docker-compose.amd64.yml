@@ -1,0 +1,34 @@
+name: paperclip
+services:
+  paperclip:
+    image: ghcr.io/paperclipai/paperclip:latest@sha256:bbcff176848dc2d6351f7357f63aa867c9c2eb7edefa3d50797bb6ed57eea59f
+    ports:
+      - target: 3100
+        published: '27216'
+        protocol: tcp
+    environment:
+      HOST: 0.0.0.0
+      PAPERCLIP_HOME: /paperclip
+      PAPERCLIP_DEPLOYMENT_MODE: authenticated
+      PAPERCLIP_DEPLOYMENT_EXPOSURE: private
+      PAPERCLIP_PUBLIC_URL: http://192.168.1.4:27216
+      BETTER_AUTH_SECRET: 1dac770a8701a0811f9ef420a785fbc4ac2c747240e2be9c3c03dd5a6263f1ca
+      PAPERCLIP_TOOL_ACTION_SIGNING_SECRET: 203a7c87b8e9cf01812d669eca6d036c6c3c50a7912514af5277576a77f8323b
+      PAPERCLIP_MIGRATION_AUTO_APPLY: 'true'
+      TZ: Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/paperclip
+        target: /paperclip
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.paperclip
+  main: paperclip
+  scheme: http
+  index: /
+  port_map: '27216'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.paperclip/assets/icon.svg
+  title:
+    en_US: Paperclip
+    es_ES: Paperclip

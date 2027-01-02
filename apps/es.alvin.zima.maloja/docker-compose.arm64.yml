@@ -1,0 +1,28 @@
+name: maloja
+services:
+  maloja:
+    image: krateng/maloja:latest
+    ports:
+      - target: 42010
+        published: '27349'
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/maloja/data
+        target: /data
+    environment:
+      MALOJA_DATA_DIRECTORY: /data
+      MALOJA_SKIP_SETUP: 'true'
+      MALOJA_FORCE_PASSWORD: cambia-esta-clave
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.maloja
+  main: maloja
+  scheme: http
+  index: /
+  port_map: '27349'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.maloja/assets/icon.webp
+  title:
+    en_US: Maloja
+    es_ES: Maloja

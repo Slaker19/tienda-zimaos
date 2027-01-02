@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.webkvm-incus",
+  "title": "WebKVM + Incus",
+  "description": "WebKVM gestiona máquinas virtuales QEMU/KVM, invitados UEFI/OVMF, consolas VNC, instantáneas, copias cifradas y almacenes junto al ZVM nativo de ZimaOS sin modificar el sistema base de solo lectura. Funciona solo con KVM (Incus/LXC y el cortafuegos del anfitrión están desactivados en ZimaOS). Esta variante activa el backend opcional de contenedores Incus/LXC. Instala y actualiza sola su extensión systemd-sysext al arrancar desde la propia imagen (sin descargas ni terminal) y muestra el progreso en la página Estado de WebKVM.",
+  "tagline": "Máquinas virtuales KVM y contenedores LXC con Incus en ZimaOS",
+  "tips": {
+    "before_install": "Abre https://<IP-de-tu-ZimaOS>:8443 y acepta el aviso del certificado autofirmado. La contraseña inicial de admin está SOLO en /DATA/.webkvm/admin-password.initial (no se imprime en los logs del contenedor) y el archivo se borra al cambiarla. Sin SSH: activa «Mostrar archivos ocultos» en Archivos de ZimaOS y abre /DATA/.webkvm/admin-password.initial; o ejecuta: sudo docker exec \"$(sudo docker ps -qf label=com.docker.compose.service=webkvm)\" cat /DATA/.webkvm/admin-password.initial. Instala solo UNA variante de WebKVM (ambas comparten el puerto 8443 y /DATA/.webkvm). En el primer arranque esta variante prepara Incus automáticamente en segundo plano (sin comandos de terminal; la primera preparación puede tardar aproximadamente un minuto). Cuando haya una actualización publicada en la App Store, actualiza o recrea la app desde la tienda; los datos persistentes se conservan en /DATA/.webkvm, /DATA/WebKVM y /DATA/.incus. Solo amd64."
+  }
+}

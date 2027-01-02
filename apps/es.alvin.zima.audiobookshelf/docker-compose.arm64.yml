@@ -1,0 +1,35 @@
+name: audiobookshelf
+services:
+  audiobookshelf:
+    image: ghcr.io/advplyr/audiobookshelf:latest@sha256:87296946415fd2130c0f03b6caf0a3cf77414046364a756a00d3d1fd318d3df7
+    restart: unless-stopped
+    ports:
+      - target: 80
+        published: "13378"
+        protocol: tcp
+    environment:
+      - TZ=Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/Media/Audiobooks
+        target: /audiobooks
+      - type: bind
+        source: /DATA/Media/Podcasts
+        target: /podcasts
+      - type: bind
+        source: /DATA/AppData/audiobookshelf/metadata
+        target: /metadata
+      - type: bind
+        source: /DATA/AppData/audiobookshelf/config
+        target: /config
+x-casaos:
+  id: es.alvin.zima.audiobookshelf
+  main: audiobookshelf
+  scheme: http
+  index: /
+  port_map: "13378"
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.audiobookshelf/assets/icon.svg
+  title:
+    en_US: Audiobookshelf
+    es_ES: Audiobookshelf

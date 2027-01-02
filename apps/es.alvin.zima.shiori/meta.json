@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Shiori",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Simple bookmark manager with offline archives",
+  "description": "Shiori is a bookmark manager written in Go: save links from the web UI or browser extension, add tags and descriptions, archive the page content for offline reading, search your library and import/export bookmarks from Netscape or other tools.",
+  "website": "https://github.com/go-shiori/shiori",
+  "repo": "https://github.com/go-shiori/shiori",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27321; the default login is shiori / gopher. Change it immediately. Data is stored in /DATA/AppData/shiori/data."
+  },
+  "title": "Shiori",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.shiori",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 13501449,
+    "arm64": 12888542
+  }
+}

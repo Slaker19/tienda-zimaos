@@ -1,0 +1,32 @@
+name: home-assistant
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable@sha256:f69e2ed497d2b2254c7646ee985d04c1761a290b6224b03d41bdd62f48490276
+    restart: unless-stopped
+    network_mode: host
+    privileged: true
+    environment:
+      - TZ=Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/home-assistant/config
+        target: /config
+      - type: bind
+        source: /etc/localtime
+        target: /etc/localtime
+        read_only: true
+      - type: bind
+        source: /run/dbus
+        target: /run/dbus
+        read_only: true
+x-casaos:
+  id: es.alvin.zima.home-assistant
+  main: homeassistant
+  scheme: http
+  index: /
+  port_map: "8123"
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.home-assistant/assets/icon.svg
+  title:
+    en_US: Home Assistant
+    es_ES: Home Assistant

@@ -1,0 +1,27 @@
+{
+  "author": "autobrr",
+  "developer": "autobrr",
+  "category": "Networking",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Monitor, analyze, and alert on network performance.",
+  "description": "Netronome is a complete network performance monitoring solution with speed tests, continuous packet-loss monitoring, distributed server agents, automated alerts, visualizations, and historical tracking.",
+  "website": "https://netrono.me",
+  "repo": "https://github.com/autobrr/netronome",
+  "support": "https://github.com/autobrr/netronome/issues",
+  "docs": "https://netrono.me",
+  "title": "Netronome",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.netronome",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "networking"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 47750695,
+    "arm64": 45522263
+  }
+}

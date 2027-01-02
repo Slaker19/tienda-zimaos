@@ -1,0 +1,33 @@
+name: snapdrop
+services:
+  snapdrop:
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Madrid
+    image: linuxserver/snapdrop:latest
+    network_mode: bridge
+    ports:
+      - target: 443
+        published: '443'
+        protocol: tcp
+      - target: 80
+        published: '89'
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/snapdrop/config
+        target: /config
+    privileged: false
+x-casaos:
+  id: es.alvin.zima.snapdrop
+  main: snapdrop
+  scheme: http
+  index: /
+  port_map: '89'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.snapdrop/assets/icon.svg
+  title:
+    en_US: snapdrop
+    es_ES: snapdrop

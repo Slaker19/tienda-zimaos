@@ -1,0 +1,31 @@
+name: vocechat
+services:
+  vocechat:
+    environment:
+      TZ: Europe/Madrid
+    image: privoce/vocechat-server:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    network_mode: bridge
+    ports:
+      - target: 3000
+        published: '3009'
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/vocechat/home/vocechat-server/data
+        target: /home/vocechat-server/data
+x-casaos:
+  id: es.alvin.zima.vocechat
+  main: vocechat
+  scheme: http
+  index: /
+  port_map: '3009'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.vocechat/assets/icon.svg
+  title:
+    en_US: VoceChat
+    es_ES: VoceChat

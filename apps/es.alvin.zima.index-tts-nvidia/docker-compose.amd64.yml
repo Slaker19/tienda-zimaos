@@ -1,0 +1,31 @@
+name: index-tts-nvidia
+services:
+  index-tts-nvidia:
+    image: icewhaletech/index-tts:2.0
+    restart: unless-stopped
+    ports:
+      - target: 7860
+        published: '7867'
+        protocol: tcp
+    environment:
+      NVIDIA_VISIBLE_DEVICES: all
+    deploy:
+      resources:
+        reservations:
+          memory: 8G
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities:
+                - gpu
+x-casaos:
+  id: es.alvin.zima.index-tts-nvidia
+  main: index-tts-nvidia
+  scheme: http
+  index: /
+  port_map: '7867'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.index-tts-nvidia/assets/icon.svg
+  title:
+    en_US: Index-TTS(Nvidia GPU)
+    es_ES: Index-TTS(Nvidia GPU)

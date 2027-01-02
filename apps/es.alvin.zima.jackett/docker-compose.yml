@@ -1,0 +1,37 @@
+name: jackett
+services:
+  jackett:
+    environment:
+      AUTO_UPDATE: 'true'
+      PGID: '1000'
+      PUID: '1000'
+      TZ: Europe/London
+    image: linuxserver/jackett:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    network_mode: bridge
+    ports:
+      - target: 9117
+        published: '9117'
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/jackett/config
+        target: /config
+      - type: bind
+        source: /DATA/Downloads
+        target: /downloads
+x-casaos:
+  id: es.alvin.zima.jackett
+  main: jackett
+  scheme: http
+  index: /
+  port_map: '9117'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.jackett/assets/icon.svg
+  title:
+    en_US: Jackett
+    es_ES: Jackett

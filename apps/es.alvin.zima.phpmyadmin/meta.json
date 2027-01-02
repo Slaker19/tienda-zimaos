@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "phpMyAdmin",
+  "category": "Developer",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Web interface for managing MySQL and MariaDB databases",
+  "description": "phpMyAdmin is the classic web administration tool for MySQL and MariaDB: browse and edit tables, run SQL, import and export dumps, manage users and privileges, and design databases with Designer.",
+  "website": "https://www.phpmyadmin.net",
+  "repo": "https://github.com/linuxserver/docker-phpmyadmin",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27124; PMA_ARBITRARY lets you type any database host. Use host.docker.internal to reach MySQL/MariaDB apps from this store."
+  },
+  "title": "phpMyAdmin",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.phpmyadmin",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 55024421,
+    "arm64": 55552226
+  }
+}

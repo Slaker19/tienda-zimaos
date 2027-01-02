@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "netboot.xyz",
+  "category": "Networking",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Network boot server to install operating systems and rescue tools over PXE",
+  "description": "netboot.xyz lets you boot computers over the network and choose from a menu of Linux distributions, installers, rescue and diagnostic tools, served by TFTP, HTTP and a web interface, without burning USB drives.",
+  "website": "https://netboot.xyz",
+  "repo": "https://github.com/netbootxyz/docker-netbootxyz",
+  "tips": {
+    "before_install": "Web UI: http://192.168.1.4:27223, HTTP assets on 27224 and TFTP on UDP 69. Boot a client with the netboot.xyz PXE/iPXE image and use http://192.168.1.4:27224 as asset URL."
+  },
+  "title": "netboot.xyz",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.netbootxyz",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "networking"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 63508833,
+    "arm64": 62886327
+  }
+}

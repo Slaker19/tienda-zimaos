@@ -1,0 +1,6200 @@
+{
+  "version": 2,
+  "updated_at": "2027-01-02T11:42:28Z",
+  "app_count": 311,
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "apps": [
+    {
+      "id": "es.alvin.zima.2fauth",
+      "title": "2FAuth",
+      "tagline": "A web app to manage your Two-Factor Authentication (2FA) accounts and generate their security codes",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "Bubka",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.2fauth/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.2fauth/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.2fauth/meta.json",
+      "content_hash": "914a9e58"
+    },
+    {
+      "id": "es.alvin.zima.actual-budget",
+      "title": "Actual Budget",
+      "tagline": "Fast, private, local-first budgeting with bank sync optional",
+      "category": "Finance",
+      "categories": [
+        "finance"
+      ],
+      "author": "Alvin",
+      "developer": "Actual Budget",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.actual-budget/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.actual-budget/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.actual-budget/meta.json",
+      "content_hash": "caf7293e"
+    },
+    {
+      "id": "es.alvin.zima.adguardhome",
+      "title": "AdGuard Home",
+      "tagline": "Network-wide ad and tracker blocking",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "AdguardTeam",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.adguardhome/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.adguardhome/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.adguardhome/meta.json",
+      "content_hash": "f869f1ea"
+    },
+    {
+      "id": "es.alvin.zima.adminer",
+      "title": "Adminer",
+      "tagline": "Database management in a single PHP file",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "Tim Düsterhus",
+      "developer": "Jakub Vrána",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.adminer/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.adminer/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.adminer/meta.json",
+      "content_hash": "16d31870"
+    },
+    {
+      "id": "es.alvin.zima.albyhub",
+      "title": "Alby Hub ✨",
+      "tagline": "Self-custodial Bitcoin Lightning wallet with integrated node and app connections.",
+      "category": "Finance",
+      "categories": [
+        "finance"
+      ],
+      "author": "calganaygun",
+      "developer": "calganaygun",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.albyhub/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.albyhub/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.albyhub/meta.json",
+      "content_hash": "d7823bb5"
+    },
+    {
+      "id": "es.alvin.zima.alist",
+      "title": "Alist",
+      "tagline": "Mount your cloud drive on your home NAS",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Xhofe",
+      "developer": "Xhofe",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.alist/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.alist/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.alist/meta.json",
+      "content_hash": "d4fa046d"
+    },
+    {
+      "id": "es.alvin.zima.alist-sync",
+      "title": "Alist-Sync",
+      "tagline": "An Alist storage synchronization tool based on the Web interface.",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "xjxjin",
+      "developer": "xjxjin",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.alist-sync/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.alist-sync/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.alist-sync/meta.json",
+      "content_hash": "d7031c64"
+    },
+    {
+      "id": "es.alvin.zima.anaconda3",
+      "title": "Anaconda3",
+      "tagline": "Your machine learning Env work with Jupyter Lab",
+      "category": "AI",
+      "categories": [
+        "ai"
+      ],
+      "author": "LisonEvf",
+      "developer": "LisonEvf",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/es.alvin.zima.anaconda3/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.anaconda3/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.anaconda3/meta.json",
+      "content_hash": "2a6b78f7"
+    },
+    {
+      "id": "es.alvin.zima.anythingllm",
+      "title": "AnythingLLM",
+      "tagline": "The all-in-one AI application.",
+      "category": "AI",
+      "categories": [
+        "ai"
+      ],
+      "author": "Alvin Store",
+      "developer": "Mintplex Labs",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/es.alvin.zima.anythingllm/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.anythingllm/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.anythingllm/meta.json",
+      "content_hash": "1b336577"
+    },
+    {
+      "id": "es.alvin.zima.apache-answer",
+      "title": "Apache Answer",
+      "tagline": "Community Q&A platform for teams and products",
+      "category": "Social",
+      "categories": [
+        "social"
+      ],
+      "author": "Alvin",
+      "developer": "Apache Answer",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.apache-answer/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.apache-answer/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.apache-answer/meta.json",
+      "content_hash": "2ac4a50f"
+    },
+    {
+      "id": "es.alvin.zima.apprise",
+      "title": "Apprise API",
+      "tagline": "Send notifications to 100+ services with one simple API",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "Alvin",
+      "developer": "Apprise",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.apprise/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.apprise/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.apprise/meta.json",
+      "content_hash": "17b92aa8"
+    },
+    {
+      "id": "es.alvin.zima.archivebox",
+      "title": "ArchiveBox",
+      "tagline": "Self-hosted internet archiving solution",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "ArchiveBox",
+      "developer": "ArchiveBox",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/es.alvin.zima.archivebox/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.archivebox/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.archivebox/meta.json",
+      "content_hash": "0b6b2932"
+    },
+    {
+      "id": "es.alvin.zima.artalk",
+      "title": "Artalk",
+      "tagline": "Self-hosted comment system for websites and blogs",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "Artalk",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.artalk/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.artalk/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.artalk/meta.json",
+      "content_hash": "0837fecb"
+    },
+    {
+      "id": "es.alvin.zima.audiobookshelf",
+      "title": "Audiobookshelf",
+      "tagline": "Self-hosted audiobooks and podcasts with mobile apps",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Alvin",
+      "developer": "Audiobookshelf",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.audiobookshelf/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.audiobookshelf/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.audiobookshelf/meta.json",
+      "content_hash": "6607928c"
+    },
+    {
+      "id": "es.alvin.zima.autobrr",
+      "title": "Autobrr",
+      "tagline": "Modern, easy to use download automation for torrents and usenet.",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Autobrr Team",
+      "developer": "Autobrr Team",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.autobrr/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.autobrr/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.autobrr/meta.json",
+      "content_hash": "8820038b"
+    },
+    {
+      "id": "es.alvin.zima.backrest",
+      "title": "Backrest",
+      "tagline": "Modern web UI and scheduler for restic backups",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "Backrest",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.backrest/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.backrest/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.backrest/meta.json",
+      "content_hash": "23bf3157"
+    },
+    {
+      "id": "es.alvin.zima.baserow",
+      "title": "Baserow",
+      "tagline": "Open-source no-code database and Airtable alternative",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "Baserow",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.baserow/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.baserow/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.baserow/meta.json",
+      "content_hash": "b27fc402"
+    },
+    {
+      "id": "es.alvin.zima.bazarr",
+      "title": "Bazarr",
+      "tagline": "Automatic subtitles for your films and series",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Alvin",
+      "developer": "Bazarr",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.bazarr/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.bazarr/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.bazarr/meta.json",
+      "content_hash": "9293e86a"
+    },
+    {
+      "id": "es.alvin.zima.beaverhabittracker",
+      "title": "BeaverHabitTracker",
+      "tagline": "A self-hosted, goal-free habit tracking tool.",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "daya0576",
+      "developer": "daya0576",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.beaverhabittracker/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.beaverhabittracker/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.beaverhabittracker/meta.json",
+      "content_hash": "e1c5ea27"
+    },
+    {
+      "id": "es.alvin.zima.bentopdf",
+      "title": "BentoPDF",
+      "tagline": "Privacy-first, self-hosted PDF toolkit",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "CasaOS Team",
+      "developer": "BentoPDF",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.bentopdf/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.bentopdf/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.bentopdf/meta.json",
+      "content_hash": "b1a9942a"
+    },
+    {
+      "id": "es.alvin.zima.blinko",
+      "title": "Blinko",
+      "tagline": "Blinko is an AI-powered card note-taking project. Designed for individuals who want to quickly capture and organize their fleeting thoughts. Blinko allows users to seamlessly jot down ideas the moment they strike, ensuring that no spark of creativity is lost.",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "blinkospace",
+      "developer": "blinkospace",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.blinko/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.blinko/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.blinko/meta.json",
+      "content_hash": "b4b38a1a"
+    },
+    {
+      "id": "es.alvin.zima.bookorbit",
+      "title": "BookOrbit",
+      "tagline": "Self-hosted eBook and light novel library with OPDS",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "BookOrbit",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.bookorbit/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.bookorbit/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.bookorbit/meta.json",
+      "content_hash": "829db203"
+    },
+    {
+      "id": "es.alvin.zima.caddy",
+      "title": "Caddy",
+      "tagline": "Automatic HTTPS web server and reverse proxy",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "Alvin",
+      "developer": "Caddy",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.caddy/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.caddy/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.caddy/meta.json",
+      "content_hash": "54a98112"
+    },
+    {
+      "id": "es.alvin.zima.calibre-web",
+      "title": "Calibre-web",
+      "tagline": "Web app for browsing, reading and downloading eBooks stored in a Calibre database",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "linuxserver",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.calibre-web/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.calibre-web/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.calibre-web/meta.json",
+      "content_hash": "ac084693"
+    },
+    {
+      "id": "es.alvin.zima.calibre-web-nextgen",
+      "title": "Calibre-Web NextGen",
+      "tagline": "Modern Calibre library in the browser with automatic ingest",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Alvin",
+      "developer": "Calibre-Web NextGen",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.calibre-web-nextgen/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.calibre-web-nextgen/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.calibre-web-nextgen/meta.json",
+      "content_hash": "160e4b94"
+    },
+    {
+      "id": "es.alvin.zima.changedetection",
+      "title": "ChangeDetection.io",
+      "tagline": "Monitor web pages for changes and get alerts",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "dgtlmoon",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.changedetection/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.changedetection/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.changedetection/meta.json",
+      "content_hash": "1445f037"
+    },
+    {
+      "id": "es.alvin.zima.chartdb",
+      "title": "ChartDB",
+      "tagline": "Visual database diagram editor for SQL schemas",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "Alvin",
+      "developer": "ChartDB",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.chartdb/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.chartdb/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.chartdb/meta.json",
+      "content_hash": "ea1b4efd"
+    },
+    {
+      "id": "es.alvin.zima.chatbotui",
+      "title": "Chatbot UI",
+      "tagline": "Open source chat UI for AI models",
+      "category": "AI",
+      "categories": [
+        "ai"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "Mckay Wrigley",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.chatbotui/assets/icon.jpg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.chatbotui/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.chatbotui/meta.json",
+      "content_hash": "a37a384e"
+    },
+    {
+      "id": "es.alvin.zima.chatgpt-next-web",
+      "title": "ChatGPT Next Web",
+      "tagline": "A well-designed cross-platform ChatGPT UI.",
+      "category": "AI",
+      "categories": [
+        "ai"
+      ],
+      "author": "CorrectRoadH,Cp0204",
+      "developer": "Yidadaa",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.chatgpt-next-web/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.chatgpt-next-web/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.chatgpt-next-web/meta.json",
+      "content_hash": "786c1445"
+    },
+    {
+      "id": "es.alvin.zima.cloudbeaver",
+      "title": "CloudBeaver",
+      "tagline": "Cloud Database Manager.",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "joaobosconff",
+      "developer": "dbeaver",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.cloudbeaver/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.cloudbeaver/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.cloudbeaver/meta.json",
+      "content_hash": "3aeaa6fd"
+    },
+    {
+      "id": "es.alvin.zima.cloudflared",
+      "title": "Cloudflared",
+      "tagline": "A tunneling daemon by Cloudflare that safely exposes your web servers into the internet.",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "WisdomSky",
+      "developer": "Cloudflare Inc.",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.cloudflared/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.cloudflared/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.cloudflared/meta.json",
+      "content_hash": "8193e874"
+    },
+    {
+      "id": "es.alvin.zima.cloudreve",
+      "title": "Cloudreve",
+      "tagline": "File hosting and sharing with WebDAV and cloud storage backends",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "Cloudreve",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.cloudreve/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.cloudreve/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.cloudreve/meta.json",
+      "content_hash": "c2962e85"
+    },
+    {
+      "id": "es.alvin.zima.clumoove",
+      "title": "Clumoove",
+      "tagline": "Self-hosted cloud data migration & sync manager",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Marcel Meyer",
+      "developer": "Marcel Meyer",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.clumoove/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.clumoove/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.clumoove/meta.json",
+      "content_hash": "81264197"
+    },
+    {
+      "id": "es.alvin.zima.code-server",
+      "title": "Code Server",
+      "tagline": "VS Code in the browser, running on your ZimaOS server",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "Alvin",
+      "developer": "Coder",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.code-server/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.code-server/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.code-server/meta.json",
+      "content_hash": "0dd82207"
+    },
+    {
+      "id": "es.alvin.zima.convertx",
+      "title": "ConvertX",
+      "tagline": "A versatile file conversion tool that supports multiple formats.",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "c4illin",
+      "developer": "c4illin",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.convertx/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.convertx/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.convertx/meta.json",
+      "content_hash": "4ee7007d"
+    },
+    {
+      "id": "es.alvin.zima.copyparty",
+      "title": "CopyParty",
+      "tagline": "A simple, private file server.",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "CopyParty",
+      "developer": "CopyParty",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/es.alvin.zima.copyparty/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.copyparty/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.copyparty/meta.json",
+      "content_hash": "c2d44047"
+    },
+    {
+      "id": "es.alvin.zima.crafty",
+      "title": "Crafty",
+      "tagline": "Take control of your Minecraft servers.",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Chàra Rose",
+      "developer": "Crafty Team",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.crafty/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.crafty/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.crafty/meta.json",
+      "content_hash": "1b20d98e"
+    },
+    {
+      "id": "es.alvin.zima.cyberchef",
+      "title": "CyberChef",
+      "tagline": "Web tool for encoding, encryption, parsing and transforming data",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "Alvin",
+      "developer": "CyberChef",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.cyberchef/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.cyberchef/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.cyberchef/meta.json",
+      "content_hash": "7e76f0bc"
+    },
+    {
+      "id": "es.alvin.zima.dashy",
+      "title": "Dashy",
+      "tagline": "Highly customizable personal startpage for self-hosted apps",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "Dashy",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.dashy/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.dashy/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.dashy/meta.json",
+      "content_hash": "e3f270f2"
+    },
+    {
+      "id": "es.alvin.zima.databag",
+      "title": "Databag",
+      "tagline": "Messenger for the Decentralized Web",
+      "category": "Social",
+      "categories": [
+        "social"
+      ],
+      "author": "Pierre Balzack",
+      "developer": "balzack",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.databag/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.databag/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.databag/meta.json",
+      "content_hash": "5132d162"
+    },
+    {
+      "id": "es.alvin.zima.ddns-go",
+      "title": "ddns-go",
+      "tagline": "Simple and easy to use DDNS",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "zxxhz,Cp0204",
+      "developer": "jeessy2",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.ddns-go/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.ddns-go/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.ddns-go/meta.json",
+      "content_hash": "6efa1017"
+    },
+    {
+      "id": "es.alvin.zima.ddns-updater",
+      "title": "ddns-updater",
+      "tagline": "Simple and easy to use DDNS",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "rstuhlmuller",
+      "developer": "qmcgaw",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.ddns-updater/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.ddns-updater/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.ddns-updater/meta.json",
+      "content_hash": "6af2853b"
+    },
+    {
+      "id": "es.alvin.zima.deepseek-ocr-nvidia",
+      "title": "DeepSeek OCR(Nvidia GPU)",
+      "tagline": "Powerful OCR powered by DeepSeek AI",
+      "category": "AI",
+      "categories": [
+        "ai"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "rdumasia303",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/es.alvin.zima.deepseek-ocr-nvidia/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.deepseek-ocr-nvidia/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.deepseek-ocr-nvidia/meta.json",
+      "content_hash": "54f87a57"
+    },
+    {
+      "id": "es.alvin.zima.deepseekharness",
+      "title": "DeepSeekHarness",
+      "tagline": "DeepSeek Harness “Everything is a Plugin“.",
+      "category": "AI",
+      "categories": [
+        "ai"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "DeepSeek",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.deepseekharness/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.deepseekharness/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.deepseekharness/meta.json",
+      "content_hash": "49822039"
+    },
+    {
+      "id": "es.alvin.zima.deluge",
+      "title": "Deluge",
+      "tagline": "A lightweight and free BitTorrent client.",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "Deluge Team",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.deluge/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.deluge/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.deluge/meta.json",
+      "content_hash": "fe7ee329"
+    },
+    {
+      "id": "es.alvin.zima.dify",
+      "title": "Dify",
+      "tagline": "LLM App Development Platform",
+      "category": "AI",
+      "categories": [
+        "ai"
+      ],
+      "author": "IceWhaleTech",
+      "developer": "LangGenius",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/es.alvin.zima.dify/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.dify/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.dify/meta.json",
+      "content_hash": "fdc7c40a"
+    },
+    {
+      "id": "es.alvin.zima.discopanel",
+      "title": "DiscoPanel",
+      "tagline": "One-click Minecraft servers, modpacks and a built-in proxy",
+      "category": "Others",
+      "categories": [
+        "others"
+      ],
+      "author": "Alvin",
+      "developer": "Disco Haus",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.discopanel/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.discopanel/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.discopanel/meta.json",
+      "content_hash": "f378a24f"
+    },
+    {
+      "id": "es.alvin.zima.dispatcharr",
+      "title": "Dispatcharr",
+      "tagline": "IPTV Stream Management and DVR",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "yassinyl",
+      "developer": "Dispatcharr",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.dispatcharr/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.dispatcharr/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.dispatcharr/meta.json",
+      "content_hash": "47598fd6"
+    },
+    {
+      "id": "es.alvin.zima.dockge",
+      "title": "Dockge",
+      "tagline": "A fancy, easy-to-use self-hosted Docker Compose stack manager",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "Alvin",
+      "developer": "Louis Lam",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.dockge/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.dockge/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.dockge/meta.json",
+      "content_hash": "63fe5ee5"
+    },
+    {
+      "id": "es.alvin.zima.docmost",
+      "title": "Docmost",
+      "tagline": "A modern wiki and knowledge base for teams",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "docmost",
+      "developer": "docmost",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.docmost/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.docmost/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.docmost/meta.json",
+      "content_hash": "c523537c"
+    },
+    {
+      "id": "es.alvin.zima.docuseal",
+      "title": "DocuSeal",
+      "tagline": "Open-source document signing and form filling with audit trail",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "DocuSeal",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.docuseal/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.docuseal/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.docuseal/meta.json",
+      "content_hash": "d74f5a18"
+    },
+    {
+      "id": "es.alvin.zima.domoticz",
+      "title": "Domoticz",
+      "tagline": "Lightweight home automation system with a simple web UI",
+      "category": "Home",
+      "categories": [
+        "home"
+      ],
+      "author": "Alvin",
+      "developer": "Domoticz",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.domoticz/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.domoticz/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.domoticz/meta.json",
+      "content_hash": "31f73fae"
+    },
+    {
+      "id": "es.alvin.zima.donetick",
+      "title": "Donetick",
+      "tagline": "Chore and task tracker for individuals, families and groups",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "Donetick",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.donetick/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.donetick/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.donetick/meta.json",
+      "content_hash": "778c533f"
+    },
+    {
+      "id": "es.alvin.zima.downtify",
+      "title": "Downtify",
+      "tagline": "Download Spotify music with album art and metadata",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Henrique Sebastião",
+      "developer": "Henrique Sebastião",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.downtify/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.downtify/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.downtify/meta.json",
+      "content_hash": "d1b7491f"
+    },
+    {
+      "id": "es.alvin.zima.dozzle",
+      "title": "Dozzle",
+      "tagline": "Real-time log viewer for all your containers",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "Alvin",
+      "developer": "Amir Raminfar",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.dozzle/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.dozzle/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.dozzle/meta.json",
+      "content_hash": "a9fea4f6"
+    },
+    {
+      "id": "es.alvin.zima.drawdb",
+      "title": "DrawDB",
+      "tagline": "Free online database diagram and SQL editor",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "Alvin",
+      "developer": "DrawDB",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.drawdb/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.drawdb/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.drawdb/meta.json",
+      "content_hash": "1c7c4741"
+    },
+    {
+      "id": "es.alvin.zima.drawio",
+      "title": "draw.io",
+      "tagline": "Professional diagramming and whiteboard editor, self-hosted",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "jgraph",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.drawio/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.drawio/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.drawio/meta.json",
+      "content_hash": "a21c383a"
+    },
+    {
+      "id": "es.alvin.zima.duckdns",
+      "title": "duckdns",
+      "tagline": "Dynamic DNS for your domain, supporting both IPv4 and IPv6",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "DuckDNS Team",
+      "developer": "DuckDNS Team",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.duckdns/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.duckdns/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.duckdns/meta.json",
+      "content_hash": "35d34110"
+    },
+    {
+      "id": "es.alvin.zima.dufs",
+      "title": "Dufs",
+      "tagline": "Static file server with WebDAV, upload and search",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "Dufs",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.dufs/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.dufs/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.dufs/meta.json",
+      "content_hash": "d559c199"
+    },
+    {
+      "id": "es.alvin.zima.duplicati",
+      "title": "Duplicati",
+      "tagline": "Store securely encrypted backups in the cloud!",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "duplicati",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.duplicati/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.duplicati/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.duplicati/meta.json",
+      "content_hash": "f8e73384"
+    },
+    {
+      "id": "es.alvin.zima.emby",
+      "title": "Emby",
+      "tagline": "Emby brings together your personal videos, music, photos, and live television.",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "Emby Team",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.emby/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.emby/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.emby/meta.json",
+      "content_hash": "fe77de94"
+    },
+    {
+      "id": "es.alvin.zima.emby-nvidia",
+      "title": "Emby(Nvidia GPU)",
+      "tagline": "TAKE YOUR MEDIA ANYWHERE WITH EMBY",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "Emby Team",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.emby-nvidia/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.emby-nvidia/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.emby-nvidia/meta.json",
+      "content_hash": "b8ce171f"
+    },
+    {
+      "id": "es.alvin.zima.embystat",
+      "title": "Embystat",
+      "tagline": "Calculate all kinds of statistics from your (local) Emby or Jellyfin server",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "Embystart Team",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.embystat/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.embystat/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.embystat/meta.json",
+      "content_hash": "d609dae4"
+    },
+    {
+      "id": "es.alvin.zima.emulatorjs",
+      "title": "emulatorjs",
+      "tagline": "emulatorjs",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "self",
+      "developer": "self",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.emulatorjs/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.emulatorjs/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.emulatorjs/meta.json",
+      "content_hash": "9696c5fb"
+    },
+    {
+      "id": "es.alvin.zima.esphome",
+      "title": "ESPHome",
+      "tagline": "Build and update ESP32/ESP8266 firmware from YAML",
+      "category": "Home",
+      "categories": [
+        "home"
+      ],
+      "author": "Alvin",
+      "developer": "ESPHome",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.esphome/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.esphome/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.esphome/meta.json",
+      "content_hash": "fe71b480"
+    },
+    {
+      "id": "es.alvin.zima.etherpad",
+      "title": "Etherpad",
+      "tagline": "Real-time collaborative document editor",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "CasaOS Community",
+      "developer": "Etherpad Foundation",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.etherpad/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.etherpad/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.etherpad/meta.json",
+      "content_hash": "bdfcdb74"
+    },
+    {
+      "id": "es.alvin.zima.excalidraw",
+      "title": "Excalidraw",
+      "tagline": "Virtual whiteboard for sketching hand-drawn like diagrams",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "excalidraw",
+      "developer": "excalidraw",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/es.alvin.zima.excalidraw/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.excalidraw/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.excalidraw/meta.json",
+      "content_hash": "fd230ef9"
+    },
+    {
+      "id": "es.alvin.zima.filebrowser-quantum",
+      "title": "FileBrowser Quantum",
+      "tagline": "Modern file manager for your server with a clean web UI",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "FileBrowser Quantum",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.filebrowser-quantum/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.filebrowser-quantum/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.filebrowser-quantum/meta.json",
+      "content_hash": "3470d348"
+    },
+    {
+      "id": "es.alvin.zima.filedrop",
+      "title": "FileDrop",
+      "tagline": "FileDrop is a free, open source file sharing service",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Noé Favier",
+      "developer": "Noé Favier (noe.favier@outlook.com)",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.filedrop/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.filedrop/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.filedrop/meta.json",
+      "content_hash": "bb9ab072"
+    },
+    {
+      "id": "es.alvin.zima.fileflows",
+      "title": "FileFlows",
+      "tagline": "File processing made easy!",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "FileFlows",
+      "developer": "FileFlows",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.fileflows/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.fileflows/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.fileflows/meta.json",
+      "content_hash": "1d10b5b9"
+    },
+    {
+      "id": "es.alvin.zima.firefly",
+      "title": "Firefly",
+      "tagline": "Firefly, the easiest using of WireGuard VPN server, plus version of wg-easy.",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "Cp0204",
+      "developer": "Safe3",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.firefly/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.firefly/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.firefly/meta.json",
+      "content_hash": "357a2cf5"
+    },
+    {
+      "id": "es.alvin.zima.firefly-iii",
+      "title": "Firefly III",
+      "tagline": "Self-hosted personal finance manager with double-entry bookkeeping",
+      "category": "Finance",
+      "categories": [
+        "finance"
+      ],
+      "author": "Alvin",
+      "developer": "Firefly III",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.firefly-iii/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.firefly-iii/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.firefly-iii/meta.json",
+      "content_hash": "444b5408"
+    },
+    {
+      "id": "es.alvin.zima.flaresolverr",
+      "title": "FlareSolverr",
+      "tagline": "FlareSolverr",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "calganaygun",
+      "developer": "calganaygun",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.flaresolverr/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.flaresolverr/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.flaresolverr/meta.json",
+      "content_hash": "52152fab"
+    },
+    {
+      "id": "es.alvin.zima.flatnotes",
+      "title": "Flatnotes",
+      "tagline": "Database-less Markdown notes app with full-text search",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "Flatnotes",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.flatnotes/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.flatnotes/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.flatnotes/meta.json",
+      "content_hash": "d93e3e26"
+    },
+    {
+      "id": "es.alvin.zima.flowiseai",
+      "title": "Flowise",
+      "tagline": "An open source generative AI development platform for building AI Agents and LLM workflows",
+      "category": "AI",
+      "categories": [
+        "ai"
+      ],
+      "author": "Flowise",
+      "developer": "Flowise",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/es.alvin.zima.flowiseai/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.flowiseai/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.flowiseai/meta.json",
+      "content_hash": "db38fe09"
+    },
+    {
+      "id": "es.alvin.zima.forgejo",
+      "title": "Forgejo",
+      "tagline": "Self-hosted lightweight Git forge with issues, packages and CI",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "Alvin",
+      "developer": "Forgejo",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.forgejo/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.forgejo/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.forgejo/meta.json",
+      "content_hash": "c4b9f095"
+    },
+    {
+      "id": "es.alvin.zima.freshrss",
+      "title": "FreshRSS",
+      "tagline": "A free, self-hostable news aggregator…",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "FreshRSS",
+      "developer": "FreshRSS",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.freshrss/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.freshrss/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.freshrss/meta.json",
+      "content_hash": "edf16fb0"
+    },
+    {
+      "id": "es.alvin.zima.frigate",
+      "title": "Frigate",
+      "tagline": "Monitor your security cameras with locally processed AI",
+      "category": "Home",
+      "categories": [
+        "home"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "Frigate",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.frigate/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.frigate/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.frigate/meta.json",
+      "content_hash": "642974b7"
+    },
+    {
+      "id": "es.alvin.zima.gameyfin",
+      "title": "Gameyfin",
+      "tagline": "Self-hosted video game library and launcher",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Alvin",
+      "developer": "Gameyfin",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.gameyfin/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.gameyfin/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.gameyfin/meta.json",
+      "content_hash": "435696fd"
+    },
+    {
+      "id": "es.alvin.zima.gateway-go",
+      "title": "gateway-go",
+      "tagline": "A third-party client for casaos and zimaOS, remote access management interface, remote access to installed applications.",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "iotserv",
+      "developer": "iotserv",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.gateway-go/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.gateway-go/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.gateway-go/meta.json",
+      "content_hash": "28474ac6"
+    },
+    {
+      "id": "es.alvin.zima.gitea",
+      "title": "Gitea",
+      "tagline": "Lightweight self-hosted Git with issues, packages and CI",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "Alvin",
+      "developer": "Gitea",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.gitea/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.gitea/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.gitea/meta.json",
+      "content_hash": "3be8abb1"
+    },
+    {
+      "id": "es.alvin.zima.glance",
+      "title": "Glance",
+      "tagline": "Fast, configurable start page with widgets and service feeds",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "Glance",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.glance/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.glance/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.glance/meta.json",
+      "content_hash": "901417a7"
+    },
+    {
+      "id": "es.alvin.zima.glances",
+      "title": "Glances",
+      "tagline": "Cross-platform monitoring tool.",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "joaobosconff",
+      "developer": "Nicolas Hennion",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.glances/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.glances/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.glances/meta.json",
+      "content_hash": "ab53f168"
+    },
+    {
+      "id": "es.alvin.zima.goatcounter",
+      "title": "GoatCounter",
+      "tagline": "Privacy-friendly web analytics without cookies",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "Alvin",
+      "developer": "GoatCounter",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.goatcounter/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.goatcounter/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.goatcounter/meta.json",
+      "content_hash": "e9a4f555"
+    },
+    {
+      "id": "es.alvin.zima.gokapi",
+      "title": "Gokapi",
+      "tagline": "Lightweight file sharing server with expiring download links",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "Gokapi",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.gokapi/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.gokapi/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.gokapi/meta.json",
+      "content_hash": "27c60f22"
+    },
+    {
+      "id": "es.alvin.zima.gonic",
+      "title": "Gonic",
+      "tagline": "Music streaming server compatible with Subsonic clients",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Alvin",
+      "developer": "Gonic",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.gonic/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.gonic/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.gonic/meta.json",
+      "content_hash": "abeda099"
+    },
+    {
+      "id": "es.alvin.zima.gopeed",
+      "title": "Gopeed",
+      "tagline": "Open source, lightweight, native, supports (HTTP, BitTorrent, Magnet, etc.) for downloading.",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "joaobosconff",
+      "developer": "GopeedLab",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.gopeed/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.gopeed/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.gopeed/meta.json",
+      "content_hash": "e0cad311"
+    },
+    {
+      "id": "es.alvin.zima.gotify",
+      "title": "Gotify",
+      "tagline": "Simple self-hosted server for sending and receiving push messages",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "Alvin",
+      "developer": "Gotify",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.gotify/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.gotify/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.gotify/meta.json",
+      "content_hash": "c3c305b3"
+    },
+    {
+      "id": "es.alvin.zima.grafana",
+      "title": "Grafana",
+      "tagline": "Grafana is a complete observability stack that allows you to monitor and analyze metrics, logs and traces. It allows you to query, visualize, alert on and understand your data no matter where it is stored.",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "grafana",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.grafana/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.grafana/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.grafana/meta.json",
+      "content_hash": "12399c31"
+    },
+    {
+      "id": "es.alvin.zima.grist",
+      "title": "Grist",
+      "tagline": "Spreadsheet-database hybrid for data and workflows",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "Grist",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.grist/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.grist/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.grist/meta.json",
+      "content_hash": "e2edf23c"
+    },
+    {
+      "id": "es.alvin.zima.grocy",
+      "title": "Grocy",
+      "tagline": "ERP for your household: stock, shopping, chores, recipes and more",
+      "category": "Home",
+      "categories": [
+        "home"
+      ],
+      "author": "Alvin",
+      "developer": "Grocy",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.grocy/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.grocy/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.grocy/meta.json",
+      "content_hash": "c7fd7340"
+    },
+    {
+      "id": "es.alvin.zima.guacamole",
+      "title": "Apache Guacamole",
+      "tagline": "Clientless remote desktop gateway for RDP, VNC and SSH",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "Alvin",
+      "developer": "Apache Guacamole",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.guacamole/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.guacamole/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.guacamole/meta.json",
+      "content_hash": "a5d68be1"
+    },
+    {
+      "id": "es.alvin.zima.handbrake",
+      "title": "handbrake",
+      "tagline": "Liberate your videos and unleash infinite possibilities.",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "self",
+      "developer": "self",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/es.alvin.zima.handbrake/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.handbrake/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.handbrake/meta.json",
+      "content_hash": "f3614edd"
+    },
+    {
+      "id": "es.alvin.zima.hedgedoc",
+      "title": "HedgeDoc",
+      "tagline": "Collaborative Markdown notes and diagrams in real time",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "HedgeDoc",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.hedgedoc/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.hedgedoc/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.hedgedoc/meta.json",
+      "content_hash": "67e9a68a"
+    },
+    {
+      "id": "es.alvin.zima.hermes",
+      "title": "Hermes",
+      "tagline": "A self-improving AI agent with memory, skills, messaging, and a web dashboard.",
+      "category": "AI",
+      "categories": [
+        "ai"
+      ],
+      "author": "Nous Research",
+      "developer": "Nous Research",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.hermes/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.hermes/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.hermes/meta.json",
+      "content_hash": "39813e70"
+    },
+    {
+      "id": "es.alvin.zima.hfs",
+      "title": "HFS",
+      "tagline": "Share files through your browser",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "rejetto",
+      "developer": "rejetto",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.hfs/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.hfs/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.hfs/meta.json",
+      "content_hash": "a72bd394"
+    },
+    {
+      "id": "es.alvin.zima.holoplay",
+      "title": "HoloPlay",
+      "tagline": "A web app to listen Youtube audio source.",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Alvin Store",
+      "developer": "Stéphane Richin",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.holoplay/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.holoplay/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.holoplay/meta.json",
+      "content_hash": "4e33a0e1"
+    },
+    {
+      "id": "es.alvin.zima.homarr",
+      "title": "Homarr",
+      "tagline": "Customizable homepage dashboard for your self-hosted services",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "Homarr",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.homarr/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.homarr/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.homarr/meta.json",
+      "content_hash": "012b5350"
+    },
+    {
+      "id": "es.alvin.zima.home-assistant",
+      "title": "Home Assistant",
+      "tagline": "Local-first home automation that puts your devices in one place",
+      "category": "Home",
+      "categories": [
+        "home"
+      ],
+      "author": "Alvin",
+      "developer": "Home Assistant",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.home-assistant/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.home-assistant/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.home-assistant/meta.json",
+      "content_hash": "03f38758"
+    },
+    {
+      "id": "es.alvin.zima.homebox",
+      "title": "HomeBox",
+      "tagline": "Home inventory: locations, labels, warranties and assets",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "HomeBox",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.homebox/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.homebox/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.homebox/meta.json",
+      "content_hash": "2c8f5168"
+    },
+    {
+      "id": "es.alvin.zima.homebridge",
+      "title": "Homebridge",
+      "tagline": "HomeKit support for the impatient.",
+      "category": "Home",
+      "categories": [
+        "home"
+      ],
+      "author": "UnderCurve",
+      "developer": "Homebridge",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.homebridge/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.homebridge/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.homebridge/meta.json",
+      "content_hash": "7931ef30"
+    },
+    {
+      "id": "es.alvin.zima.homelable",
+      "title": "Homelable",
+      "tagline": "Visual mapper and monitor for your homelab network",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "Alvin",
+      "developer": "Homelable",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.homelable/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.homelable/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.homelable/meta.json",
+      "content_hash": "1c10521a"
+    },
+    {
+      "id": "es.alvin.zima.homepage",
+      "title": "Homepage",
+      "tagline": "A modern, fast dashboard for all your services",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "Homepage",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.homepage/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.homepage/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.homepage/meta.json",
+      "content_hash": "1ff614f1"
+    },
+    {
+      "id": "es.alvin.zima.hugo",
+      "title": "Hugo",
+      "tagline": "The world's fastest framework for building websites",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "gohugoio",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.hugo/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.hugo/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.hugo/meta.json",
+      "content_hash": "c16f5f73"
+    },
+    {
+      "id": "es.alvin.zima.ihatemoney",
+      "title": "I Hate Money",
+      "tagline": "Shared expense tracking for groups and trips",
+      "category": "Finance",
+      "categories": [
+        "finance"
+      ],
+      "author": "Alvin",
+      "developer": "I Hate Money",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.ihatemoney/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.ihatemoney/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.ihatemoney/meta.json",
+      "content_hash": "8cd7bd8f"
+    },
+    {
+      "id": "es.alvin.zima.immich",
+      "title": "Immich",
+      "tagline": "Self-hosted photo and video backup with AI search",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Alvin",
+      "developer": "Immich",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.immich/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.immich/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.immich/meta.json",
+      "content_hash": "967de169"
+    },
+    {
+      "id": "es.alvin.zima.index-tts",
+      "title": "Index-TTS",
+      "tagline": "An Industrial-Level Controllable and Efficient Zero-Shot Text-To-Speech System",
+      "category": "AI",
+      "categories": [
+        "ai"
+      ],
+      "author": "index-tts",
+      "developer": "icewhaletech",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/es.alvin.zima.index-tts/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.index-tts/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.index-tts/meta.json",
+      "content_hash": "819ef451"
+    },
+    {
+      "id": "es.alvin.zima.index-tts-nvidia",
+      "title": "Index-TTS(Nvidia GPU)",
+      "tagline": "An Industrial-Level Controllable and Efficient Zero-Shot Text-To-Speech System",
+      "category": "AI",
+      "categories": [
+        "ai"
+      ],
+      "author": "index-tts",
+      "developer": "icewhaletech",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/es.alvin.zima.index-tts-nvidia/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.index-tts-nvidia/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.index-tts-nvidia/meta.json",
+      "content_hash": "5022067e"
+    },
+    {
+      "id": "es.alvin.zima.it-tools",
+      "title": "IT-Tools",
+      "tagline": "70+ handy developer and sysadmin utilities in one page",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "Alvin",
+      "developer": "Corentin Thomasset",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.it-tools/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.it-tools/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.it-tools/meta.json",
+      "content_hash": "e83eeb54"
+    },
+    {
+      "id": "es.alvin.zima.jackett",
+      "title": "Jackett",
+      "tagline": "Jackett works as a proxy server",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "Jackett",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.jackett/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.jackett/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.jackett/meta.json",
+      "content_hash": "f7b909d7"
+    },
+    {
+      "id": "es.alvin.zima.jdownloader2",
+      "title": "JDownloader2",
+      "tagline": "Free & open-source download management tool",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Fabio Tea",
+      "developer": "jdownloader",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.jdownloader2/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.jdownloader2/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.jdownloader2/meta.json",
+      "content_hash": "60c727a3"
+    },
+    {
+      "id": "es.alvin.zima.jellyfin",
+      "title": "Jellyfin",
+      "tagline": "Free media server for films, series, music and photos",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Alvin",
+      "developer": "Jellyfin",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.jellyfin/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.jellyfin/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.jellyfin/meta.json",
+      "content_hash": "50607e1f"
+    },
+    {
+      "id": "es.alvin.zima.jellyseerr",
+      "title": "Jellyseerr",
+      "tagline": "Jellyseerr is a free and open source software application for managing requests for your media library.",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Fallenbagel",
+      "developer": "Fallenbagel",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.jellyseerr/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.jellyseerr/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.jellyseerr/meta.json",
+      "content_hash": "cfae5980"
+    },
+    {
+      "id": "es.alvin.zima.jellystat",
+      "title": "Jellystat",
+      "tagline": "Analytics and watch statistics for your Jellyfin server",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Alvin",
+      "developer": "Jellystat",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.jellystat/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.jellystat/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.jellystat/meta.json",
+      "content_hash": "df9ab4c6"
+    },
+    {
+      "id": "es.alvin.zima.jenkin",
+      "title": "Jenkins CI/CD",
+      "tagline": "Jenkins Continuous Integration and Delivery server.",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "bepp-boop",
+      "developer": "bepp-boop",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.jenkin/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.jenkin/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.jenkin/meta.json",
+      "content_hash": "bfbbfedd"
+    },
+    {
+      "id": "es.alvin.zima.jupyter",
+      "title": "JupyterLab",
+      "tagline": "Interactive notebooks and Python data science in your browser",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "Alvin",
+      "developer": "Project Jupyter",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.jupyter/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.jupyter/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.jupyter/meta.json",
+      "content_hash": "7fc31d7f"
+    },
+    {
+      "id": "es.alvin.zima.kanboard",
+      "title": "Kanboard",
+      "tagline": "Simple Kanban project management with SQLite",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "Kanboard",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.kanboard/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.kanboard/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.kanboard/meta.json",
+      "content_hash": "0edca621"
+    },
+    {
+      "id": "es.alvin.zima.karakeep",
+      "title": "Karakeep",
+      "tagline": "The Bookmark Everything App",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "karakeep",
+      "developer": "karakeep-app",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.karakeep/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.karakeep/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.karakeep/meta.json",
+      "content_hash": "c970230e"
+    },
+    {
+      "id": "es.alvin.zima.kavita",
+      "title": "Kavita",
+      "tagline": "Kavita is a free and open source web based Comic and Book Server.",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "jvmilazz0",
+      "developer": "jvmilazz0",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.kavita/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.kavita/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.kavita/meta.json",
+      "content_hash": "167bbddd"
+    },
+    {
+      "id": "es.alvin.zima.komga",
+      "title": "Komga",
+      "tagline": "Komga is a media server for your comics, mangas, BDs, magazines and eBooks.",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "gotson",
+      "developer": "gotson",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.komga/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.komga/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.komga/meta.json",
+      "content_hash": "4da3bac0"
+    },
+    {
+      "id": "es.alvin.zima.labelstudio",
+      "title": "Label Studio",
+      "tagline": "Label Studio is an open source data labeling tool. It lets you label data types like audio, text, images, videos, and time series with a simple and straightforward UI and export to various model formats. It can be used to prepare raw data or improve existing training data to get more accurate ML models.",
+      "category": "AI",
+      "categories": [
+        "ai"
+      ],
+      "author": "CorrectRoadH",
+      "developer": "Yidadaa",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.labelstudio/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.labelstudio/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.labelstudio/meta.json",
+      "content_hash": "3e1c4ec6"
+    },
+    {
+      "id": "es.alvin.zima.langflow",
+      "title": "Langflow",
+      "tagline": "Open-source UI for building and debugging multi-agent and RAG applications",
+      "category": "AI",
+      "categories": [
+        "ai"
+      ],
+      "author": "langflowai",
+      "developer": "langflowai",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/es.alvin.zima.langflow/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.langflow/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.langflow/meta.json",
+      "content_hash": "fd71a680"
+    },
+    {
+      "id": "es.alvin.zima.lazylibrarian",
+      "title": "Lazylibrarian",
+      "tagline": "eBook Auto Downloader",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "Lazylibrarian Team",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.lazylibrarian/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.lazylibrarian/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.lazylibrarian/meta.json",
+      "content_hash": "dfd74615"
+    },
+    {
+      "id": "es.alvin.zima.lemonade",
+      "title": "Lemonade Server",
+      "tagline": "Local AI server with chat, coding, speech and vision models",
+      "category": "AI",
+      "categories": [
+        "ai"
+      ],
+      "author": "Alvin",
+      "developer": "Lemonade Server",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/es.alvin.zima.lemonade/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.lemonade/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.lemonade/meta.json",
+      "content_hash": "d5e67b33"
+    },
+    {
+      "id": "es.alvin.zima.librechat",
+      "title": "LibreChat",
+      "tagline": "A full-featured, open-source AI chat interface",
+      "category": "AI",
+      "categories": [
+        "ai"
+      ],
+      "author": "LibreChat",
+      "developer": "LibreChat",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/es.alvin.zima.librechat/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.librechat/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.librechat/meta.json",
+      "content_hash": "66f1388a"
+    },
+    {
+      "id": "es.alvin.zima.libredbstudio",
+      "title": "LibreDB Studio",
+      "tagline": "Open-source self-hosted SQL IDE.",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "libredb",
+      "developer": "libredb",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.libredbstudio/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.libredbstudio/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.libredbstudio/meta.json",
+      "content_hash": "c12b3dfc"
+    },
+    {
+      "id": "es.alvin.zima.libretranslate",
+      "title": "LibreTranslate",
+      "tagline": "Self-hosted open-source machine translation API and web UI",
+      "category": "AI",
+      "categories": [
+        "ai"
+      ],
+      "author": "Alvin",
+      "developer": "LibreTranslate",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.libretranslate/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.libretranslate/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.libretranslate/meta.json",
+      "content_hash": "54013c2e"
+    },
+    {
+      "id": "es.alvin.zima.lidarr",
+      "title": "Lidarr",
+      "tagline": "Music collection manager for Usenet and BitTorrent users",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "lidarr Team",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.lidarr/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.lidarr/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.lidarr/meta.json",
+      "content_hash": "2fd3b6d1"
+    },
+    {
+      "id": "es.alvin.zima.linkding",
+      "title": "linkding",
+      "tagline": "Minimal bookmark manager with tags, search and archiving",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "linkding",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.linkding/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.linkding/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.linkding/meta.json",
+      "content_hash": "ae3c750d"
+    },
+    {
+      "id": "es.alvin.zima.linkstack",
+      "title": "LinkStack",
+      "tagline": "Self-hosted link-in-bio page and social links manager",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "LinkStack",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.linkstack/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.linkstack/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.linkstack/meta.json",
+      "content_hash": "52cd36af"
+    },
+    {
+      "id": "es.alvin.zima.linkwarden",
+      "title": "Linkwarden",
+      "tagline": "Self-hosted collaborative bookmark manager to collect, read, annotate, and fully preserve what matters, all in one place.",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "linkwarden",
+      "developer": "linkwarden",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.linkwarden/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.linkwarden/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.linkwarden/meta.json",
+      "content_hash": "0ee6356e"
+    },
+    {
+      "id": "es.alvin.zima.llama-cpp",
+      "title": "llama.cpp",
+      "tagline": "Run GGUF LLMs locally with GPU acceleration",
+      "category": "AI",
+      "categories": [
+        "ai"
+      ],
+      "author": "Alvin Store",
+      "developer": "Alvin Store",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.llama-cpp/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.llama-cpp/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.llama-cpp/meta.json",
+      "content_hash": "adda827f"
+    },
+    {
+      "id": "es.alvin.zima.llama-factory-nvidia",
+      "title": "LLaMA Factory(Nvidia GPU)",
+      "tagline": "Unified LLM Fine-Tuning with 100+ Models",
+      "category": "AI",
+      "categories": [
+        "ai"
+      ],
+      "author": "hiyouga",
+      "developer": "hiyouga",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/es.alvin.zima.llama-factory-nvidia/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.llama-factory-nvidia/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.llama-factory-nvidia/meta.json",
+      "content_hash": "fb3e9206"
+    },
+    {
+      "id": "es.alvin.zima.logseq",
+      "title": "Logseq",
+      "tagline": "A privacy-first, open-source platform for knowledge management and collaboration.",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "Logseq  Team",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.logseq/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.logseq/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.logseq/meta.json",
+      "content_hash": "0cd1a989"
+    },
+    {
+      "id": "es.alvin.zima.lubelogger",
+      "title": "LubeLogger",
+      "tagline": "Vehicle maintenance, fuel and service history tracker",
+      "category": "Finance",
+      "categories": [
+        "finance"
+      ],
+      "author": "Alvin",
+      "developer": "LubeLogger",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.lubelogger/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.lubelogger/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.lubelogger/meta.json",
+      "content_hash": "ef22a7fd"
+    },
+    {
+      "id": "es.alvin.zima.lucky",
+      "title": "Lucky",
+      "tagline": "Powerful networking tool",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "IceWhaleTech",
+      "developer": "gdy666",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.lucky/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.lucky/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.lucky/meta.json",
+      "content_hash": "7798a123"
+    },
+    {
+      "id": "es.alvin.zima.lyrionmusicserver",
+      "title": "LyrionMusicServer",
+      "tagline": "Lyrion Music Server is a streaming audio server for Squeezebox audio players.",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "lmscommunity",
+      "developer": "LMS-Community",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.lyrionmusicserver/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.lyrionmusicserver/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.lyrionmusicserver/meta.json",
+      "content_hash": "a5855c2a"
+    },
+    {
+      "id": "es.alvin.zima.mailpit",
+      "title": "Mailpit",
+      "tagline": "Email and SMTP testing tool with a modern web UI",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "Alvin",
+      "developer": "Mailpit",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.mailpit/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.mailpit/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.mailpit/meta.json",
+      "content_hash": "aa117bcc"
+    },
+    {
+      "id": "es.alvin.zima.maintainerr",
+      "title": "Maintainerr",
+      "tagline": "Automated media library cleanup and collection rules for Plex and Jellyfin",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Alvin",
+      "developer": "Maintainerr",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.maintainerr/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.maintainerr/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.maintainerr/meta.json",
+      "content_hash": "1f7e763a"
+    },
+    {
+      "id": "es.alvin.zima.maloja",
+      "title": "Maloja",
+      "tagline": "Self-hosted music scrobbling and listening history",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Alvin",
+      "developer": "Maloja",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.maloja/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.maloja/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.maloja/meta.json",
+      "content_hash": "3fba7a18"
+    },
+    {
+      "id": "es.alvin.zima.mariadb",
+      "title": "MariaDB",
+      "tagline": "MariaDB Server is one of the most popular database servers in the world. It's made by the original developers of MySQL and guaranteed to stay open source.",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "WisdomSky",
+      "developer": "MariaDB Foundation",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.mariadb/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.mariadb/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.mariadb/meta.json",
+      "content_hash": "bd8245fe"
+    },
+    {
+      "id": "es.alvin.zima.may",
+      "title": "May",
+      "tagline": "Vehicle costs, fuel, charging, trips and maintenance tracker",
+      "category": "Finance",
+      "categories": [
+        "finance"
+      ],
+      "author": "Alvin",
+      "developer": "May",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.may/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.may/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.may/meta.json",
+      "content_hash": "5120e4c1"
+    },
+    {
+      "id": "es.alvin.zima.maybe",
+      "title": "Maybe",
+      "tagline": "Personal finance management application",
+      "category": "Finance",
+      "categories": [
+        "finance"
+      ],
+      "author": "maybe-finance",
+      "developer": "maybe-finance",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.maybe/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.maybe/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.maybe/meta.json",
+      "content_hash": "ed33ff7c"
+    },
+    {
+      "id": "es.alvin.zima.mealie",
+      "title": "Mealie",
+      "tagline": "Recipe manager and meal planner with automatic web import",
+      "category": "Home",
+      "categories": [
+        "home"
+      ],
+      "author": "Alvin",
+      "developer": "Mealie",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.mealie/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.mealie/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.mealie/meta.json",
+      "content_hash": "169ee69e"
+    },
+    {
+      "id": "es.alvin.zima.medusa",
+      "title": "Medusa",
+      "tagline": "Medusa",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Jason McFeetors",
+      "developer": "pyMedusa (https://github.com/pymedusa)",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.medusa/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.medusa/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.medusa/meta.json",
+      "content_hash": "92f23d34"
+    },
+    {
+      "id": "es.alvin.zima.memos",
+      "title": "Memos",
+      "tagline": "A lightweight, self-hosted notes and micro-blogging app",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "Memos",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.memos/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.memos/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.memos/meta.json",
+      "content_hash": "1bad1590"
+    },
+    {
+      "id": "es.alvin.zima.meshcentral",
+      "title": "MeshCentral",
+      "tagline": "Remote device management and monitoring platform",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "Alvin",
+      "developer": "MeshCentral",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.meshcentral/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.meshcentral/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.meshcentral/meta.json",
+      "content_hash": "586b5069"
+    },
+    {
+      "id": "es.alvin.zima.metabase",
+      "title": "Metabase",
+      "tagline": "Open-source BI: ask questions and build dashboards without SQL",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "Alvin",
+      "developer": "Metabase",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.metabase/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.metabase/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.metabase/meta.json",
+      "content_hash": "94d0e086"
+    },
+    {
+      "id": "es.alvin.zima.metube",
+      "title": "MeTube",
+      "tagline": "Web UI for yt-dlp: download video and audio from YouTube and 1000+ sites",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Alvin",
+      "developer": "MeTube",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.metube/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.metube/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.metube/meta.json",
+      "content_hash": "7c9b98a1"
+    },
+    {
+      "id": "es.alvin.zima.minecraft-server",
+      "title": "Minecraft Server",
+      "tagline": "A ready-to-play Java Edition server (Paper, Fabric, Forge...)",
+      "category": "Others",
+      "categories": [
+        "others"
+      ],
+      "author": "Alvin",
+      "developer": "itzg",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.minecraft-server/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.minecraft-server/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.minecraft-server/meta.json",
+      "content_hash": "4f4eb4b5"
+    },
+    {
+      "id": "es.alvin.zima.mineos",
+      "title": "MineOS",
+      "tagline": "Free and easy to use Minecraft server management tool.",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Chàra Rose",
+      "developer": "hexparrot",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/es.alvin.zima.mineos/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.mineos/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.mineos/meta.json",
+      "content_hash": "0c23c861"
+    },
+    {
+      "id": "es.alvin.zima.miniflux",
+      "title": "Miniflux",
+      "tagline": "Minimalist and fast RSS/Atom feed reader with PostgreSQL",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "Miniflux",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.miniflux/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.miniflux/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.miniflux/meta.json",
+      "content_hash": "4d4ccd29"
+    },
+    {
+      "id": "es.alvin.zima.minio",
+      "title": "MinIO",
+      "tagline": "High-performance S3-compatible object storage you host yourself",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "Alvin",
+      "developer": "MinIO",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.minio/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.minio/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.minio/meta.json",
+      "content_hash": "4b1677af"
+    },
+    {
+      "id": "es.alvin.zima.miniserve",
+      "title": "miniserve",
+      "tagline": "Simple web file server and directory browser",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "miniserve",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.miniserve/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.miniserve/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.miniserve/meta.json",
+      "content_hash": "4547ef29"
+    },
+    {
+      "id": "es.alvin.zima.mongo",
+      "title": "MongoDB",
+      "tagline": "A free and open-source cross-platform document-oriented database program. Classified as a NoSQL database program, MongoDB uses JSON-like documents with schemata.",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "WisdomSky",
+      "developer": "MongoDB Inc.",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.mongo/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.mongo/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.mongo/meta.json",
+      "content_hash": "42482eba"
+    },
+    {
+      "id": "es.alvin.zima.mongodb4",
+      "title": "MongoDB 4",
+      "tagline": "A free and open-source cross-platform document-oriented database program. Classified as a NoSQL database program, MongoDB uses JSON-like documents with schemata.",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "WisdomSky",
+      "developer": "MongoDB Inc.",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.mongodb4/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.mongodb4/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.mongodb4/meta.json",
+      "content_hash": "63347ac7"
+    },
+    {
+      "id": "es.alvin.zima.monica",
+      "title": "Monica",
+      "tagline": "A Personal Relationship Management tool to help you document your social life.",
+      "category": "Social",
+      "categories": [
+        "social"
+      ],
+      "author": "monica",
+      "developer": "monica",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.monica/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.monica/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.monica/meta.json",
+      "content_hash": "677b43ad"
+    },
+    {
+      "id": "es.alvin.zima.mosquitto",
+      "title": "Eclipse Mosquitto",
+      "tagline": "Lightweight MQTT broker for your smart home",
+      "category": "Home",
+      "categories": [
+        "home"
+      ],
+      "author": "Alvin",
+      "developer": "Eclipse Mosquitto",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.mosquitto/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.mosquitto/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.mosquitto/meta.json",
+      "content_hash": "d56a2b16"
+    },
+    {
+      "id": "es.alvin.zima.motioneye",
+      "title": "Motioneye",
+      "tagline": "A web frontend for the motion daemon.",
+      "category": "Home",
+      "categories": [
+        "home"
+      ],
+      "author": "f4bio",
+      "developer": "Motioneye",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/es.alvin.zima.motioneye/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.motioneye/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.motioneye/meta.json",
+      "content_hash": "0353533e"
+    },
+    {
+      "id": "es.alvin.zima.musicgrabber",
+      "title": "MusicGrabber",
+      "tagline": "Search once and download individual music tracks with tags and covers",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Alvin",
+      "developer": "MusicGrabber",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.musicgrabber/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.musicgrabber/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.musicgrabber/meta.json",
+      "content_hash": "e597bd77"
+    },
+    {
+      "id": "es.alvin.zima.myip",
+      "title": "MyIP",
+      "tagline": "What is my IP: public IP, geolocation and network tools",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "Alvin",
+      "developer": "MyIP",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.myip/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.myip/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.myip/meta.json",
+      "content_hash": "cdadcb50"
+    },
+    {
+      "id": "es.alvin.zima.mylar3",
+      "title": "Mylar3",
+      "tagline": "Automatic comic book (cbr/cbz) downloader",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "Mylar3 Team",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.mylar3/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.mylar3/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.mylar3/meta.json",
+      "content_hash": "3d4b5fff"
+    },
+    {
+      "id": "es.alvin.zima.myspeed",
+      "title": "MySpeed",
+      "tagline": "Analysis software that shows your internet speed for up to 30 days.",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "joaobosconff",
+      "developer": "Mathias Wagner",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.myspeed/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.myspeed/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.myspeed/meta.json",
+      "content_hash": "aff85256"
+    },
+    {
+      "id": "es.alvin.zima.n8n",
+      "title": "n8n",
+      "tagline": "Workflow automation tool",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "YoussofKhawaja",
+      "developer": "n8n",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.n8n/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.n8n/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.n8n/meta.json",
+      "content_hash": "28c9a3a9"
+    },
+    {
+      "id": "es.alvin.zima.nametag",
+      "title": "Nametag",
+      "tagline": "A personal CRM for the people in your life",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Matto Godoy",
+      "developer": "Matto Godoy",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.nametag/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.nametag/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.nametag/meta.json",
+      "content_hash": "2576906d"
+    },
+    {
+      "id": "es.alvin.zima.navidrome",
+      "title": "Navidrome",
+      "tagline": "Your personal music streaming server",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Alvin",
+      "developer": "The Navidrome Authors",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.navidrome/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.navidrome/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.navidrome/meta.json",
+      "content_hash": "bd5bcf96"
+    },
+    {
+      "id": "es.alvin.zima.netbird",
+      "title": "NetBird",
+      "tagline": "Connect your devices into a secure WireGuard®-based overlay network with SSO, MFA and granular access controls.",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "NetBird Team",
+      "developer": "NetBird GmbH",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.netbird/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.netbird/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.netbird/meta.json",
+      "content_hash": "e3155972"
+    },
+    {
+      "id": "es.alvin.zima.netbootxyz",
+      "title": "netboot.xyz",
+      "tagline": "Network boot server to install operating systems and rescue tools over PXE",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "Alvin",
+      "developer": "netboot.xyz",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.netbootxyz/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.netbootxyz/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.netbootxyz/meta.json",
+      "content_hash": "bc323be3"
+    },
+    {
+      "id": "es.alvin.zima.netdata",
+      "title": "Netdata",
+      "tagline": "Real-time Performance Monitoring",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "f4bio",
+      "developer": "f4bio",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.netdata/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.netdata/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.netdata/meta.json",
+      "content_hash": "5db5ba22"
+    },
+    {
+      "id": "es.alvin.zima.netronome",
+      "title": "Netronome",
+      "tagline": "Monitor, analyze, and alert on network performance.",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "autobrr",
+      "developer": "autobrr",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.netronome/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.netronome/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.netronome/meta.json",
+      "content_hash": "f3d64c67"
+    },
+    {
+      "id": "es.alvin.zima.nextcloud",
+      "title": "Nextcloud",
+      "tagline": "Content collaboration platform",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "Nextcloud",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.nextcloud/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.nextcloud/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.nextcloud/meta.json",
+      "content_hash": "d70a141b"
+    },
+    {
+      "id": "es.alvin.zima.nextdash",
+      "title": "nextDash",
+      "tagline": "Keyboard-driven start page for bookmarks with widgets and link checks",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "nextDash",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.nextdash/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.nextdash/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.nextdash/meta.json",
+      "content_hash": "e7be7c20"
+    },
+    {
+      "id": "es.alvin.zima.nginx-proxy-manager",
+      "title": "Nginx Proxy Manager",
+      "tagline": "Friendly reverse proxy with free SSL certificates",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "Alvin",
+      "developer": "Nginx Proxy Manager",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.nginx-proxy-manager/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.nginx-proxy-manager/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.nginx-proxy-manager/meta.json",
+      "content_hash": "abac6161"
+    },
+    {
+      "id": "es.alvin.zima.nocodb",
+      "title": "NocoDB",
+      "tagline": "Airtable alternative: turn any database into a smart spreadsheet",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "Alvin",
+      "developer": "NocoDB",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.nocodb/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.nocodb/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.nocodb/meta.json",
+      "content_hash": "c0d6f292"
+    },
+    {
+      "id": "es.alvin.zima.node-red",
+      "title": "Node-RED",
+      "tagline": "Low-code programming for event-driven applications",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "Node-RED",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.node-red/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.node-red/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.node-red/meta.json",
+      "content_hash": "b072d436"
+    },
+    {
+      "id": "es.alvin.zima.ntfy",
+      "title": "ntfy",
+      "tagline": "Send push notifications to your phone or desktop via simple HTTP",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "Alvin",
+      "developer": "ntfy",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.ntfy/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.ntfy/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.ntfy/meta.json",
+      "content_hash": "9bb741e6"
+    },
+    {
+      "id": "es.alvin.zima.nzbfast",
+      "title": "nzbfast",
+      "tagline": "Fast Usenet downloader with a SABnzbd-compatible API",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "nzbfast",
+      "developer": "nzbfast",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.nzbfast/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.nzbfast/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.nzbfast/meta.json",
+      "content_hash": "4789062a"
+    },
+    {
+      "id": "es.alvin.zima.nzbget",
+      "title": "Nzbget",
+      "tagline": "Efficient Usenet downloader",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "Nzbget Team",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.nzbget/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.nzbget/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.nzbget/meta.json",
+      "content_hash": "067b1b57"
+    },
+    {
+      "id": "es.alvin.zima.obsidian",
+      "title": "Obsidian",
+      "tagline": "Obsidian is a knowledge management app for creating, linking, and visually organizing Markdown notes.",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "linuxserver",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.obsidian/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.obsidian/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.obsidian/meta.json",
+      "content_hash": "44bb2a5b"
+    },
+    {
+      "id": "es.alvin.zima.octoprint",
+      "title": "OctoPrint",
+      "tagline": "The snappy web interface for controlling your 3D printer",
+      "category": "Home",
+      "categories": [
+        "home"
+      ],
+      "author": "Alvin",
+      "developer": "OctoPrint",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.octoprint/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.octoprint/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.octoprint/meta.json",
+      "content_hash": "eb7453fa"
+    },
+    {
+      "id": "es.alvin.zima.ollama",
+      "title": "Ollama",
+      "tagline": "Run open LLMs locally with a simple CLI and REST API",
+      "category": "AI",
+      "categories": [
+        "ai"
+      ],
+      "author": "Alvin",
+      "developer": "Ollama",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.ollama/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.ollama/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.ollama/meta.json",
+      "content_hash": "a2ebbfad"
+    },
+    {
+      "id": "es.alvin.zima.ombi",
+      "title": "Ombi",
+      "tagline": "Friendly media request tool, automatically syncs with your media servers!",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "Sabnzbd Team",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.ombi/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.ombi/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.ombi/meta.json",
+      "content_hash": "9130a2a5"
+    },
+    {
+      "id": "es.alvin.zima.omni-tools",
+      "title": "OmniTools",
+      "tagline": "Self-hosted collection of everyday developer, text and media tools",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "Alvin",
+      "developer": "OmniTools",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.omni-tools/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.omni-tools/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.omni-tools/meta.json",
+      "content_hash": "e1a56189"
+    },
+    {
+      "id": "es.alvin.zima.onlyoffice",
+      "title": "ONLYOFFICE Docs",
+      "tagline": "Collaborative online editors for documents, spreadsheets and presentations",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "ONLYOFFICE",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.onlyoffice/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.onlyoffice/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.onlyoffice/meta.json",
+      "content_hash": "2dd12673"
+    },
+    {
+      "id": "es.alvin.zima.open-webui",
+      "title": "Open WebUI + Ollama",
+      "tagline": "ChatGPT-style private AI chat with local models",
+      "category": "AI",
+      "categories": [
+        "ai"
+      ],
+      "author": "Alvin",
+      "developer": "Open WebUI + Ollama",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.open-webui/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.open-webui/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.open-webui/meta.json",
+      "content_hash": "dc4f702f"
+    },
+    {
+      "id": "es.alvin.zima.openclaw",
+      "title": "OpenClaw",
+      "tagline": "OpenClaw is a personal AI assistant you run on your own devices",
+      "category": "AI",
+      "categories": [
+        "ai"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "OpenClaw",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.openclaw/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.openclaw/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.openclaw/meta.json",
+      "content_hash": "9f665dbb"
+    },
+    {
+      "id": "es.alvin.zima.openhab",
+      "title": "OpenHAB",
+      "tagline": "Empowering the smart home",
+      "category": "Home",
+      "categories": [
+        "home"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "openHAB",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.openhab/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.openhab/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.openhab/meta.json",
+      "content_hash": "966691ba"
+    },
+    {
+      "id": "es.alvin.zima.openhands",
+      "title": "OpenHands",
+      "tagline": "Open-source AI-powered coding assistant",
+      "category": "AI",
+      "categories": [
+        "ai"
+      ],
+      "author": "All-Hands-AI",
+      "developer": "All-Hands-AI",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/es.alvin.zima.openhands/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.openhands/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.openhands/meta.json",
+      "content_hash": "0121b912"
+    },
+    {
+      "id": "es.alvin.zima.openlist",
+      "title": "OpenList",
+      "tagline": "Mount your cloud drive on your home NAS",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "OpenList Team",
+      "developer": "OpenListTeam",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.openlist/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.openlist/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.openlist/meta.json",
+      "content_hash": "763d6460"
+    },
+    {
+      "id": "es.alvin.zima.openproject",
+      "title": "OpenProject",
+      "tagline": "Project management with Gantt, boards, wiki, time and costs",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "OpenProject",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.openproject/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.openproject/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.openproject/meta.json",
+      "content_hash": "619ce7e5"
+    },
+    {
+      "id": "es.alvin.zima.openspeedtest",
+      "title": "OpenSpeedTest",
+      "tagline": "HTML5 Network Speed Test Server.",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "OpenSpeedTest",
+      "developer": "OpenSpeedTest",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.openspeedtest/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.openspeedtest/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.openspeedtest/meta.json",
+      "content_hash": "0cc8cc66"
+    },
+    {
+      "id": "es.alvin.zima.opentodo",
+      "title": "OpenTodo",
+      "tagline": "Open-source task manager with projects, boards and offline apps",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "OpenTodo",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.opentodo/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.opentodo/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.opentodo/meta.json",
+      "content_hash": "44cfe83f"
+    },
+    {
+      "id": "es.alvin.zima.opodsync",
+      "title": "oPodSync",
+      "tagline": "Podcast synchronization service",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "ganeshlab",
+      "developer": "ganeshlab",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.opodsync/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.opodsync/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.opodsync/meta.json",
+      "content_hash": "ed520120"
+    },
+    {
+      "id": "es.alvin.zima.overseerr",
+      "title": "Overseerr",
+      "tagline": "Overseerr is a request management and media discovery tool built to work with your existing Plex ecosystem.",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "WisdomSky",
+      "developer": "LinuxServer.io",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.overseerr/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.overseerr/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.overseerr/meta.json",
+      "content_hash": "b6cfe6b9"
+    },
+    {
+      "id": "es.alvin.zima.owncast",
+      "title": "Owncast",
+      "tagline": "Self-hosted live video streaming server with chat",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Alvin",
+      "developer": "Owncast",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.owncast/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.owncast/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.owncast/meta.json",
+      "content_hash": "acfb0f55"
+    },
+    {
+      "id": "es.alvin.zima.paperclip",
+      "title": "Paperclip",
+      "tagline": "AI agent workspace with persistent projects and authenticated web UI",
+      "category": "AI",
+      "categories": [
+        "ai"
+      ],
+      "author": "Alvin",
+      "developer": "Paperclip",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.paperclip/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.paperclip/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.paperclip/meta.json",
+      "content_hash": "6b9119c1"
+    },
+    {
+      "id": "es.alvin.zima.paperless-ngx",
+      "title": "Paperless-ngx",
+      "tagline": "Scan, OCR and find every document you own",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "Paperless-ngx",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.paperless-ngx/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.paperless-ngx/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.paperless-ngx/meta.json",
+      "content_hash": "aff3b07b"
+    },
+    {
+      "id": "es.alvin.zima.papra",
+      "title": "Papra",
+      "tagline": "Document management with full-text search and OCR",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "Papra",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.papra/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.papra/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.papra/meta.json",
+      "content_hash": "6cdc7532"
+    },
+    {
+      "id": "es.alvin.zima.pdfding",
+      "title": "PdfDing",
+      "tagline": "Selfhosted PDF manager, viewer and editor",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "mrmn2",
+      "developer": "mrmn2",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.pdfding/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.pdfding/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.pdfding/meta.json",
+      "content_hash": "97eab230"
+    },
+    {
+      "id": "es.alvin.zima.peanut",
+      "title": "PeaNUT",
+      "tagline": "UPS monitoring and power outage notification system",
+      "category": "Home",
+      "categories": [
+        "home"
+      ],
+      "author": "brandawg93",
+      "developer": "brandawg93",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.peanut/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.peanut/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.peanut/meta.json",
+      "content_hash": "5d1c25b4"
+    },
+    {
+      "id": "es.alvin.zima.penpot",
+      "title": "Penpot",
+      "tagline": "Open-source design and prototyping platform for teams",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "Penpot",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.penpot/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.penpot/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.penpot/meta.json",
+      "content_hash": "f97a4966"
+    },
+    {
+      "id": "es.alvin.zima.petio",
+      "title": "Petio",
+      "tagline": "A third party companion app available to Plex server owners to allow their users to request, review and discover content.",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "WisdomSky",
+      "developer": "Petio Team",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.petio/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.petio/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.petio/meta.json",
+      "content_hash": "1d348fcb"
+    },
+    {
+      "id": "es.alvin.zima.pgadmin",
+      "title": "pgAdmin 4",
+      "tagline": "Feature-rich web administration tool for PostgreSQL",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "Alvin",
+      "developer": "pgAdmin",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.pgadmin/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.pgadmin/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.pgadmin/meta.json",
+      "content_hash": "7b8c1f90"
+    },
+    {
+      "id": "es.alvin.zima.photoprism",
+      "title": "PhotoPrism",
+      "tagline": "Browse Your Life in Images",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "PhotoPrism",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.photoprism/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.photoprism/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.photoprism/meta.json",
+      "content_hash": "f46d4091"
+    },
+    {
+      "id": "es.alvin.zima.phpmyadmin",
+      "title": "phpMyAdmin",
+      "tagline": "Web interface for managing MySQL and MariaDB databases",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "Alvin",
+      "developer": "phpMyAdmin",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.phpmyadmin/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.phpmyadmin/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.phpmyadmin/meta.json",
+      "content_hash": "5fbaf737"
+    },
+    {
+      "id": "es.alvin.zima.pihole",
+      "title": "Pi-hole",
+      "tagline": "Network-wide Ad Blocking",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "Pi-hole",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.pihole/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.pihole/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.pihole/meta.json",
+      "content_hash": "51293eb0"
+    },
+    {
+      "id": "es.alvin.zima.pinchflat",
+      "title": "Pinchflat",
+      "tagline": "Your next YouTube media manager",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "kieraneglin",
+      "developer": "kieraneglin",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/es.alvin.zima.pinchflat/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.pinchflat/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.pinchflat/meta.json",
+      "content_hash": "534e199f"
+    },
+    {
+      "id": "es.alvin.zima.pingvin-share",
+      "title": "Pingvin-Share",
+      "tagline": "Self-hosted file sharing with a modern web interface",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "stonith404",
+      "developer": "stonith404",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.pingvin-share/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.pingvin-share/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.pingvin-share/meta.json",
+      "content_hash": "3eb2df8b"
+    },
+    {
+      "id": "es.alvin.zima.planka",
+      "title": "Planka",
+      "tagline": "Kanban boards and project collaboration, open source and self-hosted",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "Planka",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.planka/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.planka/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.planka/meta.json",
+      "content_hash": "fbe6703d"
+    },
+    {
+      "id": "es.alvin.zima.playit-agent",
+      "title": "Playit Agent",
+      "tagline": "A free reverse proxy for tunneling services (not self-hosted).",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "mafen",
+      "developer": "Patrick Lorio",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.playit-agent/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.playit-agent/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.playit-agent/meta.json",
+      "content_hash": "a99a0d97"
+    },
+    {
+      "id": "es.alvin.zima.plex",
+      "title": "Plex",
+      "tagline": "Stream Movies & TV Shows",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "Plex",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.plex/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.plex/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.plex/meta.json",
+      "content_hash": "e6c46140"
+    },
+    {
+      "id": "es.alvin.zima.plex-nvidia",
+      "title": "Plex(Nvidia GPU)",
+      "tagline": "Stream Movies & TV Shows",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "Plex",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.plex-nvidia/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.plex-nvidia/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.plex-nvidia/meta.json",
+      "content_hash": "0a2a4622"
+    },
+    {
+      "id": "es.alvin.zima.plik",
+      "title": "Plik",
+      "tagline": "Temporary file upload and sharing service",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "Plik",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.plik/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.plik/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.plik/meta.json",
+      "content_hash": "0ea2f242"
+    },
+    {
+      "id": "es.alvin.zima.pocketbase",
+      "title": "PocketBase",
+      "tagline": "Open Source realtime backend in 1 file",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "Gani Georgiev",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/es.alvin.zima.pocketbase/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.pocketbase/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.pocketbase/meta.json",
+      "content_hash": "99e54e70"
+    },
+    {
+      "id": "es.alvin.zima.podfetch",
+      "title": "PodFetch",
+      "tagline": "Sleek podcast downloader with GPodder sync",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "SamTV12345",
+      "developer": "SamTV12345",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.podfetch/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.podfetch/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.podfetch/meta.json",
+      "content_hash": "7c1daf7e"
+    },
+    {
+      "id": "es.alvin.zima.portainer",
+      "title": "Portainer",
+      "tagline": "Lightweight Docker management UI",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "Cp0204",
+      "developer": "Portainer",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.portainer/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.portainer/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.portainer/meta.json",
+      "content_hash": "f8f7aa94"
+    },
+    {
+      "id": "es.alvin.zima.postgresql",
+      "title": "PostgreSQL",
+      "tagline": "PostgreSQL is an advanced, enterprise-class, and open-source relational database system. PostgreSQL supports both SQL (relational) and JSON (non-relational) querying.",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "WisdomSky",
+      "developer": "PostgreSQL Global Dev't Group",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.postgresql/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.postgresql/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.postgresql/meta.json",
+      "content_hash": "0afaeaf9"
+    },
+    {
+      "id": "es.alvin.zima.privatebin",
+      "title": "PrivateBin",
+      "tagline": "Minimalist pastebin where the server never sees your data",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "PrivateBin",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.privatebin/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.privatebin/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.privatebin/meta.json",
+      "content_hash": "1c78ca89"
+    },
+    {
+      "id": "es.alvin.zima.projectnomad",
+      "title": "Project NOMAD",
+      "tagline": "Knowledge that never goes offline",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "IceWhaleTech",
+      "developer": "Crosstalk Solutions",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/es.alvin.zima.projectnomad/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.projectnomad/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.projectnomad/meta.json",
+      "content_hash": "dbc84078"
+    },
+    {
+      "id": "es.alvin.zima.prometheus",
+      "title": "Prometheus",
+      "tagline": "Monitoring system and time-series database with PromQL",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "Alvin",
+      "developer": "Prometheus",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.prometheus/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.prometheus/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.prometheus/meta.json",
+      "content_hash": "55f9770c"
+    },
+    {
+      "id": "es.alvin.zima.prowlarr",
+      "title": "Prowlarr",
+      "tagline": "Indexer manager for Sonarr, Radarr and friends",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Alvin",
+      "developer": "Prowlarr",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.prowlarr/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.prowlarr/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.prowlarr/meta.json",
+      "content_hash": "708ee379"
+    },
+    {
+      "id": "es.alvin.zima.psitransfer",
+      "title": "PsiTransfer",
+      "tagline": "A simple, open-source file sharing host.",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "psitrax",
+      "developer": "psitrax",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.psitransfer/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.psitransfer/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.psitransfer/meta.json",
+      "content_hash": "e46fe493"
+    },
+    {
+      "id": "es.alvin.zima.pyload",
+      "title": "PyLoad",
+      "tagline": "Free Downloader Manager.",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "joaobosconff",
+      "developer": "linuxserver",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.pyload/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.pyload/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.pyload/meta.json",
+      "content_hash": "92e98225"
+    },
+    {
+      "id": "es.alvin.zima.qbittorrent",
+      "title": "qBittorrent",
+      "tagline": "Friendly BitTorrent client with a modern web UI",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Alvin",
+      "developer": "LinuxServer.io / qBittorrent",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.qbittorrent/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.qbittorrent/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.qbittorrent/meta.json",
+      "content_hash": "3f10098d"
+    },
+    {
+      "id": "es.alvin.zima.qdrant",
+      "title": "Qdrant",
+      "tagline": "High-performance vector database for semantic search and RAG",
+      "category": "AI",
+      "categories": [
+        "ai"
+      ],
+      "author": "Alvin",
+      "developer": "Qdrant",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.qdrant/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.qdrant/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.qdrant/meta.json",
+      "content_hash": "13adf2b0"
+    },
+    {
+      "id": "es.alvin.zima.qui",
+      "title": "Qui",
+      "tagline": "Fast, modern web interface for qBittorrent",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "CasaOS Team",
+      "developer": "autobrr",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.qui/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.qui/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.qui/meta.json",
+      "content_hash": "53590e40"
+    },
+    {
+      "id": "es.alvin.zima.radarr",
+      "title": "Radarr",
+      "tagline": "Automatic movie collection manager",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Alvin",
+      "developer": "Radarr",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.radarr/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.radarr/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.radarr/meta.json",
+      "content_hash": "c53ff670"
+    },
+    {
+      "id": "es.alvin.zima.ragflow",
+      "title": "RagFlow",
+      "tagline": "RagFlow is an open-source RAG engine based on deep document understanding.",
+      "category": "AI",
+      "categories": [
+        "ai"
+      ],
+      "author": "RagFlow",
+      "developer": "RagFlow",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/es.alvin.zima.ragflow/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.ragflow/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.ragflow/meta.json",
+      "content_hash": "83503da7"
+    },
+    {
+      "id": "es.alvin.zima.rdtclient",
+      "title": "Real-Debrid Torrent Client",
+      "tagline": "Real-Debrid Torrent Client",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "calganaygun",
+      "developer": "calganaygun",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.rdtclient/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.rdtclient/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.rdtclient/meta.json",
+      "content_hash": "f9422ec4"
+    },
+    {
+      "id": "es.alvin.zima.readarr",
+      "title": "Readarr",
+      "tagline": "Ebook and audiobook collection manager for Usenet and BitTorrent users.",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "Readarr Team",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.readarr/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.readarr/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.readarr/meta.json",
+      "content_hash": "336a7ae8"
+    },
+    {
+      "id": "es.alvin.zima.readeck",
+      "title": "Readeck",
+      "tagline": "Read-it-later app that saves clean articles and videos",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "Readeck",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.readeck/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.readeck/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.readeck/meta.json",
+      "content_hash": "5dd0ce0a"
+    },
+    {
+      "id": "es.alvin.zima.resilio-sync",
+      "title": "resilio-sync",
+      "tagline": "Unleash the power of seamless file synchronization.",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "self",
+      "developer": "self",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.resilio-sync/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.resilio-sync/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.resilio-sync/meta.json",
+      "content_hash": "ca5495c9"
+    },
+    {
+      "id": "es.alvin.zima.restreamer",
+      "title": "Restreamer",
+      "tagline": "Stream and restream video to multiple platforms from your server",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Alvin",
+      "developer": "Restreamer",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.restreamer/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.restreamer/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.restreamer/meta.json",
+      "content_hash": "c8949632"
+    },
+    {
+      "id": "es.alvin.zima.retroarch",
+      "title": "RetroArch",
+      "tagline": "Online retro games emulator",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "inglebard",
+      "developer": "inglebard",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.retroarch/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.retroarch/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.retroarch/meta.json",
+      "content_hash": "f3a7e58a"
+    },
+    {
+      "id": "es.alvin.zima.romm",
+      "title": "RomM",
+      "tagline": "RomM is a self-hosted ROM manager for managing and playing game collections.",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "rommapp",
+      "developer": "rommapp",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.romm/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.romm/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.romm/meta.json",
+      "content_hash": "dcdfbc14"
+    },
+    {
+      "id": "es.alvin.zima.roonserver",
+      "title": "Roon Server",
+      "tagline": "Music software that transforms your listening experience",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "Roon Labs",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/es.alvin.zima.roonserver/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.roonserver/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.roonserver/meta.json",
+      "content_hash": "9117e353"
+    },
+    {
+      "id": "es.alvin.zima.rsshub",
+      "title": "RSSHub",
+      "tagline": "Turn almost any website into an RSS feed",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "RSSHub",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.rsshub/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.rsshub/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.rsshub/meta.json",
+      "content_hash": "b276ccfb"
+    },
+    {
+      "id": "es.alvin.zima.rustdesk-server",
+      "title": "RustDesk Server",
+      "tagline": "Your own remote desktop relay and ID server",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "Alvin",
+      "developer": "RustDesk",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.rustdesk-server/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.rustdesk-server/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.rustdesk-server/meta.json",
+      "content_hash": "664e7321"
+    },
+    {
+      "id": "es.alvin.zima.rustfs",
+      "title": "RustFS",
+      "tagline": "High-performance S3-compatible object storage",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "Alvin",
+      "developer": "RustFS",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.rustfs/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.rustfs/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.rustfs/meta.json",
+      "content_hash": "4cf38303"
+    },
+    {
+      "id": "es.alvin.zima.sabnzbd",
+      "title": "Sabnzbd",
+      "tagline": "Free and easy binary newsreader",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "Sabnzbd Team",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.sabnzbd/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.sabnzbd/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.sabnzbd/meta.json",
+      "content_hash": "76fc197e"
+    },
+    {
+      "id": "es.alvin.zima.scrypted",
+      "title": "Scrypted",
+      "tagline": "High-performance home camera hub with HomeKit, Google and Alexa",
+      "category": "Home",
+      "categories": [
+        "home"
+      ],
+      "author": "Alvin",
+      "developer": "Scrypted",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.scrypted/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.scrypted/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.scrypted/meta.json",
+      "content_hash": "e87d2c12"
+    },
+    {
+      "id": "es.alvin.zima.searxng",
+      "title": "SearXNG",
+      "tagline": "Privacy-respecting metasearch engine",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "SearXNG",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.searxng/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.searxng/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.searxng/meta.json",
+      "content_hash": "d7186e1b"
+    },
+    {
+      "id": "es.alvin.zima.seerr",
+      "title": "Seerr",
+      "tagline": "Let family and friends request films and series",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Alvin",
+      "developer": "Seerr",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.seerr/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.seerr/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.seerr/meta.json",
+      "content_hash": "034faefb"
+    },
+    {
+      "id": "es.alvin.zima.sftpgo",
+      "title": "SFTPGo",
+      "tagline": "Full-featured SFTP, FTP and WebDAV server with a web admin panel",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "SFTPGo",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.sftpgo/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.sftpgo/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.sftpgo/meta.json",
+      "content_hash": "d248cc5d"
+    },
+    {
+      "id": "es.alvin.zima.shiori",
+      "title": "Shiori",
+      "tagline": "Simple bookmark manager with offline archives",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "Shiori",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.shiori/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.shiori/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.shiori/meta.json",
+      "content_hash": "238c7c24"
+    },
+    {
+      "id": "es.alvin.zima.shlink",
+      "title": "Shlink",
+      "tagline": "Self-hosted URL shortener with tracking, tags and REST API",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "Shlink",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.shlink/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.shlink/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.shlink/meta.json",
+      "content_hash": "fa36b934"
+    },
+    {
+      "id": "es.alvin.zima.sickchill",
+      "title": "Sickchill",
+      "tagline": "Automatic video library manager for TV Shows",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "Sickchill Team",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.sickchill/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.sickchill/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.sickchill/meta.json",
+      "content_hash": "b64646c1"
+    },
+    {
+      "id": "es.alvin.zima.silverbullet",
+      "title": "SilverBullet",
+      "tagline": "Markdown-based personal knowledge platform",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "SilverBullet",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.silverbullet/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.silverbullet/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.silverbullet/meta.json",
+      "content_hash": "8fab80d8"
+    },
+    {
+      "id": "es.alvin.zima.siyuan-note",
+      "title": "SiYuan Note",
+      "tagline": "Private personal knowledge management",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "siyuan-note",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.siyuan-note/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.siyuan-note/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.siyuan-note/meta.json",
+      "content_hash": "979c9010"
+    },
+    {
+      "id": "es.alvin.zima.slskd",
+      "title": "slskd",
+      "tagline": "Soulseek client and server with a modern web UI and API",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Alvin",
+      "developer": "slskd",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.slskd/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.slskd/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.slskd/meta.json",
+      "content_hash": "635394d6"
+    },
+    {
+      "id": "es.alvin.zima.smokeping",
+      "title": "Smokeping",
+      "tagline": "Free open source network performance monitoring tool",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "Lazylibrarian Team",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.smokeping/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.smokeping/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.smokeping/meta.json",
+      "content_hash": "2270ab82"
+    },
+    {
+      "id": "es.alvin.zima.snapdrop",
+      "title": "snapdrop",
+      "tagline": "Cross-platform file sharing made easy.",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "self",
+      "developer": "self",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.snapdrop/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.snapdrop/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.snapdrop/meta.json",
+      "content_hash": "f483c05b"
+    },
+    {
+      "id": "es.alvin.zima.snapotter",
+      "title": "SnapOtter",
+      "tagline": "Self-hosted file toolkit for images, video, audio, PDFs, and files",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "SnapOtter",
+      "developer": "SnapOtter",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.snapotter/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.snapotter/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.snapotter/meta.json",
+      "content_hash": "3d06a1e6"
+    },
+    {
+      "id": "es.alvin.zima.snipe-it",
+      "title": "Snipe-IT",
+      "tagline": "IT asset management and inventory tracking",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "Snipe-IT",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.snipe-it/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.snipe-it/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.snipe-it/meta.json",
+      "content_hash": "c9a29892"
+    },
+    {
+      "id": "es.alvin.zima.sonarr",
+      "title": "Sonarr",
+      "tagline": "Automatic TV series management and downloads",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Alvin",
+      "developer": "Sonarr",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.sonarr/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.sonarr/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.sonarr/meta.json",
+      "content_hash": "46d2443c"
+    },
+    {
+      "id": "es.alvin.zima.speedtest-tracker",
+      "title": "Speedtest Tracker",
+      "tagline": "Scheduled internet speed tests with history and charts",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "Alvin",
+      "developer": "LinuxServer.io",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.speedtest-tracker/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.speedtest-tracker/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.speedtest-tracker/meta.json",
+      "content_hash": "c5729354"
+    },
+    {
+      "id": "es.alvin.zima.spoolman",
+      "title": "Spoolman",
+      "tagline": "3D printing filament spool inventory manager",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "Spoolman",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.spoolman/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.spoolman/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.spoolman/meta.json",
+      "content_hash": "f951b9f1"
+    },
+    {
+      "id": "es.alvin.zima.sqlpage",
+      "title": "SQLPage",
+      "tagline": "Build web apps from SQL queries with SQLPage",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "Alvin",
+      "developer": "SQLPage",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.sqlpage/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.sqlpage/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.sqlpage/meta.json",
+      "content_hash": "56bf8120"
+    },
+    {
+      "id": "es.alvin.zima.sshwifty",
+      "title": "Sshwifty",
+      "tagline": "Web client for SSH, Telnet and VNC connections",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "Alvin",
+      "developer": "Sshwifty",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.sshwifty/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.sshwifty/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.sshwifty/meta.json",
+      "content_hash": "850c7491"
+    },
+    {
+      "id": "es.alvin.zima.stablediffusionwebui",
+      "title": "Stable Diffusion",
+      "tagline": "An AI model used to generate images conditioned on text descriptions.",
+      "category": "AI",
+      "categories": [
+        "ai"
+      ],
+      "author": "Alvin Store",
+      "developer": "stability.ai",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/es.alvin.zima.stablediffusionwebui/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.stablediffusionwebui/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.stablediffusionwebui/meta.json",
+      "content_hash": "e4175724"
+    },
+    {
+      "id": "es.alvin.zima.stirling-pdf",
+      "title": "Stirling PDF",
+      "tagline": "The Swiss army knife of PDF tools, fully self-hosted",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "Stirling-Tools",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.stirling-pdf/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.stirling-pdf/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.stirling-pdf/meta.json",
+      "content_hash": "01d1a8d1"
+    },
+    {
+      "id": "es.alvin.zima.stremio",
+      "title": "Stremio",
+      "tagline": "Stremio is a modern media center that gives you the freedom to watch everything you want.",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "joaobosconff",
+      "developer": "Andreas Tsarida / Stremio",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.stremio/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.stremio/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.stremio/meta.json",
+      "content_hash": "acb8934a"
+    },
+    {
+      "id": "es.alvin.zima.subsyncarr",
+      "title": "Subsyncarr",
+      "tagline": "Automatically resynchronise subtitles to match your video files",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Alvin",
+      "developer": "Subsyncarr",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.subsyncarr/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.subsyncarr/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.subsyncarr/meta.json",
+      "content_hash": "dbf74007"
+    },
+    {
+      "id": "es.alvin.zima.super-productivity",
+      "title": "Super Productivity",
+      "tagline": "To-do list, time tracker and productivity app",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "Super Productivity",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.super-productivity/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.super-productivity/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.super-productivity/meta.json",
+      "content_hash": "9d163ee2"
+    },
+    {
+      "id": "es.alvin.zima.sure",
+      "title": "Sure",
+      "tagline": "Personal finance management application",
+      "category": "Finance",
+      "categories": [
+        "finance"
+      ],
+      "author": "we-promise",
+      "developer": "we-promise",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.sure/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.sure/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.sure/meta.json",
+      "content_hash": "e61f2c37"
+    },
+    {
+      "id": "es.alvin.zima.suwayomi-server",
+      "title": "Suwayomi Server",
+      "tagline": "Manga reader server compatible with Tachiyomi/Mihon clients",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Alvin",
+      "developer": "Suwayomi Server",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.suwayomi-server/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.suwayomi-server/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.suwayomi-server/meta.json",
+      "content_hash": "197c558c"
+    },
+    {
+      "id": "es.alvin.zima.swingmusic",
+      "title": "Swing Music",
+      "tagline": "Swing Music is a beautifully designed, self-hosted music streaming server. Like a cooler Spotify ... but bring your own music.",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "SwingMX",
+      "developer": "SwingMX",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/es.alvin.zima.swingmusic/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.swingmusic/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.swingmusic/meta.json",
+      "content_hash": "96f99f96"
+    },
+    {
+      "id": "es.alvin.zima.syncthing",
+      "title": "Syncthing",
+      "tagline": "Continuous, private file sync between your devices",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "Syncthing",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.syncthing/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.syncthing/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.syncthing/meta.json",
+      "content_hash": "c685f6c3"
+    },
+    {
+      "id": "es.alvin.zima.tailscale",
+      "title": "Tailscale",
+      "tagline": "Connect your devices and users together in your own secure virtual private network.",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "Tailscale Inc.",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.tailscale/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.tailscale/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.tailscale/meta.json",
+      "content_hash": "88ce4ca5"
+    },
+    {
+      "id": "es.alvin.zima.taskingai",
+      "title": "TaskingAI",
+      "tagline": "The developer-friendly cloud platform for building and running LLM agents for AI-native applications.",
+      "category": "AI",
+      "categories": [
+        "ai"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "TaskingAI Team",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.taskingai/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.taskingai/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.taskingai/meta.json",
+      "content_hash": "f70535c8"
+    },
+    {
+      "id": "es.alvin.zima.tasmoadmin",
+      "title": "TasmoAdmin",
+      "tagline": "Centralized web admin for Tasmota smart devices",
+      "category": "Home",
+      "categories": [
+        "home"
+      ],
+      "author": "Alvin",
+      "developer": "TasmoAdmin",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.tasmoadmin/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.tasmoadmin/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.tasmoadmin/meta.json",
+      "content_hash": "ab4be3e6"
+    },
+    {
+      "id": "es.alvin.zima.tautulli",
+      "title": "Tautulli",
+      "tagline": "Monitor your Plex Media Server and much more.",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Triskae",
+      "developer": "Tautulli Team",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.tautulli/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.tautulli/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.tautulli/meta.json",
+      "content_hash": "7d91ba92"
+    },
+    {
+      "id": "es.alvin.zima.teable",
+      "title": "Teable",
+      "tagline": "Teable adopts a concise spreadsheet interface, yet creates powerful database applications",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "teableio",
+      "developer": "teableio",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.teable/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.teable/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.teable/meta.json",
+      "content_hash": "5e3e3d89"
+    },
+    {
+      "id": "es.alvin.zima.termix",
+      "title": "Termix",
+      "tagline": "Web-based SSH, terminal and server management",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "Alvin",
+      "developer": "Termix",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.termix/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.termix/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.termix/meta.json",
+      "content_hash": "1c6c7d8e"
+    },
+    {
+      "id": "es.alvin.zima.threadfin",
+      "title": "Threadfin",
+      "tagline": "M3U proxy server",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Fabio Tea",
+      "developer": "jdownloader",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.threadfin/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.threadfin/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.threadfin/meta.json",
+      "content_hash": "72b6c040"
+    },
+    {
+      "id": "es.alvin.zima.torrserver",
+      "title": "TorrServer",
+      "tagline": "Torrent streamer that watches torrents without full download",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Alvin",
+      "developer": "TorrServer",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.torrserver/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.torrserver/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.torrserver/meta.json",
+      "content_hash": "85ad9269"
+    },
+    {
+      "id": "es.alvin.zima.traccar",
+      "title": "Traccar",
+      "tagline": "GPS tracking server for vehicles, phones and IoT devices",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "Alvin",
+      "developer": "Traccar",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.traccar/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.traccar/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.traccar/meta.json",
+      "content_hash": "7e070bec"
+    },
+    {
+      "id": "es.alvin.zima.traefik",
+      "title": "Traefik",
+      "tagline": "Cloud-native reverse proxy and load balancer",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "Alvin",
+      "developer": "Traefik",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.traefik/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.traefik/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.traefik/meta.json",
+      "content_hash": "eea563c4"
+    },
+    {
+      "id": "es.alvin.zima.transmission",
+      "title": "Transmission",
+      "tagline": "Transmission is a cross-platform BitTorrent client",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "Transmission",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.transmission/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.transmission/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.transmission/meta.json",
+      "content_hash": "1b951a43"
+    },
+    {
+      "id": "es.alvin.zima.trilium",
+      "title": "Trilium",
+      "tagline": "Build your personal knowledge base with TriliumNext Notes",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Jason McFeetors",
+      "developer": "zadam",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.trilium/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.trilium/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.trilium/meta.json",
+      "content_hash": "407a7b6d"
+    },
+    {
+      "id": "es.alvin.zima.tunarr",
+      "title": "Tunarr",
+      "tagline": "Create your own live TV channels from your media library",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Alvin",
+      "developer": "Tunarr",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/es.alvin.zima.tunarr/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.tunarr/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.tunarr/meta.json",
+      "content_hash": "dd4aca33"
+    },
+    {
+      "id": "es.alvin.zima.turbodiffusion-nvidia",
+      "title": "TurboDiffusion(Nvidia GPU)",
+      "tagline": "An accelerated video generation framework that speeds up end-to-end diffusion while preserving video quality",
+      "category": "AI",
+      "categories": [
+        "ai"
+      ],
+      "author": "thu-ml",
+      "developer": "thu-ml",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/es.alvin.zima.turbodiffusion-nvidia/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.turbodiffusion-nvidia/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.turbodiffusion-nvidia/meta.json",
+      "content_hash": "4e61d4e5"
+    },
+    {
+      "id": "es.alvin.zima.twingate",
+      "title": "Twingate",
+      "tagline": "Twingate Connector for CasaOS",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "Shubhankar Trivedi",
+      "developer": "Twingate",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.twingate/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.twingate/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.twingate/meta.json",
+      "content_hash": "778f4fc1"
+    },
+    {
+      "id": "es.alvin.zima.umami",
+      "title": "Umami",
+      "tagline": "Simple, fast and privacy-friendly web analytics",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "Alvin",
+      "developer": "Umami",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.umami/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.umami/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.umami/meta.json",
+      "content_hash": "eab21069"
+    },
+    {
+      "id": "es.alvin.zima.unifi-controller",
+      "title": "Unifi-controller [legacy]",
+      "tagline": "The Unifi-controller software is a powerful, enterprise wireless software engine ideal for high-density client deployments requiring low latency and high uptime performance.",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "LinuxServer.io",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.unifi-controller/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.unifi-controller/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.unifi-controller/meta.json",
+      "content_hash": "61ce5bbf"
+    },
+    {
+      "id": "es.alvin.zima.unifi-network-application",
+      "title": "Unifi Network Application",
+      "tagline": "The Unifi network application software is a powerful, enterprise wireless software engine ideal for high-density client deployments requiring low latency and high uptime performance.",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "Giuseppe Galilei",
+      "developer": "Ubiquiti and Linuxserver.io",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.unifi-network-application/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.unifi-network-application/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.unifi-network-application/meta.json",
+      "content_hash": "c4b6fe70"
+    },
+    {
+      "id": "es.alvin.zima.uploadassistant",
+      "title": "Upload Assistant",
+      "tagline": "Prepare and upload releases to private trackers",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "wastaken7",
+      "developer": "wastaken7",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.uploadassistant/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.uploadassistant/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.uploadassistant/meta.json",
+      "content_hash": "df3bff85"
+    },
+    {
+      "id": "es.alvin.zima.uptime-kuma",
+      "title": "Uptime Kuma",
+      "tagline": "Self-hosted uptime monitor with beautiful status pages",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "Alvin",
+      "developer": "Louis Lam",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.uptime-kuma/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.uptime-kuma/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.uptime-kuma/meta.json",
+      "content_hash": "1ecf63cd"
+    },
+    {
+      "id": "es.alvin.zima.v2raya",
+      "title": "V2rayA",
+      "tagline": "A web GUI client of Project V which supports VMess, VLESS, SS, SSR, Trojan, Tuic and Juicity protocols",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "v2rayA",
+      "developer": "v2rayA",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.v2raya/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.v2raya/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.v2raya/meta.json",
+      "content_hash": "9b624f03"
+    },
+    {
+      "id": "es.alvin.zima.vaultwarden",
+      "title": "Vaultwarden",
+      "tagline": "Lightweight Bitwarden-compatible password server",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "Vaultwarden",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.vaultwarden/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.vaultwarden/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.vaultwarden/meta.json",
+      "content_hash": "748bd06c"
+    },
+    {
+      "id": "es.alvin.zima.vikunja",
+      "title": "Vikunja",
+      "tagline": "Open-source to-do and project management app, self-hosted",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "Vikunja",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.vikunja/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.vikunja/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.vikunja/meta.json",
+      "content_hash": "664f2e28"
+    },
+    {
+      "id": "es.alvin.zima.virtualmachinemanager",
+      "title": "Virtual Machine Manager",
+      "tagline": "A GTK Broadway web UI for libvirt and virt-manager.",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "mber5",
+      "developer": "Red Hat",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.virtualmachinemanager/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.virtualmachinemanager/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.virtualmachinemanager/meta.json",
+      "content_hash": "76ebe741"
+    },
+    {
+      "id": "es.alvin.zima.vocechat",
+      "title": "VoceChat",
+      "tagline": "Have a Private Social Space Hosted on Your Site",
+      "category": "Social",
+      "categories": [
+        "social"
+      ],
+      "author": "Privoce",
+      "developer": "Privoce",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/es.alvin.zima.vocechat/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.vocechat/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.vocechat/meta.json",
+      "content_hash": "83e6569b"
+    },
+    {
+      "id": "es.alvin.zima.wakapi",
+      "title": "Wakapi",
+      "tagline": "Self-hosted coding activity tracker compatible with WakaTime",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "Alvin",
+      "developer": "Wakapi",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.wakapi/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.wakapi/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.wakapi/meta.json",
+      "content_hash": "82dfef1b"
+    },
+    {
+      "id": "es.alvin.zima.wallabag",
+      "title": "Wallabag",
+      "tagline": "Save and classify articles. Read them later. Freely.",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "wallabag",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.wallabag/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.wallabag/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.wallabag/meta.json",
+      "content_hash": "f06ae3e7"
+    },
+    {
+      "id": "es.alvin.zima.wallos",
+      "title": "Wallos",
+      "tagline": "Track subscriptions and recurring expenses, see where your money goes",
+      "category": "Finance",
+      "categories": [
+        "finance"
+      ],
+      "author": "Alvin",
+      "developer": "Wallos",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.wallos/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.wallos/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.wallos/meta.json",
+      "content_hash": "036436a9"
+    },
+    {
+      "id": "es.alvin.zima.watchtower",
+      "title": "Watchtower",
+      "tagline": "Automatic container updates when new images are published",
+      "category": "Others",
+      "categories": [
+        "others"
+      ],
+      "author": "Alvin",
+      "developer": "Watchtower",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.watchtower/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.watchtower/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.watchtower/meta.json",
+      "content_hash": "1fa30040"
+    },
+    {
+      "id": "es.alvin.zima.web-check",
+      "title": "Web Check",
+      "tagline": "All-in-one website analysis and network diagnostics tool",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "Alvin",
+      "developer": "Web Check",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.web-check/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.web-check/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.web-check/meta.json",
+      "content_hash": "46eb35e0"
+    },
+    {
+      "id": "es.alvin.zima.webdav",
+      "title": "WebDAV",
+      "tagline": "A web-based file sharing and management protocol",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "ZimaOS Team",
+      "developer": "ZimaOS Team",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.webdav/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.webdav/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.webdav/meta.json",
+      "content_hash": "1b47a730"
+    },
+    {
+      "id": "es.alvin.zima.webkvm",
+      "title": "WebKVM",
+      "tagline": "Manage KVM virtual machines on ZimaOS",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "Slaker19",
+      "developer": "Slaker19",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/es.alvin.zima.webkvm/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.webkvm/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.webkvm/meta.json",
+      "content_hash": "8452f224",
+      "version": "2027.102.15"
+    },
+    {
+      "id": "es.alvin.zima.webkvm-incus",
+      "title": "WebKVM + Incus",
+      "tagline": "KVM virtual machines and LXC containers with Incus on ZimaOS",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "Slaker19",
+      "developer": "Slaker19",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/es.alvin.zima.webkvm-incus/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.webkvm-incus/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.webkvm-incus/meta.json",
+      "content_hash": "097d6b68",
+      "version": "2027.102.15"
+    },
+    {
+      "id": "es.alvin.zima.weknora",
+      "title": "WeKnora",
+      "tagline": "WeKnora is an LLM-powered framework designed for deep document understanding and semantic retrieval, especially for handling complex, heterogeneous documents.",
+      "category": "AI",
+      "categories": [
+        "ai"
+      ],
+      "author": "tencent",
+      "developer": "Tencent",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.weknora/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.weknora/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.weknora/meta.json",
+      "content_hash": "e109c3c6"
+    },
+    {
+      "id": "es.alvin.zima.wireguardeasy",
+      "title": "WireGuard Easy",
+      "tagline": "WEB UI to manage WireGuard VPN.",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "Sawy",
+      "developer": "WeejeWel",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.wireguardeasy/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.wireguardeasy/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.wireguardeasy/meta.json",
+      "content_hash": "d770192f"
+    },
+    {
+      "id": "es.alvin.zima.wizarr",
+      "title": "Wizarr",
+      "tagline": "Invitation and onboarding system for Plex, Jellyfin and Emby",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Alvin",
+      "developer": "Wizarr",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.wizarr/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.wizarr/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.wizarr/meta.json",
+      "content_hash": "63c0afa9"
+    },
+    {
+      "id": "es.alvin.zima.yamtrack",
+      "title": "Yamtrack",
+      "tagline": "Track movies, series, anime, games, books and manga you consume",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Alvin",
+      "developer": "Yamtrack",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.yamtrack/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.yamtrack/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.yamtrack/meta.json",
+      "content_hash": "3f53bf74"
+    },
+    {
+      "id": "es.alvin.zima.yourls",
+      "title": "YOURLS",
+      "tagline": "Your Own URL Shortener with stats and API",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Alvin",
+      "developer": "YOURLS",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.yourls/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.yourls/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.yourls/meta.json",
+      "content_hash": "f198cc59"
+    },
+    {
+      "id": "es.alvin.zima.zabbix",
+      "title": "Zabbix",
+      "tagline": "Enterprise-class network and server monitoring platform",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "Alvin",
+      "developer": "Zabbix",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.zabbix/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.zabbix/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.zabbix/meta.json",
+      "content_hash": "94c52cbd"
+    },
+    {
+      "id": "es.alvin.zima.zigbee2mqtt",
+      "title": "Zigbee2MQTT",
+      "tagline": "Control Zigbee devices from any coordinator, without vendor hubs",
+      "category": "Home",
+      "categories": [
+        "home"
+      ],
+      "author": "Alvin",
+      "developer": "Zigbee2MQTT",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.zigbee2mqtt/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.zigbee2mqtt/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.zigbee2mqtt/meta.json",
+      "content_hash": "affefee7"
+    },
+    {
+      "id": "es.alvin.zima.zipkin",
+      "title": "Zipkin",
+      "tagline": "Distributed tracing system for microservices",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "Alvin",
+      "developer": "Zipkin",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.zipkin/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.zipkin/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.zipkin/meta.json",
+      "content_hash": "2a056bd5"
+    },
+    {
+      "id": "es.alvin.zima.zoraxy",
+      "title": "Zoraxy",
+      "tagline": "General-purpose HTTP reverse proxy and forwarder with web UI",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "Alvin",
+      "developer": "Zoraxy",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.zoraxy/assets/icon.webp",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.zoraxy/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.zoraxy/meta.json",
+      "content_hash": "ff8b3a84"
+    },
+    {
+      "id": "es.alvin.zima.ztnet",
+      "title": "ZTnet",
+      "tagline": "Self-hosted ZeroTier network controller with web UI for centralized management.",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "sinamics",
+      "developer": "sinamics",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/es.alvin.zima.ztnet/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/es.alvin.zima.ztnet/docker-compose.yml",
+      "meta_url": "/apps/es.alvin.zima.ztnet/meta.json",
+      "content_hash": "e57094c2"
+    }
+  ]
+}

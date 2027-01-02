@@ -1,0 +1,38 @@
+name: komga
+services:
+  komga:
+    image: gotson/komga:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    network_mode: bridge
+    ports:
+      - target: 25600
+        published: '26126'
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/komga/config
+        target: /config
+      - type: bind
+        source: /DATA/AppData/komga/data
+        target: /data
+      - type: bind
+        source: /etc/timezone
+        target: /etc/timezone
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+x-casaos:
+  id: es.alvin.zima.komga
+  main: komga
+  scheme: http
+  index: /
+  port_map: '26126'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.komga/assets/icon.svg
+  title:
+    en_US: Komga
+    es_ES: Komga

@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.meshcentral",
+  "title": "MeshCentral",
+  "description": "MeshCentral es una herramienta completa de gestión remota de equipos: instala agentes ligeros en Windows, Linux y macOS para controlar escritorios desde el navegador, ejecutar terminal, transferir archivos, monitorizar hardware, gestionar energía y organizar dispositivos en grupos.",
+  "tagline": "Plataforma de gestión y monitorización remota de dispositivos",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27335 (HTTPS en el puerto 27336) y crea la primera cuenta de administrador. Los agentes se descargan desde la propia web."
+  }
+}

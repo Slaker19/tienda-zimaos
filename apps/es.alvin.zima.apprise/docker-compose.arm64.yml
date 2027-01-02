@@ -1,0 +1,26 @@
+name: apprise
+services:
+  apprise:
+    image: caronc/apprise:latest@sha256:1066580344b80452254f2f502f2f361244b878338b6303eb59350d6723742a6e
+    ports:
+      - target: 8000
+        published: '27120'
+        protocol: tcp
+    environment:
+      TZ: Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/apprise/config
+        target: /config
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.apprise
+  main: apprise
+  scheme: http
+  index: /
+  port_map: '27120'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.apprise/assets/icon.svg
+  title:
+    en_US: Apprise API
+    es_ES: Apprise API

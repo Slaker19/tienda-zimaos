@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.dockge",
+  "title": "Dockge",
+  "description": "Dockge es una interfaz web para gestionar stacks de Docker Compose: crea, edita, arranca, para y borra stacks con un editor YAML en vivo, mira logs y estado de contenedores y guarda los compose como archivos normales en tu carpeta de stacks.",
+  "tagline": "Gestor de stacks Docker Compose autoalojado, bonito y sencillo",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27122 y crea la cuenta de administrador. Los stacks están en /DATA/AppData/dockge/stacks; el acceso al socket de Docker da control total de los contenedores del host."
+  }
+}

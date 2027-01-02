@@ -1,0 +1,29 @@
+name: crafty
+services:
+  crafty:
+    image: registry.gitlab.com/crafty-controller/crafty-4:latest
+    restart: always
+    environment:
+      - TZ=Etc/UTC
+    ports:
+      - 8111:8443
+      - 8112:8123
+      - 19132:19132/udp
+      - 26006-26106:25500-25600
+    volumes:
+      - /DATA/AppData/crafty/backups:/crafty/backups
+      - /DATA/AppData/crafty/logs:/crafty/logs
+      - /DATA/AppData/crafty/servers:/crafty/servers
+      - /DATA/AppData/crafty/config:/crafty/app/config
+      - /DATA/AppData/crafty/import:/crafty/import
+x-casaos:
+  id: es.alvin.zima.crafty
+  main: crafty
+  scheme: https
+  index: /panel
+  port_map: '8111'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.crafty/assets/icon.svg
+  title:
+    en_US: Crafty
+    es_ES: Crafty

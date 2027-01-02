@@ -1,0 +1,45 @@
+name: gameyfin
+services:
+  gameyfin:
+    image: ghcr.io/gameyfin/gameyfin:2@sha256:260c150dffd2953a5d7fc2f9e0928ad73f9c895f12bcff98d68b129943ef27c8
+    ports:
+      - target: 8080
+        published: '27347'
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/gameyfin/db
+        target: /opt/gameyfin/db
+      - type: bind
+        source: /DATA/AppData/gameyfin/data
+        target: /opt/gameyfin/data
+      - type: bind
+        source: /DATA/AppData/gameyfin/backups
+        target: /opt/gameyfin/backups
+      - type: bind
+        source: /DATA/AppData/gameyfin/plugindata
+        target: /opt/gameyfin/plugindata
+      - type: bind
+        source: /DATA/AppData/gameyfin/plugins-installed
+        target: /opt/gameyfin/plugins-installed
+      - type: bind
+        source: /DATA/AppData/gameyfin/logs
+        target: /opt/gameyfin/logs
+      - type: bind
+        source: /DATA/Media/Games
+        target: /games
+    environment:
+      APP_KEY: base64:vQpf56LpGut6KhHhwCY5G26STLAUxe/7s+ApOfhcqmE=
+      APP_URL: http://192.168.1.4:27347
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.gameyfin
+  main: gameyfin
+  scheme: http
+  index: /
+  port_map: '27347'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.gameyfin/assets/icon.webp
+  title:
+    en_US: Gameyfin
+    es_ES: Gameyfin

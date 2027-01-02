@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Suwayomi Server",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Manga reader server compatible with Tachiyomi/Mihon clients",
+  "description": "Suwayomi Server is a self-hosted manga reader backend and web UI compatible with Tachiyomi/Mihon: add extensions and sources, browse and read manga in the browser, sync with the mobile app, schedule library updates and download chapters.",
+  "website": "https://github.com/Suwayomi/Suwayomi-Server",
+  "repo": "https://github.com/Suwayomi/Suwayomi-Server-docker",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27351 and log in as admin / cambia-esta-clave. Add manga sources from the Extensions section."
+  },
+  "title": "Suwayomi Server",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.suwayomi-server",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 689681539,
+    "arm64": 691414076
+  }
+}

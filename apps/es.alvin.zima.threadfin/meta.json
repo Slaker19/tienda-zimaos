@@ -1,0 +1,26 @@
+{
+  "author": "Fabio Tea",
+  "developer": "jdownloader",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "M3U proxy server",
+  "description": "Threadfin is a M3U proxy server for Plex, Emby, Jellyfin and any client and provider which supports the .TS and .M3U8 (HLS) streaming formats.",
+  "repo": "https://github.com/Threadfin/Threadfin",
+  "support": "https://github.com/Threadfin/Threadfin/issues",
+  "docs": "https://github.com/Threadfin/Threadfin#readme",
+  "title": "Threadfin",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.threadfin",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.nzbget",
+  "title": "Nzbget",
+  "description": "NZBGet puede ejecutarse en casi cualquier dispositivo PC clásico, NAS, reproductor multimedia, receptor SAT, router WLAN, etc. La zona de descarga proporciona binarios precompilados para Windows, macOS, Linux (compatible con muchas CPUs y variantes de plataforma), FreeBSD y Android. Para otras plataformas, el programa se puede compilar a partir de fuentes.",
+  "tagline": "Descargador de Usenet eficiente",
+  "tips": {
+    "before_install": "Default Account\n\n| Username | Password |\n| -------- | -------- |\n| nzbget   | tegbzn6789 |"
+  }
+}

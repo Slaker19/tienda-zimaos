@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.it-tools",
+  "title": "IT-Tools",
+  "description": "IT-Tools reúne esas utilidades que siempre acabas buscando: hashes y\ntokens, UUID, base64 y URL encode, lector de JWT, probador de regex,\ngenerador de cron, conversores (colores, fechas, unidades, bases),\ncalculadoras de red, diff de texto, códigos QR y muchas más, todo en tu navegador.\n\nAbre http://<IP-de-tu-ZimaOS>:8083. Sin base de datos ni configuración, y\nningún dato sale de tu navegador; perfecto como complemento de Homepage.\n",
+  "tagline": "Más de 70 utilidades para desarrolladores y sysadmin en una página",
+  "tips": {
+    "before_install": "Página de utilidades sin estado. La imagen oficial no cambia desde 2024; es normal."
+  }
+}

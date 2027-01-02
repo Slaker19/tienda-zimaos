@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.discopanel",
+  "title": "DiscoPanel",
+  "description": "DiscoPanel es un gestor de servidores de Minecraft autoalojado: crea\nservidores Vanilla, Paper, Fabric, Forge, NeoForge y modpacks en segundos,\ncada uno en su contenedor, con consola en vivo, RCON, selección automática\nde Java, modpacks de CurseForge y Modrinth, copias programadas, apagado en\nvacío y un proxy inteligente para que todos compartan un puerto.\n\nUsa la red del host con acceso al socket de Docker (el panel crea y gestiona\nlos contenedores de los servidores). Abre http://<IP-de-tu-ZimaOS>:8098 y\ncrea la primera cuenta de administrador. La web está en el puerto 8098 y el\nproxy de Minecraft usa TCP 25565. Los datos están en\n/DATA/AppData/discopanel/data. Abre los puertos que uses en el cortafuegos.\n",
+  "tagline": "Servidores de Minecraft, modpacks y proxy integrado en un clic",
+  "tips": {
+    "before_install": "Usa la red del host y el socket de Docker. Web en 8098, proxy de Minecraft en TCP 25565. El cortafuegos de ZimaOS debe permitir esos puertos."
+  }
+}

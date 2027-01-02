@@ -1,0 +1,20 @@
+name: chartdb
+services:
+  chartdb:
+    image: ghcr.io/chartdb/chartdb:latest@sha256:bad44fb3fd3ef71c3c2679b1a45db6ca55a089f3491893026a1d8fec87d00beb
+    ports:
+      - target: 80
+        published: '27305'
+        protocol: tcp
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.chartdb
+  main: chartdb
+  scheme: http
+  index: /
+  port_map: '27305'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.chartdb/assets/icon.webp
+  title:
+    en_US: ChartDB
+    es_ES: ChartDB

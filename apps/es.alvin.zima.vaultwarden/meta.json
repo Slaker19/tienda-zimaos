@@ -1,0 +1,28 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "Alvin",
+  "developer": "Vaultwarden",
+  "category": "Productivity",
+  "tagline": "Lightweight Bitwarden-compatible password server",
+  "description": "Vaultwarden is a lightweight, Rust-based implementation of the Bitwarden\nserver API. It works with the official Bitwarden browser extensions,\ndesktop and mobile apps, with organisations, collections, attachments,\nTOTP and passkeys, using a fraction of the resources.\n\nOpen http://<your-ZimaOS-IP>:8080, create your account immediately and\nexport a backup. The web vault needs a secure context: use HTTPS through a\nreverse proxy such as Nginx Proxy Manager for daily use. Sign-ups are open\nby default; set SIGNUPS_ALLOWED=false once your accounts exist.\n",
+  "website": "https://github.com/dani-garcia/vaultwarden",
+  "repo": "https://github.com/dani-garcia/vaultwarden",
+  "tips": {
+    "before_install": "The web vault requires HTTPS (or localhost). Create your account right after installing and then disable sign-ups in the environment."
+  },
+  "title": "Vaultwarden",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.vaultwarden",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

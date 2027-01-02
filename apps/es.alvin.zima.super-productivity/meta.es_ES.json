@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.super-productivity",
+  "title": "Super Productivity",
+  "description": "Super Productivity es una app de tareas y seguimiento de tiempo para organizar el trabajo: proyectos, tareas, subtareas, prioridades, estimaciones y registro de tiempo, Pomodoro, detección de inactividad, resúmenes diarios y semanales, marcadores e integraciones con Jira, GitLab, GitHub y Trello.",
+  "tagline": "Lista de tareas, cronómetro y app de productividad",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27342; la app guarda los datos en tu navegador por defecto. Usa sus opciones de exportación/sincronización para mover datos entre dispositivos."
+  }
+}

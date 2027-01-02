@@ -1,0 +1,28 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "Alvin",
+  "developer": "Gitea",
+  "category": "Developer",
+  "tagline": "Lightweight self-hosted Git with issues, packages and CI",
+  "description": "Gitea is a lightweight, fast self-hosted Git service: repositories, pull\nrequests, issues, a package registry, Gitea Actions (GitHub Actions\ncompatible) and a built-in SQLite database, all in one small container.\n\nOpen http://<your-ZimaOS-IP>:3000 and finish the installer. Set the Gitea\nbase URL to http://<your-ZimaOS-IP>:3000/ and the SSH server port to 2222\nso clone URLs are correct. Data lives in /DATA/AppData/gitea and is owned\nby UID/GID 1000.\n",
+  "website": "https://about.gitea.com",
+  "repo": "https://github.com/go-gitea/gitea",
+  "tips": {
+    "before_install": "Change the two GITEA__security__ values before installing. In the installer set SSH port 2222 and the base URL to http://192.168.1.4:3000/."
+  },
+  "title": "Gitea",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.gitea",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 75708229,
+    "arm64": 72703326
+  }
+}

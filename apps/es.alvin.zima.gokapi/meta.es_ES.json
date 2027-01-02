@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.gokapi",
+  "title": "Gokapi",
+  "description": "Gokapi permite compartir archivos fácilmente: sube archivos y crea enlaces de descarga con caducidad, límites de descargas y contraseñas, gestiona usuarios y claves API y usa almacenamiento local o S3 con un pequeño binario Go.",
+  "tagline": "Servidor ligero de compartición de archivos con enlaces caducables",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27324/setup para crear la cuenta de administrador; los archivos están en /DATA/AppData/gokapi/data y la configuración en /DATA/AppData/gokapi/config."
+  }
+}

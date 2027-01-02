@@ -1,0 +1,28 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "Alvin",
+  "developer": "ESPHome",
+  "category": "Home",
+  "tagline": "Build and update ESP32/ESP8266 firmware from YAML",
+  "description": "ESPHome turns ESP32, ESP8266, RP2040 and BK72xx boards into fully local\nsmart-home devices with simple YAML: sensors, lights, displays, Bluetooth\nproxies and more. The dashboard compiles the firmware and flashes devices\nover USB or the network (OTA).\n\nOpen http://<your-ZimaOS-IP>:6052 and create the dashboard account on\nfirst run. Runs on host networking so mDNS discovery and OTA updates work\non your LAN. Device configs live in /DATA/AppData/esphome/config.\n",
+  "website": "https://esphome.io",
+  "repo": "https://github.com/esphome/esphome",
+  "tips": {
+    "before_install": "Uses host networking (dashboard on 6052). Create the dashboard account on first open."
+  },
+  "title": "ESPHome",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.esphome",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "home"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 266387831,
+    "arm64": 258052552
+  }
+}

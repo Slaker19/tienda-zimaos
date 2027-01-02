@@ -1,0 +1,37 @@
+name: netronome
+services:
+  netronome:
+    image: ghcr.io/autobrr/netronome:latest
+    restart: unless-stopped
+    entrypoint:
+      - /sbin/tini
+      - --
+      - /bin/sh
+      - -c
+    command:
+      - "config=/data/.config/netronome/config.toml\nif [ ! -f \"$$config\" ]; then\n  netronome generate-config\nfi\nexec netronome serve"
+    ports:
+      - target: 7575
+        published: '7575'
+        protocol: tcp
+    environment:
+      TZ: Europe/Madrid
+      NETRONOME__HOST: 0.0.0.0
+      NETRONOME__PORT: 7575
+    volumes:
+      - type: bind
+        source: /DATA/AppData/netronome/data
+        target: /data
+    cap_add:
+      - NET_RAW
+x-casaos:
+  id: es.alvin.zima.netronome
+  main: netronome
+  scheme: http
+  index: /
+  port_map: '7575'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.netronome/assets/icon.png
+  title:
+    en_US: Netronome
+    es_ES: Netronome

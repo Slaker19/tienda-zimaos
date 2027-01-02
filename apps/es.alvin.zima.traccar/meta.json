@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Traccar",
+  "category": "Networking",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "GPS tracking server for vehicles, phones and IoT devices",
+  "description": "Traccar is a GPS tracking platform: receive positions from hundreds of GPS trackers and phone apps via supported protocols, view live maps and trips, set geofences, speed and movement alerts, and generate reports and notifications.",
+  "website": "https://www.traccar.org/",
+  "repo": "https://github.com/traccar/traccar",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27362; the default login is admin / admin. Change the password and configure your devices to send positions to this server."
+  },
+  "title": "Traccar",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.traccar",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "networking"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

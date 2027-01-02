@@ -1,0 +1,28 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "Alvin",
+  "developer": "Zigbee2MQTT",
+  "category": "Home",
+  "tagline": "Control Zigbee devices from any coordinator, without vendor hubs",
+  "description": "Zigbee2MQTT bridges Zigbee devices from many vendors to MQTT (and therefore\nto Home Assistant), so you can drop the proprietary bridges. It supports\nthousands of devices, OTA updates and a web frontend for pairing.\n\nBefore installing, set your adapter path under Advanced (default\n/dev/ttyACM0; many USB sticks appear as /dev/ttyUSB0). Open\nhttp://<your-ZimaOS-IP>:9442, complete the onboarding wizard and use\nmqtt://host.docker.internal:1883 (Mosquitto from this store) as the MQTT\nserver, then pair devices from the frontend.\n",
+  "website": "https://www.zigbee2mqtt.io",
+  "repo": "https://github.com/Koenkk/zigbee2mqtt",
+  "tips": {
+    "before_install": "Set the real adapter path (e.g. /dev/ttyUSB0) before installing or the container will not start. Needs an MQTT broker such as Mosquitto from this store."
+  },
+  "title": "Zigbee2MQTT",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.zigbee2mqtt",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "home"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 47526759,
+    "arm64": 47206192
+  }
+}

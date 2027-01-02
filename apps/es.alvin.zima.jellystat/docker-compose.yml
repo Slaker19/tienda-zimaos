@@ -1,0 +1,49 @@
+name: jellystat
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: a8d025d81342befeccef8f9d
+      POSTGRES_DB: jfstat
+    volumes:
+      - type: bind
+        source: /DATA/AppData/jellystat/db
+        target: /var/lib/postgresql
+    restart: unless-stopped
+  jellystat:
+    image: docker.io/cyfershepard/jellystat:latest
+    ports:
+      - target: 3000
+        published: '27211'
+        protocol: tcp
+    depends_on:
+      - postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: a8d025d81342befeccef8f9d
+      POSTGRES_IP: postgres
+      POSTGRES_PORT: '5432'
+      JWT_SECRET: a6b1d1c6ade6f8d89ce05ff8808c51fae7e480073c294380c8964003a2866234
+      TZ: Europe/Madrid
+      POSTGRES_DB: jfstat
+    volumes:
+      - type: bind
+        source: /DATA/AppData/jellystat/backup-data
+        target: /app/backend/backup-data
+    command:
+      - /bin/sh
+      - -ec
+      - node server.js & app=$!; stop() { kill -TERM $app 2>/dev/null || :; wait $app || :; exit 0; }; trap stop TERM INT; wait $app
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.jellystat
+  main: jellystat
+  scheme: http
+  index: /
+  port_map: '27211'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.jellystat/assets/icon.png
+  title:
+    en_US: Jellystat
+    es_ES: Jellystat

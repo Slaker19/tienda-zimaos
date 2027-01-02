@@ -1,0 +1,20 @@
+name: omni-tools
+services:
+  omni-tools:
+    image: iib0011/omni-tools:latest
+    ports:
+      - target: 80
+        published: '27222'
+        protocol: tcp
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.omni-tools
+  main: omni-tools
+  scheme: http
+  index: /
+  port_map: '27222'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.omni-tools/assets/icon.png
+  title:
+    en_US: OmniTools
+    es_ES: OmniTools

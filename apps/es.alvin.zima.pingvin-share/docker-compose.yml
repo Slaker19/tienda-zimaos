@@ -1,0 +1,33 @@
+name: pingvin-share
+services:
+  pingvin-share:
+    image: stonith404/pingvin-share:latest
+    restart: unless-stopped
+    ports:
+      - target: 3000
+        published: '3410'
+        protocol: tcp
+    environment:
+      TRUST_PROXY: false
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    volumes:
+      - type: bind
+        source: /DATA/AppData/pingvin-share/data
+        target: /opt/app/backend/data
+      - type: bind
+        source: /DATA/AppData/pingvin-share/images
+        target: /opt/app/frontend/public/img
+x-casaos:
+  id: es.alvin.zima.pingvin-share
+  main: pingvin-share
+  scheme: http
+  index: /
+  port_map: '3410'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.pingvin-share/assets/icon.svg
+  title:
+    en_US: Pingvin-Share
+    es_ES: Pingvin-Share

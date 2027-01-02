@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "MyIP",
+  "category": "Networking",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "What is my IP: public IP, geolocation and network tools",
+  "description": "MyIP is an all-in-one network toolbox: shows your public IPv4/IPv6 with geolocation, ISP and ASN, runs ping, port and DNS leak tests, looks up whois, checks website availability, resolves DNS, tests speed and provides many other network utilities.",
+  "website": "https://ipcheck.ing/",
+  "repo": "https://github.com/jason5ng32/MyIP",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27334; some tools call external services to discover your public IP and run lookups."
+  },
+  "title": "MyIP",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.myip",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "networking"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

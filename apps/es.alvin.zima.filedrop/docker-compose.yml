@@ -1,0 +1,32 @@
+name: filedrop
+services:
+  filedrop:
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: Europe/Madrid
+    image: noecl/filedrop:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 2048M
+    restart: unless-stopped
+    ports:
+      - target: 8000
+        published: '26121'
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/filedrop/data
+        target: /var/file_drop_files
+x-casaos:
+  id: es.alvin.zima.filedrop
+  main: filedrop
+  scheme: http
+  index: /
+  port_map: '26121'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.filedrop/assets/icon.svg
+  title:
+    en_US: FileDrop
+    es_ES: FileDrop

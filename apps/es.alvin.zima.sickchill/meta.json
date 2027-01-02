@@ -1,0 +1,27 @@
+{
+  "author": "ZimaOS Team",
+  "developer": "Sickchill Team",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Automatic video library manager for TV Shows",
+  "description": "SickChill is an automatic Video Library Manager for TV Shows. It watches for new episodes of your favorite shows, and when they are posted it does its magic: automatic torrent/nzb searching, downloading, and processing at the qualities you want.",
+  "website": "https://sickchill.github.io",
+  "repo": "https://github.com/SickChill/SickChill",
+  "support": "https://github.com/SickChill/SickChill/issues",
+  "docs": "https://github.com/SickChill/SickChill/wiki",
+  "title": "Sickchill",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.sickchill",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 67108864,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

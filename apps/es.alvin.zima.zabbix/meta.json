@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Zabbix",
+  "category": "Developer",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Enterprise-class network and server monitoring platform",
+  "description": "Zabbix monitors servers, networks, containers, databases and applications: collect metrics with agents and agentless checks, trigger alerts with escalations, visualize graphs and dashboards, discover hosts automatically and generate capacity and availability reports.",
+  "website": "https://www.zabbix.com/",
+  "repo": "https://github.com/zabbix/zabbix-docker",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27372 and log in as Admin / zabbix; change the password immediately. Zabbix server listens for agents on TCP 27371; the stack runs PostgreSQL + server + web."
+  },
+  "title": "Zabbix",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.zabbix",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 120143180,
+    "arm64": 117896417
+  }
+}

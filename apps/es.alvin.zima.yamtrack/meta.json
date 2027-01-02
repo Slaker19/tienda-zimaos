@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Yamtrack",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Track movies, series, anime, games, books and manga you consume",
+  "description": "Yamtrack is a self-hosted media tracker: rate and track films, TV, anime, manga, games, books and comics with progress, status, notes, start and end dates, history, statistics and import from Trakt, MyAnimeList, IMDb and more.",
+  "website": "https://fuzzygrim.github.io/Yamtrack/",
+  "repo": "https://github.com/FuzzyGrim/Yamtrack",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27212 and create the administrator account. Data is in /DATA/AppData/yamtrack; no external API keys are required to start."
+  },
+  "title": "Yamtrack",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.yamtrack",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 75248917,
+    "arm64": 75978595
+  }
+}

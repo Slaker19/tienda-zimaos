@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.pyload",
+  "title": "PyLoad",
+  "description": "pyLoad is a Free and Open Source download manager written in Python and designed to be extremely lightweight, easily extensible and fully manageable via web.",
+  "tagline": "Free Downloader Manager.",
+  "tips": {
+    "before_install": "Default Account\n\n| Username | Password |\n|----------|----------|\n| `pyload`    | `pyload` |\n\nDefault Accessible Path in Pyload\n\n| Name | Value |\n| ---- | ----- |\n| Downloads Path | `/DATA/Downloads` |"
+  }
+}

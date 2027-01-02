@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.qdrant",
+  "title": "Qdrant",
+  "description": "Qdrant es un motor y base de datos de búsqueda por similitud vectorial: guarda embeddings con metadatos, filtra y busca por similitud, usa APIs REST/gRPC y conéctalo a LangChain, LlamaIndex, n8n o cualquier pipeline RAG. Incluye panel web.",
+  "tagline": "Base de datos vectorial de alto rendimiento para búsqueda semántica y RAG",
+  "tips": {
+    "before_install": "Panel: http://192.168.1.4:27129/dashboard, API en los puertos 27129 (HTTP) y 27130 (gRPC). Sin clave API por defecto; mantenlo en la LAN o configura QDRANT__SERVICE__API_KEY."
+  }
+}

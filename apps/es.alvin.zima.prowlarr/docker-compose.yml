@@ -1,0 +1,30 @@
+name: prowlarr
+services:
+  prowlarr:
+    image: lscr.io/linuxserver/prowlarr:latest
+    restart: unless-stopped
+    ports:
+      - target: 9696
+        published: "9696"
+        protocol: tcp
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/prowlarr/config
+        target: /config
+    extra_hosts:
+      - host.docker.internal:host-gateway
+x-casaos:
+  id: es.alvin.zima.prowlarr
+  main: prowlarr
+  scheme: http
+  index: /
+  port_map: "9696"
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.prowlarr/assets/icon.svg
+  title:
+    en_US: Prowlarr
+    es_ES: Prowlarr

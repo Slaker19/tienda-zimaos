@@ -1,0 +1,74 @@
+name: paperless-ngx
+services:
+  broker:
+    image: docker.io/valkey/valkey:9-alpine
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/paperless-ngx/redis
+        target: /data
+  db:
+    image: docker.io/library/postgres:18
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/paperless-ngx/pgdata
+        target: /var/lib/postgresql
+    environment:
+      - POSTGRES_DB=paperless
+      - POSTGRES_USER=paperless
+      - POSTGRES_PASSWORD=paperless
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U paperless -d paperless"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  webserver:
+    image: ghcr.io/paperless-ngx/paperless-ngx:latest@sha256:b89a80ab0557f69a9cb8c99d2cc410654761cc7c39015fad16f1a2546fe0e801
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      broker:
+        condition: service_started
+    ports:
+      - target: 8000
+        published: "8000"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/paperless-ngx/data
+        target: /usr/src/paperless/data
+      - type: bind
+        source: /DATA/AppData/paperless-ngx/media
+        target: /usr/src/paperless/media
+      - type: bind
+        source: /DATA/AppData/paperless-ngx/export
+        target: /usr/src/paperless/export
+      - type: bind
+        source: /DATA/AppData/paperless-ngx/consume
+        target: /usr/src/paperless/consume
+    environment:
+      - PAPERLESS_REDIS=redis://broker:6379
+      - PAPERLESS_DBHOST=db
+      - PAPERLESS_DBENGINE=postgresql
+      - PAPERLESS_DBUSER=paperless
+      - PAPERLESS_DBPASS=paperless
+      - PAPERLESS_DBNAME=paperless
+      - PAPERLESS_SECRET_KEY=Kp7Qm2Xp9Tz4Vr8Lw3Nc6Yb1Hd5Fj0SaE9uRg4Tz2Wq7
+      - PAPERLESS_TIME_ZONE=Europe/Madrid
+      - PAPERLESS_OCR_LANGUAGE=spa+eng
+      - PAPERLESS_URL=http://192.168.1.4:8000
+      - USERMAP_UID=1000
+      - USERMAP_GID=1000
+x-casaos:
+  id: es.alvin.zima.paperless-ngx
+  main: webserver
+  scheme: http
+  index: /
+  port_map: "8000"
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.paperless-ngx/assets/icon.svg
+  title:
+    en_US: Paperless-ngx
+    es_ES: Paperless-ngx

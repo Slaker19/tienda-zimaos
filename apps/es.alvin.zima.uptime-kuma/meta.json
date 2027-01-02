@@ -1,0 +1,28 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "Alvin",
+  "developer": "Louis Lam",
+  "category": "Networking",
+  "tagline": "Self-hosted uptime monitor with beautiful status pages",
+  "description": "Uptime Kuma monitors HTTP(S), TCP, ping, DNS and more every 20-60 seconds\nand alerts you by Telegram, email, Discord, ntfy, webhook and 90+ services\nwhen something goes down. It also offers certificate expiry checks and\npublic status pages.\n\nOpen http://<your-ZimaOS-IP>:3001, create the administrator account and add\nyour first monitor. Add Prowlarr, Home Assistant and the rest by IP:port.\n",
+  "website": "https://uptimekuma.org",
+  "repo": "https://github.com/louislam/uptime-kuma",
+  "tips": {
+    "before_install": "Create the admin account on first open. Minimum 128 MB RAM; it normally uses 150-300 MB."
+  },
+  "title": "Uptime Kuma",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.uptime-kuma",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "networking"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

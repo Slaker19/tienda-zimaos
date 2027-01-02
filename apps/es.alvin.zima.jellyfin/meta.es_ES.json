@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.jellyfin",
+  "title": "Jellyfin",
+  "description": "Jellyfin es un servidor multimedia libre y gratuito. Organiza tus películas,\nseries, música y fotos y las reproduce en navegadores, smart TVs, móviles y\nclientes como Kodi o Infuse, sin necesidad de cuentas premium.\n\nCopia tus contenidos en /DATA/Media (carpeta /media dentro del contenedor)\ny completa el asistente en http://<IP-de-tu-ZimaOS>:8096.\n",
+  "tagline": "Servidor multimedia libre para películas, series, música y fotos",
+  "tips": {
+    "before_install": "Copia tus contenidos en /DATA/Media. La transcodificación por hardware requiere añadir /dev/dri manualmente en Avanzado."
+  }
+}

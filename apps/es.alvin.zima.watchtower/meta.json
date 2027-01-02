@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Watchtower",
+  "category": "Others",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Automatic container updates when new images are published",
+  "description": "Watchtower watches running Docker containers and, when a new image is available, stops the container, pulls the new image and restarts it with the same options. Runs daily here, removes old images and has no web UI.",
+  "website": "https://containrrr.dev/watchtower",
+  "repo": "https://github.com/containrrr/watchtower",
+  "tips": {
+    "before_install": "No web UI. Checks for updates every 24 hours and removes the old image after updating. It updates containers whose image tag is latest/stable; the store itself is not modified."
+  },
+  "title": "Watchtower",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.watchtower",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "others"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

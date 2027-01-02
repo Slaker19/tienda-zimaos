@@ -1,0 +1,28 @@
+{
+  "author": "IceWhaleTech",
+  "developer": "Crosstalk Solutions",
+  "category": "Productivity",
+  "architectures": [
+    "amd64"
+  ],
+  "tagline": "Knowledge that never goes offline",
+  "description": "Project NOMAD is an offline knowledge and education server with a browser-based Command Center. Install and manage offline Wikipedia and ebooks with Kiwix, educational courses with Kolibri, local AI with Ollama and Qdrant, offline maps, CyberChef, and notes from one interface.\n\nThis package includes the Command Center, MySQL, Redis, Dozzle for service logs, and host disk monitoring. Optional tools, AI models, and offline content are installed separately from the NOMAD interface.",
+  "website": "https://www.projectnomad.us",
+  "repo": "https://github.com/Crosstalk-Solutions/project-nomad",
+  "support": "https://github.com/Crosstalk-Solutions/project-nomad/issues",
+  "docs": "https://github.com/Crosstalk-Solutions/project-nomad#installation--quickstart",
+  "tips": {
+    "before_install": "Requires an amd64 device with at least 4 GB RAM and 10 GB free disk space for installation. AI models and offline content require additional resources. Set URL to your device's address, choose a unique APP_KEY of at least 32 characters, and change DB_PASSWORD together with MYSQL_PASSWORD before first start; also change MYSQL_ROOT_PASSWORD. NOMAD has no login and can manage Docker containers: use it only on a trusted local network. Keep the nomad_admin container name and project-nomad_default network name. Update the Command Center through ZimaOS; the upstream self-updater is not included. Optional tools created by NOMAD are separate containers and must be removed in NOMAD before uninstalling this package."
+  },
+  "title": "Project NOMAD",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.projectnomad",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 1140850688,
+  "min_image_size": {
+    "amd64": 579661755
+  }
+}

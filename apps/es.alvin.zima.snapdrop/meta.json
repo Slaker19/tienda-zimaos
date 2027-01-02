@@ -1,0 +1,27 @@
+{
+  "author": "self",
+  "developer": "self",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Cross-platform file sharing made easy.",
+  "description": "Snapdrop is a Progressive Web App (PWA) that allows you to transfer files between devices in the same network without having to install anything.",
+  "website": "https://snapdrop.net",
+  "repo": "https://github.com/RobinLinus/snapdrop",
+  "support": "https://github.com/RobinLinus/snapdrop/issues",
+  "docs": "https://github.com/RobinLinus/snapdrop#readme",
+  "title": "snapdrop",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.snapdrop",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

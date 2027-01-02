@@ -1,0 +1,27 @@
+{
+  "author": "ZimaOS Team",
+  "developer": "Lazylibrarian Team",
+  "category": "Networking",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Free open source network performance monitoring tool",
+  "description": "keeps track of your network latency.",
+  "website": "https://oss.oetiker.ch/smokeping/",
+  "repo": "https://github.com/oetiker/SmokePing",
+  "support": "https://github.com/oetiker/SmokePing/issues",
+  "docs": "https://oss.oetiker.ch/smokeping/doc/",
+  "title": "Smokeping",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.smokeping",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "networking"
+  ],
+  "min_memory": 67108864,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

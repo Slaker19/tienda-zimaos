@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.hedgedoc",
+  "title": "HedgeDoc",
+  "description": "HedgeDoc (antes CodiMD) es un editor Markdown colaborativo: varias personas escriben y previsualizan notas juntas en tiempo real, con resaltado de código, diagramas mermaid, tablas, imágenes, presentaciones e historial de versiones.",
+  "tagline": "Notas Markdown y diagramas colaborativos en tiempo real",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27203 y empieza a escribir notas; no hay login por defecto: protege las notas con contraseña o publica solo en tu LAN. Los datos están en /DATA/AppData/hedgedoc."
+  }
+}

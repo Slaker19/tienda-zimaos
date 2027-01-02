@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Cloudreve",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "File hosting and sharing with WebDAV and cloud storage backends",
+  "description": "Cloudreve is a file hosting and sharing platform: upload files, create share links with permissions and expiry, manage users and groups, and connect local disks, S3, OneDrive, Google Drive and other storage policies.",
+  "website": "https://cloudreve.org",
+  "repo": "https://github.com/cloudreve/Cloudreve",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27213 and create the administrator account. Data is in /DATA/AppData/cloudreve/data; port 27214 is the optional file-sharing service."
+  },
+  "title": "Cloudreve",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.cloudreve",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 574832174,
+    "arm64": 557009151
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "id": "es.alvin.zima.ddns-updater",
+  "title": "ddns-updater",
+  "description": "Program to keep DNS A and/or AAAA records updated for multiple DNS providers",
+  "tagline": "Simple and easy to use DDNS"
+}

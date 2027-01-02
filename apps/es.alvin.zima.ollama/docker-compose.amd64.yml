@@ -1,0 +1,26 @@
+name: ollama
+services:
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - target: 11434
+        published: '27131'
+        protocol: tcp
+    environment:
+      TZ: Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/ollama/models
+        target: /root/.ollama
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.ollama
+  main: ollama
+  scheme: http
+  index: /
+  port_map: '27131'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.ollama/assets/icon.svg
+  title:
+    en_US: Ollama
+    es_ES: Ollama

@@ -1,0 +1,30 @@
+name: code-server
+services:
+  code-server:
+    image: lscr.io/linuxserver/code-server:latest@sha256:ad63b91dadd903c34dbedf9f725163a3078feff678e6b1a7150df4018d44836d
+    ports:
+      - target: 8443
+        published: '27121'
+        protocol: tcp
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      TZ: Europe/Madrid
+      PASSWORD: cambia-esta-clave
+      DEFAULT_WORKSPACE: /config/workspace
+    volumes:
+      - type: bind
+        source: /DATA/AppData/code-server/config
+        target: /config
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.code-server
+  main: code-server
+  scheme: https
+  index: /
+  port_map: '27121'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.code-server/assets/icon.svg
+  title:
+    en_US: Code Server
+    es_ES: Code Server

@@ -1,0 +1,41 @@
+name: jdownloader2
+services:
+  jdownloader2:
+    image: jlesage/jdownloader-2:latest
+    restart: unless-stopped
+    environment:
+      - USER_ID=1000
+      - GROUP_ID=1000
+      - TZ=Europe/Madrid
+      - MYJDOWNLOADER_EMAIL=$MYJDOWNLOADER_EMAIL
+      - MYJDOWNLOADER_PASSWORD=$MYJDOWNLOADER_PASSWORD
+      - MYJDOWNLOADER_DEVICE_NAME=$MYJDOWNLOADER_DEVICE_NAME
+      - JDOWNLOADER_HEADLESS=$JDOWNLOADER_HEADLESS
+    ports:
+      - target: 5800
+        published: '26123'
+        protocol: tcp
+      - target: 5900
+        published: '5900'
+        protocol: tcp
+      - target: 3129
+        published: '3129'
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/jdownloader2/config
+        target: /config
+      - type: bind
+        source: /DATA/Downloads
+        target: /output
+x-casaos:
+  id: es.alvin.zima.jdownloader2
+  main: jdownloader2
+  scheme: http
+  index: /
+  port_map: '26123'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.jdownloader2/assets/icon.svg
+  title:
+    en_US: JDownloader2
+    es_ES: JDownloader2

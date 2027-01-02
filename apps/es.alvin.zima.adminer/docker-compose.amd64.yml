@@ -1,0 +1,22 @@
+name: adminer
+services:
+  adminer:
+    image: library/adminer:latest@sha256:e0ed94bf96f078690dae18b2162edc4898bc1532ed80b02009f5e0b42383bcbc
+    deploy:
+      resources:
+        reservations:
+          memory: 32M
+    restart: unless-stopped
+    ports:
+      - 26109:8080
+x-casaos:
+  id: es.alvin.zima.adminer
+  main: adminer
+  scheme: http
+  index: /
+  port_map: '26109'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.adminer/assets/icon.svg
+  title:
+    en_US: Adminer
+    es_ES: Adminer

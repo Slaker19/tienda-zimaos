@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Grist",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Spreadsheet-database hybrid for data and workflows",
+  "description": "Grist combines spreadsheets with a relational database: build tables with typed columns, formulas and references, create custom widgets, forms, dashboards and views, share documents, and automate workflows with Python formulas and API access.",
+  "website": "https://www.getgrist.com/",
+  "repo": "https://github.com/gristlabs/grist-core",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27340; the first-run boot key is printed in the container logs (docker logs <container>). Data is in /DATA/AppData/grist/data."
+  },
+  "title": "Grist",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.grist",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 343021234,
+    "arm64": 324634968
+  }
+}

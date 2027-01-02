@@ -1,0 +1,29 @@
+name: grafana
+services:
+  grafana:
+    image: grafana/grafana:latest@sha256:4c61e02df419420fefa6ce4ca229ac90fd3b41eb07ecd80b7607bdd50bdc11c1
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    network_mode: bridge
+    ports:
+      - target: 3000
+        published: '3003'
+        protocol: tcp
+    restart: always
+    volumes:
+      - type: bind
+        source: /DATA/AppData/grafana/data
+        target: /var/lib/grafana
+x-casaos:
+  id: es.alvin.zima.grafana
+  main: grafana
+  scheme: http
+  index: /
+  port_map: '3003'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.grafana/assets/icon.svg
+  title:
+    en_US: Grafana
+    es_ES: Grafana

@@ -1,0 +1,39 @@
+name: albyhub
+services:
+  albyhub:
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: Europe/Madrid
+      UMASK: '002'
+      WORK_DIR: /data/albyhub
+      LOG_EVENTS: true
+    command: []
+    image: ghcr.io/getalby/hub:latest@sha256:b85c03ce34c683c5222f32975f00c7197403e0b2fe12a303569df2cd95dd0493
+    deploy:
+      resources:
+        reservations:
+          memory: 1024M
+    ports:
+      - target: 8080
+        published: '58000'
+        protocol: tcp
+    restart: on-failure
+    stop_grace_period: 1m
+    volumes:
+      - type: bind
+        source: /DATA/AppData/albyhub/data
+        target: /data
+    network_mode: bridge
+    privileged: false
+x-casaos:
+  id: es.alvin.zima.albyhub
+  main: albyhub
+  scheme: http
+  index: /
+  port_map: '58000'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.albyhub/assets/icon.png
+  title:
+    en_US: Alby Hub ✨
+    es_ES: Alby Hub ✨

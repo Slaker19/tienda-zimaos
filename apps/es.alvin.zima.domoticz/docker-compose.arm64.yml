@@ -1,0 +1,35 @@
+name: domoticz
+services:
+  domoticz:
+    image: lscr.io/linuxserver/domoticz:latest@sha256:e642693c0f5fdd8f5c78fd0cc77c4201df3d19d90b756c0d0259beadfff1efc6
+    ports:
+      - target: 8080
+        published: '27137'
+        protocol: tcp
+      - target: 1443
+        published: '27138'
+        protocol: tcp
+      - target: 6144
+        published: '27139'
+        protocol: tcp
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      TZ: Europe/Madrid
+      WEBROOT: domoticz
+    volumes:
+      - type: bind
+        source: /DATA/AppData/domoticz/config
+        target: /config
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.domoticz
+  main: domoticz
+  scheme: http
+  index: /
+  port_map: '27137'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.domoticz/assets/icon.png
+  title:
+    en_US: Domoticz
+    es_ES: Domoticz

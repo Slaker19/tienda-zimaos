@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Owncast",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Self-hosted live video streaming server with chat",
+  "description": "Owncast is a self-hosted live streaming server and chat: broadcast with OBS or any RTMP client, viewers watch from a web page or apps, with HLS playback, embedded chat and directory listing.",
+  "website": "https://owncast.online",
+  "repo": "https://github.com/owncast/owncast",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27102/admin to configure the server and the stream key for OBS; publish to rtmp://192.168.1.4:1935/live with that key."
+  },
+  "title": "Owncast",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.owncast",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

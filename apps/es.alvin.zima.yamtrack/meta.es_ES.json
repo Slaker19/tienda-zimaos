@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.yamtrack",
+  "title": "Yamtrack",
+  "description": "Yamtrack es un tracker de medios autoalojado: puntúa y registra películas, series, anime, manga, juegos, libros y cómics con progreso, estado, notas, fechas de inicio y fin, historial, estadísticas e importación desde Trakt, MyAnimeList, IMDb y más.",
+  "tagline": "Registra películas, series, anime, juegos, libros y manga que consumes",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27212 y crea la cuenta de administrador. Los datos están en /DATA/AppData/yamtrack; no necesitas claves de API externas para empezar."
+  }
+}

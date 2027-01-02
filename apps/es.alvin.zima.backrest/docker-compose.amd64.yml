@@ -1,0 +1,46 @@
+name: backrest
+services:
+  backrest:
+    image: ghcr.io/garethgeorge/backrest:latest@sha256:115b720c8878e0f770ba029bd924ab3642208722de92dc65eda9bdc8b4307f6e
+    hostname: backrest
+    ports:
+      - target: 9898
+        published: '27113'
+        protocol: tcp
+    environment:
+      BACKREST_DATA: /data
+      BACKREST_CONFIG: /config/config.json
+      XDG_CACHE_HOME: /cache
+      TMPDIR: /tmp
+      TZ: Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/backrest/data
+        target: /data
+      - type: bind
+        source: /DATA/AppData/backrest/config
+        target: /config
+      - type: bind
+        source: /DATA/AppData/backrest/cache
+        target: /cache
+      - type: bind
+        source: /DATA/AppData/backrest/tmp
+        target: /tmp
+      - type: bind
+        source: /DATA/AppData/backrest/rclone
+        target: /root/.config/rclone
+      - type: bind
+        source: /DATA
+        target: /userdata
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.backrest
+  main: backrest
+  scheme: http
+  index: /
+  port_map: '27113'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.backrest/assets/icon.svg
+  title:
+    en_US: Backrest
+    es_ES: Backrest

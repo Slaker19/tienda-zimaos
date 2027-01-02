@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "RustFS",
+  "category": "Developer",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "High-performance S3-compatible object storage",
+  "description": "RustFS is an open-source S3-compatible object storage server written in Rust, designed for data lakes, backups, media and cloud-native apps: buckets, S3 API, web console, access keys, erasure coding and high throughput.",
+  "website": "https://rustfs.com/",
+  "repo": "https://github.com/rustfs/rustfs",
+  "tips": {
+    "before_install": "Console: http://192.168.1.4:9001 (login rustfsadmin / cambia-esta-clave). S3 API on port 27328."
+  },
+  "title": "RustFS",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.rustfs",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

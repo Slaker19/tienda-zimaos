@@ -1,0 +1,49 @@
+name: emby-nvidia
+services:
+  emby:
+    environment:
+      UID: '1000'
+      GID: '100'
+      GIDLIST: '100'
+      TZ: Europe/Madrid
+      NVIDIA_VISIBLE_DEVICES: all
+    image: emby/embyserver:latest@sha256:1c0e6e98b26ee335fcf0e1629799e777f2e32af70b8872b730732320bdca527e
+    runtime: nvidia
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities:
+                - gpu
+    ports:
+      - target: 8096
+        published: '26118'
+        protocol: tcp
+      - target: 8920
+        published: '26119'
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/emby-nvidia/config
+        target: /config
+      - type: bind
+        source: /DATA/Media/TV Shows
+        target: /data/tvshows
+      - type: bind
+        source: /DATA/Media/Movies
+        target: /data/movies
+x-casaos:
+  id: es.alvin.zima.emby-nvidia
+  main: emby
+  scheme: http
+  index: /
+  port_map: '26118'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.emby-nvidia/assets/icon.svg
+  title:
+    en_US: Emby(Nvidia GPU)
+    es_ES: Emby(Nvidia GPU)

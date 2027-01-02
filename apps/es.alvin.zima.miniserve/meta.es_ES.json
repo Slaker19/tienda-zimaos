@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.miniserve",
+  "title": "miniserve",
+  "description": "miniserve sirve una carpeta por HTTP con un navegador sencillo: subida, descarga, búsqueda, ordenación, contraseña, códigos QR, descargas zip, WebDAV y páginas de inicio personalizadas en un único binario Rust.",
+  "tagline": "Servidor web de archivos y navegador de directorios sencillo",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27327; los archivos se sirven desde /DATA/Media/Files. No hay contraseña por defecto."
+  }
+}

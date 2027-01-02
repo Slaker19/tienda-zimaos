@@ -1,0 +1,27 @@
+{
+  "author": "Tim Düsterhus",
+  "developer": "Jakub Vrána",
+  "category": "Developer",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Database management in a single PHP file",
+  "description": "Adminer (formerly phpMinAdmin) is a full-featured database management tool written in PHP. Conversely to phpMyAdmin, it consist of a single file ready to deploy to the target server. Adminer is available for MySQL, PostgreSQL, SQLite, MS SQL, Oracle, Firebird, SimpleDB, Elasticsearch and MongoDB.",
+  "website": "https://www.adminer.org",
+  "repo": "https://github.com/vrana/adminer",
+  "support": "https://github.com/vrana/adminer/issues",
+  "docs": "https://www.adminer.org/en/",
+  "title": "Adminer",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.adminer",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 33554432,
+  "min_image_size": {
+    "amd64": 51921733,
+    "arm64": 51788298
+  }
+}

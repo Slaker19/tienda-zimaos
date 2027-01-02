@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Jellystat",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Analytics and watch statistics for your Jellyfin server",
+  "description": "Jellystat reads your Jellyfin library and watch history to show dashboards of what users watch, most played movies and series, playback methods, activity by day and general server statistics.",
+  "website": "https://github.com/CyferShepard/Jellystat",
+  "repo": "https://github.com/CyferShepard/Jellystat",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27211; the first-run wizard asks for your Jellyfin URL (http://192.168.1.4:8096) and API key. PostgreSQL data is in /DATA/AppData/jellystat/db."
+  },
+  "title": "Jellystat",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.jellystat",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

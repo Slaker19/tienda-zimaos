@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Wizarr",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Invitation and onboarding system for Plex, Jellyfin and Emby",
+  "description": "Wizarr automates media server invitations: generate invite links and invitation codes, create user accounts, send welcome emails, guide new users through setup steps, manage expiry and invitations for Plex, Jellyfin and Emby.",
+  "website": "https://github.com/wizarrrr/wizarr",
+  "repo": "https://github.com/wizarrrr/wizarr",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27353 and create the first administrator account in the setup wizard; data is in /DATA/AppData/wizarr/data."
+  },
+  "title": "Wizarr",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.wizarr",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 92460915,
+    "arm64": 91453514
+  }
+}

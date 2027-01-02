@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.code-server",
+  "title": "Code Server",
+  "description": "Code Server ejecuta VS Code en tu servidor para programar desde cualquier navegador: extensiones, terminal integrado, Git, depuración, puertos y tu espacio de trabajo guardado en /DATA/AppData/code-server/config/workspace.",
+  "tagline": "VS Code en el navegador, ejecutándose en tu ZimaOS",
+  "tips": {
+    "before_install": "Abre https://192.168.1.4:27121 (certificado autofirmado) e introduce la PASSWORD del entorno; cámbiala antes de exponerlo. Los archivos están en /config/workspace."
+  }
+}

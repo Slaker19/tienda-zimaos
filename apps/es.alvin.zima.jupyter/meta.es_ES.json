@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.jupyter",
+  "title": "JupyterLab",
+  "description": "JupyterLab es el entorno de computación interactiva estándar: cuadernos, kernels, terminal, editores y explorador de archivos, con Python, NumPy, pandas, SciPy, Matplotlib y scikit-learn en la imagen oficial scipy-notebook.",
+  "tagline": "Cuadernos interactivos y ciencia de datos en Python desde el navegador",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27132 e inicia sesión con el JUPYTER_TOKEN del entorno; cámbialo. Los cuadernos están en /DATA/AppData/jupyter/work."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "author": "Chàra Rose",
+  "developer": "hexparrot",
+  "category": "Media",
+  "architectures": [
+    "amd64"
+  ],
+  "tagline": "Free and easy to use Minecraft server management tool.",
+  "description": "MineOS is a server front-end to ease managing Minecraft administrative tasks. This iteration using Node.js aims to enhance previous MineOS scripts (Python-based), by leveraging the event-triggering, asyncronous model of Node.JS and websockets.",
+  "website": "https://www.mineos.net/",
+  "repo": "https://github.com/hexparrot/mineos-node",
+  "support": "https://github.com/hexparrot/mineos-node/issues",
+  "docs": "https://www.mineos.net/",
+  "tips": {
+    "before_install": "Default Account\n\n| Username | Password |\n|----------|----------|\n| `mc`    | `root` |"
+  },
+  "title": "MineOS",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.mineos",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0
+  }
+}

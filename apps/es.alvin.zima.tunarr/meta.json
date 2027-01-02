@@ -1,0 +1,26 @@
+{
+  "author": "Alvin",
+  "developer": "Tunarr",
+  "category": "Media",
+  "architectures": [
+    "amd64"
+  ],
+  "tagline": "Create your own live TV channels from your media library",
+  "description": "Tunarr builds live TV channels from your movies, shows and music videos and serves them as an IPTV/HLS stream, with schedules, slots, random/sequential playlists and integration with Jellyfin, Emby or Plex as the guide.",
+  "website": "https://tunarr.com",
+  "repo": "https://github.com/chrisbenincasa/tunarr",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27210, connect Jellyfin at http://host.docker.internal:8096 (or your server) and create channels. Data is stored in /DATA/AppData/tunarr."
+  },
+  "title": "Tunarr",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.tunarr",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 1155021431
+  }
+}

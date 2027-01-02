@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.filebrowser-quantum",
+  "title": "FileBrowser Quantum",
+  "description": "FileBrowser Quantum es una app web de gestión de archivos: explora y previsualiza archivos, sube y descarga, crea, renombra, edita, mueve y borra elementos, busca, comparte enlaces, gestiona usuarios y permisos y monta almacenamiento local en una interfaz adaptada.",
+  "tagline": "Gestor de archivos moderno para tu servidor con interfaz web limpia",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27330 e inicia sesión como admin / cambia-esta-clave. Los archivos se sirven desde /DATA/Media/Files; la configuración está en /DATA/AppData/filebrowser-quantum/config."
+  }
+}

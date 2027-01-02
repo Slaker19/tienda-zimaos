@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Domoticz",
+  "category": "Home",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Lightweight home automation system with a simple web UI",
+  "description": "Domoticz is a lightweight home automation system: control lights, switches, sensors, thermostats, cameras and scenes, with support for Z-Wave, Zigbee, RFXtrx, MQTT, P1 smart meters and hundreds of device integrations.",
+  "website": "https://www.domoticz.com",
+  "repo": "https://github.com/linuxserver/docker-domoticz",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27137/domoticz. Before using USB radios add the device under Advanced (for example /dev/ttyACM0). No hardware is mounted by default."
+  },
+  "title": "Domoticz",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.domoticz",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "home"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 88840577,
+    "arm64": 88397134
+  }
+}

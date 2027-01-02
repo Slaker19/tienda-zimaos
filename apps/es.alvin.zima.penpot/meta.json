@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Penpot",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Open-source design and prototyping platform for teams",
+  "description": "Penpot is a collaborative design platform: create designs, wireframes, interactive prototypes and design systems in the browser, work in real time with your team, inspect code and hand off assets, using open formats and self-hosted storage.",
+  "website": "https://penpot.app/",
+  "repo": "https://github.com/penpot/penpot",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27365 and create the first account; it becomes administrator. The stack runs 5 services (PostgreSQL, Valkey, backend, exporter, frontend); allow ~2-4 GB RAM."
+  },
+  "title": "Penpot",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.penpot",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "MusicGrabber",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Search once and download individual music tracks with tags and covers",
+  "description": "MusicGrabber searches YouTube, SoundCloud, JioSaavn, Zarz and other sources at once and ranks the original recording first. The chosen track is fingerprinted with AcoustID, tagged from MusicBrainz and saved with cover art to your music folder.",
+  "website": "https://gitlab.com/g33kphr33k/musicgrabber",
+  "repo": "https://gitlab.com/g33kphr33k/musicgrabber",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27221; downloads are saved to /DATA/Media/Music. Use it only for content you are allowed to download."
+  },
+  "title": "MusicGrabber",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.musicgrabber",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

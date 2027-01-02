@@ -1,0 +1,28 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "Alvin",
+  "developer": "Eclipse Mosquitto",
+  "category": "Home",
+  "tagline": "Lightweight MQTT broker for your smart home",
+  "description": "Eclipse Mosquitto is the reference open-source MQTT broker. It is the\nmessaging backbone for Zigbee2MQTT, ESPHome, Node-RED and Home Assistant:\ndevices publish state to topics and automations subscribe to them.\n\nOn first start it writes a minimal mosquitto.conf in\n/DATA/AppData/mosquitto/config with a listener on 1883, persistence and\nanonymous access enabled, which is fine on a trusted LAN. To require a\npassword, edit that file (allow_anonymous false, password_file ...) and\ncreate the user with `mosquitto_passwd`. This app has no web interface;\nit is a service for the other apps.\n",
+  "website": "https://mosquitto.org",
+  "repo": "https://github.com/eclipse-mosquitto/mosquitto",
+  "tips": {
+    "before_install": "Listens on 1883 without authentication on first start. Use it only on your LAN or add a password file before exposing it."
+  },
+  "title": "Eclipse Mosquitto",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.mosquitto",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "home"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

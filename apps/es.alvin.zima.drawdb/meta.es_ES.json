@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.drawdb",
+  "title": "DrawDB",
+  "description": "DrawDB permite diseñar esquemas de base de datos visualmente: añadir tablas y columnas, dibujar relaciones, exportar SQL, importar DDL existente, deshacer y rehacer cambios y trabajar con varios proyectos desde el navegador sin crear cuenta.",
+  "tagline": "Editor online gratuito de diagramas de bases de datos y SQL",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27304; los diagramas se guardan en tu navegador, no necesita base de datos en el servidor."
+  }
+}

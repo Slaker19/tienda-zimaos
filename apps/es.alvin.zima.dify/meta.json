@@ -1,0 +1,25 @@
+{
+  "author": "IceWhaleTech",
+  "developer": "LangGenius",
+  "category": "AI",
+  "architectures": [
+    "amd64"
+  ],
+  "tagline": "LLM App Development Platform",
+  "description": "Dify is an open-source large language model (LLM) application development platform. It combines the concepts of Backend-as-a-Service and LLMOps to enable developers to quickly build production-grade generative AI applications. Even non-technical personnel can participate in the definition and data operations of AI applications.",
+  "website": "https://dify.ai",
+  "repo": "https://github.com/langgenius/dify",
+  "support": "https://github.com/langgenius/dify/discussions",
+  "docs": "https://docs.dify.ai/en/use-dify/getting-started/introduction",
+  "title": "Dify",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.dify",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "ai"
+  ],
+  "min_memory": 2147483648,
+  "min_image_size": {
+    "amd64": 1572921272
+  }
+}

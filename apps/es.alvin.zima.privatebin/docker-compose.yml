@@ -1,0 +1,29 @@
+name: privatebin
+services:
+  privatebin:
+    image: privatebin/nginx-fpm-alpine:latest
+    ports:
+      - target: 8080
+        published: '27110'
+        protocol: tcp
+    environment:
+      TZ: Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/privatebin/data
+        target: /srv/data
+    tmpfs:
+      - /tmp
+      - /run
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.privatebin
+  main: privatebin
+  scheme: http
+  index: /
+  port_map: '27110'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.privatebin/assets/icon.svg
+  title:
+    en_US: PrivateBin
+    es_ES: PrivateBin

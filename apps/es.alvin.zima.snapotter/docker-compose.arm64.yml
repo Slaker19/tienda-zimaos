@@ -1,0 +1,50 @@
+name: snapotter
+services:
+  snapotter:
+    image: snapotter/snapotter:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 1024M
+    network_mode: bridge
+    ports:
+      - target: 1349
+        published: '1349'
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/snapotter/data
+        target: /data
+      - type: bind
+        source: /DATA/AppData/snapotter/workspace
+        target: /tmp/workspace
+    environment:
+      - AUTH_ENABLED=true
+      - DEFAULT_USERNAME=admin
+      - DEFAULT_PASSWORD=admin
+      - MAX_UPLOAD_SIZE_MB=0
+      - MAX_BATCH_SIZE=0
+      - CONCURRENT_JOBS=0
+      - REDIS_MAXMEMORY=512mb
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - -fsS
+        - http://localhost:1349/api/v1/health
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 90s
+x-casaos:
+  id: es.alvin.zima.snapotter
+  main: snapotter
+  scheme: http
+  index: /
+  port_map: '1349'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.snapotter/assets/icon.png
+  title:
+    en_US: SnapOtter
+    es_ES: SnapOtter

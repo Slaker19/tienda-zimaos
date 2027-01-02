@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "May",
+  "category": "Finance",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Vehicle costs, fuel, charging, trips and maintenance tracker",
+  "description": "May keeps the running costs and service history of your cars and motorcycles: fuel fill-ups and EV charging, expenses with receipts, trips, recurring payments and maintenance schedules by date, mileage or engine hours, with reminders for insurance and road tax.",
+  "website": "https://github.com/dannymcc/may",
+  "repo": "https://github.com/dannymcc/may",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27219 and sign in with the ADMIN_PASSWORD from the environment; change it. Data is stored in /DATA/AppData/may/data."
+  },
+  "title": "May",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.may",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "finance"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 275205554,
+    "arm64": 271431261
+  }
+}

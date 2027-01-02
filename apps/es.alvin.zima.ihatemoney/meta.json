@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "I Hate Money",
+  "category": "Finance",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Shared expense tracking for groups and trips",
+  "description": "I Hate Money is a web app to split bills in groups: create a project for a trip, house or event, add members and record expenses paid by each person, and see automatically who owes what to whom with balances and settlement suggestions.",
+  "website": "https://ihatemoney.org/",
+  "repo": "https://github.com/spiral-project/ihatemoney",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27355 and create your first project; there is no global admin login. The SQLite database is in /DATA/AppData/ihatemoney/database."
+  },
+  "title": "I Hate Money",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.ihatemoney",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "finance"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

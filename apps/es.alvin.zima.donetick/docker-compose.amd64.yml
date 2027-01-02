@@ -1,0 +1,39 @@
+name: donetick
+services:
+  donetick:
+    image: donetick/donetick:latest@sha256:5a288f06f8ab33d3361742abbb1408ae6467d8e46c6afd174119d99017ff7854
+    ports:
+      - target: 2021
+        published: '27341'
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/donetick/data
+        target: /donetick-data
+      - type: bind
+        source: /DATA/AppData/donetick/config
+        target: /config
+    environment:
+      DT_ENV: selfhosted
+      DT_SQLITE_PATH: /donetick-data/donetick.db
+      TZ: Europe/Madrid
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - wget --no-verbose --tries=1 --spider http://localhost:2021/api/v1/health || exit 1
+      start_period: 1m
+      timeout: 5s
+      interval: 1m
+      retries: 3
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.donetick
+  main: donetick
+  scheme: http
+  index: /
+  port_map: '27341'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.donetick/assets/icon.webp
+  title:
+    en_US: Donetick
+    es_ES: Donetick

@@ -1,0 +1,35 @@
+name: postgresql
+services:
+  postgresql:
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      TZ: Europe/Madrid
+      POSTGRES_USER: casaos
+      POSTGRES_PASSWORD: casaos
+      POSTGRES_DB: casaos
+    image: library/postgres:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 2048M
+    restart: unless-stopped
+    ports:
+      - target: 5432
+        published: '5432'
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/postgresql/data
+        target: /var/lib/postgresql/data
+x-casaos:
+  id: es.alvin.zima.postgresql
+  main: postgresql
+  scheme: http
+  index: /
+  port_map: '5432'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.postgresql/assets/icon.svg
+  title:
+    en_US: PostgreSQL
+    es_ES: PostgreSQL

@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.octoprint",
+  "title": "OctoPrint",
+  "description": "OctoPrint es la interfaz web estándar para impresoras 3D: sube y prepara gcode, vigila impresiones con cámara, controla ejes, temperatura y ventiladores, gestiona timelapses, plugins y comandos de terminal.",
+  "tagline": "La interfaz web ágil para controlar tu impresora 3D",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27134. Antes de imprimir, añade el dispositivo de tu impresora (por ejemplo /dev/ttyACM0) y /dev/video0 en Avanzado; sin ellos la interfaz web funciona igualmente."
+  }
+}

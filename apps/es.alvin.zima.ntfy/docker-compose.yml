@@ -1,0 +1,31 @@
+name: ntfy
+services:
+  ntfy:
+    image: binwiederhier/ntfy:latest
+    command:
+      - serve
+    ports:
+      - target: 80
+        published: '27119'
+        protocol: tcp
+    environment:
+      TZ: Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/ntfy/cache
+        target: /var/cache/ntfy
+      - type: bind
+        source: /DATA/AppData/ntfy/etc
+        target: /etc/ntfy
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.ntfy
+  main: ntfy
+  scheme: http
+  index: /
+  port_map: '27119'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.ntfy/assets/icon.svg
+  title:
+    en_US: ntfy
+    es_ES: ntfy

@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "slskd",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Soulseek client and server with a modern web UI and API",
+  "description": "slskd is a modern client-server for the Soulseek peer-to-peer network: search and download music and files, share folders, manage transfers from a web UI or API, and run headless on your ZimaOS box.",
+  "website": "https://github.com/slskd/slskd",
+  "repo": "https://github.com/slskd/slskd",
+  "tips": {
+    "before_install": "Sign in to http://192.168.1.4:5030 (see the initial credentials in the slskd docs/logs), change them and add your own Soulseek account under System → Options. Port 50300 is the incoming peer port."
+  },
+  "title": "slskd",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.slskd",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

@@ -1,0 +1,43 @@
+name: roonserver
+services:
+  roonserver:
+    image: ghcr.io/roonlabs/roonserver:latest
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      ROON_INSTALL_BRANCH: production
+      TZ: Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/roonserver/Roon
+        target: /Roon
+      - type: bind
+        source: /DATA/Media/Music
+        target: /Music
+      - type: bind
+        source: /DATA/AppData/roonserver/RoonBackups
+        target: /RoonBackups
+      - type: bind
+        source: /run/udev
+        target: /run/udev
+        read_only: true
+    cap_add:
+      - SYS_ADMIN
+      - DAC_READ_SEARCH
+    security_opt:
+      - apparmor:unconfined
+      - label:disable
+    group_add:
+      - audio
+    logging:
+      driver: local
+x-casaos:
+  id: es.alvin.zima.roonserver
+  main: roonserver
+  scheme: http
+  index: /
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.roonserver/assets/icon.svg
+  title:
+    en_US: Roon Server
+    es_ES: Roon Server

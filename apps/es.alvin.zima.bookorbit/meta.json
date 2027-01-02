@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "BookOrbit",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Self-hosted eBook and light novel library with OPDS",
+  "description": "BookOrbit manages your eBook and light novel library: organize files and metadata, scrape covers and details with metadata providers, read in the browser or send to e-readers via OPDS, sync progress and share your library with multiple users.",
+  "website": "https://bookorbit.net/",
+  "repo": "https://github.com/bookorbit/bookorbit",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27373 and enter the bootstrap token cambia-esta-clave during setup; books are read from /DATA/Media/Books. The stack runs PostgreSQL with pgvector + BookOrbit."
+  },
+  "title": "BookOrbit",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.bookorbit",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 434574149,
+    "arm64": 434785804
+  }
+}

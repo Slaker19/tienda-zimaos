@@ -1,0 +1,28 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "Alvin",
+  "developer": "Paperless-ngx",
+  "category": "Productivity",
+  "tagline": "Scan, OCR and find every document you own",
+  "description": "Paperless-ngx turns your paper into a searchable online archive: it\nconsumes documents from a folder, runs OCR in Spanish and English, detects\ndates, correspondents, tags and document types with machine learning, and\nlets you search everything by text or filters.\n\nOpen http://<your-ZimaOS-IP>:8000, log in with admin / admin and change the\npassword. Drop files into /DATA/AppData/paperless-ngx/consume. The stack\nuses PostgreSQL, Valkey and a Tika/Gotenberg-powered official image.\n",
+  "website": "https://paperless-ngx.com",
+  "repo": "https://github.com/paperless-ngx/paperless-ngx",
+  "tips": {
+    "before_install": "Change PAPERLESS_SECRET_KEY and set PAPERLESS_URL to your real address before installing. Default login is admin / admin."
+  },
+  "title": "Paperless-ngx",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.paperless-ngx",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 964402617,
+    "arm64": 918922662
+  }
+}

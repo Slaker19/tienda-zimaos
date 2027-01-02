@@ -1,0 +1,43 @@
+name: emulatorjs
+services:
+  emulatorjs:
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - SUBFOLDER=/
+      - TZ=Europe/Madrid
+    image: linuxserver/emulatorjs:latest
+    network_mode: bridge
+    ports:
+      - target: 3000
+        published: '26120'
+        protocol: tcp
+      - target: 4001
+        published: '4001'
+        protocol: tcp
+      - target: 80
+        published: '88'
+        protocol: tcp
+    privileged: true
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/emulatorjs/config
+        target: /config
+      - type: bind
+        source: /DATA/AppData/emulatorjs/data
+        target: /data
+      - type: bind
+        source: /DATA/AppData/emulatorjs/roms/nes
+        target: /data/nes/roms
+x-casaos:
+  id: es.alvin.zima.emulatorjs
+  main: emulatorjs
+  scheme: http
+  index: /
+  port_map: '88'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.emulatorjs/assets/icon.svg
+  title:
+    en_US: emulatorjs
+    es_ES: emulatorjs

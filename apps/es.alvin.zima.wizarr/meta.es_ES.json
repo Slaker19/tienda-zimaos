@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.wizarr",
+  "title": "Wizarr",
+  "description": "Wizarr automatiza las invitaciones a tu servidor multimedia: genera enlaces y códigos de invitación, crea cuentas de usuario, envía correos de bienvenida, guía a los nuevos usuarios y gestiona caducidad e invitaciones para Plex, Jellyfin y Emby.",
+  "tagline": "Sistema de invitaciones y bienvenida para Plex, Jellyfin y Emby",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27353 y crea la primera cuenta de administrador en el asistente; los datos están en /DATA/AppData/wizarr/data."
+  }
+}

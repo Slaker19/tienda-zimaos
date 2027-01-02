@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.glance",
+  "title": "Glance",
+  "description": "Glance es una página de inicio ligera: configura páginas y widgets en YAML para mostrar marcadores, apps, feeds RSS, Reddit, Hacker News, estado de Docker o servicios, clima, reloj, bolsa, búsqueda y feeds de tu homelab.",
+  "tagline": "Página de inicio rápida y configurable con widgets y feeds de servicios",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27308; se crea una página mínima por defecto en /DATA/AppData/glance/config/glance.yml. Edítala para añadir tus widgets y marcadores."
+  }
+}

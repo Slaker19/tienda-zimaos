@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.alist-sync",
+  "title": "Alist-Sync",
+  "description": "Alist-Sync is a storage synchronization tool based on the Web interface. It can achieve data synchronization and mutual backup among multiple network disks, and also has practical functions such as multi-task management, scheduled synchronization and difference handling.",
+  "tagline": "An Alist storage synchronization tool based on the Web interface.",
+  "tips": {
+    "before_install": "The default login password is admin/admin."
+  }
+}

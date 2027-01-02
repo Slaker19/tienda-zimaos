@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.caddy",
+  "title": "Caddy",
+  "description": "Caddy es un servidor web y proxy inverso rápido que obtiene y renueva certificados TLS automáticamente, soporta HTTP/2 y HTTP/3, sirve sitios estáticos y hace proxy inverso con un Caddyfile sencillo.",
+  "tagline": "Servidor web y proxy inverso con HTTPS automático",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27315; edita /DATA/AppData/caddy/caddy-config/Caddyfile para servir tus sitios. HTTPS se publica en el puerto 27316 (TCP/UDP)."
+  }
+}

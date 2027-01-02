@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Plik",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Temporary file upload and sharing service",
+  "description": "Plik is a scalable file sharing service: upload files with a simple UI, CLI or API, set expiration dates and download limits, protect uploads with passwords, use one-shot downloads and store data on disk or S3.",
+  "website": "https://github.com/root-gg/plik",
+  "repo": "https://github.com/root-gg/plik",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27325; anonymous uploads are enabled by default. Files are stored in /DATA/AppData/plik/data."
+  },
+  "title": "Plik",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.plik",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

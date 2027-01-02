@@ -1,0 +1,87 @@
+name: zabbix
+services:
+  db:
+    image: docker.io/library/postgres:17-alpine@sha256:9124959a4a853dcfc415b43f7f57ba1b40cb44358498014d61bcc5dfc44e0767
+    volumes:
+      - type: bind
+        source: /DATA/AppData/zabbix/database
+        target: /var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: zabbix
+      POSTGRES_USER: zabbix
+      POSTGRES_PASSWORD: 629d1afd3737f446edc5b907c591a87a86bb8e53766aa35231467bf964ea3f1c
+    healthcheck:
+      test:
+        - CMD
+        - pg_isready
+        - -h
+        - 127.0.0.1
+        - -U
+        - zabbix
+        - -d
+        - zabbix
+      interval: 5s
+      timeout: 3s
+      retries: 36
+    restart: unless-stopped
+  server:
+    image: docker.io/zabbix/zabbix-server-pgsql:alpine-7.0-latest
+    ports:
+      - target: 10051
+        published: '27371'
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/zabbix/server-export
+        target: /var/lib/zabbix/export
+      - type: bind
+        source: /DATA/AppData/zabbix/server-snmptraps
+        target: /var/lib/zabbix/snmptraps
+    environment:
+      POSTGRES_DB: zabbix
+      POSTGRES_USER: zabbix
+      POSTGRES_PASSWORD: 629d1afd3737f446edc5b907c591a87a86bb8e53766aa35231467bf964ea3f1c
+      DB_SERVER_HOST: db
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - /bin/sh
+        - -ec
+        - grep -qsE ':2743[[:space:]]+[^[:space:]]+[[:space:]]+0A[[:space:]]' /proc/net/tcp /proc/net/tcp6
+      interval: 5s
+      timeout: 3s
+      retries: 48
+    restart: unless-stopped
+  zabbix:
+    image: docker.io/zabbix/zabbix-web-nginx-pgsql:alpine-7.0-latest
+    ports:
+      - target: 8080
+        published: '27372'
+        protocol: tcp
+    environment:
+      POSTGRES_DB: zabbix
+      POSTGRES_USER: zabbix
+      POSTGRES_PASSWORD: 629d1afd3737f446edc5b907c591a87a86bb8e53766aa35231467bf964ea3f1c
+      DB_SERVER_HOST: db
+      ZBX_SERVER_HOST: server
+      PHP_TZ: Europe/Madrid
+    depends_on:
+      db:
+        condition: service_healthy
+      server:
+        condition: service_healthy
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.zabbix
+  main: zabbix
+  scheme: http
+  index: /
+  port_map: '27372'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.zabbix/assets/icon.webp
+  title:
+    en_US: Zabbix
+    es_ES: Zabbix

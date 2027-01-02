@@ -1,0 +1,45 @@
+name: fileflows
+services:
+  fileflows:
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: Europe/Madrid
+    hostname: fileflows
+    image: revenz/fileflows:latest
+    restart: unless-stopped
+    ports:
+      - target: 5000
+        published: '19200'
+        protocol: tcp
+    network_mode: bridge
+    volumes:
+      - type: bind
+        source: /DATA/AppData/fileflows/data
+        target: /app/Data
+      - type: bind
+        source: /DATA/AppData/fileflows/logs
+        target: /app/Logs
+      - type: bind
+        source: /DATA/AppData/fileflows/common
+        target: /app/common
+      - type: bind
+        source: /DATA/AppData/fileflows/temp
+        target: /temp
+      - type: bind
+        source: /DATA/Media
+        target: /Media
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+x-casaos:
+  id: es.alvin.zima.fileflows
+  main: fileflows
+  scheme: http
+  index: /
+  port_map: '19200'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.fileflows/assets/icon.svg
+  title:
+    en_US: FileFlows
+    es_ES: FileFlows

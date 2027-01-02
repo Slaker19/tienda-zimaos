@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Glance",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Fast, configurable start page with widgets and service feeds",
+  "description": "Glance is a lightweight homepage: configure pages and widgets in YAML to show bookmarks, custom apps, RSS feeds, Reddit, Hacker News, Docker or service status, weather, clock, stocks, search and integration feeds from your homelab.",
+  "website": "https://glanceapp.org/",
+  "repo": "https://github.com/glanceapp/glance",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27308; a minimal default page is created at /DATA/AppData/glance/config/glance.yml. Edit it to add your widgets and bookmarks."
+  },
+  "title": "Glance",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.glance",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 10304855,
+    "arm64": 10078585
+  }
+}

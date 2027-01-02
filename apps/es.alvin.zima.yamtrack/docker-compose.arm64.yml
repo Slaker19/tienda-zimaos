@@ -1,0 +1,38 @@
+name: yamtrack
+services:
+  redis:
+    image: redis:alpine
+    volumes:
+      - type: bind
+        source: /DATA/AppData/yamtrack/redis
+        target: /data
+    restart: unless-stopped
+  yamtrack:
+    image: ghcr.io/fuzzygrim/yamtrack:latest@sha256:506effe93944e0ea0fcf6e156886b8c9776ade084a587661c3a6d4c069ae7ba6
+    ports:
+      - target: 8000
+        published: '27212'
+        protocol: tcp
+    depends_on:
+      - redis
+    environment:
+      TZ: Europe/Madrid
+      SECRET: a2cda9d9efd0bb1f23633c66f8c21850f7badb3e812bcaf729e665d4a07a89f2
+      REDIS_URL: redis://redis:6379
+      URLS: ''
+    volumes:
+      - type: bind
+        source: /DATA/AppData/yamtrack/db
+        target: /yamtrack/db
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.yamtrack
+  main: yamtrack
+  scheme: http
+  index: /
+  port_map: '27212'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.yamtrack/assets/icon.webp
+  title:
+    en_US: Yamtrack
+    es_ES: Yamtrack

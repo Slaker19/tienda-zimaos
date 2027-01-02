@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.rustdesk-server",
+  "title": "RustDesk Server",
+  "description": "RustDesk Server (hbbs + hbbr, edición open source) es el servidor de\nencuentro y retransmisión autoalojado para clientes RustDesk. Apunta tus\nequipos y móviles a este servidor y las sesiones de escritorio remoto ya no\ndependerán de relés de terceros.\n\nEsta app no tiene interfaz web. Ambos contenedores usan la red del host, así\nque el servidor escucha en 21115, 21116 (TCP+UDP), 21117 y, para clientes\nweb, 21118/21119. En el cliente RustDesk pon como servidor de ID la\n<IP-de-tu-ZimaOS> y como relé la misma IP. La clave pública está en\n/DATA/AppData/rustdesk/data/id_ed25519.pub (y en los logs de hbbs).\nMantenlo en la LAN o tras una VPN y abre los puertos en el cortafuegos de ZimaOS.\n",
+  "tagline": "Tu propio servidor de escritorio remoto y retransmisión",
+  "tips": {
+    "before_install": "Usa la red del host y no tiene interfaz web. Abre TCP 21115-21119 y UDP 21116 en el cortafuegos de ZimaOS; sin 21116/UDP los clientes no podrán registrarse."
+  }
+}

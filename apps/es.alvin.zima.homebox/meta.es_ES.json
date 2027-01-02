@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.homebox",
+  "title": "HomeBox",
+  "description": "HomeBox es un sistema de inventario para tu hogar: organiza objetos por ubicación, añade fotos, datos de compra y garantía, campos personalizados, etiquetas con códigos QR y busca en todo.",
+  "tagline": "Inventario del hogar: ubicaciones, etiquetas, garantías y bienes",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27109 y registra la primera cuenta. El pepper de claves API se genera al vuelo; conserva /DATA/AppData/homebox/data para no perder sesiones e ítems."
+  }
+}

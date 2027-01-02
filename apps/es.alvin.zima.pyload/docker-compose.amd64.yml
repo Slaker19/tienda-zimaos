@@ -1,0 +1,40 @@
+name: pyload
+services:
+  pyload:
+    image: linuxserver/pyload-ng:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: Europe/Madrid
+    restart: unless-stopped
+    network_mode: bridge
+    privileged: false
+    volumes:
+      - type: bind
+        source: /DATA/AppData/pyload/config
+        target: /config
+      - type: bind
+        source: /DATA/Downloads
+        target: /downloads
+    ports:
+      - target: 8000
+        published: '26143'
+        protocol: tcp
+      - target: 9666
+        published: '9666'
+        protocol: tcp
+x-casaos:
+  id: es.alvin.zima.pyload
+  main: pyload
+  scheme: http
+  index: /
+  port_map: '26143'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.pyload/assets/icon.svg
+  title:
+    en_US: PyLoad
+    es_ES: PyLoad

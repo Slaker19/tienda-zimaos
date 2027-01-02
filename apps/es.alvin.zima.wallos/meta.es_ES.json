@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.wallos",
+  "title": "Wallos",
+  "description": "Wallos es un gestor de suscripciones: añade pagos recurrentes con logos, categorías, ciclos y monedas, recibe recordatorios y avisos de renovación y consulta totales mensuales, anuales y estadísticas de gasto.",
+  "tagline": "Controla suscripciones y gastos recurrentes y descubre a dónde va tu dinero",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27133 y crea la cuenta de administrador. Los datos y logos se guardan en /DATA/AppData/wallos."
+  }
+}

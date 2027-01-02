@@ -1,0 +1,26 @@
+{
+  "author": "yassinyl",
+  "developer": "Dispatcharr",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "IPTV Stream Management and DVR",
+  "description": "Dispatcharr is an IPTV stream management platform for managing channels, streams, EPG data, VOD, and DVR functionality.",
+  "website": "https://dispatcharr.io",
+  "repo": "https://github.com/Dispatcharr/Dispatcharr",
+  "support": "https://github.com/Dispatcharr/Dispatcharr/issues",
+  "title": "Dispatcharr",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.dispatcharr",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 536870912,
+  "min_image_size": {
+    "amd64": 932207757,
+    "arm64": 859719515
+  }
+}

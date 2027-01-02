@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.nextdash",
+  "title": "nextDash",
+  "description": "nextDash es una página de inicio autoalojada: agrupa marcadores en categorías y páginas, busca con paleta de comandos y etiquetas, clasifica enlaces nuevos desde una bandeja, añade widgets de reloj, clima y notas y marca enlaces roto automáticamente.",
+  "tagline": "Página de inicio para marcadores manejada con teclado, con widgets y comprobación de enlaces",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27226. Los datos se guardan en /DATA/AppData/nextdash/data."
+  }
+}

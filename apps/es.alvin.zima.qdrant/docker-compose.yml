@@ -1,0 +1,29 @@
+name: qdrant
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - target: 6333
+        published: '27129'
+        protocol: tcp
+      - target: 6334
+        published: '27130'
+        protocol: tcp
+    environment:
+      TZ: Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/qdrant/storage
+        target: /qdrant/storage
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.qdrant
+  main: qdrant
+  scheme: http
+  index: /
+  port_map: '27129'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.qdrant/assets/icon.svg
+  title:
+    en_US: Qdrant
+    es_ES: Qdrant

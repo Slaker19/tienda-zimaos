@@ -1,0 +1,31 @@
+name: 2fauth
+services:
+  2fauth:
+    image: 2fauth/2fauth:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    network_mode: bridge
+    ports:
+      - target: 8000
+        published: '26107'
+        protocol: tcp
+    restart: always
+    volumes:
+      - type: bind
+        source: /DATA/AppData/2fauth
+        target: /2fauth
+    environment:
+      APP_KEY: SomeRandomStringOf32CharsExactly
+x-casaos:
+  id: es.alvin.zima.2fauth
+  main: 2fauth
+  scheme: http
+  index: /
+  port_map: '26107'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.2fauth/assets/icon.svg
+  title:
+    en_US: 2FAuth
+    es_ES: 2FAuth

@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "PrivateBin",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Minimalist pastebin where the server never sees your data",
+  "description": "PrivateBin is a pastebin that encrypts and decrypts text and files in the browser with AES-256: the server only stores ciphertext, supports password protection, burn after reading, expiry times and file uploads.",
+  "website": "https://privatebin.info",
+  "repo": "https://github.com/PrivateBin/docker-nginx-fpm-alpine",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27110. Notes are encrypted in your browser; the decryption key never reaches the server."
+  },
+  "title": "PrivateBin",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.privatebin",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

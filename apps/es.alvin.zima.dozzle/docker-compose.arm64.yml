@@ -1,0 +1,27 @@
+name: dozzle
+services:
+  dozzle:
+    image: amir20/dozzle:latest@sha256:84a03c7e8a0c7d1f1a27eec5020cf616dab2bf3894d5cd2abe44317ed6d75fa6
+    restart: unless-stopped
+    ports:
+      - target: 8080
+        published: "8084"
+        protocol: tcp
+    environment:
+      - TZ=Europe/Madrid
+    volumes:
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+        read_only: true
+x-casaos:
+  id: es.alvin.zima.dozzle
+  main: dozzle
+  scheme: http
+  index: /
+  port_map: "8084"
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.dozzle/assets/icon.svg
+  title:
+    en_US: Dozzle
+    es_ES: Dozzle

@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.maintainerr",
+  "title": "Maintainerr",
+  "description": "Maintainerr automatiza el mantenimiento de tu biblioteca: define reglas basadas en estado de visionado, valoraciones, antigüedad, tamaño y más para marcar medios para borrar o añadirlos a colecciones, y programa tareas automáticas para Plex, Jellyfin y Emby.",
+  "tagline": "Limpieza automática de bibliotecas y reglas de colecciones para Plex y Jellyfin",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27350 y conecta tu servidor multimedia en ajustes; los datos están en /DATA/AppData/maintainerr/data."
+  }
+}

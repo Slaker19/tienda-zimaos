@@ -1,0 +1,24 @@
+{
+  "author": "f4bio",
+  "developer": "Motioneye",
+  "category": "Home",
+  "architectures": [
+    "amd64"
+  ],
+  "tagline": "A web frontend for the motion daemon.",
+  "description": "motionEye is a web-based frontend for motion. Check out the wiki for more details. Changelog is available on the releases page. https://github.com/motioneye-project/motioneye",
+  "repo": "https://github.com/motioneye-project/motioneye",
+  "support": "https://github.com/motioneye-project/motioneye/issues",
+  "docs": "https://github.com/motioneye-project/motioneye/wiki",
+  "title": "Motioneye",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.motioneye",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "home"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.grocy",
+  "title": "Grocy",
+  "description": "Grocy es un ERP autoalojado para el hogar: controla la despensa y caducidades, listas de la compra, recetas y menús, tareas, pilas, equipos e historial de precios desde escritorio o móvil.",
+  "tagline": "ERP para tu hogar: inventario, compras, tareas, recetas y más",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27107 e inicia sesión con admin / admin; cambia la contraseña de inmediato."
+  }
+}

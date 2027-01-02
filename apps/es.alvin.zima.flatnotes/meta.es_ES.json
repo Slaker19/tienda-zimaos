@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.flatnotes",
+  "title": "Flatnotes",
+  "description": "Flatnotes es una app de notas autoalojada que guarda archivos Markdown planos en una carpeta: crea, edita y previsualiza notas con editor visual o de código, adjunta imágenes, busca en todas las notas, usa etiquetas en el nombre y disfruta de un diseño simple.",
+  "tagline": "App de notas Markdown sin base de datos con búsqueda completa",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27319 e inicia sesión como admin / cambia-esta-clave; las notas se guardan en /DATA/AppData/flatnotes/data."
+  }
+}

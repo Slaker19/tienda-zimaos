@@ -1,0 +1,30 @@
+name: forgejo
+services:
+  forgejo:
+    image: codeberg.org/forgejo/forgejo:17@sha256:f9b2824c98d77bbd65cc1c59e21d1534e6781f51dfdea0122414f44aa23401a5
+    ports:
+      - target: 3000
+        published: '27356'
+        protocol: tcp
+      - target: 22
+        published: '27357'
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/forgejo/forgejo-data
+        target: /data
+    environment:
+      USER_UID: '1000'
+      USER_GID: '1000'
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.forgejo
+  main: forgejo
+  scheme: http
+  index: /
+  port_map: '27356'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.forgejo/assets/icon.webp
+  title:
+    en_US: Forgejo
+    es_ES: Forgejo

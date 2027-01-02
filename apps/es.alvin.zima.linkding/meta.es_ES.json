@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.linkding",
+  "title": "linkding",
+  "description": "linkding es un servicio de marcadores limpio: guarda URLs desde el navegador, etiquétalas y búscalas, importa marcadores de navegadores, crea capturas/archivados automáticos y comparte marcadores de forma selectiva.",
+  "tagline": "Gestor de marcadores minimalista con etiquetas, búsqueda y archivado",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27318 e inicia sesión como admin / cambia-esta-clave; cambia la contraseña en ajustes. Los datos están en /DATA/AppData/linkding/linkding-data."
+  }
+}

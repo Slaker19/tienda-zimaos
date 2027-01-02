@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.miniflux",
+  "title": "Miniflux",
+  "description": "Miniflux es un lector RSS y Atom minimalista y rápido: interfaz con atajos de teclado, APIs Fever y Google Reader, integraciones con muchos servicios, búsqueda de texto completo y varios usuarios.",
+  "tagline": "Lector de fuentes RSS/Atom minimalista y rápido con PostgreSQL",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27111 e inicia sesión como admin con la contraseña ADMIN_PASSWORD de este archivo; cámbiala en Ajustes. Los datos de PostgreSQL están en /DATA/AppData/miniflux/db."
+  }
+}

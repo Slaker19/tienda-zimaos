@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.chartdb",
+  "title": "ChartDB",
+  "description": "ChartDB convierte tu esquema SQL en un diagrama entidad-relación interactivo: pega un volcado DDL, revisa tablas, columnas, claves y relaciones, cambia de dialecto SQL, edita el diseño y exporta el diagrama o el esquema.",
+  "tagline": "Editor visual de diagramas de bases de datos para esquemas SQL",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27305 y pega o importa el DDL de tu esquema."
+  }
+}

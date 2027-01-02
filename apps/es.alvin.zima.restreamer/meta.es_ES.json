@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.restreamer",
+  "title": "Restreamer",
+  "description": "Restreamer es un servidor de streaming completo con interfaz web: recibe RTMP/SRT, transcodifica con FFmpeg, reemite a YouTube, Twitch y otras plataformas, graba y reproduce streams HLS en el navegador.",
+  "tagline": "Emite y reemite vídeo a varias plataformas desde tu servidor",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27205; la entrada RTMP está en el puerto host 27207 (contenedor 1935) y SRT en 27209/UDP. Configura la fuente y el destino en la interfaz web."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.ntfy",
+  "title": "ntfy",
+  "description": "ntfy es un servicio de notificaciones pub-sub basado en HTTP: publica un mensaje con curl o cualquier script en un tema y los suscriptores lo reciben al instante en Android, iOS o web, con prioridad, etiquetas, adjuntos, acciones y envío programado.",
+  "tagline": "Envía notificaciones push a tu móvil o escritorio con HTTP sencillo",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27119 para ver la documentación o publica directamente: curl -d \"Hola\" http://192.168.1.4:27119/mytema. Sin acceso por defecto en la LAN; añade usuarios/configuración antes de exponerlo."
+  }
+}

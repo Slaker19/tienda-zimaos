@@ -1,0 +1,29 @@
+{
+  "author": "xjxjin",
+  "developer": "xjxjin",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "An Alist storage synchronization tool based on the Web interface.",
+  "description": "Alist-Sync is a storage synchronization tool based on the Web interface. It can achieve data synchronization and mutual backup among multiple network disks, and also has practical functions such as multi-task management, scheduled synchronization and difference handling.",
+  "repo": "https://github.com/xjxjin/alist-sync",
+  "support": "https://github.com/xjxjin/alist-sync/issues",
+  "docs": "https://github.com/xjxjin/alist-sync#readme",
+  "tips": {
+    "before_install": "The default login password is admin/admin."
+  },
+  "title": "Alist-Sync",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.alist-sync",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 24390399,
+    "arm64": 24807400
+  }
+}

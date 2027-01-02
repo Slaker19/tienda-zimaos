@@ -1,0 +1,29 @@
+name: alist
+services:
+  alist:
+    image: xhofe/alist:latest@sha256:fe69ecec1a8a9a63368545af102759d63f718525ff3ed510c03894b34ac19a85
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    network_mode: bridge
+    ports:
+      - target: 5244
+        published: '5244'
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/alist/data
+        target: /opt/alist/data
+x-casaos:
+  id: es.alvin.zima.alist
+  main: alist
+  scheme: http
+  index: /
+  port_map: '5244'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.alist/assets/icon.svg
+  title:
+    en_US: Alist
+    es_ES: Alist

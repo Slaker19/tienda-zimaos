@@ -1,0 +1,26 @@
+{
+  "author": "calganaygun",
+  "developer": "calganaygun",
+  "category": "Networking",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "FlareSolverr",
+  "description": "FlareSolverr",
+  "repo": "https://github.com/FlareSolverr/FlareSolverr",
+  "support": "https://github.com/FlareSolverr/FlareSolverr/issues",
+  "docs": "https://github.com/FlareSolverr/FlareSolverr#readme",
+  "title": "FlareSolverr",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.flaresolverr",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "networking"
+  ],
+  "min_memory": 67108864,
+  "min_image_size": {
+    "amd64": 292157035,
+    "arm64": 297303725
+  }
+}

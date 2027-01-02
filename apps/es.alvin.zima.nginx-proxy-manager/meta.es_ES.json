@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.nginx-proxy-manager",
+  "title": "Nginx Proxy Manager",
+  "description": "Nginx Proxy Manager añade una interfaz web sencilla sobre Nginx: redirige\nsubdominios a apps de este ZimaOS o de otros equipos de la LAN, añade\nautenticación básica o listas de acceso y pide certificados de Let's Encrypt\ncon un clic.\n\nInterfaz: http://<IP-de-tu-ZimaOS>:8181 (inicial admin@example.com /\nchangeme; cámbialo ya). ZimaOS ya usa los puertos 80/443, así que el proxy\nescucha en 8088 (HTTP) y 27376 (HTTPS). Para el desafío HTTP de Let's Encrypt\nredirige el puerto 80 del router a 8088, o usa un desafío DNS.\n",
+  "tagline": "Proxy inverso sencillo con certificados SSL gratuitos",
+  "tips": {
+    "before_install": "Acceso inicial admin@example.com / changeme. Los puertos son 8088 (HTTP), 8181 (administración) y 27376 (HTTPS) porque ZimaOS usa 80/443."
+  }
+}

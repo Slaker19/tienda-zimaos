@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.zoraxy",
+  "title": "Zoraxy",
+  "description": "Zoraxy es un proxy inverso y reenviador pensado para homelabs: hosts virtuales, subdominios, reglas por ruta, HTTPS automático con Let's Encrypt o ZeroSSL, autenticación básica, listas de acceso, redirecciones, balanceo, proxy TCP/UDP y monitorización desde una interfaz web.",
+  "tagline": "Proxy inverso y reenviador HTTP general con interfaz web",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27312 para la interfaz de gestión. El tráfico HTTP/HTTPS se publica en los puertos 27309/27310; configura tus hosts dentro."
+  }
+}

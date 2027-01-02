@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "OpenTodo",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Open-source task manager with projects, boards and offline apps",
+  "description": "OpenTodo is a self-hosted task manager: tasks, projects, boards and a daily view, shared projects with viewers, editors and administrators, comments, activity history, offline support in the browser and apps, and sync when back online.",
+  "website": "https://open-todo.app",
+  "repo": "https://github.com/OpenTodoApp/OpenTodo",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27225 and use the OPENTODO_SETUP_TOKEN from the environment during first-run setup. Data is stored in /DATA/AppData/opentodo/data."
+  },
+  "title": "OpenTodo",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.opentodo",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 29758194,
+    "arm64": 28390157
+  }
+}

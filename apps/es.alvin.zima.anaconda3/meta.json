@@ -1,0 +1,30 @@
+{
+  "author": "LisonEvf",
+  "developer": "LisonEvf",
+  "category": "AI",
+  "architectures": [
+    "amd64"
+  ],
+  "tagline": "Your machine learning Env work with Jupyter Lab",
+  "description": "Your machine learning Env work with Jupyter Lab",
+  "website": "https://www.anaconda.com",
+  "repo": "https://github.com/anaconda/docker-images",
+  "support": "https://github.com/anaconda/docker-images/issues",
+  "docs": "https://docs.anaconda.com/anaconda/",
+  "tips": {
+    "en_US": "Your machine learning Env work with Jupyter Lab",
+    "zh_CN": "私有炼丹炉",
+    "before_install": "After installation, please check the token in the container log (Settings - TopRight - Terminal and Logs - Logs)."
+  },
+  "title": "Anaconda3",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.anaconda3",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "ai"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 1424294869
+  }
+}

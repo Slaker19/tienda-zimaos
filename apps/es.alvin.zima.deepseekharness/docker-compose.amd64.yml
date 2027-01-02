@@ -1,0 +1,31 @@
+name: deepseekharness
+services:
+  dsh:
+    command:
+    entrypoint:
+    image: ghcr.io/smanx/deepseek-harness:latest@sha256:e560bcbaa1af35345b2d501bd4a392e20495a17628a2f7a6489227b926a5a067
+    networks:
+      - default
+    ports:
+      - mode: ingress
+        target: 3080
+        published: '26114'
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/deepseekharness
+        target: /root/.dsh
+        bind:
+          create_host_path: true
+x-casaos:
+  id: es.alvin.zima.deepseekharness
+  main: dsh
+  scheme: http
+  index: /
+  port_map: '26114'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.deepseekharness/assets/icon.png
+  title:
+    en_US: DeepSeekHarness
+    es_ES: DeepSeekHarness

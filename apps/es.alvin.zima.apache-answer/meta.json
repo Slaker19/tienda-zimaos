@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Apache Answer",
+  "category": "Social",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Community Q&A platform for teams and products",
+  "description": "Apache Answer is a Q&A platform: ask and answer questions, vote, accept solutions, organize content with tags and categories, award badges and reputation, and run a knowledge community for your team or product with a modern interface.",
+  "website": "https://answer.apache.org/",
+  "repo": "https://github.com/apache/answer",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27363/install to complete the installation wizard; data is stored in /DATA/AppData/apache-answer/data."
+  },
+  "title": "Apache Answer",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.apache-answer",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "social"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 61067412,
+    "arm64": 59286538
+  }
+}

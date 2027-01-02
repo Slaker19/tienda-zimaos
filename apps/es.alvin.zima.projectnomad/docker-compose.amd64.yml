@@ -1,0 +1,155 @@
+name: projectnomad
+services:
+  admin:
+    image: ghcr.io/crosstalk-solutions/project-nomad:latest@sha256:78a03659513ee2ff0f1c6e33f5d22ab8dab07ba454be6a83d9bde663d78e081e
+    restart: unless-stopped
+    networks:
+      - default
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    ports:
+      - target: 8080
+        published: '26141'
+        protocol: tcp
+    environment:
+      NODE_ENV: production
+      PORT: '8080'
+      HOST: 0.0.0.0
+      URL: http://localhost:8080
+      LOG_LEVEL: info
+      APP_KEY: project-nomad-change-this-app-key
+      NOMAD_STORAGE_PATH: /DATA/AppData/projectnomad/storage
+      DB_HOST: mysql
+      DB_PORT: '3306'
+      DB_DATABASE: nomad
+      DB_USER: nomad_user
+      DB_PASSWORD: nomad_change_this_password
+      DB_SSL: 'false'
+      REDIS_HOST: redis
+      REDIS_PORT: '6379'
+      DISABLE_COMPRESSION: 'false'
+      TZ: Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/projectnomad/storage
+        target: /app/storage
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - -f
+        - http://localhost:8080/api/health
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+  mysql:
+    image: mysql:8.0.45
+    restart: unless-stopped
+    networks:
+      - default
+    environment:
+      MYSQL_ROOT_PASSWORD: nomad_change_this_root_password
+      MYSQL_DATABASE: nomad
+      MYSQL_USER: nomad_user
+      MYSQL_PASSWORD: nomad_change_this_password
+      TZ: Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/projectnomad/mysql
+        target: /var/lib/mysql
+    healthcheck:
+      test:
+        - CMD
+        - mysqladmin
+        - ping
+        - -h
+        - 127.0.0.1
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 60s
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+  redis:
+    image: redis:7.4.8-alpine
+    restart: unless-stopped
+    networks:
+      - default
+    volumes:
+      - type: bind
+        source: /DATA/AppData/projectnomad/redis
+        target: /data
+    healthcheck:
+      test:
+        - CMD
+        - redis-cli
+        - ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+  dozzle:
+    image: amir20/dozzle:v10.0.7
+    restart: unless-stopped
+    networks:
+      - default
+    environment:
+      DOZZLE_ENABLE_ACTIONS: 'false'
+      DOZZLE_ENABLE_SHELL: 'false'
+    ports:
+      - target: 8080
+        published: '26142'
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+        read_only: true
+  disk-collector:
+    image: ghcr.io/crosstalk-solutions/project-nomad-disk-collector:latest@sha256:154a5549fb13b7b3858838fca7ed87d5385c1c7cf9d72d65e6dd59e76952fd8c
+    restart: unless-stopped
+    networks:
+      - default
+    volumes:
+      - type: bind
+        source: /
+        target: /host
+        read_only: true
+        bind:
+          propagation: rslave
+      - type: bind
+        source: /DATA/AppData/projectnomad/storage
+        target: /storage
+networks:
+  default:
+    name: project-nomad_default
+    driver: bridge
+x-casaos:
+  id: es.alvin.zima.projectnomad
+  main: admin
+  scheme: http
+  index: /
+  port_map: '26141'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.projectnomad/assets/icon.png
+  title:
+    en_US: Project NOMAD
+    es_ES: Project NOMAD

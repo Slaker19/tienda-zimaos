@@ -1,0 +1,44 @@
+name: langflow
+services:
+  langflow:
+    image: langflowai/langflow:latest
+    user: 0:0
+    ports:
+      - target: 7860
+        published: '17860'
+        protocol: tcp
+    depends_on:
+      - langflow-postgres
+    networks:
+      - langflow-net
+    environment:
+      - LANGFLOW_DATABASE_URL=postgresql://langflow:langflow@langflow-postgres:5432/langflow
+      - LANGFLOW_CONFIG_DIR=/app/langflow
+    volumes:
+      - /DATA/AppData/langflow/backend:/app/langflow
+  langflow-postgres:
+    image: postgres:16
+    environment:
+      - POSTGRES_USER=langflow
+      - POSTGRES_PASSWORD=langflow
+      - POSTGRES_DB=langflow
+    networks:
+      - langflow-net
+    volumes:
+      - type: bind
+        source: /DATA/AppData/langflow/postgres
+        target: /var/lib/postgresql/data
+networks:
+  langflow-net:
+    driver: bridge
+x-casaos:
+  id: es.alvin.zima.langflow
+  main: langflow
+  scheme: http
+  index: /
+  port_map: '17860'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.langflow/assets/icon.svg
+  title:
+    en_US: Langflow
+    es_ES: Langflow

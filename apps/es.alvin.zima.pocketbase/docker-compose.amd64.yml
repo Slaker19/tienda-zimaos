@@ -1,0 +1,29 @@
+name: pocketbase
+services:
+  pocketbase:
+    image: argonptg/pocketbase:latest
+    deploy:
+      resources:
+        limits:
+          memory: 1024M
+    network_mode: bridge
+    ports:
+      - target: 8090
+        published: '26137'
+        protocol: tcp
+    restart: always
+    volumes:
+      - type: bind
+        source: /DATA/AppData/pocketbase/pb_data
+        target: /pb_data
+x-casaos:
+  id: es.alvin.zima.pocketbase
+  main: pocketbase
+  scheme: http
+  index: /_/
+  port_map: '26137'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.pocketbase/assets/icon.svg
+  title:
+    en_US: PocketBase
+    es_ES: PocketBase

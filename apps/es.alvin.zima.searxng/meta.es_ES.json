@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.searxng",
+  "title": "SearXNG",
+  "description": "SearXNG consulta decenas de buscadores y bases de datos a la vez sin rastrearte ni crear un perfil, y reúne los resultados en una interfaz web limpia con categorías, búsqueda segura, filtros de idioma y atajos con exclamación.",
+  "tagline": "Metabuscador que respeta tu privacidad",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27301; los resultados vienen de motores externos, así que la disponibilidad depende de tu red. Mantenla en tu LAN o protégela con un proxy inverso."
+  }
+}

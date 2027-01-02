@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.dufs",
+  "title": "Dufs",
+  "description": "Dufs es un servidor de archivos de un solo binario: sirve una carpeta por HTTP y WebDAV, navega con una interfaz limpia, sube, borra, edita y busca archivos, autentica usuarios, define permisos de solo lectura o escritura y ofrece API REST.",
+  "tagline": "Servidor de archivos estático con WebDAV, subida y búsqueda",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27326; expone /DATA/AppData/dufs/dufs-data. Revisa el acceso antes de exponerlo fuera de tu LAN."
+  }
+}

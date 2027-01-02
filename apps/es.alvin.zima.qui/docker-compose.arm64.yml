@@ -1,0 +1,57 @@
+name: qui
+services:
+  qui:
+    image: ghcr.io/autobrr/qui:latest@sha256:3f45eff9e20239302734ab1df01e6e1d7eec4dfa1a72147f9e88dc4ef3769805
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    ports:
+      - 7476:7476
+    volumes:
+      - /DATA/AppData/qui/qui:/config
+    environment:
+      QUI__DATABASE_ENGINE: postgres
+      QUI__DATABASE_DSN: postgres://qui:qui@qui-postgres:5432/qui?sslmode=disable
+    networks:
+      - qui_network
+  postgres:
+    image: postgres:16-alpine@sha256:0c39272ad29a6727398a3544a91ccdcc54752fd9224c56c9554638a8c02b8fac
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    environment:
+      POSTGRES_USER: qui
+      POSTGRES_PASSWORD: qui
+      POSTGRES_DB: qui
+    volumes:
+      - /DATA/AppData/qui/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - qui_network
+networks:
+  qui_network:
+    driver: bridge
+x-casaos:
+  id: es.alvin.zima.qui
+  main: qui
+  scheme: http
+  index: /
+  port_map: '7476'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.qui/assets/icon.svg
+  title:
+    en_US: Qui
+    es_ES: Qui

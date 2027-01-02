@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.guacamole",
+  "title": "Apache Guacamole",
+  "description": "Apache Guacamole es una pasarela de escritorio remoto sin cliente: accede a equipos Windows, Linux y Mac por RDP, VNC y SSH desde cualquier navegador HTML5, organiza conexiones, comparte sesiones, define permisos y audita o graba actividad.",
+  "tagline": "Pasarela de escritorio remoto sin cliente para RDP, VNC y SSH",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27367 e inicia sesión como guacadmin / guacadmin; cambia la contraseña de inmediato. El stack usa PostgreSQL, guacd, un trabajo de inicio y la app web."
+  }
+}

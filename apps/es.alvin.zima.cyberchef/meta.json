@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "CyberChef",
+  "category": "Developer",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Web tool for encoding, encryption, parsing and transforming data",
+  "description": "CyberChef is a browser-based toolbox for data operations: Base64, hex, URL and text encodings, hashes and encryption, compression, parsers, regular expressions, image and network operations. Operations can be chained into reusable recipes that run locally.",
+  "website": "https://gchq.github.io/CyberChef/",
+  "repo": "https://github.com/gchq/CyberChef",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27303; everything is processed in your browser, no data is sent to the server except the static app files."
+  },
+  "title": "CyberChef",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.cyberchef",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 118980118,
+    "arm64": 119045113
+  }
+}

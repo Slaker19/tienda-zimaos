@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.bookorbit",
+  "title": "BookOrbit",
+  "description": "BookOrbit gestiona tu biblioteca de eBooks y novelas ligeras: organiza archivos y metadatos, obtiene portadas y detalles con proveedores, lee en el navegador o envía a lectores por OPDS, sincroniza progreso y comparte la biblioteca con varios usuarios.",
+  "tagline": "Biblioteca autoalojada de eBooks y novelas ligeras con OPDS",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27373 e introduce el token de inicio cambia-esta-clave durante la configuración; los libros se leen desde /DATA/Media/Books. El stack usa PostgreSQL con pgvector + BookOrbit."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.lemonade",
+  "title": "Lemonade Server",
+  "description": "Lemonade es un servidor de IA local que ejecuta LLMs, asistentes de código, voz a texto, texto a voz y modelos de imagen en tu hardware y expone APIs compatibles con OpenAI, Anthropic y Ollama para apps como Open WebUI, n8n o asistentes de código. Incluye una interfaz de chat.",
+  "tagline": "Servidor de IA local con modelos de chat, código, voz y visión",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27217 y usa LEMONADE_API_KEY del entorno si te la pide. Los modelos se descargan bajo demanda; se recomienda GPU, aunque funciona en CPU."
+  }
+}

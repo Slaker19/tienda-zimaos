@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.sftpgo",
+  "title": "SFTPGo",
+  "description": "SFTPGo es un servidor completo de transferencia de archivos: SFTP, SCP, FTP/S, WebDAV, almacenamiento local y en la nube, carpetas virtuales, cuotas, permisos por usuario y una interfaz web de administración y cliente.",
+  "tagline": "Servidor SFTP, FTP y WebDAV completo con panel de administración web",
+  "tips": {
+    "before_install": "Panel: http://192.168.1.4:27103. Cambia SFTPGO_DEFAULT_ADMIN_PASSWORD antes del primer arranque; SFTP se publica en el puerto 27104. Las carpetas de datos se crean solas."
+  }
+}

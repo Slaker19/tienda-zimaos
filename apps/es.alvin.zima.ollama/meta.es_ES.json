@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.ollama",
+  "title": "Ollama",
+  "description": "Ollama permite descargar y ejecutar modelos de lenguaje abiertos (Llama, Qwen, Mistral, Gemma, DeepSeek y más) en tu propio hardware, con API REST en el puerto 11434 y CLI dentro del contenedor. Funciona en CPU; con GPU va mucho más rápido.",
+  "tagline": "Ejecuta LLM abiertos en local con una CLI y API REST sencillas",
+  "tips": {
+    "before_install": "API: http://192.168.1.4:27131. Para descargar un modelo ejecuta: docker exec -it ollama ollama pull llama3.2 (o conecta Open WebUI a esta API). Los modelos se guardan en /DATA/AppData/ollama/models."
+  }
+}

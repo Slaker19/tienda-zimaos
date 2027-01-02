@@ -1,0 +1,26 @@
+name: grist
+services:
+  grist:
+    image: gristlabs/grist:latest@sha256:404912679c1fe64a65e309769db2e9bb5147844082c36fd22b692dcba8e3b26e
+    ports:
+      - target: 8484
+        published: '27340'
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/grist/data
+        target: /persist
+    environment:
+      GRIST_SESSION_SECRET: e2dd6bd1740920e77e3cdf0baecc939f75fb523e0d07c5d8f714ab7ac04e653a
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.grist
+  main: grist
+  scheme: http
+  index: /
+  port_map: '27340'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.grist/assets/icon.webp
+  title:
+    en_US: Grist
+    es_ES: Grist

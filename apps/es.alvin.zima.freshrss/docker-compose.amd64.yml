@@ -1,0 +1,31 @@
+name: freshrss
+services:
+  freshrss:
+    restart: unless-stopped
+    environment:
+      TZ: ''
+      CRON_MIN: 1,31
+    image: freshrss/freshrss:latest@sha256:35dd4bff603b3a356b950537f4d168edc7347ba39b096d1375ebd091f7e0135d
+    network_mode: bridge
+    ports:
+      - target: 80
+        published: '8749'
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/freshrss/data
+        target: /var/www/FreshRSS/data
+      - type: bind
+        source: /DATA/AppData/freshrss/extensions
+        target: /var/www/FreshRSS/extensions
+x-casaos:
+  id: es.alvin.zima.freshrss
+  main: freshrss
+  scheme: http
+  index: /
+  port_map: '8749'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.freshrss/assets/icon.svg
+  title:
+    en_US: FreshRSS
+    es_ES: FreshRSS

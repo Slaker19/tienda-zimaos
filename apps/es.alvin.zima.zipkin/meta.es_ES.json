@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.zipkin",
+  "title": "Zipkin",
+  "description": "Zipkin recoge y muestra trazas distribuidas: instrumenta tus aplicaciones para enviar spans, busca trazas por servicio, operación, etiquetas y duración, inspecciona líneas de tiempo de llamadas y dependencias y diagnostica latencias entre microservicios.",
+  "tagline": "Sistema de trazado distribuido para microservicios",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27360 para ver las trazas; envía los spans a http://192.168.1.4:27360 desde tus servicios instrumentados."
+  }
+}

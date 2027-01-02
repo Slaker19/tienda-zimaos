@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Coder",
+  "category": "Developer",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "VS Code in the browser, running on your ZimaOS server",
+  "description": "Code Server runs VS Code on your server so you can code from any browser: extensions, integrated terminal, Git, debugging, ports and your workspace persisted in /DATA/AppData/code-server/config/workspace.",
+  "website": "https://coder.com",
+  "repo": "https://github.com/linuxserver/docker-code-server",
+  "tips": {
+    "before_install": "Open https://192.168.1.4:27121 (self-signed certificate) and enter the PASSWORD from the environment; change it before exposing. Files are under /config/workspace."
+  },
+  "title": "Code Server",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.code-server",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 303431427,
+    "arm64": 303618968
+  }
+}

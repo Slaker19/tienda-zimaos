@@ -1,0 +1,29 @@
+{
+  "author": "Chàra Rose",
+  "developer": "Crafty Team",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Take control of your Minecraft servers.",
+  "description": "Crafty is an open source Minecraft control panel built using Tornado and AdminLTE, featuring server scheduling, a interactive console and the ability to run almost any type of Minecraft server",
+  "website": "https://craftycontrol.com",
+  "repo": "https://gitlab.com/crafty-controller/crafty-4",
+  "docs": "https://docs.craftycontrol.com",
+  "tips": {
+    "before_install": "Default Account\n| Username | Password |\n|----------|----------|\n| `admin`    | `app/config/default-creds.txt` |"
+  },
+  "title": "Crafty",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.crafty",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 673486375,
+    "arm64": 658652773
+  }
+}

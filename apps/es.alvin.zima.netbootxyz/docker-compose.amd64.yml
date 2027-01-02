@@ -1,0 +1,37 @@
+name: netbootxyz
+services:
+  netbootxyz:
+    image: ghcr.io/netbootxyz/netbootxyz:latest@sha256:751c647ad80871f2e160241dba3fd32eb6f372caa8e34406b940d897e151e755
+    ports:
+      - target: 3000
+        published: '27223'
+        protocol: tcp
+      - target: 80
+        published: '27224'
+        protocol: tcp
+      - target: 69
+        published: '69'
+        protocol: udp
+    environment:
+      NGINX_PORT: '80'
+      WEB_APP_PORT: '3000'
+      TZ: Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/netbootxyz/config
+        target: /config
+      - type: bind
+        source: /DATA/AppData/netbootxyz/assets
+        target: /assets
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.netbootxyz
+  main: netbootxyz
+  scheme: http
+  index: /
+  port_map: '27223'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.netbootxyz/assets/icon.svg
+  title:
+    en_US: netboot.xyz
+    es_ES: netboot.xyz

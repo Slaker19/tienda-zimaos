@@ -1,0 +1,49 @@
+name: stirling-pdf
+services:
+  stirling-pdf:
+    image: stirlingtools/stirling-pdf:latest
+    restart: unless-stopped
+    ports:
+      - target: 8080
+        published: "8081"
+        protocol: tcp
+    environment:
+      - TZ=Europe/Madrid
+      - SYSTEM_DEFAULTLOCALE=es-ES
+      - SYSTEM_ENABLEANALYTICS=false
+    volumes:
+      - type: bind
+        source: /DATA/AppData/stirling-pdf/configs
+        target: /configs
+      - type: bind
+        source: /DATA/AppData/stirling-pdf/logs
+        target: /logs
+      - type: bind
+        source: /DATA/AppData/stirling-pdf/customFiles
+        target: /customFiles
+      - type: bind
+        source: /DATA/AppData/stirling-pdf/pipeline
+        target: /pipeline
+      - type: bind
+        source: /DATA/AppData/stirling-pdf/storage
+        target: /storage
+      - type: bind
+        source: /DATA/AppData/stirling-pdf/tessdata
+        target: /usr/share/tessdata
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+        reservations:
+          memory: 512M
+x-casaos:
+  id: es.alvin.zima.stirling-pdf
+  main: stirling-pdf
+  scheme: http
+  index: /
+  port_map: "8081"
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.stirling-pdf/assets/icon.svg
+  title:
+    en_US: Stirling PDF
+    es_ES: Stirling PDF

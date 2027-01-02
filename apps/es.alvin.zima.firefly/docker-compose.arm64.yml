@@ -1,0 +1,31 @@
+name: firefly
+services:
+  firefly:
+    image: uusec/firefly:latest@sha256:c31638551f25db7125521dc62274b952adf78f6808196a80d35c096c38b1ba2e
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    network_mode: host
+    volumes:
+      - /lib/modules:/lib/modules
+      - /DATA/AppData/firefly/conf:/firefly/conf
+    cap_add:
+      - NET_ADMIN
+      - SYS_MODULE
+    restart: unless-stopped
+    environment:
+      - FIREFLY_PASSWORD=firefly
+    deploy:
+      resources:
+        reservations:
+          memory: 32M
+x-casaos:
+  id: es.alvin.zima.firefly
+  main: firefly
+  scheme: http
+  index: /
+  port_map: '50121'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.firefly/assets/icon.svg
+  title:
+    en_US: Firefly
+    es_ES: Firefly

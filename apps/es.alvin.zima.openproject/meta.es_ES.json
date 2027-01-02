@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.openproject",
+  "title": "OpenProject",
+  "description": "OpenProject es una suite completa de gestión de proyectos: proyectos, tareas, diagramas de Gantt, tableros kanban y básicos, calendarios, reuniones, wiki, control de tiempos y costes, presupuestos, repositorios y seguimiento de incidencias.",
+  "tagline": "Gestión de proyectos con Gantt, tableros, wiki, tiempos y costes",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27215/login e inicia sesión como admin / cambia-esta-clave; cámbiala de inmediato. Es la imagen oficial todo-en-uno con PostgreSQL integrado (se recomiendan ~2 GB de RAM)."
+  }
+}

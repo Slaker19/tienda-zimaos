@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.actual-budget",
+  "title": "Actual Budget",
+  "description": "Actual Budget es una aplicación de presupuestos por sobres con cliente web\nlocal y apps móviles/escritorio. Planifica por meses, asigna cada euro,\ncontrola cuentas e inversiones, importa extractos y sincroniza tu\npresupuesto entre dispositivos a través de este servidor.\n\nAbre http://<IP-de-tu-ZimaOS>:5006, define la contraseña del servidor desde\nla página y crea un archivo de presupuesto. Los datos están en\n/DATA/AppData/actual-budget.\n",
+  "tagline": "Presupuesto rápido, privado y local, con sincronización bancaria opcional",
+  "tips": {
+    "before_install": "Define la contraseña del servidor la primera vez que abras el puerto 5006. Haz copias de /DATA/AppData/actual-budget."
+  }
+}

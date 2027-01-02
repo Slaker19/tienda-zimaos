@@ -1,0 +1,37 @@
+name: hermes
+services:
+  hermes:
+    image: nousresearch/hermes-agent:latest@sha256:b743cb4f754ba9d6818bfce4f58d58b48f78e1cd970fa2e8f34ccbea66161da8
+    deploy:
+      resources:
+        reservations:
+          memory: 1G
+    restart: unless-stopped
+    command:
+      - gateway
+      - run
+    ports:
+      - target: 8642
+        published: '8642'
+        protocol: tcp
+      - target: 9119
+        published: '9119'
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/hermes/
+        target: /opt/data
+    environment:
+      HERMES_DASHBOARD: 1
+      HERMES_DASHBOARD_INSECURE: 1
+x-casaos:
+  id: es.alvin.zima.hermes
+  main: hermes
+  scheme: http
+  index: /
+  port_map: '9119'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.hermes/assets/icon.svg
+  title:
+    en_US: Hermes
+    es_ES: Hermes

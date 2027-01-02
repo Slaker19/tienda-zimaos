@@ -1,0 +1,29 @@
+name: node-red
+services:
+  node-red:
+    image: nodered/node-red:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    network_mode: host
+    ports:
+      - target: 1880
+        published: '1880'
+        protocol: tcp
+    restart: always
+    volumes:
+      - type: bind
+        source: /DATA/AppData/node-red/data
+        target: /data
+x-casaos:
+  id: es.alvin.zima.node-red
+  main: node-red
+  scheme: http
+  index: /
+  port_map: '1880'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.node-red/assets/icon.svg
+  title:
+    en_US: Node-RED
+    es_ES: Node-RED

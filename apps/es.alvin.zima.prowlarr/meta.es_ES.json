@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.prowlarr",
+  "title": "Prowlarr",
+  "description": "Prowlarr centraliza los indexadores (trackers públicos y privados, indexadores\nUsenet) que usan Sonarr, Radarr y el resto de apps *arr. Configuras cada\nindexador una sola vez y Prowlarr lo sincroniza con todas tus apps, incluidas\ncategorías y claves API.\n\nAbre http://<IP-de-tu-ZimaOS>:9696 y completa el asistente. Para llegar a otra\napp de esta tienda desde Prowlarr usa http://host.docker.internal:PUERTO.\n",
+  "tagline": "Gestor de indexadores para Sonarr, Radarr y compañía",
+  "tips": {
+    "before_install": "Usa host.docker.internal como host para llegar a Sonarr, Radarr o qBittorrent desde esta app."
+  }
+}

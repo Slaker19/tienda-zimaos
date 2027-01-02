@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.bazarr",
+  "title": "Bazarr",
+  "description": "Bazarr busca y descarga subtítulos en tu idioma para todo lo que gestionan\nRadarr y Sonarr, incluidos subtítulos forzados y mejoras automáticas cuando\naparece una coincidencia mejor.\n\nAbre http://<IP-de-tu-ZimaOS>:6767, añade Radarr y Sonarr usando\nhost.docker.internal como host, elige tus idiomas y activa los proveedores.\n",
+  "tagline": "Subtítulos automáticos para tus películas y series",
+  "tips": {
+    "before_install": "Al añadir Radarr/Sonarr en Bazarr usa el host host.docker.internal y los puertos 7878 / 8989."
+  }
+}

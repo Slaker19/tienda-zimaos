@@ -1,0 +1,26 @@
+{
+  "author": "Alvin",
+  "developer": "Lemonade Server",
+  "category": "AI",
+  "architectures": [
+    "amd64"
+  ],
+  "tagline": "Local AI server with chat, coding, speech and vision models",
+  "description": "Lemonade is a local AI server that runs LLMs, coding assistants, speech-to-text, text-to-speech and image models on your own hardware and exposes OpenAI, Anthropic and Ollama compatible APIs for apps such as Open WebUI, n8n or coding assistants. Includes a chat web app.",
+  "website": "https://lemonade-server.ai",
+  "repo": "https://github.com/lemonade-sdk/lemonade",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27217 and use the LEMONADE_API_KEY from the environment if prompted. Models are downloaded on demand; a GPU is recommended but CPU works."
+  },
+  "title": "Lemonade Server",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.lemonade",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "ai"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 271694246
+  }
+}

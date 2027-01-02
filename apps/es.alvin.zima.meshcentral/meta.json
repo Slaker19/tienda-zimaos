@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "MeshCentral",
+  "category": "Networking",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Remote device management and monitoring platform",
+  "description": "MeshCentral is a complete remote computer management tool: install lightweight agents on Windows, Linux and macOS to control desktops via browser, run terminal commands, transfer files, monitor hardware, manage power and organize devices in groups.",
+  "website": "https://meshcentral.com/",
+  "repo": "https://github.com/Ylianst/MeshCentral",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27335 (HTTPS is on port 27336) and create the first administrator account. Agents can be downloaded from the web UI."
+  },
+  "title": "MeshCentral",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.meshcentral",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "networking"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 146426131,
+    "arm64": 146313697
+  }
+}

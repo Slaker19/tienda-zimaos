@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Project Jupyter",
+  "category": "Developer",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Interactive notebooks and Python data science in your browser",
+  "description": "JupyterLab is the standard interactive computing environment: notebooks, kernels, terminal, editors and file browser, bundled with Python, NumPy, pandas, SciPy, Matplotlib and scikit-learn in the official scipy-notebook image.",
+  "website": "https://jupyter.org",
+  "repo": "https://github.com/jupyter/docker-stacks",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27132 and log in with the JUPYTER_TOKEN from the environment; change it. Notebooks live in /DATA/AppData/jupyter/work."
+  },
+  "title": "JupyterLab",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.jupyter",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 1360485490,
+    "arm64": 1343939004
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "author": "ZimaOS Team",
+  "developer": "ZimaOS Team",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "A web-based file sharing and management protocol",
+  "description": "WebDAV is a web-based protocol that allows you to share and manage files over the internet, providing a collaborative environment for file editing and versioning.",
+  "repo": "https://github.com/ugeek/docker-webdav",
+  "support": "https://github.com/ugeek/docker-webdav/issues",
+  "docs": "https://github.com/ugeek/docker-webdav#readme",
+  "tips": {
+    "before_install": "Default Account\n\n| Username | Password |\n|----------|----------|\n| `casaos`    | `casaos` |"
+  },
+  "title": "WebDAV",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.webdav",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

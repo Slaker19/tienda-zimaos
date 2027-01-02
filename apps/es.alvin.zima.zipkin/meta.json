@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Zipkin",
+  "category": "Developer",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Distributed tracing system for microservices",
+  "description": "Zipkin collects and displays distributed traces: instrument your applications to report spans, search traces by service, operation, tags and duration, inspect call timelines and dependencies and troubleshoot latency across microservices.",
+  "website": "https://github.com/openzipkin/zipkin",
+  "repo": "https://github.com/openzipkin/zipkin",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27360 to view traces; send spans to http://192.168.1.4:27360 from your instrumented services."
+  },
+  "title": "Zipkin",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.zipkin",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

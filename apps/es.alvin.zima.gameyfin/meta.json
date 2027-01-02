@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Gameyfin",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Self-hosted video game library and launcher",
+  "description": "Gameyfin is a self-hosted game library: scan folders to catalog PC games, browse and search by metadata, covers and genres, download and launch games from the browser using Gameyfin Agent, and keep track of playtime.",
+  "website": "https://gameyfin.org/",
+  "repo": "https://github.com/gameyfin/gameyfin",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27347 and complete the first-run setup. Put your games in /DATA/Media/Games (or change the library path in Gameyfin)."
+  },
+  "title": "Gameyfin",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.gameyfin",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 304437377,
+    "arm64": 302170305
+  }
+}

@@ -1,0 +1,20 @@
+name: myip
+services:
+  myip:
+    image: jason5ng32/myip:latest
+    ports:
+      - target: 18966
+        published: '27334'
+        protocol: tcp
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.myip
+  main: myip
+  scheme: http
+  index: /
+  port_map: '27334'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.myip/assets/icon.webp
+  title:
+    en_US: MyIP
+    es_ES: MyIP

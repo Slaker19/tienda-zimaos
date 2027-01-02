@@ -1,0 +1,33 @@
+name: podfetch
+services:
+  podfetch:
+    image: samuel19982/podfetch:latest
+    environment:
+      DATABASE_URL: sqlite:///app/db/podcast.db
+      POLLING_INTERVAL: '300'
+      BASIC_AUTH: 'false'
+      GPODDER_INTEGRATION_ENABLED: 'false'
+    network_mode: bridge
+    ports:
+      - target: 8000
+        published: '26138'
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/podfetch/podcasts
+        target: /app/podcasts
+      - type: bind
+        source: /DATA/AppData/podfetch/db
+        target: /app/db
+x-casaos:
+  id: es.alvin.zima.podfetch
+  main: podfetch
+  scheme: http
+  index: /
+  port_map: '26138'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.podfetch/assets/icon.png
+  title:
+    en_US: PodFetch
+    es_ES: PodFetch

@@ -1,0 +1,28 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "Alvin",
+  "developer": "Prowlarr",
+  "category": "Media",
+  "tagline": "Indexer manager for Sonarr, Radarr and friends",
+  "description": "Prowlarr centralises the indexers (public and private trackers, Usenet\nindexers) used by Sonarr, Radarr and other *arr apps. You configure each\nindexer once and Prowlarr syncs it to all your apps, including categories\nand API keys.\n\nOpen http://<your-ZimaOS-IP>:9696 and complete the setup wizard. To reach\nanother app of this store from Prowlarr use http://host.docker.internal:PORT.\n",
+  "website": "https://prowlarr.com",
+  "repo": "https://github.com/Prowlarr/Prowlarr",
+  "tips": {
+    "before_install": "Use host.docker.internal as the hostname to reach Sonarr, Radarr or qBittorrent from this app."
+  },
+  "title": "Prowlarr",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.prowlarr",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 84907367,
+    "arm64": 83985921
+  }
+}

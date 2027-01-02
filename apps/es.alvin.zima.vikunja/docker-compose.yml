@@ -1,0 +1,33 @@
+name: vikunja
+services:
+  vikunja:
+    image: vikunja/vikunja:latest
+    ports:
+      - target: 3456
+        published: '27106'
+        protocol: tcp
+    environment:
+      TZ: Europe/Madrid
+      VIKUNJA_SERVICE_PUBLICURL: http://192.168.1.4:27106
+      VIKUNJA_SERVICE_JWTSECRET: TcVy0ntnNhpSLjk4MMlrUZk5i-qxwimE35RO3J9jL80tcmIMSQciwA
+      VIKUNJA_DATABASE_TYPE: sqlite
+      VIKUNJA_DATABASE_PATH: /db/vikunja.db
+    volumes:
+      - type: bind
+        source: /DATA/AppData/vikunja/files
+        target: /app/vikunja/files
+      - type: bind
+        source: /DATA/AppData/vikunja/db
+        target: /db
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.vikunja
+  main: vikunja
+  scheme: http
+  index: /
+  port_map: '27106'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.vikunja/assets/icon.svg
+  title:
+    en_US: Vikunja
+    es_ES: Vikunja

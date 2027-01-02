@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "NocoDB",
+  "category": "Developer",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Airtable alternative: turn any database into a smart spreadsheet",
+  "description": "NocoDB is an open-source Airtable alternative: connect SQL databases or use its built-in database, then create grids, galleries, kanban and form views, collaboration, webhooks, APIs and automations without code.",
+  "website": "https://nocodb.com",
+  "repo": "https://github.com/nocodb/nocodb",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27126 and create the first admin account. Embedded SQLite data lives in /DATA/AppData/nocodb/data."
+  },
+  "title": "NocoDB",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.nocodb",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

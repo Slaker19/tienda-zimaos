@@ -1,0 +1,26 @@
+{
+  "author": "linkwarden",
+  "developer": "linkwarden",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Self-hosted collaborative bookmark manager to collect, read, annotate, and fully preserve what matters, all in one place.",
+  "description": "Linkwarden is an open-source self-hosted bookmark and web archive manager designed to help users collect, organize, and preserve important online content in one place. In addition to traditional bookmarking capabilities, it provides full webpage backup so valuable information remains safely accessible over time.\n\nBuilt around long-term content preservation, Linkwarden can automatically capture webpage screenshots, PDFs, and full HTML files to help prevent link rot. It also includes reading mode, annotations, local AI-powered tagging, full-text search, and a multi-level classification system for smarter and more efficient information management. Its modular architecture supports self-hosting, browser extensions, and cross-device sync.\n\nIn practice, Linkwarden is suitable not only for personal knowledge management and content collection, but also for team collaboration and shared curation. With collections and permission controls, users can organize content together and manage it publicly or privately. It is a modern bookmarking tool that balances data ownership, security, and collaboration.\n\n**Key Features:**\n\n- Full webpage archiving (screenshots, PDFs, HTML) to prevent link rot\n- AI-powered auto-tagging and full-text search\n- Reading mode, text highlighting, and annotations\n- Multi-level categories and tags for flexible organization\n- Team collaboration and permission management\n\n**Learn more:**\n\n- [Linkwarden GitHub](https://github.com/linkwarden/linkwarden)",
+  "website": "https://linkwarden.app/",
+  "repo": "https://github.com/linkwarden/linkwarden",
+  "docs": "https://docs.linkwarden.app/",
+  "title": "Linkwarden",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.linkwarden",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 1073741824,
+  "min_image_size": {
+    "amd64": 694255174,
+    "arm64": 691269737
+  }
+}

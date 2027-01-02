@@ -1,0 +1,33 @@
+name: mariadb
+services:
+  mariadb:
+    image: linuxserver/mariadb:latest
+    restart: unless-stopped
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      TZ: Europe/Madrid
+      MYSQL_ROOT_PASSWORD: casaos
+      MYSQL_DATABASE: casaos
+      MYSQL_USER: casaos
+      MYSQL_PASSWORD: casaos
+      REMOTE_SQL: ''
+    ports:
+      - target: 3306
+        published: '3306'
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/mariadb/config
+        target: /config
+x-casaos:
+  id: es.alvin.zima.mariadb
+  main: mariadb
+  scheme: http
+  index: /
+  port_map: '3306'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.mariadb/assets/icon.svg
+  title:
+    en_US: MariaDB
+    es_ES: MariaDB

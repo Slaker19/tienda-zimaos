@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.cloudreve",
+  "title": "Cloudreve",
+  "description": "Cloudreve es una plataforma de alojamiento y compartición de archivos: sube archivos, crea enlaces compartidos con permisos y caducidad, gestiona usuarios y grupos y conecta discos locales, S3, OneDrive, Google Drive y otras políticas de almacenamiento.",
+  "tagline": "Alojamiento y compartición de archivos con WebDAV y almacenamiento en la nube",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27213 y crea la cuenta de administrador. Los datos están en /DATA/AppData/cloudreve/data; el puerto 27214 es el servicio opcional de compartición."
+  }
+}

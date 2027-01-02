@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "TorrServer",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Torrent streamer that watches torrents without full download",
+  "description": "TorrServer streams torrent video content: add magnet links or .torrent files, browse files inside, start playback in the built-in web player or external players before the download finishes, and cache pieces on disk.",
+  "website": "https://github.com/YouROK/TorrServer",
+  "repo": "https://github.com/YouROK/TorrServer",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27352; HTTP authentication is disabled by default, so keep it on your LAN or VPN. Data is in /DATA/AppData/torrserver/config and /DATA/AppData/torrserver/torrents."
+  },
+  "title": "TorrServer",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.torrserver",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 83850777,
+    "arm64": 80321759
+  }
+}

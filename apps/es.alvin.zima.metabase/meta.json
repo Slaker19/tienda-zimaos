@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Metabase",
+  "category": "Developer",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Open-source BI: ask questions and build dashboards without SQL",
+  "description": "Metabase is an easy-to-use open-source business intelligence tool: connect databases, let anyone explore data with visual queries, build charts and dashboards, pin questions, set alerts and embed analytics.",
+  "website": "https://www.metabase.com",
+  "repo": "https://github.com/metabase/metabase",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27125 and complete the setup wizard. Embedded H2 database is saved in /DATA/AppData/metabase/data; needs around 2 GB RAM."
+  },
+  "title": "Metabase",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.metabase",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 536870912,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

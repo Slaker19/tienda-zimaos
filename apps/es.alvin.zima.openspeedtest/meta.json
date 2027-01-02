@@ -1,0 +1,26 @@
+{
+  "author": "OpenSpeedTest",
+  "developer": "OpenSpeedTest",
+  "category": "Networking",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "HTML5 Network Speed Test Server.",
+  "description": "An application for launching HTML5 Network Speed Test Server. You can test download & upload speed from any device within your network with a web browser that is IE10 or new.",
+  "repo": "https://github.com/openspeedtest/Speed-Test",
+  "support": "https://github.com/openspeedtest/Speed-Test/issues",
+  "docs": "https://github.com/openspeedtest/Speed-Test#readme",
+  "title": "OpenSpeedTest",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.openspeedtest",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "networking"
+  ],
+  "min_memory": 67108864,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

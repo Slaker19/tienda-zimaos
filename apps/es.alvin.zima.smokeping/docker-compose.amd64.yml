@@ -1,0 +1,36 @@
+name: smokeping
+services:
+  smokeping:
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: Europe/London
+    image: linuxserver/smokeping:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    network_mode: bridge
+    ports:
+      - target: 80
+        published: '10280'
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/smokeping/config
+        target: /config
+      - type: bind
+        source: /DATA/AppData/smokeping/data
+        target: /data
+x-casaos:
+  id: es.alvin.zima.smokeping
+  main: smokeping
+  scheme: http
+  index: /
+  port_map: '10280'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.smokeping/assets/icon.svg
+  title:
+    en_US: Smokeping
+    es_ES: Smokeping

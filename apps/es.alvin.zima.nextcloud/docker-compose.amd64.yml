@@ -1,0 +1,32 @@
+name: nextcloud
+services:
+  nextcloud:
+    image: library/nextcloud:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+    network_mode: bridge
+    ports:
+      - target: 80
+        published: '10081'
+        protocol: tcp
+      - target: 443
+        published: '10443'
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/nextcloud/var/www/html
+        target: /var/www/html
+x-casaos:
+  id: es.alvin.zima.nextcloud
+  main: nextcloud
+  scheme: http
+  index: /
+  port_map: '10081'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.nextcloud/assets/icon.svg
+  title:
+    en_US: Nextcloud
+    es_ES: Nextcloud

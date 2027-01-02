@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.pgadmin",
+  "title": "pgAdmin 4",
+  "description": "pgAdmin 4 es la plataforma oficial de administración de PostgreSQL: explora bases de datos y esquemas, ejecuta SQL con su herramienta de consultas, analiza planes de ejecución, gestiona usuarios, copias, restauraciones y servidores desde el navegador.",
+  "tagline": "Completa herramienta web de administración para PostgreSQL",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27123 e inicia sesión con PGADMIN_DEFAULT_EMAIL / PGADMIN_DEFAULT_PASSWORD; cámbialos. Para conectar con una base de esta tienda usa host.docker.internal como host."
+  }
+}

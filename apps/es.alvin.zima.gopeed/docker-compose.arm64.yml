@@ -1,0 +1,35 @@
+name: gopeed
+services:
+  gopeed:
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+        reservations:
+          memory: 256M
+    image: liwei2633/gopeed:latest@sha256:1abea4b215009e5b566948b48e4b889d0e33a8242a63524ec56bf6757092dbcc
+    ports:
+      - target: 9999
+        published: '9999'
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/gopeed/data
+        target: /app/storage
+      - type: bind
+        source: /DATA/Downloads
+        target: /app/Downloads
+    network_mode: bridge
+    privileged: false
+x-casaos:
+  id: es.alvin.zima.gopeed
+  main: gopeed
+  scheme: http
+  index: /
+  port_map: '9999'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.gopeed/assets/icon.svg
+  title:
+    en_US: Gopeed
+    es_ES: Gopeed

@@ -1,0 +1,36 @@
+name: minio
+services:
+  minio:
+    image: quay.io/minio/minio:latest
+    command:
+      - server
+      - /data
+      - --console-address
+      - :9001
+    ports:
+      - target: 9000
+        published: '27127'
+        protocol: tcp
+      - target: 9001
+        published: '27128'
+        protocol: tcp
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: cambia-esta-clave-minio
+      TZ: Europe/Madrid
+    volumes:
+      - type: bind
+        source: /DATA/AppData/minio/data
+        target: /data
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.minio
+  main: minio
+  scheme: http
+  index: /
+  port_map: '27128'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.minio/assets/icon.svg
+  title:
+    en_US: MinIO
+    es_ES: MinIO

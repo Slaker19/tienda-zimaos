@@ -1,0 +1,26 @@
+{
+  "author": "rstuhlmuller",
+  "developer": "qmcgaw",
+  "category": "Networking",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Simple and easy to use DDNS",
+  "description": "Program to keep DNS A and/or AAAA records updated for multiple DNS providers",
+  "repo": "https://github.com/qdm12/ddns-updater",
+  "support": "https://github.com/qdm12/ddns-updater/issues",
+  "docs": "https://github.com/qdm12/ddns-updater/tree/master/docs",
+  "title": "ddns-updater",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.ddns-updater",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "networking"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 5540431,
+    "arm64": 5034073
+  }
+}

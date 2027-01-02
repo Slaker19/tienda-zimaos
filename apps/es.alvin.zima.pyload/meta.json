@@ -1,0 +1,30 @@
+{
+  "author": "joaobosconff",
+  "developer": "linuxserver",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Free Downloader Manager.",
+  "description": "pyLoad is a Free and Open Source download manager written in Python and designed to be extremely lightweight, easily extensible and fully manageable via web.",
+  "website": "https://pyload.net",
+  "repo": "https://github.com/pyload/pyload",
+  "support": "https://github.com/pyload/pyload/issues",
+  "docs": "https://github.com/pyload/pyload/wiki",
+  "tips": {
+    "before_install": "Default Account\n\n| Username | Password |\n|----------|----------|\n| `pyload`    | `pyload` |\n\nDefault Accessible Path in Pyload\n\n| Name | Value |\n| ---- | ----- |\n| Downloads Path | `/DATA/Downloads` |"
+  },
+  "title": "PyLoad",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.pyload",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 268435456,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "author": "All-Hands-AI",
+  "developer": "All-Hands-AI",
+  "category": "AI",
+  "architectures": [
+    "amd64"
+  ],
+  "tagline": "Open-source AI-powered coding assistant",
+  "description": "OpenHands is an open-source AI-powered coding assistant that provides developers with intelligent code completion, generation, and debugging capabilities. It runs in a sandboxed environment to ensure security and isolation while allowing access to various development tools and resources.\n\n**Key Features:**\n- AI-powered code completion and generation\n- Interactive debugging and error resolution\n- Support for multiple programming languages\n- Secure sandboxed execution environment\n- Customizable runtime configurations\n- Integration with Docker for containerized workflows\n\n**Learn More:**\n- [OpenHands Official Website](https://www.all-hands.dev)\n- [OpenHands GitHub Repository](https://github.com/All-Hands-AI/OpenHands)\n- [Documentation](https://docs.all-hands.dev)",
+  "website": "https://www.openhands.dev/",
+  "repo": "https://github.com/All-Hands-AI/OpenHands",
+  "support": "https://github.com/All-Hands-AI/OpenHands/issues",
+  "docs": "https://docs.openhands.dev/overview/introduction",
+  "title": "OpenHands",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.openhands",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "ai"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 373543925
+  }
+}

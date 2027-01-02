@@ -1,0 +1,30 @@
+{
+  "author": "wastaken7",
+  "developer": "wastaken7",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Prepare and upload releases to private trackers",
+  "description": "Upload Assistant prepares and uploads releases to private trackers.\nIt reads MediaInfo or BDInfo, takes screenshots, builds descriptions,\ncreates the torrent and sends it to your torrent client.",
+  "website": "https://github.com/wastaken7/Upload-Assistant",
+  "repo": "https://github.com/wastaken7/Upload-Assistant",
+  "support": "https://github.com/wastaken7/Upload-Assistant/issues",
+  "docs": "https://github.com/wastaken7/Upload-Assistant/blob/development/docs/docker-gui.md",
+  "tips": {
+    "before_install": "On the first start, open the app log and copy the one-time setup code,\nthen open the WebUI and create your account.\n/DATA/Downloads is mapped to /data/torrents. If your torrent client sees\nyour downloads under another path, set local_path and remote_path for\nthat client in the configuration."
+  },
+  "title": "Upload Assistant",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.uploadassistant",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 327232374,
+    "arm64": 318543488
+  }
+}

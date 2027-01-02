@@ -1,0 +1,27 @@
+{
+  "author": "ZimaOS Team",
+  "developer": "DeepSeek",
+  "category": "AI",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "DeepSeek Harness “Everything is a Plugin“.",
+  "description": "DeepSeek Harness (dsh) is an open-source agent harness developed by DeepSeek AI.",
+  "website": "https://www.deepseek.com",
+  "repo": "https://github.com/deepseek-ai/deepseek-harness",
+  "support": "https://github.com/deepseek-ai/deepseek-harness/discussions",
+  "docs": "https://api-docs.deepseek.com/",
+  "title": "DeepSeekHarness",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.deepseekharness",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "ai"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 317457070,
+    "arm64": 316484962
+  }
+}

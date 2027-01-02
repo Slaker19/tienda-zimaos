@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "SFTPGo",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Full-featured SFTP, FTP and WebDAV server with a web admin panel",
+  "description": "SFTPGo is a full-featured file transfer server: SFTP, SCP, FTP/S, WebDAV, local and cloud storage backends, virtual folders, quotas, per-user permissions and a modern web admin UI and web client.",
+  "website": "https://sftpgo.com",
+  "repo": "https://github.com/drakkan/sftpgo",
+  "tips": {
+    "before_install": "Admin UI: http://192.168.1.4:27103. Set SFTPGO_DEFAULT_ADMIN_PASSWORD before first start; SFTP is published on port 27104. Data folders are created automatically."
+  },
+  "title": "SFTPGo",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.sftpgo",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

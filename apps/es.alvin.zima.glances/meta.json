@@ -1,0 +1,27 @@
+{
+  "author": "joaobosconff",
+  "developer": "Nicolas Hennion",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Cross-platform monitoring tool.",
+  "description": "Glances is an open-source system cross-platform monitoring tool. It allows real-time monitoring of various aspects of your system such as CPU, memory, disk, network usage etc.",
+  "website": "https://nicolargo.github.io/glances/",
+  "repo": "https://github.com/nicolargo/glances",
+  "support": "https://github.com/nicolargo/glances/issues",
+  "docs": "https://glances.readthedocs.io/",
+  "title": "Glances",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.glances",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 268435456,
+  "min_image_size": {
+    "amd64": 49994076,
+    "arm64": 50144607
+  }
+}

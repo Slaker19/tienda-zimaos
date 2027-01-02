@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.immich",
+  "title": "Immich",
+  "description": "Immich es una alternativa autoalojada a Google Photos: copia automática desde\nAndroid e iOS, álbumes, bibliotecas compartidas, caras, mapa, recuerdos,\ntranscodificación de vídeo y búsqueda por lenguaje natural con IA local.\n\nStack oficial de cuatro contenedores (servidor, machine learning, Valkey y\nPostgreSQL con VectorChord). Abre http://<IP-de-tu-ZimaOS>:2283 y crea la\ncuenta de administrador. La contraseña de la base de datos de este archivo\npúblico es un marcador: cámbiala en ambos servicios antes del primer arranque.\nMantén la base de datos en disco local.\n",
+  "tagline": "Copia de seguridad de fotos y vídeos con búsqueda por IA",
+  "tips": {
+    "before_install": "Cambia DB_PASSWORD en immich-server y database antes de instalar. El primer arranque descarga modelos de IA y tarda unos minutos."
+  }
+}

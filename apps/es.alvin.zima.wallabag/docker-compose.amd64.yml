@@ -1,0 +1,42 @@
+name: wallabag
+services:
+  wallabag:
+    image: wallabag/wallabag:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+    network_mode: bridge
+    ports:
+      - target: 80
+        published: '25661'
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/wallabag/images
+        target: /var/www/wallabag/web/assets/images
+    environment:
+      SYMFONY__ENV__DOMAIN_NAME: http://<IP>:25661
+      SYMFONY__ENV__SERVER_NAME: Wallabag
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - --no-verbose
+        - --tries=1
+        - --spider
+        - http://localhost/api/info
+      interval: 1m
+      timeout: 3s
+x-casaos:
+  id: es.alvin.zima.wallabag
+  main: wallabag
+  scheme: http
+  index: /
+  port_map: '25661'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.wallabag/assets/icon.svg
+  title:
+    en_US: Wallabag
+    es_ES: Wallabag

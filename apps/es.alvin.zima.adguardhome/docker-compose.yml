@@ -1,0 +1,44 @@
+name: adguardhome
+services:
+  adguard-home:
+    image: adguard/adguardhome:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    network_mode: bridge
+    ports:
+      - target: 53
+        published: '53'
+        protocol: tcp
+      - target: 53
+        published: '53'
+        protocol: udp
+      - target: 3000
+        published: '26108'
+        protocol: tcp
+      - target: 853
+        published: '853'
+        protocol: tcp
+      - target: 784
+        published: '784'
+        protocol: udp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/adguardhome/opt/adguardhome/work
+        target: /opt/adguardhome/work
+      - type: bind
+        source: /DATA/AppData/adguardhome/opt/adguardhome/conf
+        target: /opt/adguardhome/conf
+x-casaos:
+  id: es.alvin.zima.adguardhome
+  main: adguard-home
+  scheme: http
+  index: /
+  port_map: '26108'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.adguardhome/assets/icon.svg
+  title:
+    en_US: AdGuard Home
+    es_ES: AdGuard Home

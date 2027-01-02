@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Mealie",
+  "category": "Home",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Recipe manager and meal planner with automatic web import",
+  "description": "Mealie is a recipe manager and meal planner: import recipes from a URL, organise them in categories and tags, scale ingredients, plan weekly meals and generate a shopping list.",
+  "website": "https://mealie.io",
+  "repo": "https://github.com/mealie-recipes/mealie",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27108 and sign up with the administrator account; after that set ALLOW_SIGNUP=false in the environment."
+  },
+  "title": "Mealie",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.mealie",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "home"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 393802976,
+    "arm64": 384357779
+  }
+}

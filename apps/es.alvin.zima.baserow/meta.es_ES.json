@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.baserow",
+  "title": "Baserow",
+  "description": "Baserow es una plataforma de bases de datos no-code: crea tablas con campos avanzados, enlaza registros, diseña vistas de cuadrícula, galería, kanban y formularios, automatiza flujos, invita colaboradores con permisos y consulta datos por API REST.",
+  "tagline": "Base de datos no-code open source y alternativa a Airtable",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27366 y crea el primer administrador en la página de registro. El stack ejecuta PostgreSQL + Redis + Baserow."
+  }
+}

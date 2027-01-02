@@ -1,0 +1,39 @@
+name: sabnzbd
+services:
+  sabnzbd:
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: Europe/London
+    image: linuxserver/sabnzbd:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    network_mode: bridge
+    ports:
+      - target: 8080
+        published: '8282'
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/Downloads
+        target: /incomplete-downloads
+      - type: bind
+        source: /DATA/AppData/sabnzbd/config
+        target: /config
+      - type: bind
+        source: /DATA/Downloads
+        target: /downloads
+x-casaos:
+  id: es.alvin.zima.sabnzbd
+  main: sabnzbd
+  scheme: http
+  index: /
+  port_map: '8282'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.sabnzbd/assets/icon.svg
+  title:
+    en_US: Sabnzbd
+    es_ES: Sabnzbd

@@ -1,0 +1,28 @@
+{
+  "author": "ZimaOS Team",
+  "developer": "Gani Georgiev",
+  "category": "Developer",
+  "architectures": [
+    "amd64"
+  ],
+  "tagline": "Open Source realtime backend in 1 file",
+  "description": "PocketBase is an open-source backend solution that combines a real-time database, authentication, file storage, and an admin dashboard into a single, portable executable.",
+  "website": "https://pocketbase.io",
+  "repo": "https://github.com/pocketbase/pocketbase",
+  "support": "https://github.com/pocketbase/pocketbase/discussions",
+  "docs": "https://pocketbase.io/docs/",
+  "tips": {
+    "before_install": "Default Account\n| Email | Password |\n| ----- | -------- |\n| `casaos@admin.local` | `adminpocketbase` |"
+  },
+  "title": "PocketBase",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.pocketbase",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0
+  }
+}

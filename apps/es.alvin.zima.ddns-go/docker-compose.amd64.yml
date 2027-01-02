@@ -1,0 +1,29 @@
+name: ddns-go
+services:
+  ddns-go:
+    image: jeessy/ddns-go:latest@sha256:612dda98ba4875dd75f61444e7c85448eb2885e8504e1f47a2a5be679a72419c
+    network_mode: bridge
+    deploy:
+      resources:
+        reservations:
+          memory: 32M
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/ddns-go/config
+        target: /root
+    ports:
+      - target: 9876
+        published: '9876'
+        protocol: tcp
+x-casaos:
+  id: es.alvin.zima.ddns-go
+  main: ddns-go
+  scheme: http
+  index: /
+  port_map: '9876'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.ddns-go/assets/icon.svg
+  title:
+    en_US: ddns-go
+    es_ES: ddns-go

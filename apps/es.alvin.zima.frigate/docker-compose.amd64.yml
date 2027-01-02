@@ -1,0 +1,50 @@
+name: frigate
+services:
+  frigate:
+    image: ghcr.io/blakeblackshear/frigate:0.17.2@sha256:06e48c72f5af2887eafff09a4c53e8df9238827ae9e8df811cbdeaab1c7a4330
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    network_mode: bridge
+    privileged: false
+    ports:
+      - target: 8971
+        published: '8971'
+        protocol: tcp
+      - target: 8554
+        published: '8554'
+        protocol: tcp
+      - target: 8555
+        published: '8555'
+        protocol: tcp
+      - target: 8555
+        published: '8555'
+        protocol: udp
+    restart: unless-stopped
+    stop_grace_period: 30s
+    shm_size: 512mb
+    tmpfs:
+      - /tmp/cache:size=1000000000
+    volumes:
+      - type: bind
+        source: /etc/localtime
+        target: /etc/localtime
+        read_only: true
+      - type: bind
+        source: /DATA/AppData/frigate/config
+        target: /config
+      - type: bind
+        source: /DATA/Media
+        target: /media/frigate
+x-casaos:
+  id: es.alvin.zima.frigate
+  main: frigate
+  scheme: https
+  index: /
+  port_map: '8971'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.frigate/assets/icon.png
+  title:
+    en_US: Frigate
+    es_ES: Frigate

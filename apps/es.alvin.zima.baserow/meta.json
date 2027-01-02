@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Baserow",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Open-source no-code database and Airtable alternative",
+  "description": "Baserow is a no-code database platform: build tables with rich field types, link records, create grid, gallery, kanban and form views, automate workflows, invite collaborators with granular permissions and query data through its REST API.",
+  "website": "https://baserow.io/",
+  "repo": "https://github.com/baserow/baserow",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27366 and create the first administrator on the signup page. The stack runs PostgreSQL + Redis + Baserow."
+  },
+  "title": "Baserow",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.baserow",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 783030300,
+    "arm64": 776495994
+  }
+}

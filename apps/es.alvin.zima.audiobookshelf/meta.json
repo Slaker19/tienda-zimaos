@@ -1,0 +1,28 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "Alvin",
+  "developer": "Audiobookshelf",
+  "category": "Media",
+  "tagline": "Self-hosted audiobooks and podcasts with mobile apps",
+  "description": "Audiobookshelf streams your audiobooks and podcasts to web browsers and\nAndroid/iOS apps, keeps your listening progress in sync, and supports\nmultiple users, collections, bookmarks and Chromecast.\n\nPut audiobooks in /DATA/Media/Audiobooks and podcasts in /DATA/Media/Podcasts.\nCreate the administrator account the first time you open port 13378.\n",
+  "website": "https://www.audiobookshelf.org",
+  "repo": "https://github.com/advplyr/audiobookshelf",
+  "tips": {
+    "before_install": "Libraries are /DATA/Media/Audiobooks and /DATA/Media/Podcasts; the first account is the administrator."
+  },
+  "title": "Audiobookshelf",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.audiobookshelf",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 152501063,
+    "arm64": 149572052
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Qdrant",
+  "category": "AI",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "High-performance vector database for semantic search and RAG",
+  "description": "Qdrant is a vector similarity search engine and database: store embeddings with metadata, filter and search by similarity, use REST/gRPC APIs, and plug it into LangChain, LlamaIndex, n8n or any RAG pipeline. Includes a built-in web dashboard.",
+  "website": "https://qdrant.tech",
+  "repo": "https://github.com/qdrant/qdrant",
+  "tips": {
+    "before_install": "Dashboard: http://192.168.1.4:27129/dashboard, API on ports 27129 (HTTP) and 27130 (gRPC). No API key by default; keep it on the LAN or configure QDRANT__SERVICE__API_KEY."
+  },
+  "title": "Qdrant",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.qdrant",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "ai"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

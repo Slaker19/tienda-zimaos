@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Super Productivity",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "To-do list, time tracker and productivity app",
+  "description": "Super Productivity is a to-do and time-tracking app for organizing work: projects, tasks, subtasks, priorities, time estimates and tracking, Pomodoro timer, idle detection, daily and weekly summaries, bookmarks and integrations like Jira, GitLab, GitHub and Trello.",
+  "website": "https://super-productivity.com/",
+  "repo": "https://github.com/super-productivity/super-productivity",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27342; the app stores data in your browser by default. Use its sync/export options to move data between devices."
+  },
+  "title": "Super Productivity",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.super-productivity",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

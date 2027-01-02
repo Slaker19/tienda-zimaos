@@ -1,0 +1,28 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "Alvin",
+  "developer": "Sonarr",
+  "category": "Media",
+  "tagline": "Automatic TV series management and downloads",
+  "description": "Sonarr monitors your wanted TV series, searches indexers through Prowlarr,\nsends releases to qBittorrent and organises and renames the finished files\nin your library.\n\nOpen http://<your-ZimaOS-IP>:8989. Mount the same /DATA/Media path in\nSonarr, qBittorrent and Jellyfin so imports are instant and hardlinks work.\nUse host.docker.internal to reach Prowlarr or qBittorrent.\n",
+  "website": "https://sonarr.tv",
+  "repo": "https://github.com/Sonarr/Sonarr",
+  "tips": {
+    "before_install": "Set the download client to host.docker.internal:8085 (qBittorrent) and the series folder to /DATA/Media/Series."
+  },
+  "title": "Sonarr",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.sonarr",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 87891961,
+    "arm64": 85719271
+  }
+}

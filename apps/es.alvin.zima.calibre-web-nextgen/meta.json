@@ -1,0 +1,28 @@
+{
+  "author": "Alvin",
+  "developer": "Calibre-Web NextGen",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Modern Calibre library in the browser with automatic ingest",
+  "description": "Calibre-Web NextGen is a self-hosted web UI for your Calibre library: browse and read books in the browser, send to e-readers, manage metadata and covers, sync reading progress via Kobo and automatically convert and import books dropped in the ingest folder.",
+  "website": "https://github.com/new-usemame/Calibre-Web-NextGen",
+  "repo": "https://github.com/new-usemame/Calibre-Web-NextGen",
+  "tips": {
+    "before_install": "Open http://192.168.1.4:27218 and complete the setup wizard. Put books in /DATA/Media/Books (library) or drop them in /DATA/AppData/calibre-web-nextgen/ingest for automatic import."
+  },
+  "title": "Calibre-Web NextGen",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.calibre-web-nextgen",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 758406788,
+    "arm64": 716291685
+  }
+}

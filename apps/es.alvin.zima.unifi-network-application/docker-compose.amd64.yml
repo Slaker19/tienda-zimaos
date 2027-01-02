@@ -1,0 +1,76 @@
+name: unifi-network-application
+services:
+  unifi-network-application:
+    depends_on:
+      unifi-db:
+        condition: service_started
+        required: true
+    environment:
+      - MONGO_DBNAME=unifi-db
+      - MONGO_HOST=unifi-db
+      - MONGO_PASS=pass
+      - MONGO_PORT=27017
+      - MONGO_USER=unifi
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Madrid
+    image: lscr.io/linuxserver/unifi-network-application:latest@sha256:32ebcb4277320f7bd44838bb66d559c9207e8de91258825bdd6bcd9503783379
+    ports:
+      - target: 8443
+        published: '26158'
+        protocol: tcp
+      - target: 3478
+        published: '26156'
+        protocol: udp
+      - target: 10001
+        published: '26159'
+        protocol: udp
+      - target: 8080
+        published: '26157'
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/unifi-network-application
+        target: /config
+    networks:
+      - unifi-bridge
+    privileged: false
+  unifi-db:
+    image: docker.io/mongo:3.6
+    configs:
+      - source: init-mongo.js
+        target: /docker-entrypoint-initdb.d/init-mongo.js
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Madrid
+    ports:
+      - target: 27017
+        published: '26160'
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/unifi-db
+        target: /data/db
+    networks:
+      - unifi-bridge
+    privileged: false
+networks:
+  unifi-bridge:
+    driver: bridge
+configs:
+  init-mongo.js:
+    content: "db.getSiblingDB(\"unifi-db\").createUser({user: \"unifi\", pwd: \"pass\", roles: [{role: \"dbOwner\", db: \"unifi-db\"}]}); \ndb.getSiblingDB(\"unifi-db_stat\").createUser({user: \"unifi\", pwd: \"pass\", roles: [{role: \"dbOwner\", db: \"unifi-db_stat\"}]});\n"
+x-casaos:
+  id: es.alvin.zima.unifi-network-application
+  main: unifi-network-application
+  scheme: https
+  index: /
+  port_map: '26158'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.unifi-network-application/assets/icon.svg
+  title:
+    en_US: Unifi Network Application
+    es_ES: Unifi Network Application

@@ -1,0 +1,6 @@
+{
+  "id": "es.alvin.zima.motioneye",
+  "title": "Motioneye",
+  "description": "motionEye is a web-based frontend for motion. Check out the wiki for more details. Changelog is available on the releases page. https://github.com/motioneye-project/motioneye",
+  "tagline": "A web frontend for the motion daemon."
+}

@@ -1,0 +1,35 @@
+name: downtify
+services:
+  downtify:
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: Europe/Madrid
+    image: ghcr.io/henriquesebastiao/downtify:latest@sha256:62e94d2d2f2c6f853b1637080c6a0f21e8bbea67d4c9e680709d703210e3d552
+    deploy:
+      resources:
+        reservations:
+          memory: 2048M
+    ports:
+      - target: 8000
+        published: '8582'
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/Downloads/downtify
+        target: /downloads
+      - type: bind
+        source: /DATA/AppData/downtify/data
+        target: /data
+x-casaos:
+  id: es.alvin.zima.downtify
+  main: downtify
+  scheme: http
+  index: /
+  port_map: '8582'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.downtify/assets/icon.png
+  title:
+    en_US: Downtify
+    es_ES: Downtify

@@ -1,0 +1,26 @@
+{
+  "author": "ZimaOS Team",
+  "developer": "Mylar3 Team",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tagline": "Automatic comic book (cbr/cbz) downloader",
+  "description": "Mylar is an automated Comic Book (cbr/cbz) downloader program for use with NZB and torrents. Mylar allows you to create a watchlist of series that it monitors for various things (new issues, updated information, etc). It will grab, sort, and rename downloaded issues. It will also allow you to monitor weekly pull-lists for items belonging to said watchlisted series to download, as well as being able to monitor and maintain story-arcs.",
+  "repo": "https://github.com/mylar3/mylar3",
+  "support": "https://github.com/mylar3/mylar3/issues",
+  "docs": "https://github.com/mylar3/mylar3/wiki",
+  "title": "Mylar3",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.mylar3",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 67108864,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

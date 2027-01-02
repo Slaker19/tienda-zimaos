@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.firefly-iii",
+  "title": "Firefly III",
+  "description": "Firefly III registra ingresos, gastos, transferencias, presupuestos, categorías, etiquetas, facturas, huchas y transacciones recurrentes con contabilidad por partida doble en varias monedas, y muestra informes y gráficas de a dónde va tu dinero.",
+  "tagline": "Gestor de finanzas personales autoalojado con contabilidad por partida doble",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27201 y registra el primer usuario; después cambia las contraseñas generadas en el entorno si lo expones. MariaDB guarda los datos en /DATA/AppData/firefly-iii/db."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "Alvin",
+  "developer": "Home Assistant",
+  "category": "Home",
+  "tagline": "Local-first home automation that puts your devices in one place",
+  "description": "Home Assistant is an open-source home automation platform that runs\nlocally: dashboards, automations, scripts, energy monitoring and\nintegrations for thousands of smart home devices and services.\n\nOfficial container in host network mode with privileged access for USB\ndevices, Bluetooth and discovery. Open http://<your-ZimaOS-IP>:8123 to\ncreate the owner account. Configuration lives in\n/DATA/AppData/home-assistant/config. Add-on store is not available in the\ncontainer install; run any add-on as its own ZimaOS app (Zigbee2MQTT,\nMosquitto, ESPHome and Node-RED are here).\n",
+  "website": "https://www.home-assistant.io",
+  "repo": "https://github.com/home-assistant/core",
+  "tips": {
+    "before_install": "Uses host networking (port 8123) and privileged mode. Back up /DATA/AppData/home-assistant/config regularly."
+  },
+  "title": "Home Assistant",
+  "base_url": "https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages",
+  "id": "es.alvin.zima.home-assistant",
+  "version": "2027.01.02-r16",
+  "categories": [
+    "home"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 693398692,
+    "arm64": 678798763
+  }
+}

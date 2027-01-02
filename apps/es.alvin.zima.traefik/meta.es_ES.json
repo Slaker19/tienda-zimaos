@@ -1,0 +1,9 @@
+{
+  "id": "es.alvin.zima.traefik",
+  "title": "Traefik",
+  "description": "Traefik es un proxy inverso y balanceador HTTP moderno que se integra con contenedores y servicios: entrypoints web y websecure, routers, servicios, middlewares, TLS/ACME y panel. Este despliegue publica los entrypoints en {port80}/{port443} listos para configurar.",
+  "tagline": "Proxy inverso y balanceador de carga para contenedores",
+  "tips": {
+    "before_install": "Abre http://192.168.1.4:27313 (endpoint ping) o el panel si lo activas. Añade tu configuración dinámica en /DATA/AppData/traefik/config."
+  }
+}

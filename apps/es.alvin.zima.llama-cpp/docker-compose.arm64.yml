@@ -1,0 +1,29 @@
+name: llama-cpp
+services:
+  llamacpp:
+    image: ghcr.io/ggml-org/llama.cpp:server@sha256:9499520729e26074971c463f2ef82f9aaaf201b9d01fbcb3920039047d90eaa6
+    ports:
+      - target: 8080
+        published: '18080'
+        protocol: tcp
+    environment:
+      - LLAMA_ARG_N_GPU_LAYERS=999
+      - LLAMA_ARG_CONTEXT_SIZE=8192
+    volumes:
+      - type: bind
+        source: /DATA/AppData/llama-cpp/models
+        target: /models
+        bind:
+          create_host_path: true
+    restart: unless-stopped
+x-casaos:
+  id: es.alvin.zima.llama-cpp
+  main: llamacpp
+  scheme: http
+  index: /
+  port_map: '18080'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.llama-cpp/assets/icon.svg
+  title:
+    en_US: llama.cpp
+    es_ES: llama.cpp

@@ -1,0 +1,39 @@
+name: mylar3
+services:
+  mylar3:
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: Europe/Madrid
+    image: linuxserver/mylar3:latest
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    network_mode: bridge
+    ports:
+      - target: 8090
+        published: '8090'
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/mylar3/config
+        target: /config
+      - type: bind
+        source: /DATA/Media/Comics
+        target: /comics
+      - type: bind
+        source: /DATA/Downloads
+        target: /downloads
+x-casaos:
+  id: es.alvin.zima.mylar3
+  main: mylar3
+  scheme: http
+  index: /
+  port_map: '8090'
+  version: "2027.01.02-r16"
+  icon: https://cdn.jsdelivr.net/gh/Slaker19/tienda-zimaos@gh-pages/apps/es.alvin.zima.mylar3/assets/icon.svg
+  title:
+    en_US: Mylar3
+    es_ES: Mylar3
